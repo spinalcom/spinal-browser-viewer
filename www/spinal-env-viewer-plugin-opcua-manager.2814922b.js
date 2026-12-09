@@ -147,6 +147,7 @@ var _buttons = require("./buttons");
 var _components = require("./vue/components");
 var _dialogs = require("./vue/dialogs");
 var _panels = require("./vue/panels");
+console.log("opcua manager index loaded");
 
 },{"./buttons":"iya17","./vue/components":"eyCXS","./vue/dialogs":"8qBOy","./vue/panels":"lu7B7"}],"iya17":[function(require,module,exports,__globalThis) {
 // import discoverOPCUABtn from "./discoverBtn";
@@ -164,8 +165,10 @@ var _linkProfileToDeviceBtn = require("./linkProfileToDeviceBtn");
 parcelHelpers.exportAll(_linkProfileToDeviceBtn, exports);
 var _monitoringBtn = require("./monitoringBtn");
 parcelHelpers.exportAll(_monitoringBtn, exports);
+var _createSubnetwork = require("./createSubnetwork");
+parcelHelpers.exportAll(_createSubnetwork, exports);
 
-},{"./discoverBtn":"eWdLq","./configProfilBtn":"Nx1p0","./generateProfileBtn":"4xLev","./linkProfileToDeviceBtn":"d7Oda","./monitoringBtn":"7RYQV","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"eWdLq":[function(require,module,exports,__globalThis) {
+},{"./discoverBtn":"eWdLq","./configProfilBtn":"Nx1p0","./generateProfileBtn":"4xLev","./linkProfileToDeviceBtn":"d7Oda","./monitoringBtn":"7RYQV","./createSubnetwork":"6l9DO","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"eWdLq":[function(require,module,exports,__globalThis) {
 var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 parcelHelpers.defineInteropFlag(exports);
 var _spinalEnvViewerContextMenuService = require("spinal-env-viewer-context-menu-service");
@@ -485,12 +488,14 @@ parcelHelpers.export(exports, "CONFIG_MONITORING_PROFILE_DIALOG", ()=>CONFIG_MON
 parcelHelpers.export(exports, "GENERATE_PROFILE_DIALOG", ()=>GENERATE_PROFILE_DIALOG);
 parcelHelpers.export(exports, "LINK_PROFILE_TO_DEVICE_DIALOG", ()=>LINK_PROFILE_TO_DEVICE_DIALOG);
 parcelHelpers.export(exports, "MONITORING_PANEL_NAME", ()=>MONITORING_PANEL_NAME);
+parcelHelpers.export(exports, "CREATE_SUBNETWORK_DIALOG_IN_OPCUA", ()=>CREATE_SUBNETWORK_DIALOG_IN_OPCUA);
 parcelHelpers.export(exports, "SIDEBAR", ()=>SIDEBAR);
 const DISCOVER_OPCUA_PANEL = "discoverOPCUANetworkPanel";
 const CONFIG_MONITORING_PROFILE_DIALOG = "ConfigureMonitoringProfileDialog";
 const GENERATE_PROFILE_DIALOG = "GenerateProfileDialog";
 const LINK_PROFILE_TO_DEVICE_DIALOG = "LinkProfileToDeviceDialog";
 const MONITORING_PANEL_NAME = "MonitoringPanel";
+const CREATE_SUBNETWORK_DIALOG_IN_OPCUA = "createSubNetworkDialogInOpcua";
 const SIDEBAR = "GraphManagerSideBar";
 
 },{"@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"8dX02":[function(require,module,exports,__globalThis) {
@@ -535,7 +540,10 @@ class Utils {
         const context = (0, _spinalEnvViewerGraphService.SpinalGraphService).getRealNode(contextId);
         if (node.getType().get() === (0, _constants.OPCUA_ORGAN_TYPE)) return node;
         if (!node.belongsToContext(context)) return;
-        const organs = await (0, _spinalEnvViewerGraphService.SpinalGraphService).getChildrenInContext(contextId, contextId);
+        let organs = await (0, _spinalEnvViewerGraphService.SpinalGraphService).getChildrenInContext(contextId, contextId);
+        organs = organs.filter((el)=>{
+            return el.type.get() === (0, _constants.OPCUA_ORGAN_TYPE);
+        });
         for (const organ of organs){
             const exist = await this.existInTree(contextId, organ.id.get(), networkId);
             if (exist) return (0, _spinalEnvViewerGraphService.SpinalGraphService).getRealNode(organ.id.get());
@@ -590,33 +598,24 @@ class Utils {
         return result;
     }
     static async existInTree(contextId, startId, nodeToFindId) {
-        let queue = await (0, _spinalEnvViewerGraphService.SpinalGraphService).getChildrenInContext(startId, contextId);
-        let exist = false;
-        while(queue.length > 0 && !exist){
-            let found = queue.find((el)=>el.id.get() === nodeToFindId);
-            if (found) exist = true;
-            else {
-                const promises = queue.map((el)=>(0, _spinalEnvViewerGraphService.SpinalGraphService).getChildrenInContext(el.id.get(), contextId));
-                const children = await Promise.all(promises);
-                queue = children.flat();
-            }
-        }
-        return exist;
+        const node = (0, _spinalEnvViewerGraphService.SpinalGraphService).getRealNode(nodeToFindId);
+        const relations = [
+            (0, _spinalModelBmsnetwork.SpinalBmsDevice).relationName,
+            (0, _spinalModelBmsnetwork.SpinalBmsEndpoint).relationName,
+            (0, _spinalModelBmsnetwork.SpinalBmsNetwork).relationName
+        ];
+        return node.findOneParent(relations, (parent)=>{
+            return parent.getId().get() === startId;
+        });
     }
     static browseEndpoints(node, context, callback) {
-        let endpoints = [];
-        try {
-            return node.findInContext(context, (n)=>{
-                if (n.getType().get() === (0, _spinalModelBmsnetwork.SpinalBmsEndpoint).nodeTypeName) {
-                    if (typeof callback === "function") callback(n);
-                    endpoints.push(n);
-                    return true;
-                }
-                return false;
-            });
-        } catch (error) {
-            return endpoints;
-        }
+        return node.findInContext(context, (n)=>{
+            if (n.getType().get() === (0, _spinalModelBmsnetwork.SpinalBmsEndpoint).nodeTypeName) {
+                if (typeof callback === "function") callback(n);
+                return true;
+            }
+            return false;
+        });
     }
 }
 exports.default = Utils;
@@ -711,6 +710,8 @@ const INTERVAL_TO_ITEM = "hasItem";
 class OPCUAProfileService {
     constructor(){
         this.context = null;
+        this.itemListNodes = new WeakMap();
+        this.supervisionNodes = new WeakMap();
     }
     async init() {
         this.context = await this.getContext(true);
@@ -735,6 +736,7 @@ class OPCUAProfileService {
             }
             return;
         });
+        return Promise.all(promises);
     }
     async unlinkProfileToDevice(devices) {
         devices = Array.isArray(devices) ? devices : [
@@ -750,17 +752,14 @@ class OPCUAProfileService {
     }
     async createProfile(profileName, items = []) {
         const { profile, itemList } = await this._GenProfileNode(profileName);
-        const itemsNodes = this._createItemsNode(items);
-        const promises = itemsNodes.map((el)=>itemList.addChildInContext(el, ITEM_LIST_TO_ITEM, (0, _spinalEnvViewerGraphService.SPINAL_RELATION_PTR_LST_TYPE), this.context));
-        return Promise.all(promises).then((result)=>{
-            return this.context.addChildInContext(profile, CONTEXT_TO_PROFILE_RELATION, (0, _spinalEnvViewerGraphService.SPINAL_RELATION_PTR_LST_TYPE), this.context);
-        });
+        const itemsNodes = await this._createItemsNode(items);
+        await this._runInBatches(itemsNodes, (node)=>itemList.addChildInContext(node, ITEM_LIST_TO_ITEM, (0, _spinalEnvViewerGraphService.SPINAL_RELATION_PTR_LST_TYPE), this.context));
+        return this.context.addChildInContext(profile, CONTEXT_TO_PROFILE_RELATION, (0, _spinalEnvViewerGraphService.SPINAL_RELATION_PTR_LST_TYPE), this.context);
     }
     async generateProfile(deviceNode, context, name) {
         if (!name) name = deviceNode.getName().get();
         const endpoints = [];
         await (0, _utilitiesDefault.default).browseEndpoints(deviceNode, context, (n)=>endpoints.push(n.info.get()));
-        console.log("endpoints", endpoints);
         return this.createProfile(name, endpoints);
     }
     async getProfileLinked(deviceNode) {
@@ -776,30 +775,32 @@ class OPCUAProfileService {
     }
     async removeItemsFromList(profile, itemsToRemove) {
         if (!this.context) await this.init();
+        if (!itemsToRemove || itemsToRemove.length === 0) return [];
         const itemListNode = await this.getItemListNode(profile);
         if (itemListNode) {
-            const promises = itemsToRemove.map((node)=>itemListNode.removeChild(node, ITEM_LIST_TO_ITEM, (0, _spinalEnvViewerGraphService.SPINAL_RELATION_PTR_LST_TYPE)));
-            return Promise.all(promises).then((result)=>{
-                profile.info.indirectModificationDate.set(Date.now());
-                return result;
-            });
+            const result = await this._runInBatches(itemsToRemove, (node)=>itemListNode.removeChild(node, ITEM_LIST_TO_ITEM, (0, _spinalEnvViewerGraphService.SPINAL_RELATION_PTR_LST_TYPE)));
+            profile.info.indirectModificationDate.set(Date.now());
+            return result;
         }
     }
     async addItemToList(profileNode, itemsNodes) {
         if (!this.context) await this.init();
+        if (!itemsNodes || itemsNodes.length === 0) return [];
         const itemListNode = await this.getItemListNode(profileNode);
         if (itemListNode) {
-            const promises = itemsNodes.map((node)=>itemListNode.addChildInContext(node, ITEM_LIST_TO_ITEM, (0, _spinalEnvViewerGraphService.SPINAL_RELATION_PTR_LST_TYPE), this.context));
-            return Promise.all(promises).then((result)=>{
-                profileNode.info.indirectModificationDate.set(Date.now());
-                return result;
-            });
+            const result = await this._runInBatches(itemsNodes, (node)=>itemListNode.addChildInContext(node, ITEM_LIST_TO_ITEM, (0, _spinalEnvViewerGraphService.SPINAL_RELATION_PTR_LST_TYPE), this.context));
+            profileNode.info.indirectModificationDate.set(Date.now());
+            return result;
         }
     }
     async getItemListNode(profile) {
         if (!this.context) await this.init();
+        const cached = this.itemListNodes.get(profile);
+        if (cached) return cached;
         const children = await profile.getChildrenInContext(this.context);
-        return children.find((el)=>el.getName().get() === ITEMS_GROUP_NAME);
+        const itemList = children.find((el)=>el.getName().get() === ITEMS_GROUP_NAME);
+        if (itemList) this.itemListNodes.set(profile, itemList);
+        return itemList;
     }
     // end Items
     // intervals
@@ -832,21 +833,34 @@ class OPCUAProfileService {
         if (!Array.isArray(itemsNodes)) itemsNodes = [
             itemsNodes
         ];
-        const promises = itemsNodes.map((node)=>intervalNode.addChildInContext(node, INTERVAL_TO_ITEM, (0, _spinalEnvViewerGraphService.SPINAL_RELATION_PTR_LST_TYPE), this.context));
-        return Promise.all(promises);
+        itemsNodes = itemsNodes.filter(Boolean);
+        if (itemsNodes.length === 0) return [];
+        return this._runInBatches(itemsNodes, (node)=>intervalNode.addChildInContext(node, INTERVAL_TO_ITEM, (0, _spinalEnvViewerGraphService.SPINAL_RELATION_PTR_LST_TYPE), this.context));
     }
     async removeItemsFromInterval(intervalNode, itemsNodes) {
         if (!this.context) await this.init();
         if (!Array.isArray(itemsNodes)) itemsNodes = [
             itemsNodes
         ];
-        const promises = itemsNodes.map((node)=>intervalNode.removeChild(node, INTERVAL_TO_ITEM, (0, _spinalEnvViewerGraphService.SPINAL_RELATION_PTR_LST_TYPE)));
-        return Promise.all(promises);
+        itemsNodes = itemsNodes.filter(Boolean);
+        if (itemsNodes.length === 0) return [];
+        return this._runInBatches(itemsNodes, (node)=>intervalNode.removeChild(node, INTERVAL_TO_ITEM, (0, _spinalEnvViewerGraphService.SPINAL_RELATION_PTR_LST_TYPE)));
+    }
+    async removeIntervalFromProfile(profile, intervalNode) {
+        if (!this.context) await this.init();
+        const supervisionNode = await this.getSupervisionNode(profile);
+        if (!supervisionNode) throw new Error("Profile has no supervision node");
+        await supervisionNode.removeChild(intervalNode, SUPERVISION_TO_INTERVAL, (0, _spinalEnvViewerGraphService.SPINAL_RELATION_PTR_LST_TYPE));
+        profile.info.indirectModificationDate.set(Date.now());
     }
     async getSupervisionNode(profile) {
         if (!this.context) await this.init();
+        const cached = this.supervisionNodes.get(profile);
+        if (cached) return cached;
         const children = await profile.getChildrenInContext(this.context);
-        return children.find((el)=>el.getName().get() === SUPERVISION_NAME);
+        const supervision = children.find((el)=>el.getName().get() === SUPERVISION_NAME);
+        if (supervision) this.supervisionNodes.set(profile, supervision);
+        return supervision;
     }
     // end intervals
     // private functions
@@ -859,6 +873,8 @@ class OPCUAProfileService {
             profile.addChildInContext(itemList, PROFILE_TO_ITEMS_GROUP, (0, _spinalEnvViewerGraphService.SPINAL_RELATION_PTR_LST_TYPE), this.context),
             profile.addChildInContext(supervision, PROFILE_TO_SUPERVISION, (0, _spinalEnvViewerGraphService.SPINAL_RELATION_PTR_LST_TYPE), this.context)
         ]).then(()=>{
+            this.itemListNodes.set(profile, itemList);
+            this.supervisionNodes.set(profile, supervision);
             return {
                 profile,
                 supervision,
@@ -866,17 +882,36 @@ class OPCUAProfileService {
             };
         });
     }
-    _createItemsNode(items) {
+    async _createItemsNode(items) {
         if (!Array.isArray(items)) items = [
             items
         ];
-        return items.map((item)=>{
+        const nodes = [];
+        for(let index = 0; index < items.length; index++){
+            const item = items[index];
             const node = new (0, _spinalEnvViewerGraphService.SpinalNode)(item.name, ITEM_TYPE);
             node.info.add_attr({
                 idNetwork: item.idNetwork,
                 path: item.path || ""
             });
-            return node;
+            nodes.push(node);
+            if ((index + 1) % 100 === 0) await this._yieldToUI();
+        }
+        return nodes;
+    }
+    async _runInBatches(items, operation, batchSize = 50) {
+        const results = [];
+        for(let index = 0; index < items.length; index += batchSize){
+            const batch = items.slice(index, index + batchSize);
+            results.push(...await Promise.all(batch.map(operation)));
+            if (index + batchSize < items.length) await this._yieldToUI();
+        }
+        return results;
+    }
+    _yieldToUI() {
+        return new Promise((resolve)=>{
+            if (typeof requestAnimationFrame === "function") requestAnimationFrame(()=>resolve());
+            else setTimeout(resolve, 0);
         });
     }
     async _removeOldProfile(device) {
@@ -1035,7 +1070,38 @@ const monitoringOPCUABtn = new MonitoringOPCUABtn();
 ]);
 exports.default = monitoringOPCUABtn;
 
-},{"spinal-env-viewer-context-menu-service":"kHlxv","spinal-env-viewer-graph-service":"9n7zp","bf296762bfbaa8ab":"7Uw4d","spinal-model-opcua":"i5yd2","spinal-model-bmsnetwork":"gzkbg","../js/constants":"hHzOU","../js/utilities":"8dX02","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"eyCXS":[function(require,module,exports,__globalThis) {
+},{"spinal-env-viewer-context-menu-service":"kHlxv","spinal-env-viewer-graph-service":"9n7zp","bf296762bfbaa8ab":"7Uw4d","spinal-model-opcua":"i5yd2","spinal-model-bmsnetwork":"gzkbg","../js/constants":"hHzOU","../js/utilities":"8dX02","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"6l9DO":[function(require,module,exports,__globalThis) {
+var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
+parcelHelpers.defineInteropFlag(exports);
+var _spinalEnvViewerContextMenuService = require("spinal-env-viewer-context-menu-service");
+var _spinalModelOpcua = require("spinal-model-opcua");
+var _constants = require("../js/constants");
+const { spinalPanelManagerService } = require("5e3ea1e0fb5b1978");
+class CreateSubNetworkBtn extends (0, _spinalEnvViewerContextMenuService.SpinalContextApp) {
+    constructor(){
+        super("Create BMS subnetwork", "This button allows to create new sub network", {
+            icon: "add",
+            icon_type: "in",
+            backgroundColor: "#FF0000",
+            fontColor: "#FFFFFF"
+        });
+    }
+    async isShown(option) {
+        const typeSelected = option.selectedNode.type.get();
+        const result = typeSelected === (0, _spinalModelOpcua.OPCUA_ORGAN_TYPE) ? true : -1;
+        return Promise.resolve(result);
+    }
+    action(option) {
+        spinalPanelManagerService.openPanel((0, _constants.CREATE_SUBNETWORK_DIALOG_IN_OPCUA), option);
+    }
+}
+const createSubNetworkBtn = new CreateSubNetworkBtn();
+(0, _spinalEnvViewerContextMenuService.spinalContextMenuService).registerApp((0, _constants.SIDEBAR), createSubNetworkBtn, [
+    3
+]);
+exports.default = createSubNetworkBtn;
+
+},{"spinal-env-viewer-context-menu-service":"kHlxv","5e3ea1e0fb5b1978":"7Uw4d","spinal-model-opcua":"i5yd2","../js/constants":"hHzOU","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"eyCXS":[function(require,module,exports,__globalThis) {
 
 },{}],"8qBOy":[function(require,module,exports,__globalThis) {
 var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
@@ -1048,8 +1114,15 @@ var _generateProfileDialogVue = require("./generateProfileDialog.vue");
 var _generateProfileDialogVueDefault = parcelHelpers.interopDefault(_generateProfileDialogVue);
 var _linkProfileToDeviceVue = require("./linkProfileToDevice.vue");
 var _linkProfileToDeviceVueDefault = parcelHelpers.interopDefault(_linkProfileToDeviceVue);
+var _createSubNetworkVue = require("./createSubNetwork.vue");
+var _createSubNetworkVueDefault = parcelHelpers.interopDefault(_createSubNetworkVue);
 const { SpinalMountExtention } = require("1a5acd1a68d2c653");
 const dialogs = [
+    {
+        name: (0, _constants.CREATE_SUBNETWORK_DIALOG_IN_OPCUA),
+        vueMountComponent: (0, _vueDefault.default).extend((0, _createSubNetworkVueDefault.default)),
+        parentContainer: document.body
+    },
     {
         name: (0, _constants.CONFIG_MONITORING_PROFILE_DIALOG),
         vueMountComponent: (0, _vueDefault.default).extend((0, _configProfileDialogVueDefault.default)),
@@ -1068,7 +1141,7 @@ const dialogs = [
 ];
 for(let index = 0; index < dialogs.length; index++)SpinalMountExtention.mount(dialogs[index]);
 
-},{"vue":"gt5MM","1a5acd1a68d2c653":"7Uw4d","../../js/constants":"hHzOU","./configProfileDialog.vue":"Vq6U1","./generateProfileDialog.vue":"6cKtZ","./linkProfileToDevice.vue":"NdiuL","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"Vq6U1":[function(require,module,exports,__globalThis) {
+},{"vue":"gt5MM","1a5acd1a68d2c653":"7Uw4d","../../js/constants":"hHzOU","./configProfileDialog.vue":"Vq6U1","./generateProfileDialog.vue":"6cKtZ","./linkProfileToDevice.vue":"NdiuL","./createSubNetwork.vue":"1aZXR","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"Vq6U1":[function(require,module,exports,__globalThis) {
 var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 parcelHelpers.defineInteropFlag(exports);
 let script;
@@ -1077,10 +1150,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("3c6e9617d0856cb7").render;
     script.staticRenderFns = require("3c6e9617d0856cb7").staticRenderFns;
-    script._scopeId = "data-v-280258";
+    script._scopeId = "data-v-ef8328";
     script.__cssModules = require("4675aad10368dd21").default;
     require("3eae7c394cbdc25f").default(script);
-    script.__scopeId = 'data-v-280258';
+    script.__scopeId = 'data-v-ef8328';
     script.__file = "configProfileDialog.vue";
 };
 initialize();
@@ -1090,7 +1163,6 @@ exports.default = script;
 var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 parcelHelpers.defineInteropFlag(exports);
 var _constants = require("../../js/constants");
-var _spinalModelBmsnetwork = require("spinal-model-bmsnetwork");
 var _addIntervalDialogVue = require("./addIntervalDialog.vue");
 var _addIntervalDialogVueDefault = parcelHelpers.interopDefault(_addIntervalDialogVue);
 var _profileService = require("../../js/profile_service");
@@ -1118,6 +1190,10 @@ const defaultIntervals = [
         items: []
     }
 ];
+const createDefaultIntervals = ()=>defaultIntervals.map((interval)=>({
+            ...interval,
+            items: []
+        }));
 var scriptExports = {
     name: (0, _constants.CONFIG_MONITORING_PROFILE_DIALOG),
     props: [
@@ -1136,7 +1212,9 @@ var scriptExports = {
         this.spinalNodesObjects = {};
         this.old_endpoints = {};
         this.old_intervals = {};
-        this.filterBounced = _lodash.debounce(this.filterEndpoint.bind(this), 200);
+        this.endpointSelectedIds = new Set();
+        this.endpointSearchIndex = new Map();
+        this.filterBounced = _lodash.debounce(this.filterEndpoint.bind(this), 80);
         return {
             showDialog: true,
             state: this.STATES.loading,
@@ -1146,7 +1224,8 @@ var scriptExports = {
             endpoints: [],
             endpointSelectedList: [],
             endpointsFiltered: [],
-            intervalsList: defaultIntervals,
+            endpointDisplayLimit: 200,
+            intervalsList: createDefaultIntervals(),
             intervalSelected: null,
             showIntervalDialog: false,
             closeMenu: true,
@@ -1160,11 +1239,19 @@ var scriptExports = {
         async opened ({ graph, context, selectedNode, organ }) {
             this.context = context;
             this.selectedNode = selectedNode;
+            this.spinalNodesObjects = {};
+            this.old_endpoints = {};
+            this.old_intervals = {};
+            this.endpointSelectedIds = new Set();
+            this.endpointSearchIndex = new Map();
+            this.endpointSelectedList = [];
+            this.endpointDisplayLimit = 200;
             // this.organ = organ;
             this.state = this.STATES.loading;
             const [endpoints, intervals] = await this.initializate(selectedNode);
             this.endpoints = endpoints;
             this.intervalsList = intervals;
+            this.filterEndpoint();
             this.state = this.STATES.loaded;
         },
         removed (option) {
@@ -1190,12 +1277,13 @@ var scriptExports = {
                 this.spinalNodesObjects[n.getId().get()] = n;
                 const info = n.info.get();
                 this.old_endpoints[info.id] = n;
+                this.endpointSearchIndex.set(info.id, `${info.name || ""} ${info.path || ""}`.toLowerCase());
                 return info;
             });
         },
         async getIntervals (selectedNode) {
             const intervals = await (0, _profileServiceDefault.default).getIntervals(selectedNode);
-            if (intervals.length === 0) return defaultIntervals;
+            if (intervals.length === 0) return createDefaultIntervals();
             return intervals.reduce((list, interval)=>{
                 const node = interval.node;
                 const info = node.info.get();
@@ -1217,19 +1305,21 @@ var scriptExports = {
         },
         selectEndpoint (endpoint) {
             const id = endpoint.id;
-            if (this.isSelected(endpoint)) this.endpointSelectedList = this.endpointSelectedList.filter((el)=>el !== id);
-            else this.endpointSelectedList = [
-                ...this.endpointSelectedList,
-                id
-            ];
+            const selected = new Set(this.endpointSelectedIds);
+            if (selected.has(id)) selected.delete(id);
+            else selected.add(id);
+            this.endpointSelectedIds = selected;
+            this.endpointSelectedList = Array.from(selected);
         },
         isSelected (e) {
-            return this.endpointSelectedList.includes(e.id);
+            // Subscribe the render to the reactive array while keeping O(1) Set lookups.
+            this.endpointSelectedList.length;
+            return this.endpointSelectedIds.has(e.id);
         },
         addInterval (data) {
             const interval = Number(data.value);
-            if (!isNaN(interval)) {
-                const found = this.intervalsList.find((el)=>el.name == interval);
+            if (Number.isFinite(interval)) {
+                const found = this.intervalsList.find((el)=>Number(el.value) === interval);
                 if (!found) this.intervalsList = [
                     ...this.intervalsList,
                     data
@@ -1245,11 +1335,10 @@ var scriptExports = {
         },
         addToInterList (intervalSelected) {
             if (!intervalSelected) intervalSelected = this.intervalSelected;
-            const endpoints = JSON.parse(JSON.stringify(this.endpoints));
-            const selectedIds = JSON.parse(JSON.stringify(this.endpointSelectedList));
-            const { list, selected } = this._extractSelectedItem(endpoints, selectedIds);
+            const { list, selected } = this._extractSelectedItem(this.endpoints, this.endpointSelectedIds);
             this.endpoints = list;
             this.endpointSelectedList = [];
+            this.endpointSelectedIds = new Set();
             intervalSelected.items = [
                 ...intervalSelected.items,
                 ...selected
@@ -1273,11 +1362,8 @@ var scriptExports = {
         },
         _extractSelectedItem (endpoints, selectedIds) {
             return endpoints.reduce((obj, item)=>{
-                const index = selectedIds.indexOf(item.id);
-                if (index !== -1) {
-                    obj.selected.push(item);
-                    selectedIds.splice(index, 1);
-                } else obj.list.push(item);
+                if (selectedIds.has(item.id)) obj.selected.push(item);
+                else obj.list.push(item);
                 return obj;
             }, {
                 list: [],
@@ -1285,26 +1371,34 @@ var scriptExports = {
             });
         },
         dragItems (id) {
-            if (!this.endpointSelectedList.includes(id)) this.endpointSelectedList = [
-                ...this.endpointSelectedList,
-                id
-            ];
+            if (!this.endpointSelectedIds.has(id)) {
+                this.endpointSelectedIds = new Set(this.endpointSelectedIds).add(id);
+                this.endpointSelectedList = Array.from(this.endpointSelectedIds);
+            }
         },
         dropItems (interval) {
             this.addToInterList(interval);
         },
-        Save () {
+        async Save () {
             this.state = this.STATES.loading;
+            await this.$nextTick();
+            await new Promise((resolve)=>{
+                if (typeof requestAnimationFrame === "function") requestAnimationFrame(resolve);
+                else setTimeout(resolve, 0);
+            });
             const { toAdd, toRemove } = this.getEndpointsModifications();
             const intervalsModifications = this.getIntervalModifications();
-            const promises1 = intervalsModifications.map((el)=>{
+            const currentIntervalIds = new Set(this.intervalsList.map((interval)=>interval.id).filter((id)=>id !== undefined && id !== null).map(String));
+            const removedIntervals = Object.entries(this.old_intervals).filter(([id])=>!currentIntervalIds.has(id)).map(([, interval])=>interval.node);
+            const promises1 = removedIntervals.map((intervalNode)=>(0, _profileServiceDefault.default).removeIntervalFromProfile(this.selectedNode, intervalNode));
+            promises1.push(...intervalsModifications.map((el)=>{
                 const intervalNode = this.spinalNodesObjects[el.id];
                 if (!intervalNode) return (0, _profileServiceDefault.default).addIntervalToProfile(this.selectedNode, el, el.toAdd);
                 return Promise.all([
                     (0, _profileServiceDefault.default).addItemsToInterval(intervalNode, el.toAdd),
                     (0, _profileServiceDefault.default).removeItemsFromInterval(intervalNode, el.toRemove)
                 ]);
-            });
+            }));
             const promises2 = [
                 (0, _profileServiceDefault.default).addItemToList(this.selectedNode, toAdd),
                 (0, _profileServiceDefault.default).removeItemsFromList(this.selectedNode, toRemove)
@@ -1370,19 +1464,36 @@ var scriptExports = {
             return intervals;
         },
         filterEndpoint () {
-            if (this.searchText.trim().length > 0) this.endpointsFiltered = this.endpoints.filter((el)=>el.name.toLowerCase().includes(this.searchText.trim().toLowerCase()));
-            else this.endpointsFiltered = Object.assign([], this.endpoints);
+            const search = this.searchText.trim().toLowerCase();
+            this.endpointDisplayLimit = 200;
+            this.endpointsFiltered = search.length > 0 ? this.endpoints.filter((el)=>(this.endpointSearchIndex.get(el.id) || "").includes(search)) : this.endpoints.slice();
+        },
+        onEndpointScroll (event) {
+            const target = event.target;
+            if (target.scrollTop + target.clientHeight >= target.scrollHeight - 100) this.endpointDisplayLimit = Math.min(this.endpointDisplayLimit + 200, this.endpointsFiltered.length);
         },
         selectAll () {
-            const ids = this.endpointsFiltered.map((el)=>el.id);
-            this.endpointSelectedList = [
-                ...this.endpointSelectedList,
-                ...ids
-            ];
+            this.endpointSelectedIds = new Set([
+                ...this.endpointSelectedIds,
+                ...this.endpointsFiltered.map((el)=>el.id)
+            ]);
+            this.endpointSelectedList = Array.from(this.endpointSelectedIds);
         },
         deselectAll () {
             this.endpointSelectedList = [];
+            this.endpointSelectedIds = new Set();
         }
+    },
+    computed: {
+        visibleEndpoints () {
+            return this.endpointsFiltered.slice(0, this.endpointDisplayLimit);
+        },
+        hiddenEndpointCount () {
+            return Math.max(0, this.endpointsFiltered.length - this.endpointDisplayLimit);
+        }
+    },
+    beforeDestroy () {
+        this.filterBounced.cancel();
     },
     watch: {
         searchText () {
@@ -1396,7 +1507,7 @@ var scriptExports = {
 var options = typeof scriptExports === 'function' ? scriptExports.options : scriptExports;
 exports.default = options; // parcel transformer vue2 compiler hack
 
-},{"../../js/constants":"hHzOU","spinal-model-bmsnetwork":"gzkbg","./addIntervalDialog.vue":"1RnRD","../../js/profile_service":"b11c6","lodash":"3qBDj","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"1RnRD":[function(require,module,exports,__globalThis) {
+},{"../../js/constants":"hHzOU","./addIntervalDialog.vue":"1RnRD","../../js/profile_service":"b11c6","lodash":"3qBDj","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"1RnRD":[function(require,module,exports,__globalThis) {
 var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 parcelHelpers.defineInteropFlag(exports);
 let script;
@@ -1405,10 +1516,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("af42d418a90756a4").render;
     script.staticRenderFns = require("af42d418a90756a4").staticRenderFns;
-    script._scopeId = "data-v-a7a6db";
+    script._scopeId = "data-v-4b8a3a";
     script.__cssModules = require("6f43f164eb143127").default;
     require("8a20888b732a3c0f").default(script);
-    script.__scopeId = 'data-v-a7a6db';
+    script.__scopeId = 'data-v-4b8a3a';
     script.__file = "addIntervalDialog.vue";
 };
 initialize();
@@ -1639,44 +1750,57 @@ var render = function() {
                     ]),
                     _vm._v(" "),
                     _vm.endpointsFiltered.length > 0 ? _c('md-list', {
-                        staticClass: "md-double-line item_list"
-                    }, _vm._l(_vm.endpointsFiltered, function(e) {
-                        return _c('md-list-item', {
-                            key: e.id,
-                            staticClass: "listItem",
-                            class: {
-                                selected: _vm.isSelected(e)
-                            },
-                            attrs: {
-                                "draggable": "true"
-                            },
-                            on: {
-                                "click": function($event) {
-                                    $event.stopPropagation();
-                                    return (function() {
-                                        return _vm.selectEndpoint(e);
-                                    }).apply(null, arguments);
-                                },
-                                "dragstart": function() {
-                                    return _vm.dragItems(e.id);
-                                }
+                        staticClass: "md-double-line item_list",
+                        nativeOn: {
+                            "scroll": function($event) {
+                                return _vm.onEndpointScroll.apply(null, arguments);
                             }
-                        }, [
-                            _c('div', {
-                                staticClass: "md-list-item-text"
+                        }
+                    }, [
+                        _vm._l(_vm.visibleEndpoints, function(e) {
+                            return _c('md-list-item', {
+                                key: e.id,
+                                staticClass: "listItem",
+                                class: {
+                                    selected: _vm.isSelected(e)
+                                },
+                                attrs: {
+                                    "draggable": "true"
+                                },
+                                on: {
+                                    "click": function($event) {
+                                        $event.stopPropagation();
+                                        return (function() {
+                                            return _vm.selectEndpoint(e);
+                                        }).apply(null, arguments);
+                                    },
+                                    "dragstart": function() {
+                                        return _vm.dragItems(e.id);
+                                    }
+                                }
                             }, [
-                                _c('span', [
-                                    _vm._v(_vm._s(e.name))
-                                ]),
-                                _vm._v(" "),
-                                _c('span', {
-                                    staticClass: "pathDiv"
+                                _c('div', {
+                                    staticClass: "md-list-item-text"
                                 }, [
-                                    _vm._v(_vm._s(e.path || ""))
+                                    _c('span', [
+                                        _vm._v(_vm._s(e.name))
+                                    ]),
+                                    _vm._v(" "),
+                                    _c('span', {
+                                        staticClass: "pathDiv"
+                                    }, [
+                                        _vm._v(_vm._s(e.path || ""))
+                                    ])
                                 ])
-                            ])
-                        ]);
-                    }), 1) : _c('div', {
+                            ]);
+                        }),
+                        _vm._v(" "),
+                        _vm.hiddenEndpointCount > 0 ? _c('div', {
+                            staticClass: "list_hint"
+                        }, [
+                            _vm._v("\n            " + _vm._s(_vm.hiddenEndpointCount) + " more endpoint(s) \u2014 scroll to load\n          ")
+                        ]) : _vm._e()
+                    ], 2) : _c('div', {
                         staticClass: "loading"
                     }, [
                         _c('h3', [
@@ -1872,10 +1996,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("9e3f0bb323f514f8").render;
     script.staticRenderFns = require("9e3f0bb323f514f8").staticRenderFns;
-    script._scopeId = "data-v-e9b8ba";
+    script._scopeId = "data-v-dceb6b";
     script.__cssModules = require("44aad752a85bb641").default;
     require("d004ecba6dc36cf3").default(script);
-    script.__scopeId = 'data-v-e9b8ba';
+    script.__scopeId = 'data-v-dceb6b';
     script.__file = "generateProfileDialog.vue";
 };
 initialize();
@@ -1922,6 +2046,11 @@ var scriptExports = {
         async generateProfile () {
             try {
                 this.state = this.STATES.loading;
+                await this.$nextTick();
+                await new Promise((resolve)=>{
+                    if (typeof requestAnimationFrame === "function") requestAnimationFrame(resolve);
+                    else setTimeout(resolve, 0);
+                });
                 await (0, _profileService.opcuaProfileService).generateProfile(this.selectedNode, this.context, this.profileName);
                 this.state = this.STATES.generated;
             } catch (error) {
@@ -2053,10 +2182,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("5f81d60bbef82506").render;
     script.staticRenderFns = require("5f81d60bbef82506").staticRenderFns;
-    script._scopeId = "data-v-b5be24";
+    script._scopeId = "data-v-90299b";
     script.__cssModules = require("d3b708c6f284ba38").default;
     require("3fae280dbf8ce6b5").default(script);
-    script.__scopeId = 'data-v-b5be24';
+    script.__scopeId = 'data-v-90299b';
     script.__file = "linkProfileToDevice.vue";
 };
 initialize();
@@ -2243,6 +2372,159 @@ exports.render = render;
 exports.staticRenderFns = staticRenderFns;
 
 },{}],"e9b8g":[function() {},{}],"gX5g8":[function(require,module,exports,__globalThis) {
+var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
+parcelHelpers.defineInteropFlag(exports);
+let NOOP = ()=>{};
+exports.default = (script)=>{};
+
+},{"@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"1aZXR":[function(require,module,exports,__globalThis) {
+var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
+parcelHelpers.defineInteropFlag(exports);
+let script;
+let initialize = ()=>{
+    script = require("1a18ad5df6bb143d");
+    if (script.__esModule) script = script.default;
+    script.render = require("de17f37516cede6").render;
+    script.staticRenderFns = require("de17f37516cede6").staticRenderFns;
+    script._scopeId = "data-v-e013fd";
+    script.__cssModules = require("b15d9b7931bf2f8d").default;
+    require("9ec5493c05c46d68").default(script);
+    script.__scopeId = 'data-v-e013fd';
+    script.__file = "createSubNetwork.vue";
+};
+initialize();
+exports.default = script;
+
+},{"1a18ad5df6bb143d":"8R4gu","de17f37516cede6":"jQJmn","b15d9b7931bf2f8d":"dqyQ6","9ec5493c05c46d68":"5YPOy","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"8R4gu":[function(require,module,exports,__globalThis) {
+var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
+parcelHelpers.defineInteropFlag(exports);
+var _spinalEnvViewerGraphService = require("spinal-env-viewer-graph-service");
+var _spinalModelBmsnetwork = require("spinal-model-bmsnetwork");
+var scriptExports = {
+    name: "createSubNetworkDialog",
+    props: [
+        "onFinised"
+    ],
+    data () {
+        return {
+            showDialog: true,
+            inputValue: "",
+            selectedNode: null,
+            context: null,
+            loading: false
+        };
+    },
+    methods: {
+        opened ({ selectedNode, context }) {
+            this.selectedNode = selectedNode;
+            this.context = context;
+        },
+        async removed (option) {
+            if (option.closeResult && option.inputValue.trim().length > 0) {
+                const parentId = this.selectedNode.id.get();
+                const contextId = this.context.id.get();
+                const info = {
+                    name: option.inputValue.trim(),
+                    type: (0, _spinalModelBmsnetwork.SpinalBmsNetwork).nodeTypeName
+                };
+                const subnetwork = new (0, _spinalModelBmsnetwork.SpinalBmsNetwork)(info.name, info.type);
+                const nodeId = (0, _spinalEnvViewerGraphService.SpinalGraphService).createNode(info, subnetwork);
+                this.loading = true;
+                await (0, _spinalEnvViewerGraphService.SpinalGraphService).addChildInContext(parentId, nodeId, contextId, (0, _spinalModelBmsnetwork.SpinalBmsNetwork).relationName, (0, _spinalEnvViewerGraphService.SPINAL_RELATION_PTR_LST_TYPE));
+            }
+            this.showDialog = false;
+        },
+        closeDialog (closeResult) {
+            if (typeof this.onFinised === "function") this.onFinised({
+                closeResult,
+                inputValue: this.inputValue
+            });
+        }
+    }
+};
+var options = typeof scriptExports === 'function' ? scriptExports.options : scriptExports;
+exports.default = options; // parcel transformer vue2 compiler hack
+
+},{"spinal-env-viewer-graph-service":"9n7zp","spinal-model-bmsnetwork":"gzkbg","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"jQJmn":[function(require,module,exports,__globalThis) {
+var render = function() {
+    var _vm = this;
+    var _h = _vm.$createElement;
+    var _c = _vm._self._c || _h;
+    return _c('md-dialog', {
+        attrs: {
+            "md-active": _vm.showDialog
+        },
+        on: {
+            "update:mdActive": function($event) {
+                _vm.showDialog = $event;
+            },
+            "update:md-active": function($event) {
+                _vm.showDialog = $event;
+            },
+            "md-closed": function($event) {
+                return _vm.closeDialog(false);
+            }
+        }
+    }, [
+        _c('md-dialog-title', [
+            _vm._v("Create BMS subnetwork")
+        ]),
+        _vm._v(" "),
+        _c('md-dialog-content', [
+            !_vm.loading ? _c('md-field', [
+                _c('label', [
+                    _vm._v("Subnetwork Name")
+                ]),
+                _vm._v(" "),
+                _c('md-input', {
+                    model: {
+                        value: _vm.inputValue,
+                        callback: function($$v) {
+                            _vm.inputValue = $$v;
+                        },
+                        expression: "inputValue"
+                    }
+                })
+            ], 1) : _c('md-progress-spinner', {
+                attrs: {
+                    "md-mode": "indeterminate"
+                }
+            })
+        ], 1),
+        _vm._v(" "),
+        _c('md-dialog-actions', [
+            _c('md-button', {
+                staticClass: "md-primary",
+                on: {
+                    "click": function($event) {
+                        return _vm.closeDialog(false);
+                    }
+                }
+            }, [
+                _vm._v("Close")
+            ]),
+            _vm._v(" "),
+            _c('md-button', {
+                staticClass: "md-primary",
+                attrs: {
+                    "disabled": !(_vm.inputValue.trim().length > 0)
+                },
+                on: {
+                    "click": function($event) {
+                        return _vm.closeDialog(true);
+                    }
+                }
+            }, [
+                _vm._v("Save")
+            ])
+        ], 1)
+    ], 1);
+};
+var staticRenderFns = [];
+exports.render = render;
+exports.staticRenderFns = staticRenderFns;
+
+},{}],"dqyQ6":[function() {},{}],"5YPOy":[function(require,module,exports,__globalThis) {
 var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 parcelHelpers.defineInteropFlag(exports);
 let NOOP = ()=>{};
@@ -2565,10 +2847,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("e29db6379f4cac99").render;
     script.staticRenderFns = require("e29db6379f4cac99").staticRenderFns;
-    script._scopeId = "data-v-68ab1d";
+    script._scopeId = "data-v-b5658c";
     script.__cssModules = require("794d49231631dfd9").default;
     require("5b15e73ec4c202d0").default(script);
-    script.__scopeId = 'data-v-68ab1d';
+    script.__scopeId = 'data-v-b5658c';
     script.__file = "discoverOPCUAPanel.vue";
 };
 initialize();
@@ -2626,6 +2908,7 @@ var scriptExports = {
             treeFields: [],
             entryPointTreeFields: [],
             checkedNodes: [],
+            creationRootKeys: [],
             ask: false,
             isLoading: false,
             serverInfo: {
@@ -2633,9 +2916,12 @@ var scriptExports = {
                 gateways: [
                     {
                         id: 0,
-                        address: "172.29.32.46",
-                        port: "26543",
-                        endpoint: ""
+                        address: "",
+                        port: "",
+                        endpoint: "",
+                        entryPoint: "",
+                        useLastResult: false,
+                        depth: -1
                     }
                 ]
             },
@@ -2650,7 +2936,7 @@ var scriptExports = {
         async opened ({ graph, context, organ, serverInfo }) {
             this.graph = graph;
             this.context = context;
-            this.organ = await organ.getElement(true);
+            this.organ = organ;
             if (serverInfo && serverInfo.name) this.serverInfo.name = serverInfo.name;
             this.initialized();
         },
@@ -2670,8 +2956,9 @@ var scriptExports = {
             const realNode = (0, _spinalEnvViewerGraphService.SpinalGraphService).getRealNode(nodeId);
             return realNode.getElement();
         },
-        goToCreationStep ({ checkedNodes, stepName }) {
+        goToCreationStep ({ checkedNodes, creationRootKeys = [], stepName }) {
             this.checkedNodes = checkedNodes;
+            this.creationRootKeys = creationRootKeys;
             this.nextStep(stepName);
         },
         // step
@@ -2699,6 +2986,19 @@ var scriptExports = {
                 this.state = (0, _spinalModelOpcua.OPCUA_ORGAN_STATES).initial;
             }
         },
+        resetServerInfo () {
+            this.serverInfo.gateways = [
+                {
+                    id: 0,
+                    address: "",
+                    port: "",
+                    endpoint: "",
+                    entryPoint: "",
+                    useLastResult: false,
+                    depth: -1
+                }
+            ];
+        },
         //step end
         // server info
         addGateway () {
@@ -2708,7 +3008,10 @@ var scriptExports = {
                     id,
                     address: "",
                     port: "",
-                    endpoint: ""
+                    endpoint: "",
+                    entryPoint: "",
+                    useLastResult: false,
+                    depth: -1
                 },
                 ...this.serverInfo.gateways
             ];
@@ -2728,8 +3031,15 @@ var scriptExports = {
                     const file = event.target.files[0];
                     const ips = await this.convertFileDataToJson(file);
                     this.serverInfo.gateways = ips.map((el, index)=>{
-                        el.id = index;
-                        return el;
+                        return {
+                            id: index,
+                            address: el.address,
+                            port: el.port,
+                            endpoint: el.endpoint,
+                            entryPoint: el.entryPoint,
+                            useLastResult: el.useLastResult,
+                            depth: -1
+                        };
                     });
                     this.isLoading = false;
                 } catch (error) {
@@ -2741,12 +3051,83 @@ var scriptExports = {
         async convertFileDataToJson (file) {
             const dataJson = await (0, _spinalEnvViewerPluginExcelManagerServiceDefault.default).convertExcelToJson(file);
             const ips = [];
+            const fieldAliases = {
+                address: [
+                    "address",
+                    "ip",
+                    "ip address",
+                    "host",
+                    "hostname",
+                    "server",
+                    "serveur",
+                    "server ip",
+                    "server address"
+                ],
+                port: [
+                    "port",
+                    "server port"
+                ],
+                endpoint: [
+                    "endpoint",
+                    "endpoint path",
+                    "endpoint url",
+                    "opcua endpoint",
+                    "opc ua endpoint",
+                    "url"
+                ],
+                entryPoint: [
+                    "entry point",
+                    "entry point path",
+                    "entryPointPath",
+                    "entryPoint",
+                    "entryPath",
+                    "entry path",
+                    "path",
+                    "node path",
+                    "opcua path",
+                    "opc ua path",
+                    "chemin",
+                    "chemin opcua"
+                ],
+                useLastResult: [
+                    "use last result",
+                    "use last result if exists",
+                    "last result",
+                    "reuse last result"
+                ]
+            };
+            const normalizeHeader = (header)=>String(header).trim().toLowerCase().replace(/[^a-z0-9]/g, "");
             let index = 0;
             for(const key in dataJson)if (Object.hasOwnProperty.call(dataJson, key)) {
                 const values = dataJson[key];
                 for (const item of values){
-                    item.id = index;
-                    ips.push(item);
+                    const normalizedValues = Object.create(null);
+                    for (const itemKey of Object.keys(item)){
+                        const normalizedKey = normalizeHeader(itemKey);
+                        if (!Object.prototype.hasOwnProperty.call(normalizedValues, normalizedKey)) normalizedValues[normalizedKey] = item[itemKey];
+                    }
+                    const getField = (field)=>{
+                        for (const alias of fieldAliases[field]){
+                            const normalizedAlias = normalizeHeader(alias);
+                            const value = normalizedValues[normalizedAlias];
+                            if (value != null && value !== "") return value;
+                        }
+                        return undefined;
+                    };
+                    const address = getField("address");
+                    const port = getField("port");
+                    const endpoint = getField("endpoint");
+                    const entryPoint = getField("entryPoint");
+                    const useLastResult = getField("useLastResult");
+                    ips.push({
+                        id: index,
+                        address: address == null ? "" : address,
+                        port: port == null ? "" : port,
+                        endpoint: endpoint == null ? "" : endpoint,
+                        entryPoint: entryPoint == null ? "" : entryPoint,
+                        useLastResult: useLastResult == null ? false : useLastResult == "true" || useLastResult == "1",
+                        depth: -1
+                    });
                     index++;
                 }
             }
@@ -2754,8 +3135,11 @@ var scriptExports = {
         },
         // discover
         async createNewSpinalDiscover () {
-            this.serverInfo.gateways = this.serverInfo.gateways.filter((el)=>el.address.trim().length > 0 && el.address.toString().trim().length > 0);
-            this.spinalDiscover = new (0, _spinalModelOpcua.SpinalOPCUADiscoverModel)(this.graph, this.context, this.organ, this.serverInfo);
+            const serverInfo = {
+                ...this.serverInfo,
+                gateways: this.serverInfo.gateways.filter((el)=>String(el.address || "").trim().length > 0 && String(el.port || "").trim().length > 0)
+            };
+            this.spinalDiscover = new (0, _spinalModelOpcua.SpinalOPCUADiscoverModel)(this.graph, this.context, this.organ, serverInfo);
             this.spinalDiscover.changeState((0, _spinalModelOpcua.OPCUA_ORGAN_STATES).readyToDiscover);
             await this.spinalDiscover.addToGraph();
             return this.spinalDiscover;
@@ -2768,9 +3152,9 @@ var scriptExports = {
         },
         async goToDiscovered () {
             const tree = await this.spinalDiscover.getTreeDiscovered();
-            this.treeFields = [
-                tree
-            ];
+            this.checkedNodes = [];
+            this.creationRootKeys = [];
+            this.treeFields = (tree.children || []).map((gatewayTree, index)=>this.addSelectionKeys(gatewayTree, "root", String(index)));
             this.state = (0, _spinalModelOpcua.OPCUA_ORGAN_STATES).discovered;
         },
         async cancelDiscovering () {
@@ -2815,7 +3199,7 @@ var scriptExports = {
         async resetSpinalDiscover () {
             if (this.spinalDiscover) {
                 if (this.processBind) this.spinalDiscover.state.unbind(this.processBind);
-                if (this.progressBindProcess) this.spinalDiscover.state.unbind(this.progressBindProcess);
+                if (this.progressBindProcess) this.spinalDiscover.progress.unbind(this.progressBindProcess);
                 await this.spinalDiscover.removeFromGraph();
                 this.spinalDiscover = null;
                 this.processBind = null;
@@ -2843,32 +3227,85 @@ var scriptExports = {
         //   }
         // });
         },
-        getTreeSelected () {
-            const treeCopy = JSON.parse(JSON.stringify(this.treeFields[0]));
+        async getTreeSelected () {
+            const gatewayTrees = JSON.parse(JSON.stringify(this.treeFields));
             const obj = this.convertTreeSelectedToObj();
-            return this.filterTree(treeCopy, obj);
-        // const promises = treeCopy.children.map(el => this.filterTree(el, obj));
-        // return Promise.all(promises).then((result) => {
-        //   const children = result.filter(Boolean);
-        //   treeCopy.children = children;
-        //   return treeCopy;
-        // })
+            let children;
+            if (this.creationRootKeys.length > 0) {
+                const creationRoots = new Set(this.creationRootKeys);
+                const rootsByGateway = await Promise.all(gatewayTrees.map((gatewayTree)=>this.getSelectedRootTrees(gatewayTree, obj, creationRoots)));
+                children = rootsByGateway.flat();
+            } else children = (await Promise.all(gatewayTrees.map((gatewayTree)=>this.filterTree(gatewayTree, obj)))).filter(Boolean);
+            return this.removeSelectionKeys({
+                nodeId: "root",
+                displayName: "Root",
+                children
+            });
         },
         convertTreeSelectedToObj () {
             return this.checkedNodes.reduce((o, id)=>{
-                o[id] = id;
+                o[id] = true;
                 return o;
-            }, {});
+            }, Object.create(null));
         },
         async filterTree (tree, nodeSelected) {
-            if (nodeSelected[tree.nodeId]) return tree;
-            const promises = tree.children.map((child)=>this.filterTree(child, nodeSelected));
+            if (!tree) return null;
+            if (nodeSelected[tree.selectionKey]) return tree;
+            const promises = (tree.children || []).map((child)=>this.filterTree(child, nodeSelected));
             const childrenFiltered = await Promise.all(promises).then((result)=>result.filter(Boolean));
             if (childrenFiltered.length > 0) {
                 const copy = Object.assign({}, tree);
                 copy.children = childrenFiltered;
                 return copy;
             } else return null;
+        },
+        async getSelectedRootTrees (tree, nodeSelected, creationRoots, inheritedServer = null) {
+            if (!tree) return [];
+            const server = tree.server || inheritedServer;
+            if (creationRoots.has(tree.selectionKey)) {
+                const selectedTree = await this.filterTree(tree, nodeSelected);
+                if (!selectedTree) return [];
+                return [
+                    Object.assign({}, selectedTree, server ? {
+                        server
+                    } : {})
+                ];
+            }
+            const children = await Promise.all((tree.children || []).map((child)=>this.getSelectedRootTrees(child, nodeSelected, creationRoots, server)));
+            return children.flat();
+        },
+        addSelectionKeys (tree, inheritedGateway = "root", lineage = "0") {
+            if (!tree) return tree;
+            const server = tree.server;
+            const gateway = server ? `${[
+                server.address || server.ip || "",
+                server.port || "",
+                server.endpoint || ""
+            ].join(":")}|${lineage}` : inheritedGateway;
+            const nodeIdentity = tree.path || this.serializeNodeId(tree.nodeId) || lineage;
+            const copy = Object.assign({}, tree, {
+                gatewayKey: gateway,
+                selectionKey: `${gateway}|${nodeIdentity}|${lineage}`
+            });
+            copy.children = (tree.children || []).map((child, index)=>this.addSelectionKeys(child, gateway, `${lineage}.${index}`));
+            return copy;
+        },
+        serializeNodeId (nodeId) {
+            if (nodeId == null) return "";
+            if (typeof nodeId === "string" || typeof nodeId === "number") return String(nodeId);
+            try {
+                return JSON.stringify(nodeId);
+            } catch (error) {
+                return String(nodeId);
+            }
+        },
+        removeSelectionKeys (tree) {
+            if (!tree) return tree;
+            const copy = Object.assign({}, tree);
+            delete copy.selectionKey;
+            delete copy.gatewayKey;
+            copy.children = (tree.children || []).map((child)=>this.removeSelectionKeys(child));
+            return copy;
         },
         // creation end
         formatTree (tree, parentId) {
@@ -2916,10 +3353,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("b10ea1762a54179d").render;
     script.staticRenderFns = require("b10ea1762a54179d").staticRenderFns;
-    script._scopeId = "data-v-5bbab3";
+    script._scopeId = "data-v-d2d424";
     script.__cssModules = require("131f3c4c639d40e8").default;
     require("196d509c90a31d91").default(script);
-    script.__scopeId = 'data-v-5bbab3';
+    script.__scopeId = 'data-v-d2d424';
     script.__file = "server_info.vue";
 };
 initialize();
@@ -2953,6 +3390,9 @@ var scriptExports = {
         },
         upload () {
             this.$emit("upload");
+        },
+        reset () {
+            this.$emit("reset");
         }
     },
     computed: {
@@ -3019,6 +3459,15 @@ var render = function() {
                         }
                     }, [
                         _vm._v("\n                    upload gateways excel file\n                ")
+                    ]),
+                    _vm._v(" "),
+                    _c('md-button', {
+                        staticClass: "md-dense md-accent",
+                        on: {
+                            "click": _vm.reset
+                        }
+                    }, [
+                        _vm._v("\n                    Reset\n                ")
                     ])
                 ], 1),
                 _vm._v(" "),
@@ -3027,83 +3476,8 @@ var render = function() {
                 }, _vm._l(_vm.serverInfo.gateways, function(item) {
                     return _c('div', {
                         key: item.id,
-                        staticClass: "ips_cols"
+                        staticClass: "gateway_entry"
                     }, [
-                        _c('div', {
-                            staticClass: "ips_col"
-                        }, [
-                            _c('md-field', {
-                                attrs: {
-                                    "md-inline": ""
-                                }
-                            }, [
-                                _c('label', [
-                                    _vm._v("ip address")
-                                ]),
-                                _vm._v(" "),
-                                _c('md-input', {
-                                    model: {
-                                        value: item.address,
-                                        callback: function($$v) {
-                                            _vm.$set(item, "address", $$v);
-                                        },
-                                        expression: "item.address"
-                                    }
-                                })
-                            ], 1)
-                        ], 1),
-                        _vm._v(" "),
-                        _c('div', {
-                            staticClass: "ips_col"
-                        }, [
-                            _c('md-field', {
-                                attrs: {
-                                    "md-inline": ""
-                                }
-                            }, [
-                                _c('label', [
-                                    _vm._v("port")
-                                ]),
-                                _vm._v(" "),
-                                _c('md-input', {
-                                    attrs: {
-                                        "type": "number"
-                                    },
-                                    model: {
-                                        value: item.port,
-                                        callback: function($$v) {
-                                            _vm.$set(item, "port", $$v);
-                                        },
-                                        expression: "item.port"
-                                    }
-                                })
-                            ], 1)
-                        ], 1),
-                        _vm._v(" "),
-                        _c('div', {
-                            staticClass: "ips_col"
-                        }, [
-                            _c('md-field', {
-                                attrs: {
-                                    "md-inline": ""
-                                }
-                            }, [
-                                _c('label', [
-                                    _vm._v("endpoint")
-                                ]),
-                                _vm._v(" "),
-                                _c('md-input', {
-                                    model: {
-                                        value: item.endpoint,
-                                        callback: function($$v) {
-                                            _vm.$set(item, "endpoint", $$v);
-                                        },
-                                        expression: "item.endpoint"
-                                    }
-                                })
-                            ], 1)
-                        ], 1),
-                        _vm._v(" "),
                         item.id > 0 ? _c('div', {
                             staticClass: "action"
                         }, [
@@ -3119,7 +3493,132 @@ var render = function() {
                                     _vm._v("remove")
                                 ])
                             ], 1)
-                        ], 1) : _vm._e()
+                        ], 1) : _vm._e(),
+                        _vm._v(" "),
+                        _c('div', {
+                            staticClass: "ips_cols"
+                        }, [
+                            _c('div', {
+                                staticClass: "ips_col"
+                            }, [
+                                _c('md-field', {
+                                    attrs: {
+                                        "md-inline": ""
+                                    }
+                                }, [
+                                    _c('label', [
+                                        _vm._v("ip address")
+                                    ]),
+                                    _vm._v(" "),
+                                    _c('md-input', {
+                                        model: {
+                                            value: item.address,
+                                            callback: function($$v) {
+                                                _vm.$set(item, "address", $$v);
+                                            },
+                                            expression: "item.address"
+                                        }
+                                    })
+                                ], 1)
+                            ], 1),
+                            _vm._v(" "),
+                            _c('div', {
+                                staticClass: "ips_col"
+                            }, [
+                                _c('md-field', {
+                                    attrs: {
+                                        "md-inline": ""
+                                    }
+                                }, [
+                                    _c('label', [
+                                        _vm._v("port")
+                                    ]),
+                                    _vm._v(" "),
+                                    _c('md-input', {
+                                        attrs: {
+                                            "type": "number"
+                                        },
+                                        model: {
+                                            value: item.port,
+                                            callback: function($$v) {
+                                                _vm.$set(item, "port", $$v);
+                                            },
+                                            expression: "item.port"
+                                        }
+                                    })
+                                ], 1)
+                            ], 1),
+                            _vm._v(" "),
+                            _c('div', {
+                                staticClass: "ips_col"
+                            }, [
+                                _c('md-field', {
+                                    attrs: {
+                                        "md-inline": ""
+                                    }
+                                }, [
+                                    _c('label', [
+                                        _vm._v("endpoint")
+                                    ]),
+                                    _vm._v(" "),
+                                    _c('md-input', {
+                                        model: {
+                                            value: item.endpoint,
+                                            callback: function($$v) {
+                                                _vm.$set(item, "endpoint", $$v);
+                                            },
+                                            expression: "item.endpoint"
+                                        }
+                                    })
+                                ], 1)
+                            ], 1)
+                        ]),
+                        _vm._v(" "),
+                        _c('div', {
+                            staticClass: "ips_cols"
+                        }, [
+                            _c('md-field', {
+                                staticClass: "entry-point",
+                                attrs: {
+                                    "md-inline": ""
+                                }
+                            }, [
+                                _c('label', [
+                                    _vm._v("entryPoint Path")
+                                ]),
+                                _vm._v(" "),
+                                _c('md-input', {
+                                    model: {
+                                        value: item.entryPoint,
+                                        callback: function($$v) {
+                                            _vm.$set(item, "entryPoint", $$v);
+                                        },
+                                        expression: "item.entryPoint"
+                                    }
+                                })
+                            ], 1)
+                        ], 1),
+                        _vm._v(" "),
+                        _c('div', {
+                            staticClass: "ips_cols"
+                        }),
+                        _vm._v(" "),
+                        _c('div', {
+                            staticClass: "ips_cols"
+                        }, [
+                            _c('md-checkbox', {
+                                staticClass: "discovery-mode",
+                                model: {
+                                    value: item.useLastResult,
+                                    callback: function($$v) {
+                                        _vm.$set(item, "useLastResult", $$v);
+                                    },
+                                    expression: "item.useLastResult"
+                                }
+                            }, [
+                                _vm._v("\n                            Use Last Result (if Exists)\n                        ")
+                            ])
+                        ], 1)
                     ]);
                 }), 0)
             ]) : _vm.loading ? _c('div', {
@@ -3165,10 +3664,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("fa02a0d97f6e46e3").render;
     script.staticRenderFns = require("fa02a0d97f6e46e3").staticRenderFns;
-    script._scopeId = "data-v-3f10b3";
+    script._scopeId = "data-v-138004";
     script.__cssModules = require("1cbc197419e91a07").default;
     require("6db0bc8fd1cbb77a").default(script);
-    script.__scopeId = 'data-v-3f10b3';
+    script.__scopeId = 'data-v-138004';
     script.__file = "selectEntryPoint.vue";
 };
 initialize();
@@ -3299,10 +3798,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("ad6fca520a5f9e9f").render;
     script.staticRenderFns = require("ad6fca520a5f9e9f").staticRenderFns;
-    script._scopeId = "data-v-60384b";
+    script._scopeId = "data-v-4076af";
     script.__cssModules = require("e0fd744effd812f5").default;
     require("6f84041052ac13fb").default(script);
-    script.__scopeId = 'data-v-60384b';
+    script.__scopeId = 'data-v-4076af';
     script.__file = "discoverDevice.vue";
 };
 initialize();
@@ -3461,7 +3960,7 @@ var _appbarComponent = require("./appbar/appbar.component");
 var _stepsDirective = require("./stepper/steps.directive");
 var _stepperComponent = require("./stepper/stepper.component");
 
-},{"@syncfusion/ej2-navigations":false,"./accordion/items.directive":false,"./accordion/accordion.component":false,"./toolbar/items.directive":false,"./toolbar/toolbar.component":false,"./context-menu/contextmenu.component":false,"./breadcrumb/items.directive":false,"./breadcrumb/breadcrumb.component":false,"./carousel/items.directive":false,"./carousel/carousel.component":false,"./tab/items.directive":false,"./tab/tab.component":false,"./treeview/treeview.component":"6y3Jt","./sidebar/sidebar.component":false,"./menu/items.directive":false,"./menu/menu.component":false,"./appbar/appbar.component":false,"./stepper/steps.directive":false,"./stepper/stepper.component":false,"@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"2xmKm":[function(require,module,exports,__globalThis) {
+},{"@syncfusion/ej2-navigations":false,"./accordion/items.directive":false,"./accordion/accordion.component":false,"./toolbar/items.directive":false,"./toolbar/toolbar.component":false,"./context-menu/contextmenu.component":false,"./breadcrumb/items.directive":false,"./breadcrumb/breadcrumb.component":false,"./carousel/items.directive":false,"./carousel/carousel.component":false,"./tab/items.directive":false,"./tab/tab.component":false,"./treeview/treeview.component":"6y3Jt","./sidebar/sidebar.component":false,"./menu/items.directive":false,"./menu/menu.component":false,"./appbar/appbar.component":false,"./stepper/steps.directive":false,"./stepper/stepper.component":false,"@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"g3sWF":[function(require,module,exports,__globalThis) {
 /**
  * index
  */ var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
@@ -3469,7 +3968,7 @@ parcelHelpers.defineInteropFlag(exports);
 var _index = require("./src/index");
 parcelHelpers.exportAll(_index, exports);
 
-},{"./src/index":"crlMz","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"crlMz":[function(require,module,exports,__globalThis) {
+},{"./src/index":"dMJdu","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"dMJdu":[function(require,module,exports,__globalThis) {
 /**
  * Navigation all modules
  */ var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
@@ -3501,7 +4000,7 @@ parcelHelpers.exportAll(_index11, exports);
 var _index12 = require("./stepper/index");
 parcelHelpers.exportAll(_index12, exports);
 
-},{"./common/index":false,"./toolbar/index":false,"./accordion/index":false,"./context-menu/index":false,"./menu/index":false,"./tab/index":false,"./treeview/index":"eVXmY","./sidebar/index":false,"./breadcrumb/index":false,"./carousel/index":false,"./appbar/index":false,"./stepper-base/index":false,"./stepper/index":false,"@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"eVXmY":[function(require,module,exports,__globalThis) {
+},{"./common/index":false,"./toolbar/index":false,"./accordion/index":false,"./context-menu/index":false,"./menu/index":false,"./tab/index":false,"./treeview/index":"FD8EL","./sidebar/index":false,"./breadcrumb/index":false,"./carousel/index":false,"./appbar/index":false,"./stepper-base/index":false,"./stepper/index":false,"@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"FD8EL":[function(require,module,exports,__globalThis) {
 /**
  * TreeView modules
  */ var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
@@ -3509,7 +4008,7 @@ parcelHelpers.defineInteropFlag(exports);
 var _treeview = require("./treeview");
 parcelHelpers.exportAll(_treeview, exports);
 
-},{"./treeview":"lpIOS","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"lpIOS":[function(require,module,exports,__globalThis) {
+},{"./treeview":"4nTrv","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"4nTrv":[function(require,module,exports,__globalThis) {
 var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 parcelHelpers.defineInteropFlag(exports);
 parcelHelpers.export(exports, "FieldsSettings", ()=>FieldsSettings);
@@ -7824,7 +8323,7 @@ var treeAriaAttr = {
     return TreeView;
 }((0, _ej2Base.Component));
 
-},{"@syncfusion/ej2-base":"jJcbx","@syncfusion/ej2-data":"1hZNM","@syncfusion/ej2-lists":"jaJ80","@syncfusion/ej2-buttons":"2rNbL","@syncfusion/ej2-inputs":"lXJYF","@syncfusion/ej2-popups":"3tD7j","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"jJcbx":[function(require,module,exports,__globalThis) {
+},{"@syncfusion/ej2-base":"2gEUq","@syncfusion/ej2-data":"hBGSN","@syncfusion/ej2-lists":"dZHSw","@syncfusion/ej2-buttons":"bqXvd","@syncfusion/ej2-inputs":"aEy3t","@syncfusion/ej2-popups":"1uOo2","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"2gEUq":[function(require,module,exports,__globalThis) {
 /**
  * index
  */ var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
@@ -7832,7 +8331,7 @@ parcelHelpers.defineInteropFlag(exports);
 var _index = require("./src/index");
 parcelHelpers.exportAll(_index, exports);
 
-},{"./src/index":"b5Vbo","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"b5Vbo":[function(require,module,exports,__globalThis) {
+},{"./src/index":"k2RVw","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"k2RVw":[function(require,module,exports,__globalThis) {
 /**
  * Base modules
  */ var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
@@ -7886,7 +8385,7 @@ parcelHelpers.exportAll(_sanitizeHelper, exports);
 var _validateLic = require("./validate-lic");
 parcelHelpers.exportAll(_validateLic, exports);
 
-},{"./intl/intl-base":"givvQ","./ajax":"6CjFe","./fetch":"lysPS","./animation":"eJ78x","./base":"4i0zc","./browser":"hen9j","./component":"6pBHD","./child-property":"koexB","./draggable":"3N81D","./droppable":"gtzgu","./event-handler":"gT8of","./internationalization":"hVhJI","./keyboard":"6zMmz","./l10n":"4E3MT","./module-loader":"bGFRo","./notify-property-change":"fYWhI","./touch":"1Vipy","./hijri-parser":"aEZgo","./template-engine":"dllwN","./util":"8agKy","./dom":"deHiO","./observer":"a9vW4","./sanitize-helper":"fysnC","./validate-lic":"5Bj0P","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"givvQ":[function(require,module,exports,__globalThis) {
+},{"./intl/intl-base":"8xo0O","./ajax":"8VSU1","./fetch":"2dT0R","./animation":"fwBvZ","./base":"evFeY","./browser":"dgV67","./component":"9bZGs","./child-property":"68skN","./draggable":"6Ez7g","./droppable":"56LQx","./event-handler":"kdVeM","./internationalization":"keYld","./keyboard":"kzcbv","./l10n":"hTZLG","./module-loader":"drmW5","./notify-property-change":"8YF5T","./touch":"dTk7B","./hijri-parser":"qzwDd","./template-engine":"eEJ49","./util":"2NVlE","./dom":"3YW72","./observer":"a5LKH","./sanitize-helper":"i36Zh","./validate-lic":"aHk2Z","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"8xo0O":[function(require,module,exports,__globalThis) {
 var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 parcelHelpers.defineInteropFlag(exports);
 parcelHelpers.export(exports, "blazorCultureFormats", ()=>blazorCultureFormats);
@@ -9054,7 +9553,7 @@ var IntlBase;
     IntlBase.getWeekOfYear = getWeekOfYear;
 })(IntlBase || (IntlBase = {}));
 
-},{"../internationalization":"hVhJI","../util":"8agKy","./parser-base":"e4bWu","./date-formatter":"fmuug","./number-formatter":"bRFEa","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"hVhJI":[function(require,module,exports,__globalThis) {
+},{"../internationalization":"keYld","../util":"2NVlE","./parser-base":"fzowc","./date-formatter":"lUb0P","./number-formatter":"cpHp8","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"keYld":[function(require,module,exports,__globalThis) {
 var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 parcelHelpers.defineInteropFlag(exports);
 parcelHelpers.export(exports, "onIntlChange", ()=>onIntlChange);
@@ -9332,7 +9831,7 @@ function getDefaultDateObject(mode) {
     return (0, _intlBase.IntlBase).getDependables(cldrData, '', mode, false)[mapper[1]];
 }
 
-},{"./intl/date-formatter":"fmuug","./intl/number-formatter":"bRFEa","./intl/date-parser":"joECL","./intl/number-parser":"a40ep","./intl/intl-base":"givvQ","./util":"8agKy","./observer":"a9vW4","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"fmuug":[function(require,module,exports,__globalThis) {
+},{"./intl/date-formatter":"lUb0P","./intl/number-formatter":"cpHp8","./intl/date-parser":"3u7aF","./intl/number-parser":"7Lb52","./intl/intl-base":"8xo0O","./util":"2NVlE","./observer":"a5LKH","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"lUb0P":[function(require,module,exports,__globalThis) {
 var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 parcelHelpers.defineInteropFlag(exports);
 parcelHelpers.export(exports, "basicPatterns", ()=>basicPatterns);
@@ -9611,7 +10110,7 @@ var timeSeparator = 'timeSeparator';
     return DateFormat;
 }();
 
-},{"./parser-base":"e4bWu","./intl-base":"givvQ","../util":"8agKy","../hijri-parser":"aEZgo","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"e4bWu":[function(require,module,exports,__globalThis) {
+},{"./parser-base":"fzowc","./intl-base":"8xo0O","../util":"2NVlE","../hijri-parser":"qzwDd","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"fzowc":[function(require,module,exports,__globalThis) {
 /**
  * Parser
  */ var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
@@ -9975,7 +10474,7 @@ function getBlazorCurrencySymbol(currencyCode) {
     return (0, _util.getValue)(currencyCode || '', blazorCurrencyData);
 }
 
-},{"../util":"8agKy","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"8agKy":[function(require,module,exports,__globalThis) {
+},{"../util":"2NVlE","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"2NVlE":[function(require,module,exports,__globalThis) {
 var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 parcelHelpers.defineInteropFlag(exports);
 /**
@@ -10422,7 +10921,7 @@ function uniqueID() {
     return ret;
 }
 
-},{"@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"aEZgo":[function(require,module,exports,__globalThis) {
+},{"@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"qzwDd":[function(require,module,exports,__globalThis) {
 /***
  * Hijri parser
  */ // eslint-disable-next-line
@@ -12270,7 +12769,7 @@ var HijriParser;
     HijriParser.toGregorian = toGregorian;
 })(HijriParser || (HijriParser = {}));
 
-},{"@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"bRFEa":[function(require,module,exports,__globalThis) {
+},{"@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"cpHp8":[function(require,module,exports,__globalThis) {
 var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 parcelHelpers.defineInteropFlag(exports);
 parcelHelpers.export(exports, "NumberFormat", ()=>NumberFormat);
@@ -12582,7 +13081,7 @@ var nan = 'nan';
     return NumberFormat;
 }();
 
-},{"../util":"8agKy","../internationalization":"hVhJI","./intl-base":"givvQ","./parser-base":"e4bWu","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"joECL":[function(require,module,exports,__globalThis) {
+},{"../util":"2NVlE","../internationalization":"keYld","./intl-base":"8xo0O","./parser-base":"fzowc","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"3u7aF":[function(require,module,exports,__globalThis) {
 var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 parcelHelpers.defineInteropFlag(exports);
 parcelHelpers.export(exports, "DateParser", ()=>DateParser);
@@ -12948,7 +13447,7 @@ var month = 'months';
     return DateParser;
 }();
 
-},{"./intl-base":"givvQ","./parser-base":"e4bWu","../util":"8agKy","./date-formatter":"fmuug","../hijri-parser":"aEZgo","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"a40ep":[function(require,module,exports,__globalThis) {
+},{"./intl-base":"8xo0O","./parser-base":"fzowc","../util":"2NVlE","./date-formatter":"lUb0P","../hijri-parser":"qzwDd","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"7Lb52":[function(require,module,exports,__globalThis) {
 var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 parcelHelpers.defineInteropFlag(exports);
 parcelHelpers.export(exports, "NumberParser", ()=>NumberParser);
@@ -13062,7 +13561,7 @@ var keys = [
     return NumberParser;
 }();
 
-},{"../util":"8agKy","./parser-base":"e4bWu","./intl-base":"givvQ","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"a9vW4":[function(require,module,exports,__globalThis) {
+},{"../util":"2NVlE","./parser-base":"fzowc","./intl-base":"8xo0O","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"a5LKH":[function(require,module,exports,__globalThis) {
 var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 parcelHelpers.defineInteropFlag(exports);
 parcelHelpers.export(exports, "Observer", ()=>Observer);
@@ -13242,7 +13741,7 @@ var Observer = /** @class */ function() {
     return Observer;
 }();
 
-},{"./util":"8agKy","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"6CjFe":[function(require,module,exports,__globalThis) {
+},{"./util":"2NVlE","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"8VSU1":[function(require,module,exports,__globalThis) {
 var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 parcelHelpers.defineInteropFlag(exports);
 parcelHelpers.export(exports, "Ajax", ()=>Ajax);
@@ -13376,7 +13875,7 @@ var defaultType = 'GET';
     return Ajax;
 }();
 
-},{"./util":"8agKy","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"lysPS":[function(require,module,exports,__globalThis) {
+},{"./util":"2NVlE","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"2dT0R":[function(require,module,exports,__globalThis) {
 var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 parcelHelpers.defineInteropFlag(exports);
 parcelHelpers.export(exports, "Fetch", ()=>Fetch);
@@ -13484,7 +13983,7 @@ var _util = require("./util");
     return Fetch;
 }();
 
-},{"./util":"8agKy","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"eJ78x":[function(require,module,exports,__globalThis) {
+},{"./util":"2NVlE","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"fwBvZ":[function(require,module,exports,__globalThis) {
 var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 parcelHelpers.defineInteropFlag(exports);
 parcelHelpers.export(exports, "Animation", ()=>Animation);
@@ -13901,7 +14400,7 @@ var GlobalAnimationMode;
     */ GlobalAnimationMode["Disable"] = "Disable";
 })(GlobalAnimationMode || (GlobalAnimationMode = {}));
 
-},{"./dom":"deHiO","./base":"4i0zc","./browser":"hen9j","./event-handler":"gT8of","./notify-property-change":"fYWhI","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"deHiO":[function(require,module,exports,__globalThis) {
+},{"./dom":"3YW72","./base":"evFeY","./browser":"dgV67","./event-handler":"kdVeM","./notify-property-change":"8YF5T","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"3YW72":[function(require,module,exports,__globalThis) {
 /**
  * Functions related to dom operations.
  */ var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
@@ -14305,7 +14804,7 @@ function cloneNode(element, deep) {
     } else return element.cloneNode(deep);
 }
 
-},{"./event-handler":"gT8of","./util":"8agKy","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"gT8of":[function(require,module,exports,__globalThis) {
+},{"./event-handler":"kdVeM","./util":"2NVlE","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"kdVeM":[function(require,module,exports,__globalThis) {
 var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 parcelHelpers.defineInteropFlag(exports);
 parcelHelpers.export(exports, "EventHandler", ()=>EventHandler);
@@ -14424,7 +14923,7 @@ var _browser = require("./browser");
     return EventHandler;
 }();
 
-},{"./util":"8agKy","./browser":"hen9j","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"hen9j":[function(require,module,exports,__globalThis) {
+},{"./util":"2NVlE","./browser":"dgV67","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"dgV67":[function(require,module,exports,__globalThis) {
 var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 parcelHelpers.defineInteropFlag(exports);
 parcelHelpers.export(exports, "Browser", ()=>Browser);
@@ -14762,7 +15261,7 @@ var REGX_BROWSER = {
     return Browser;
 }();
 
-},{"./util":"8agKy","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"4i0zc":[function(require,module,exports,__globalThis) {
+},{"./util":"2NVlE","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"evFeY":[function(require,module,exports,__globalThis) {
 var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 parcelHelpers.defineInteropFlag(exports);
 parcelHelpers.export(exports, "Base", ()=>Base);
@@ -15048,7 +15547,7 @@ var proxyToRaw, setProxyToRaw = function(toRaw) {
     proxyToRaw = toRaw;
 };
 
-},{"./util":"8agKy","./dom":"deHiO","./observer":"a9vW4","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"fYWhI":[function(require,module,exports,__globalThis) {
+},{"./util":"2NVlE","./dom":"3YW72","./observer":"a5LKH","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"8YF5T":[function(require,module,exports,__globalThis) {
 var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 parcelHelpers.defineInteropFlag(exports);
 // eslint-disable-next-line
@@ -15620,7 +16119,7 @@ function CreateBuilder(component) {
     }
 }
 
-},{"./util":"8agKy","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"6pBHD":[function(require,module,exports,__globalThis) {
+},{"./util":"2NVlE","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"9bZGs":[function(require,module,exports,__globalThis) {
 var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 parcelHelpers.defineInteropFlag(exports);
 parcelHelpers.export(exports, "versionBasedStatePersistence", ()=>versionBasedStatePersistence);
@@ -16055,7 +16554,7 @@ function enableVersionBasedPersistence(status) {
     });
 })();
 
-},{"./util":"8agKy","./module-loader":"bGFRo","./base":"4i0zc","./observer":"a9vW4","./child-property":"koexB","./notify-property-change":"fYWhI","./internationalization":"hVhJI","./dom":"deHiO","./validate-lic":"5Bj0P","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"bGFRo":[function(require,module,exports,__globalThis) {
+},{"./util":"2NVlE","./module-loader":"drmW5","./base":"evFeY","./observer":"a5LKH","./child-property":"68skN","./notify-property-change":"8YF5T","./internationalization":"keYld","./dom":"3YW72","./validate-lic":"aHk2Z","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"drmW5":[function(require,module,exports,__globalThis) {
 /**
  * Module loading operations
  */ var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
@@ -16152,7 +16651,7 @@ var ModuleLoader = /** @class */ function() {
     return ModuleLoader;
 }();
 
-},{"./util":"8agKy","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"koexB":[function(require,module,exports,__globalThis) {
+},{"./util":"2NVlE","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"68skN":[function(require,module,exports,__globalThis) {
 var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 parcelHelpers.defineInteropFlag(exports);
 parcelHelpers.export(exports, "ChildProperty", ()=>ChildProperty);
@@ -16305,7 +16804,7 @@ var _base = require("./base");
     return ChildProperty;
 }();
 
-},{"./util":"8agKy","./base":"4i0zc","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"5Bj0P":[function(require,module,exports,__globalThis) {
+},{"./util":"2NVlE","./base":"evFeY","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"aHk2Z":[function(require,module,exports,__globalThis) {
 var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 parcelHelpers.defineInteropFlag(exports);
 parcelHelpers.export(exports, "componentList", ()=>componentList);
@@ -16665,7 +17164,7 @@ var createLicenseOverlay = function() {
     }
 };
 
-},{"./dom":"deHiO","./util":"8agKy","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"3N81D":[function(require,module,exports,__globalThis) {
+},{"./dom":"3YW72","./util":"2NVlE","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"6Ez7g":[function(require,module,exports,__globalThis) {
 var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 parcelHelpers.defineInteropFlag(exports);
 parcelHelpers.export(exports, "Position", ()=>Position);
@@ -17472,7 +17971,7 @@ var isDraggedObject = {
     return Draggable;
 }((0, _base.Base));
 
-},{"./base":"4i0zc","./browser":"hen9j","./dom":"deHiO","./notify-property-change":"fYWhI","./event-handler":"gT8of","./child-property":"koexB","./util":"8agKy","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"gtzgu":[function(require,module,exports,__globalThis) {
+},{"./base":"evFeY","./browser":"dgV67","./dom":"3YW72","./notify-property-change":"8YF5T","./event-handler":"kdVeM","./child-property":"68skN","./util":"2NVlE","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"56LQx":[function(require,module,exports,__globalThis) {
 var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 parcelHelpers.defineInteropFlag(exports);
 parcelHelpers.export(exports, "Droppable", ()=>Droppable);
@@ -17626,7 +18125,7 @@ var __decorate = undefined && undefined.__decorate || function(decorators, targe
     return Droppable;
 }((0, _base.Base));
 
-},{"./base":"4i0zc","./browser":"hen9j","./dom":"deHiO","./notify-property-change":"fYWhI","./event-handler":"gT8of","./util":"8agKy","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"6zMmz":[function(require,module,exports,__globalThis) {
+},{"./base":"evFeY","./browser":"dgV67","./dom":"3YW72","./notify-property-change":"8YF5T","./event-handler":"kdVeM","./util":"2NVlE","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"kzcbv":[function(require,module,exports,__globalThis) {
 var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 parcelHelpers.defineInteropFlag(exports);
 parcelHelpers.export(exports, "KeyboardEvents", ()=>KeyboardEvents);
@@ -17840,7 +18339,7 @@ var keyCode = {
     return KeyboardEvents;
 }((0, _base.Base));
 
-},{"./notify-property-change":"fYWhI","./base":"4i0zc","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"4E3MT":[function(require,module,exports,__globalThis) {
+},{"./notify-property-change":"8YF5T","./base":"evFeY","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"hTZLG":[function(require,module,exports,__globalThis) {
 var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 parcelHelpers.defineInteropFlag(exports);
 parcelHelpers.export(exports, "L10n", ()=>L10n);
@@ -17921,7 +18420,7 @@ var _internationalization = require("./internationalization");
     return L10n;
 }();
 
-},{"./util":"8agKy","./internationalization":"hVhJI","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"1Vipy":[function(require,module,exports,__globalThis) {
+},{"./util":"2NVlE","./internationalization":"keYld","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"dTk7B":[function(require,module,exports,__globalThis) {
 var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 parcelHelpers.defineInteropFlag(exports);
 parcelHelpers.export(exports, "SwipeSettings", ()=>SwipeSettings);
@@ -18284,7 +18783,7 @@ var swipeRegex = /(Up|Down)/;
     return Touch;
 }((0, _base.Base));
 
-},{"./util":"8agKy","./notify-property-change":"fYWhI","./browser":"hen9j","./base":"4i0zc","./child-property":"koexB","./event-handler":"gT8of","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"dllwN":[function(require,module,exports,__globalThis) {
+},{"./util":"2NVlE","./notify-property-change":"8YF5T","./browser":"dgV67","./base":"evFeY","./child-property":"68skN","./event-handler":"kdVeM","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"eEJ49":[function(require,module,exports,__globalThis) {
 /**
  * Template Engine Bridge
  */ var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
@@ -18456,7 +18955,7 @@ var engineObj = {
     compile: new Engine().compile
 };
 
-},{"./template":"gxyPy","./dom":"deHiO","./util":"8agKy","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"gxyPy":[function(require,module,exports,__globalThis) {
+},{"./template":"7bWse","./dom":"3YW72","./util":"2NVlE","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"7bWse":[function(require,module,exports,__globalThis) {
 /**
  * Template Engine
  */ var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
@@ -18682,7 +19181,7 @@ function SlashReplace(tempStr) {
     } else return str;
 }
 
-},{"@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"fysnC":[function(require,module,exports,__globalThis) {
+},{"@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"i36Zh":[function(require,module,exports,__globalThis) {
 /**
  * SanitizeHtmlHelper for sanitize the value.
  */ var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
@@ -18875,7 +19374,7 @@ var SanitizeHtmlHelper = /** @class */ function() {
     return SanitizeHtmlHelper;
 }();
 
-},{"./dom":"deHiO","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"1hZNM":[function(require,module,exports,__globalThis) {
+},{"./dom":"3YW72","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"hBGSN":[function(require,module,exports,__globalThis) {
 /**
  * index
  */ var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
@@ -18883,7 +19382,7 @@ parcelHelpers.defineInteropFlag(exports);
 var _index = require("./src/index");
 parcelHelpers.exportAll(_index, exports);
 
-},{"./src/index":"4oBDJ","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"4oBDJ":[function(require,module,exports,__globalThis) {
+},{"./src/index":"dunn9","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"dunn9":[function(require,module,exports,__globalThis) {
 /**
  * Data modules
  */ var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
@@ -18897,7 +19396,7 @@ parcelHelpers.exportAll(_adaptors, exports);
 var _util = require("./util");
 parcelHelpers.exportAll(_util, exports);
 
-},{"./manager":"gzqtf","./query":"6xcXS","./adaptors":false,"./util":false,"@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"gzqtf":[function(require,module,exports,__globalThis) {
+},{"./manager":"juPxq","./query":"4AGsi","./adaptors":false,"./util":false,"@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"juPxq":[function(require,module,exports,__globalThis) {
 /* eslint-disable valid-jsdoc */ /* eslint-disable security/detect-object-injection */ var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 parcelHelpers.defineInteropFlag(exports);
 parcelHelpers.export(exports, "DataManager", ()=>DataManager);
@@ -19470,7 +19969,7 @@ var _adaptors = require("./adaptors");
     return Deferred;
 }();
 
-},{"@syncfusion/ej2-base":"jJcbx","./util":"hPo0l","./query":"6xcXS","./adaptors":"8nBIK","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"hPo0l":[function(require,module,exports,__globalThis) {
+},{"@syncfusion/ej2-base":"2gEUq","./util":"hSiuA","./query":"4AGsi","./adaptors":"3tAjN","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"hSiuA":[function(require,module,exports,__globalThis) {
 /* eslint-disable valid-jsdoc */ /* eslint-disable security/detect-object-injection */ var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 parcelHelpers.defineInteropFlag(exports);
 parcelHelpers.export(exports, "DataUtil", ()=>DataUtil);
@@ -21540,7 +22039,7 @@ var consts = {
     return DataUtil;
 }();
 
-},{"@syncfusion/ej2-base":"jJcbx","./manager":"gzqtf","./query":"6xcXS","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"6xcXS":[function(require,module,exports,__globalThis) {
+},{"@syncfusion/ej2-base":"2gEUq","./manager":"juPxq","./query":"4AGsi","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"4AGsi":[function(require,module,exports,__globalThis) {
 /* eslint-disable valid-jsdoc */ /* eslint-disable security/detect-object-injection */ var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 parcelHelpers.defineInteropFlag(exports);
 parcelHelpers.export(exports, "Query", ()=>Query);
@@ -22166,7 +22665,7 @@ var _ej2Base = require("@syncfusion/ej2-base");
     return Predicate;
 }();
 
-},{"./util":"hPo0l","@syncfusion/ej2-base":"jJcbx","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"8nBIK":[function(require,module,exports,__globalThis) {
+},{"./util":"hSiuA","@syncfusion/ej2-base":"2gEUq","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"3tAjN":[function(require,module,exports,__globalThis) {
 var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 parcelHelpers.defineInteropFlag(exports);
 parcelHelpers.export(exports, "Adaptor", ()=>Adaptor);
@@ -24570,7 +25069,7 @@ var consts = {
     return CacheAdaptor;
 }(UrlAdaptor);
 
-},{"@syncfusion/ej2-base":"jJcbx","./util":"hPo0l","./query":"6xcXS","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"jaJ80":[function(require,module,exports,__globalThis) {
+},{"@syncfusion/ej2-base":"2gEUq","./util":"hSiuA","./query":"4AGsi","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"dZHSw":[function(require,module,exports,__globalThis) {
 /**
  * index
  */ var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
@@ -24578,7 +25077,7 @@ parcelHelpers.defineInteropFlag(exports);
 var _index = require("./src/index");
 parcelHelpers.exportAll(_index, exports);
 
-},{"./src/index":"eEEIv","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"eEEIv":[function(require,module,exports,__globalThis) {
+},{"./src/index":"e9Amt","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"e9Amt":[function(require,module,exports,__globalThis) {
 /**
  * List Components
  */ var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
@@ -24590,7 +25089,7 @@ parcelHelpers.exportAll(_index1, exports);
 var _sortable = require("./sortable");
 parcelHelpers.exportAll(_sortable, exports);
 
-},{"./list-view/index":false,"./common/index":"8OFZU","./sortable":false,"@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"8OFZU":[function(require,module,exports,__globalThis) {
+},{"./list-view/index":false,"./common/index":"QItuL","./sortable":false,"@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"QItuL":[function(require,module,exports,__globalThis) {
 /**
  * Listview Component
  */ var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
@@ -24598,7 +25097,7 @@ parcelHelpers.defineInteropFlag(exports);
 var _listBase = require("./list-base");
 parcelHelpers.exportAll(_listBase, exports);
 
-},{"./list-base":"9AIXy","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"9AIXy":[function(require,module,exports,__globalThis) {
+},{"./list-base":"giAO7","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"giAO7":[function(require,module,exports,__globalThis) {
 /* eslint-disable no-inner-declarations */ var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 parcelHelpers.defineInteropFlag(exports);
 parcelHelpers.export(exports, "cssClass", ()=>cssClass);
@@ -25483,7 +25982,7 @@ function compileTemplate(template) {
     return undefined;
 }
 
-},{"@syncfusion/ej2-base":"jJcbx","@syncfusion/ej2-data":"1hZNM","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"2rNbL":[function(require,module,exports,__globalThis) {
+},{"@syncfusion/ej2-base":"2gEUq","@syncfusion/ej2-data":"hBGSN","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"bqXvd":[function(require,module,exports,__globalThis) {
 /**
  * index
  */ var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
@@ -25491,7 +25990,7 @@ parcelHelpers.defineInteropFlag(exports);
 var _index = require("./src/index");
 parcelHelpers.exportAll(_index, exports);
 
-},{"./src/index":"cgORT","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"cgORT":[function(require,module,exports,__globalThis) {
+},{"./src/index":"icDGx","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"icDGx":[function(require,module,exports,__globalThis) {
 /**
  * Button all modules
  */ var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
@@ -25513,7 +26012,7 @@ parcelHelpers.exportAll(_index6, exports);
 var _index7 = require("./speed-dial/index");
 parcelHelpers.exportAll(_index7, exports);
 
-},{"./common/index":"cYkDn","./button/index":false,"./check-box/index":false,"./radio-button/index":false,"./switch/index":false,"./chips/index":false,"./floating-action-button/index":false,"./speed-dial/index":false,"@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"cYkDn":[function(require,module,exports,__globalThis) {
+},{"./common/index":"6IuZP","./button/index":false,"./check-box/index":false,"./radio-button/index":false,"./switch/index":false,"./chips/index":false,"./floating-action-button/index":false,"./speed-dial/index":false,"@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"6IuZP":[function(require,module,exports,__globalThis) {
 /**
  * Common modules
  */ var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
@@ -25521,7 +26020,7 @@ parcelHelpers.defineInteropFlag(exports);
 var _common = require("./common");
 parcelHelpers.exportAll(_common, exports);
 
-},{"./common":"lWKdL","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"lWKdL":[function(require,module,exports,__globalThis) {
+},{"./common":"kE6Xq","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"kE6Xq":[function(require,module,exports,__globalThis) {
 var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 parcelHelpers.defineInteropFlag(exports);
 /**
@@ -25707,7 +26206,7 @@ function setHiddenInput(proxy, wrap) {
     }));
 }
 
-},{"@syncfusion/ej2-base":"jJcbx","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"lXJYF":[function(require,module,exports,__globalThis) {
+},{"@syncfusion/ej2-base":"2gEUq","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"aEy3t":[function(require,module,exports,__globalThis) {
 /**
  * index
  */ var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
@@ -25715,7 +26214,7 @@ parcelHelpers.defineInteropFlag(exports);
 var _index = require("./src/index");
 parcelHelpers.exportAll(_index, exports);
 
-},{"./src/index":"60QSB","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"60QSB":[function(require,module,exports,__globalThis) {
+},{"./src/index":"kHYa0","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"kHYa0":[function(require,module,exports,__globalThis) {
 /**
  * NumericTextBox all modules
  */ var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
@@ -25743,7 +26242,7 @@ parcelHelpers.exportAll(_index9, exports);
 var _index10 = require("./common/index");
 parcelHelpers.exportAll(_index10, exports);
 
-},{"./numerictextbox/index":false,"./maskedtextbox/index":false,"./input/index":"8F2RG","./slider/index":false,"./form-validator/index":false,"./uploader/index":false,"./color-picker/index":false,"./textbox/index":false,"./signature/index":false,"./rating/index":false,"./common/index":false,"@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"8F2RG":[function(require,module,exports,__globalThis) {
+},{"./numerictextbox/index":false,"./maskedtextbox/index":false,"./input/index":"iHnZ0","./slider/index":false,"./form-validator/index":false,"./uploader/index":false,"./color-picker/index":false,"./textbox/index":false,"./signature/index":false,"./rating/index":false,"./common/index":false,"@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"iHnZ0":[function(require,module,exports,__globalThis) {
 /**
  * Input box Component
  */ var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
@@ -25751,7 +26250,7 @@ parcelHelpers.defineInteropFlag(exports);
 var _input = require("./input");
 parcelHelpers.exportAll(_input, exports);
 
-},{"./input":"bWnFU","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"bWnFU":[function(require,module,exports,__globalThis) {
+},{"./input":"4JkWN","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"4JkWN":[function(require,module,exports,__globalThis) {
 /* eslint-disable valid-jsdoc, jsdoc/require-jsdoc, jsdoc/require-returns, jsdoc/require-param */ var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 parcelHelpers.defineInteropFlag(exports);
 parcelHelpers.export(exports, "Input", ()=>Input);
@@ -26548,7 +27047,7 @@ var Input;
     Input.validateInputType = validateInputType;
 })(Input || (Input = {})); /* eslint-enable valid-jsdoc, jsdoc/require-jsdoc, jsdoc/require-returns, jsdoc/require-param */ 
 
-},{"@syncfusion/ej2-base":"jJcbx","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"3tD7j":[function(require,module,exports,__globalThis) {
+},{"@syncfusion/ej2-base":"2gEUq","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"1uOo2":[function(require,module,exports,__globalThis) {
 /**
  * index
  */ var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
@@ -26556,7 +27055,7 @@ parcelHelpers.defineInteropFlag(exports);
 var _index = require("./src/index");
 parcelHelpers.exportAll(_index, exports);
 
-},{"./src/index":"aUTxf","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"aUTxf":[function(require,module,exports,__globalThis) {
+},{"./src/index":"PE5Ed","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"PE5Ed":[function(require,module,exports,__globalThis) {
 /**
  * Popup Components
  */ var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
@@ -26572,7 +27071,7 @@ parcelHelpers.exportAll(_index3, exports);
 var _index4 = require("./spinner/index");
 parcelHelpers.exportAll(_index4, exports);
 
-},{"./popup/index":"gKpA1","./common/index":false,"./dialog/index":false,"./tooltip/index":false,"./spinner/index":"94UXJ","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"gKpA1":[function(require,module,exports,__globalThis) {
+},{"./popup/index":"htY5K","./common/index":false,"./dialog/index":false,"./tooltip/index":false,"./spinner/index":"6IOFZ","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"htY5K":[function(require,module,exports,__globalThis) {
 /**
  * Popup Components
  */ var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
@@ -26580,7 +27079,7 @@ parcelHelpers.defineInteropFlag(exports);
 var _popup = require("./popup");
 parcelHelpers.exportAll(_popup, exports);
 
-},{"./popup":"051QM","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"051QM":[function(require,module,exports,__globalThis) {
+},{"./popup":"a6aPS","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"a6aPS":[function(require,module,exports,__globalThis) {
 var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 parcelHelpers.defineInteropFlag(exports);
 parcelHelpers.export(exports, "PositionData", ()=>PositionData);
@@ -27302,7 +27801,7 @@ function getMaxZindex(tagName) {
     return currentZindexValue > 2147483647 ? 2147483647 : currentZindexValue;
 }
 
-},{"@syncfusion/ej2-base":"jJcbx","../common/position":"fiKFX","../common/collision":"Qt3s0","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"fiKFX":[function(require,module,exports,__globalThis) {
+},{"@syncfusion/ej2-base":"2gEUq","../common/position":"9a8NI","../common/collision":"jW6pM","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"9a8NI":[function(require,module,exports,__globalThis) {
 /**
  * Position library
  */ var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
@@ -27476,7 +27975,7 @@ function calculatePosition(currentElement, positionX, positionY, parentElement, 
     return getElementLeft() + elementRect.width / 2;
 }
 
-},{"@syncfusion/ej2-base":"jJcbx","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"Qt3s0":[function(require,module,exports,__globalThis) {
+},{"@syncfusion/ej2-base":"2gEUq","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"jW6pM":[function(require,module,exports,__globalThis) {
 /**
  * Collision module.
  */ var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
@@ -27834,7 +28333,7 @@ function ContainerBottom() {
     return windowWidth - (windowWidth - offsetWidth);
 }
 
-},{"./position":"fiKFX","@syncfusion/ej2-base":"jJcbx","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"94UXJ":[function(require,module,exports,__globalThis) {
+},{"./position":"9a8NI","@syncfusion/ej2-base":"2gEUq","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"6IOFZ":[function(require,module,exports,__globalThis) {
 /**
  * spinner modules
  */ var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
@@ -27842,7 +28341,7 @@ parcelHelpers.defineInteropFlag(exports);
 var _spinner = require("./spinner");
 parcelHelpers.exportAll(_spinner, exports);
 
-},{"./spinner":"5mVNh","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"5mVNh":[function(require,module,exports,__globalThis) {
+},{"./spinner":"luTLo","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"luTLo":[function(require,module,exports,__globalThis) {
 var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 parcelHelpers.defineInteropFlag(exports);
 // eslint-disable-next-line
@@ -28792,7 +29291,7 @@ function setSpinner(args, internalCreateElement) {
     }
 }
 
-},{"@syncfusion/ej2-base":"jJcbx","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"6y3Jt":[function(require,module,exports,__globalThis) {
+},{"@syncfusion/ej2-base":"2gEUq","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"6y3Jt":[function(require,module,exports,__globalThis) {
 var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 parcelHelpers.defineInteropFlag(exports);
 parcelHelpers.export(exports, "properties", ()=>properties);
@@ -29001,7 +29500,7 @@ var TreeViewPlugin = {
     }
 };
 
-},{"@syncfusion/ej2-vue-base":"4aOpc","@syncfusion/ej2-base":"jJcbx","@syncfusion/ej2-navigations":"2xmKm","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"4aOpc":[function(require,module,exports,__globalThis) {
+},{"@syncfusion/ej2-vue-base":"fsxCM","@syncfusion/ej2-base":"2gEUq","@syncfusion/ej2-navigations":"g3sWF","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"fsxCM":[function(require,module,exports,__globalThis) {
 /**
  * index
  */ var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
@@ -29009,7 +29508,7 @@ parcelHelpers.defineInteropFlag(exports);
 var _index = require("./src/index");
 parcelHelpers.exportAll(_index, exports);
 
-},{"./src/index":"5nmBJ","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"5nmBJ":[function(require,module,exports,__globalThis) {
+},{"./src/index":"j9UHO","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"j9UHO":[function(require,module,exports,__globalThis) {
 /**
  * index for component base
  */ var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
@@ -29019,7 +29518,7 @@ parcelHelpers.exportAll(_componentBase, exports);
 var _template = require("./template");
 parcelHelpers.exportAll(_template, exports);
 
-},{"./component-base":"7nJ92","./template":"f03pW","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"7nJ92":[function(require,module,exports,__globalThis) {
+},{"./component-base":"5jUiK","./template":"ar1uD","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"5jUiK":[function(require,module,exports,__globalThis) {
 /**
  * Vue Component Base
  */ var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
@@ -29465,7 +29964,7 @@ function getProps(options) {
 }
 if (!isExecute) (0, _ej2Base.setProxyToRaw)(aVue.toRaw);
 
-},{"vue":"gt5MM","@syncfusion/ej2-base":"jJcbx","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"f03pW":[function(require,module,exports,__globalThis) {
+},{"vue":"gt5MM","@syncfusion/ej2-base":"2gEUq","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"ar1uD":[function(require,module,exports,__globalThis) {
 var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 parcelHelpers.defineInteropFlag(exports);
 parcelHelpers.export(exports, "compile", ()=>compile);
@@ -29722,7 +30221,7 @@ function getChildVueSlot(slots, templateElement) {
     return undefined;
 }
 
-},{"@syncfusion/ej2-base":"jJcbx","./component-base":"7nJ92","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"1gbIg":[function(require,module,exports,__globalThis) {
+},{"@syncfusion/ej2-base":"2gEUq","./component-base":"5jUiK","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"1gbIg":[function(require,module,exports,__globalThis) {
 var render = function() {
     var _vm = this;
     var _h = _vm.$createElement;
@@ -29873,10 +30372,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("c4174478216bd64c").render;
     script.staticRenderFns = require("c4174478216bd64c").staticRenderFns;
-    script._scopeId = "data-v-4c938b";
+    script._scopeId = "data-v-d7cc4f";
     script.__cssModules = require("9da22d738407dfe5").default;
     require("3eaae343ee6e429d").default(script);
-    script.__scopeId = 'data-v-4c938b';
+    script.__scopeId = 'data-v-d7cc4f';
     script.__file = "createNodes.vue";
 };
 initialize();
@@ -29970,10 +30469,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("9a02d259752e7ddd").render;
     script.staticRenderFns = require("9a02d259752e7ddd").staticRenderFns;
-    script._scopeId = "data-v-52d233";
+    script._scopeId = "data-v-3cd558";
     script.__cssModules = require("31a6de5edfd5cc04").default;
     require("aa9ecf94681e50b0").default(script);
-    script.__scopeId = 'data-v-52d233';
+    script.__scopeId = 'data-v-3cd558';
     script.__file = "selectToCreate.vue";
 };
 initialize();
@@ -30004,17 +30503,43 @@ var scriptExports = {
         this.STATES = (0, _spinalModelOpcua.OPCUA_ORGAN_STATES);
         this.CHOICES = (0, _spinalModelOpcua.OPCUA_ORGAN_USER_CHOICE);
         return {
-            checkedNodes: []
+            checkedNodes: [],
+            creationRoots: {}
         };
     },
     methods: {
+        collectLeafKeys (nodes, result = []) {
+            for (const node of nodes || []){
+                if (node.children && node.children.length > 0) this.collectLeafKeys(node.children, result);
+                else if (node.selectionKey) result.push(node.selectionKey);
+            }
+            return result;
+        },
+        selectAll () {
+            this.checkedNodes = this.collectLeafKeys(this.treeFields);
+        },
+        clearSelection () {
+            this.checkedNodes = [];
+            this.creationRoots = {};
+        },
+        isCreationRoot (item) {
+            return this.creationRoots[item.gatewayKey] === item.selectionKey;
+        },
+        setCreationRoot (item) {
+            this.$set(this.creationRoots, item.gatewayKey, item.selectionKey);
+        },
         goToDiscovering () {
             this.$emit("discover");
         },
         nextStep () {
+            const checkedNodes = Array.from(new Set([
+                ...this.checkedNodes,
+                ...Object.values(this.creationRoots)
+            ]));
             this.$emit("nextStep", {
                 stepName: this.stepName,
-                checkedNodes: this.checkedNodes
+                checkedNodes,
+                creationRootKeys: Object.values(this.creationRoots)
             });
         },
         goBack () {
@@ -30030,7 +30555,15 @@ var scriptExports = {
             this.$emit("askResult", useResult);
         }
     },
+    watch: {
+        treeFields () {
+            this.clearSelection();
+        }
+    },
     computed: {
+        creationRootCount () {
+            return Object.keys(this.creationRoots).length;
+        },
         percent () {
             return this.progress.total === 0 ? 0 : (this.progress.finished + this.progress.failed) / this.progress.total * 100;
         }
@@ -30051,6 +30584,39 @@ var render = function() {
             staticClass: "discovered_state"
         }, [
             _c('div', {
+                staticClass: "selection_toolbar"
+            }, [
+                _c('span', [
+                    _vm._v(_vm._s(_vm.checkedNodes.length) + " node(s) selected \xb7 " + _vm._s(_vm.creationRootCount) + " creation root(s)")
+                ]),
+                _vm._v(" "),
+                _c('div', {
+                    staticClass: "selection_actions"
+                }, [
+                    _c('md-button', {
+                        staticClass: "md-dense md-primary",
+                        on: {
+                            "click": _vm.selectAll
+                        }
+                    }, [
+                        _vm._v("Select all")
+                    ]),
+                    _vm._v(" "),
+                    _c('md-button', {
+                        staticClass: "md-dense",
+                        attrs: {
+                            "disabled": _vm.checkedNodes.length === 0
+                        },
+                        on: {
+                            "click": _vm.clearSelection
+                        }
+                    }, [
+                        _vm._v("\n                    Select none\n                ")
+                    ])
+                ], 1)
+            ]),
+            _vm._v(" "),
+            _c('div', {
                 staticClass: "control_wrapper"
             }, [
                 _c('v-treeview', {
@@ -30061,10 +30627,56 @@ var render = function() {
                         "hoverable": "",
                         "transition": "",
                         "item-text": "displayName",
-                        "item-key": "nodeId",
+                        "item-key": "selectionKey",
                         "selected-color": "primary",
                         "items": _vm.treeFields
                     },
+                    scopedSlots: _vm._u([
+                        {
+                            key: "label",
+                            fn: function(ref) {
+                                var item = ref.item;
+                                return [
+                                    _c('span', [
+                                        _vm._v(_vm._s(item.displayName))
+                                    ]),
+                                    _vm._v(" "),
+                                    item.server ? _c('span', {
+                                        staticClass: "gateway_label"
+                                    }, [
+                                        _vm._v("\n                        " + _vm._s(item.server.address || item.server.ip) + ":" + _vm._s(item.server.port) + "\n                    ")
+                                    ]) : _vm._e()
+                                ];
+                            }
+                        },
+                        {
+                            key: "append",
+                            fn: function(ref) {
+                                var item = ref.item;
+                                return [
+                                    item.gatewayKey !== 'root' ? _c('md-button', {
+                                        staticClass: "md-icon-button md-dense root_button",
+                                        class: {
+                                            'md-primary': _vm.isCreationRoot(item)
+                                        },
+                                        attrs: {
+                                            "title": _vm.isCreationRoot(item) ? 'Creation root' : 'Use as creation root'
+                                        },
+                                        on: {
+                                            "click": function($event) {
+                                                $event.stopPropagation();
+                                                return _vm.setCreationRoot(item);
+                                            }
+                                        }
+                                    }, [
+                                        _c('md-icon', [
+                                            _vm._v(_vm._s(_vm.isCreationRoot(item) ? "radio_button_checked" : "radio_button_unchecked"))
+                                        ])
+                                    ], 1) : _vm._e()
+                                ];
+                            }
+                        }
+                    ], null, false, 1433672677),
                     model: {
                         value: _vm.checkedNodes,
                         callback: function($$v) {
@@ -30079,7 +30691,7 @@ var render = function() {
                 _c('md-button', {
                     staticClass: "md-raised md-primary",
                     attrs: {
-                        "disabled": _vm.checkedNodes.length === 0
+                        "disabled": _vm.checkedNodes.length === 0 && _vm.creationRootCount === 0
                     },
                     on: {
                         "click": _vm.nextStep
@@ -30156,7 +30768,8 @@ var render = function() {
                         "nextStep": _vm.nextStep,
                         "addGateway": _vm.addGateway,
                         "removeGateway": _vm.removeGateway,
-                        "upload": _vm.uploadGateways
+                        "upload": _vm.uploadGateways,
+                        "reset": _vm.resetServerInfo
                     }
                 })
             ], 1),
@@ -30251,10 +30864,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("d740321d07f6b462").render;
     script.staticRenderFns = require("d740321d07f6b462").staticRenderFns;
-    script._scopeId = "data-v-66d456";
+    script._scopeId = "data-v-9926a6";
     script.__cssModules = require("45cbe7f765d1f8f1").default;
     require("a3b02a9acba722d").default(script);
-    script.__scopeId = 'data-v-66d456';
+    script.__scopeId = 'data-v-9926a6';
     script.__file = "monitoringPanel.vue";
 };
 initialize();
@@ -30270,6 +30883,7 @@ var _spinalModelGraph = require("spinal-model-graph");
 var _profileService = require("../../js/profile_service");
 var _profileServiceDefault = parcelHelpers.interopDefault(_profileService);
 var _lodash = require("lodash");
+var _spinalCoreConnectorjsType = require("spinal-core-connectorjs_type");
 var scriptExports = {
     name: (0, _constants.MONITORING_PANEL_NAME),
     data () {
@@ -30313,16 +30927,21 @@ var scriptExports = {
         closed () {},
         async start (deviceId, globalUpdate) {
             const listener = this.listeners[deviceId];
+            const node = this.nodes[deviceId];
+            const profile = await (0, _profileServiceDefault.default).getProfileLinked(node);
             if (listener) {
                 listener.monitored.set(true);
+                // update profile in case it has changed
+                listener.rem_attr("profile");
+                listener.add_attr({
+                    profile: new (0, _spinalCoreConnectorjsType.Pbr)(profile)
+                });
                 if (!globalUpdate) this.updateInterface();
                 return;
             }
-            const node = this.nodes[deviceId];
-            const profile = await (0, _profileServiceDefault.default).getProfileLinked(node);
             if (!profile) return;
             let model = new (0, _spinalModelOpcua.SpinalOPCUAListener)(this.graph, this.context, this.organ, this.network, node, profile, true);
-            await model.addToDevice();
+            await model.addToGraph();
             this.listeners[deviceId] = model;
             if (!globalUpdate) this.updateInterface();
         },
@@ -30333,14 +30952,10 @@ var scriptExports = {
                 listener.monitored.set(false);
             }
         },
-        restart (deviceId, globalUpdate) {
-            return new Promise(async (resolve)=>{
-                await this.stop(deviceId, globalUpdate);
-                setTimeout(async ()=>{
-                    await this.start(deviceId, globalUpdate);
-                    resolve(true);
-                }, 1000);
-            });
+        async restart (deviceId, globalUpdate) {
+            await this.stop(deviceId, globalUpdate);
+            await new Promise((resolve)=>setTimeout(resolve, 1000));
+            await this.start(deviceId, globalUpdate);
         },
         async getDevices (selectedNode) {
             const type = selectedNode.getType().get();
@@ -30418,7 +31033,6 @@ var scriptExports = {
             this.updateInterface();
         },
         getTimeSeriesValue (deviceId) {
-            console.log("getting value");
             const listener = this.listeners[deviceId];
             if (!listener) return false;
             return listener.saveTimeSeries && listener.saveTimeSeries.get() || false;
@@ -30436,7 +31050,7 @@ var scriptExports = {
 var options = typeof scriptExports === 'function' ? scriptExports.options : scriptExports;
 exports.default = options; // parcel transformer vue2 compiler hack
 
-},{"../../js/constants":"hHzOU","spinal-model-opcua":"i5yd2","spinal-model-bmsnetwork":"gzkbg","spinal-model-graph":"fkEXw","../../js/profile_service":"b11c6","lodash":"3qBDj","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"8ecro":[function(require,module,exports,__globalThis) {
+},{"../../js/constants":"hHzOU","spinal-model-opcua":"i5yd2","spinal-model-bmsnetwork":"gzkbg","spinal-model-graph":"fkEXw","../../js/profile_service":"b11c6","lodash":"3qBDj","spinal-core-connectorjs_type":"fRH70","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"8ecro":[function(require,module,exports,__globalThis) {
 var render = function() {
     var _vm = this;
     var _h = _vm.$createElement;

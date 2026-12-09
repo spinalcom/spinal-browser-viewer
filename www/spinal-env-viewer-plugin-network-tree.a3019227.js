@@ -195,11 +195,12 @@ __exportStar(require("817e51d4197c6c98"), exports);
 // Organ
 __exportStar(require("956b6d839e7d5a18"), exports);
 // Data
-__exportStar(require("f1c213c8cdc748fb"), exports);
 __exportStar(require("6f557d012c572713"), exports);
+__exportStar(require("3355b4e4a23c0b3d"), exports);
 __exportStar(require("61468a17e7b3f3a9"), exports);
+__exportStar(require("434a616eb03b42c5"), exports);
 
-},{"56cefb5faadbf0d9":"kVUAV","2f9db6393495b73":"f7bXT","c19be94333640961":"kjgTt","3e5166ec14a732b5":"9BMU3","817e51d4197c6c98":"j4ejR","956b6d839e7d5a18":"fY8Ic","f1c213c8cdc748fb":"epS9u","6f557d012c572713":"3M9TP","61468a17e7b3f3a9":"cRfg2"}],"kVUAV":[function(require,module,exports,__globalThis) {
+},{"56cefb5faadbf0d9":"kVUAV","2f9db6393495b73":"f7bXT","c19be94333640961":"kjgTt","3e5166ec14a732b5":"9BMU3","817e51d4197c6c98":"j4ejR","956b6d839e7d5a18":"fY8Ic","6f557d012c572713":"3M9TP","3355b4e4a23c0b3d":"a8cTe","61468a17e7b3f3a9":"cRfg2","434a616eb03b42c5":"7vqmH"}],"kVUAV":[function(require,module,exports,__globalThis) {
 "use strict";
 /*
  * Copyright 2021 SpinalCom - www.spinalcom.com
@@ -226,85 +227,95 @@ __exportStar(require("61468a17e7b3f3a9"), exports);
  */ Object.defineProperty(exports, "__esModule", {
     value: true
 });
-exports.SpinalDisoverModel = void 0;
+exports.SpinalDiscoverModel = void 0;
 const spinal_core_connectorjs_type_1 = require("866865bba0aadf6f");
-const StateEnum_1 = require("2365dbfdc11d314e");
-const uuid_1 = require("49b2a9bc18f80f95");
-class SpinalDisoverModel extends spinal_core_connectorjs_type_1.Model {
-    constructor(graph, contextInfo, network, organ){
-        super();
-        if (!graph || !contextInfo || !network || !organ) return;
+const spinal_connector_service_1 = require("4cc22a1921f63921");
+class SpinalDiscoverModel extends spinal_connector_service_1.SpinalDiscover {
+    constructor(graph, context, organ, network){
+        super(graph, context, organ);
+        if (!graph || !context || !network) return;
         this.add_attr({
-            id: (0, uuid_1.v4)(),
-            state: StateEnum_1.STATES.reseted,
-            graph: graph ? new spinal_core_connectorjs_type_1.Pbr(graph) : undefined,
-            devices: new spinal_core_connectorjs_type_1.Lst(),
-            context: contextInfo || {},
-            network: network || {},
-            organ: organ,
-            creation: Date.now()
+            network
         });
     }
-    setDiscoveringMode() {
-        this.state.set(StateEnum_1.STATES.discovering);
-    // setTimeout(() => {
-    //    if (this.state.get() === STATES.discovering) this.setTimeoutMode();
-    // }, 40000)
+    setDiscoveringState() {
+        this.changeState(spinal_connector_service_1.STATES.discovering);
     }
-    setDiscoveredMode() {
-        this.state.set(StateEnum_1.STATES.discovered);
+    setDiscoveredState() {
+        this.changeState(spinal_connector_service_1.STATES.discovered);
     }
-    setResetedMode() {
-        this.state.set(StateEnum_1.STATES.reseted);
+    setInitialState() {
+        this.changeState(spinal_connector_service_1.STATES.initial);
     }
-    setTimeoutMode() {
-        this.state.set(StateEnum_1.STATES.timeout);
+    setResetedState() {
+        console.warn("depricated method, use setInitialState instead");
+        this.setInitialState();
     }
-    setCreatingMode() {
-        this.state.set(StateEnum_1.STATES.creating);
+    setTimeoutState() {
+        this.changeState(spinal_connector_service_1.STATES.timeout);
     }
-    setCreatedMode() {
-        this.state.set(StateEnum_1.STATES.created);
+    setCreatingState() {
+        this.changeState(spinal_connector_service_1.STATES.creating);
     }
-    setErrorMode() {
-        this.state.set(StateEnum_1.STATES.error);
+    setCreatedState() {
+        this.changeState(spinal_connector_service_1.STATES.created);
     }
-    addToGraph() {
-        if (!this.organ.discover) {
-            const x = new spinal_core_connectorjs_type_1.Lst();
-            x.push(this);
-            this.organ.add_attr({
-                discover: new spinal_core_connectorjs_type_1.Ptr(x)
-            });
-            Promise.resolve(true);
-        } else return new Promise((resolve, reject)=>{
-            this.organ.discover.load((list)=>{
-                list.push(this);
-                resolve(true);
-            });
-        });
+    setErrorState() {
+        this.changeState(spinal_connector_service_1.STATES.error);
     }
-    remove() {
-        return new Promise((resolve, reject)=>{
-            this.organ.discover.load((list)=>{
-                for(let i = 0; i < list.length; i++){
-                    const element = list[i];
-                    if (element._server_id === this._server_id) {
-                        list.splice(i);
-                        return resolve(true);
-                    }
-                }
-            });
+}
+exports.SpinalDiscoverModel = SpinalDiscoverModel;
+spinal_core_connectorjs_type_1.spinalCore.register_models([
+    SpinalDiscoverModel
+]);
+exports.default = SpinalDiscoverModel;
+
+},{"866865bba0aadf6f":"fRH70","4cc22a1921f63921":"ffL4j"}],"f7bXT":[function(require,module,exports,__globalThis) {
+"use strict";
+/*
+ * Copyright 2021 SpinalCom - www.spinalcom.com
+ *
+ * This file is part of SpinalCore.
+ *
+ * Please read all of the following terms and conditions
+ * of the Free Software license Agreement ("Agreement")
+ * carefully.
+ *
+ * This Agreement is a legally binding contract between
+ * the Licensee (as defined below) and SpinalCom that
+ * sets forth the terms and conditions that govern your
+ * use of the Program. By installing and/or using the
+ * Program, you agree to abide by all the terms and
+ * conditions stated or referenced herein.
+ *
+ * If you do not agree to abide by these terms and
+ * conditions, do not demonstrate your acceptance and do
+ * not install or use the Program.
+ * You should have received a copy of the license along
+ * with this file. If not, see
+ * <http://resources.spinalcom.com/licenses.pdf>.
+ */ Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+exports.SpinalListenerModel = void 0;
+const spinal_core_connectorjs_type_1 = require("ec4a552073f149cb");
+const spinal_connector_service_1 = require("30f08426559b6c30");
+class SpinalListenerModel extends spinal_connector_service_1.SpinalListener {
+    constructor(graph, context, organ, network, bmsDevice, profile){
+        super(graph, context, organ, network, bmsDevice, profile);
+        if (!graph || !context || !network || !bmsDevice || !organ || !profile) return;
+        this.add_attr({
+            saveTimeSeries: false
         });
     }
 }
-exports.SpinalDisoverModel = SpinalDisoverModel;
+exports.SpinalListenerModel = SpinalListenerModel;
 spinal_core_connectorjs_type_1.spinalCore.register_models([
-    SpinalDisoverModel
+    SpinalListenerModel
 ]);
-exports.default = SpinalDisoverModel;
+exports.default = SpinalListenerModel;
 
-},{"866865bba0aadf6f":"fRH70","2365dbfdc11d314e":"epS9u","49b2a9bc18f80f95":"j4KJi"}],"epS9u":[function(require,module,exports,__globalThis) {
+},{"ec4a552073f149cb":"fRH70","30f08426559b6c30":"ffL4j"}],"kjgTt":[function(require,module,exports,__globalThis) {
 "use strict";
 /*
  * Copyright 2021 SpinalCom - www.spinalcom.com
@@ -328,22 +339,117 @@ exports.default = SpinalDisoverModel;
  * You should have received a copy of the license along
  * with this file. If not, see
  * <http://resources.spinalcom.com/licenses.pdf>.
- */ Object.defineProperty(exports, "__esModule", {
+ */ var __awaiter = this && this.__awaiter || function(thisArg, _arguments, P, generator) {
+    function adopt(value) {
+        return value instanceof P ? value : new P(function(resolve) {
+            resolve(value);
+        });
+    }
+    return new (P || (P = Promise))(function(resolve, reject) {
+        function fulfilled(value) {
+            try {
+                step(generator.next(value));
+            } catch (e) {
+                reject(e);
+            }
+        }
+        function rejected(value) {
+            try {
+                step(generator["throw"](value));
+            } catch (e) {
+                reject(e);
+            }
+        }
+        function step(result) {
+            result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected);
+        }
+        step((generator = generator.apply(thisArg, _arguments || [])).next());
+    });
+};
+Object.defineProperty(exports, "__esModule", {
     value: true
 });
-exports.STATES = void 0;
-var STATES;
-(function(STATES) {
-    STATES[STATES["error"] = -1] = "error";
-    STATES[STATES["reseted"] = 0] = "reseted";
-    STATES[STATES["discovering"] = 1] = "discovering";
-    STATES[STATES["discovered"] = 2] = "discovered";
-    STATES[STATES["timeout"] = 3] = "timeout";
-    STATES[STATES["creating"] = 4] = "creating";
-    STATES[STATES["created"] = 5] = "created";
-})(STATES || (exports.STATES = STATES = {}));
+exports.SpinalBacnetValueModel = void 0;
+const spinal_core_connectorjs_type_1 = require("b5e4028893e992d9");
+const uuid_1 = require("3f378c20bd8a8238");
+const constants_1 = require("16ac609c142092d8");
+class SpinalBacnetValueModel extends spinal_core_connectorjs_type_1.Model {
+    constructor(graph, context, organ, network, node, sensor){
+        super();
+        if (!graph || !context || !organ || !network || !node || !sensor) return;
+        this.add_attr({
+            id: (0, uuid_1.v4)(),
+            context: new spinal_core_connectorjs_type_1.Pbr(context),
+            node: new spinal_core_connectorjs_type_1.Pbr(node),
+            graph: new spinal_core_connectorjs_type_1.Pbr(graph),
+            network: new spinal_core_connectorjs_type_1.Pbr(network),
+            organ: new spinal_core_connectorjs_type_1.Pbr(organ),
+            state: constants_1.BACNET_VALUES_STATE.wait,
+            sensor: sensor,
+            progress: 0
+        });
+    }
+    changeState(state) {
+        this.state.set(state);
+    }
+    getGraph() {
+        return this.loadPtr(this.graph);
+    }
+    getOrgan() {
+        return __awaiter(this, void 0, void 0, function*() {
+            return this.loadPtr(this.organ);
+        });
+    }
+    getContext() {
+        return this.loadPtr(this.context);
+    }
+    getNode() {
+        return this.loadPtr(this.node);
+    }
+    getNetwork() {
+        return this.loadPtr(this.network);
+    }
+    addToGraph() {
+        return this.getOrgan().then((organNode)=>__awaiter(this, void 0, void 0, function*() {
+                const organ = yield organNode.getElement(true);
+                return organ.addBacnetValuesModelToGraph(this);
+            }));
+    }
+    removeFromGraph() {
+        return this.getOrgan().then((organNode)=>__awaiter(this, void 0, void 0, function*() {
+                const organ = yield organNode.getElement(true);
+                return organ.removeBacnetValuesModelFromGraph(this);
+            }));
+    }
+    getAllItem() {
+        const promises = [
+            this.getContext(),
+            this.getNode(),
+            this.getGraph(),
+            this.getNetwork(),
+            this.getOrgan()
+        ];
+        return Promise.all(promises).then(([context, node, graph, network, organ])=>{
+            return {
+                context,
+                node,
+                graph,
+                network,
+                organ
+            };
+        });
+    }
+    loadPtr(ptr) {
+        return new Promise((resolve)=>ptr.load((res)=>resolve(res)));
+    }
+}
+exports.SpinalBacnetValueModel = SpinalBacnetValueModel;
+spinal_core_connectorjs_type_1.spinalCore.register_models([
+    SpinalBacnetValueModel
+]);
+exports.default = SpinalBacnetValueModel;
 
-},{}],"j4KJi":[function(require,module,exports,__globalThis) {
+},{"b5e4028893e992d9":"fRH70","3f378c20bd8a8238":"5P0On","16ac609c142092d8":"cRfg2"}],"5P0On":[function(require,module,exports,__globalThis) {
 var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 parcelHelpers.defineInteropFlag(exports);
 parcelHelpers.export(exports, "v1", ()=>(0, _v1JsDefault.default));
@@ -374,7 +480,7 @@ var _stringifyJsDefault = parcelHelpers.interopDefault(_stringifyJs);
 var _parseJs = require("./parse.js");
 var _parseJsDefault = parcelHelpers.interopDefault(_parseJs);
 
-},{"./v1.js":"9qfh9","./v3.js":"3RlI2","./v4.js":"8zJtu","./v5.js":"i3cfs","./nil.js":"kcLFq","./version.js":"gvRcF","./validate.js":"eHPgI","./stringify.js":"5Y9F1","./parse.js":"6aVVs","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"9qfh9":[function(require,module,exports,__globalThis) {
+},{"./v1.js":"b2yce","./v3.js":"i3izi","./v4.js":"541pv","./v5.js":"dRUvR","./nil.js":"eEVlw","./version.js":"fQGB2","./validate.js":"5bslh","./stringify.js":"5AJtB","./parse.js":"hL6ic","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"b2yce":[function(require,module,exports,__globalThis) {
 var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 parcelHelpers.defineInteropFlag(exports);
 var _rngJs = require("./rng.js");
@@ -444,7 +550,7 @@ function v1(options, buf, offset) {
 }
 exports.default = v1;
 
-},{"./rng.js":"2psyE","./stringify.js":"5Y9F1","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"2psyE":[function(require,module,exports,__globalThis) {
+},{"./rng.js":"9zAYi","./stringify.js":"5AJtB","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"9zAYi":[function(require,module,exports,__globalThis) {
 // Unique ID creation requires a high quality random # generator. In the browser we therefore
 // require the crypto API and do not support built-in fallback to lower quality random number
 // generators (like Math.random()).
@@ -464,7 +570,7 @@ function rng() {
     return getRandomValues(rnds8);
 }
 
-},{"@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"5Y9F1":[function(require,module,exports,__globalThis) {
+},{"@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"5AJtB":[function(require,module,exports,__globalThis) {
 var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 parcelHelpers.defineInteropFlag(exports);
 var _validateJs = require("./validate.js");
@@ -488,7 +594,7 @@ function stringify(arr) {
 }
 exports.default = stringify;
 
-},{"./validate.js":"eHPgI","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"eHPgI":[function(require,module,exports,__globalThis) {
+},{"./validate.js":"5bslh","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"5bslh":[function(require,module,exports,__globalThis) {
 var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 parcelHelpers.defineInteropFlag(exports);
 var _regexJs = require("./regex.js");
@@ -498,12 +604,12 @@ function validate(uuid) {
 }
 exports.default = validate;
 
-},{"./regex.js":"bUa5g","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"bUa5g":[function(require,module,exports,__globalThis) {
+},{"./regex.js":"dLOCE","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"dLOCE":[function(require,module,exports,__globalThis) {
 var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 parcelHelpers.defineInteropFlag(exports);
 exports.default = /^(?:[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}|00000000-0000-0000-0000-000000000000)$/i;
 
-},{"@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"3RlI2":[function(require,module,exports,__globalThis) {
+},{"@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"i3izi":[function(require,module,exports,__globalThis) {
 var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 parcelHelpers.defineInteropFlag(exports);
 var _v35Js = require("./v35.js");
@@ -513,7 +619,7 @@ var _md5JsDefault = parcelHelpers.interopDefault(_md5Js);
 var v3 = (0, _v35JsDefault.default)('v3', 0x30, (0, _md5JsDefault.default));
 exports.default = v3;
 
-},{"./v35.js":"f7cVj","./md5.js":"k0SFu","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"f7cVj":[function(require,module,exports,__globalThis) {
+},{"./v35.js":"i6zTF","./md5.js":"i6r6F","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"i6zTF":[function(require,module,exports,__globalThis) {
 var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 parcelHelpers.defineInteropFlag(exports);
 parcelHelpers.export(exports, "DNS", ()=>DNS);
@@ -559,7 +665,7 @@ function stringToBytes(str) {
 var DNS = '6ba7b810-9dad-11d1-80b4-00c04fd430c8';
 var URL = '6ba7b811-9dad-11d1-80b4-00c04fd430c8';
 
-},{"./stringify.js":"5Y9F1","./parse.js":"6aVVs","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"6aVVs":[function(require,module,exports,__globalThis) {
+},{"./stringify.js":"5AJtB","./parse.js":"hL6ic","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"hL6ic":[function(require,module,exports,__globalThis) {
 var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 parcelHelpers.defineInteropFlag(exports);
 var _validateJs = require("./validate.js");
@@ -589,7 +695,7 @@ function parse(uuid) {
 }
 exports.default = parse;
 
-},{"./validate.js":"eHPgI","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"k0SFu":[function(require,module,exports,__globalThis) {
+},{"./validate.js":"5bslh","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"i6r6F":[function(require,module,exports,__globalThis) {
 /*
  * Browser-compatible JavaScript MD5
  *
@@ -769,7 +875,7 @@ function md5ii(a, b, c, d, x, s, t) {
 }
 exports.default = md5;
 
-},{"@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"8zJtu":[function(require,module,exports,__globalThis) {
+},{"@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"541pv":[function(require,module,exports,__globalThis) {
 var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 parcelHelpers.defineInteropFlag(exports);
 var _rngJs = require("./rng.js");
@@ -790,7 +896,7 @@ function v4(options, buf, offset) {
 }
 exports.default = v4;
 
-},{"./rng.js":"2psyE","./stringify.js":"5Y9F1","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"i3cfs":[function(require,module,exports,__globalThis) {
+},{"./rng.js":"9zAYi","./stringify.js":"5AJtB","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"dRUvR":[function(require,module,exports,__globalThis) {
 var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 parcelHelpers.defineInteropFlag(exports);
 var _v35Js = require("./v35.js");
@@ -800,7 +906,7 @@ var _sha1JsDefault = parcelHelpers.interopDefault(_sha1Js);
 var v5 = (0, _v35JsDefault.default)('v5', 0x50, (0, _sha1JsDefault.default));
 exports.default = v5;
 
-},{"./v35.js":"f7cVj","./sha1.js":"BVVut","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"BVVut":[function(require,module,exports,__globalThis) {
+},{"./v35.js":"i6zTF","./sha1.js":"7rdbw","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"7rdbw":[function(require,module,exports,__globalThis) {
 // Adapted from Chris Veness' SHA1 code at
 // http://www.movable-type.co.uk/scripts/sha1.html
 var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
@@ -901,12 +1007,12 @@ function sha1(bytes) {
 }
 exports.default = sha1;
 
-},{"@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"kcLFq":[function(require,module,exports,__globalThis) {
+},{"@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"eEVlw":[function(require,module,exports,__globalThis) {
 var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 parcelHelpers.defineInteropFlag(exports);
 exports.default = '00000000-0000-0000-0000-000000000000';
 
-},{"@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"gvRcF":[function(require,module,exports,__globalThis) {
+},{"@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"fQGB2":[function(require,module,exports,__globalThis) {
 var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 parcelHelpers.defineInteropFlag(exports);
 var _validateJs = require("./validate.js");
@@ -917,7 +1023,7 @@ function version(uuid) {
 }
 exports.default = version;
 
-},{"./validate.js":"eHPgI","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"f7bXT":[function(require,module,exports,__globalThis) {
+},{"./validate.js":"5bslh","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"cRfg2":[function(require,module,exports,__globalThis) {
 "use strict";
 /*
  * Copyright 2021 SpinalCom - www.spinalcom.com
@@ -944,143 +1050,19 @@ exports.default = version;
  */ Object.defineProperty(exports, "__esModule", {
     value: true
 });
-exports.SpinalListenerModel = void 0;
-const spinal_core_connectorjs_type_1 = require("ec4a552073f149cb");
-const uuid_1 = require("b1c2433a8f8e91e6");
-class SpinalListenerModel extends spinal_core_connectorjs_type_1.Model {
-    constructor(graph, context, network, bmsDevice, organ, monitor){
-        super();
-        if (!graph || !context || !network || !bmsDevice || !organ || !monitor) return;
-        this.add_attr({
-            id: (0, uuid_1.v4)(),
-            graph: new spinal_core_connectorjs_type_1.Pbr(graph),
-            listen: true,
-            saveTimeSeries: false,
-            // timeInterval: timeInterval,
-            device: new spinal_core_connectorjs_type_1.Pbr(bmsDevice),
-            context: new spinal_core_connectorjs_type_1.Pbr(context),
-            network: new spinal_core_connectorjs_type_1.Pbr(network),
-            organ: new spinal_core_connectorjs_type_1.Pbr(organ),
-            monitor: monitor
-        });
-    }
-}
-exports.SpinalListenerModel = SpinalListenerModel;
-spinal_core_connectorjs_type_1.spinalCore.register_models([
-    SpinalListenerModel
-]);
-exports.default = SpinalListenerModel;
+exports.BACNET_VALUES_STATE = exports.BACNET_ORGAN_TYPE = void 0;
+exports.BACNET_ORGAN_TYPE = "BACNET_ORGAN";
+exports.BACNET_VALUES_STATE = {
+    wait: "wait",
+    recover: "recover",
+    progress: "progress",
+    normal: "normal",
+    success: "success",
+    error: "error",
+    cancelled: "cancelled"
+};
 
-},{"ec4a552073f149cb":"fRH70","b1c2433a8f8e91e6":"j4KJi"}],"kjgTt":[function(require,module,exports,__globalThis) {
-"use strict";
-/*
- * Copyright 2021 SpinalCom - www.spinalcom.com
- *
- * This file is part of SpinalCore.
- *
- * Please read all of the following terms and conditions
- * of the Free Software license Agreement ("Agreement")
- * carefully.
- *
- * This Agreement is a legally binding contract between
- * the Licensee (as defined below) and SpinalCom that
- * sets forth the terms and conditions that govern your
- * use of the Program. By installing and/or using the
- * Program, you agree to abide by all the terms and
- * conditions stated or referenced herein.
- *
- * If you do not agree to abide by these terms and
- * conditions, do not demonstrate your acceptance and do
- * not install or use the Program.
- * You should have received a copy of the license along
- * with this file. If not, see
- * <http://resources.spinalcom.com/licenses.pdf>.
- */ Object.defineProperty(exports, "__esModule", {
-    value: true
-});
-exports.SpinalBacnetValueModel = void 0;
-const spinal_core_connectorjs_type_1 = require("b5e4028893e992d9");
-const uuid_1 = require("3f378c20bd8a8238");
-class SpinalBacnetValueModel extends spinal_core_connectorjs_type_1.Model {
-    constructor(graph, context, organ, network, node, sensor){
-        super();
-        if (!graph || !context || !organ || !network || !node || !sensor) return;
-        this.add_attr({
-            id: (0, uuid_1.v4)(),
-            context: new spinal_core_connectorjs_type_1.Pbr(context),
-            node: new spinal_core_connectorjs_type_1.Pbr(node),
-            graph: new spinal_core_connectorjs_type_1.Pbr(graph),
-            network: new spinal_core_connectorjs_type_1.Pbr(network),
-            organ: new spinal_core_connectorjs_type_1.Pbr(organ),
-            state: 'wait',
-            sensor: sensor,
-            progress: 0
-        });
-    }
-    addToNode() {
-        return this.loadItem('node').then((node)=>{
-            node.info.add_attr({
-                bacnet: new spinal_core_connectorjs_type_1.Ptr(this)
-            });
-        });
-    }
-    remToNode() {
-        return this.loadItem('node').then((node)=>{
-            if (node.info.bacnet) node.info.rem_attr("bacnet");
-            node.info.rem_attr('bacnet');
-        });
-    }
-    getAllItem() {
-        const promises = [
-            this.loadItem('context'),
-            this.loadItem('node'),
-            this.loadItem('graph'),
-            this.loadItem('network'),
-            this.loadItem('organ')
-        ];
-        return Promise.all(promises).then(([context, node, graph, network, organ])=>{
-            return {
-                context,
-                node,
-                graph,
-                network,
-                organ
-            };
-        });
-    }
-    loadItem(name) {
-        return new Promise((resolve, reject)=>{
-            this[name].load((res)=>{
-                resolve(res);
-            });
-        });
-    }
-    setWaitState() {
-        this.state.set("wait");
-    }
-    setRecoverState() {
-        this.state.set("recover");
-    }
-    setProgressState() {
-        this.state.set("progress");
-    }
-    setNormalState() {
-        this.state.set("normal");
-    }
-    setSuccessState() {
-        this.state.set("success");
-    }
-    setErrorState() {
-        this.state.set("error");
-    }
-}
-exports.SpinalBacnetValueModel = SpinalBacnetValueModel;
-spinal_core_connectorjs_type_1.spinalCore.register_models([
-    SpinalBacnetValueModel
-]);
-exports.default = SpinalBacnetValueModel;
-
-},{"b5e4028893e992d9":"fRH70","3f378c20bd8a8238":"j4KJi"}],"9BMU3":[function(require,module,exports,__globalThis) {
+},{}],"9BMU3":[function(require,module,exports,__globalThis) {
 "use strict";
 /*
  * Copyright 2021 SpinalCom - www.spinalcom.com
@@ -1130,7 +1112,7 @@ spinal_core_connectorjs_type_1.spinalCore.register_models([
 ]);
 exports.default = SpinalMonitorInfoModel;
 
-},{"215aa3dc58930590":"fRH70","aefe8f4abc7008fe":"j4KJi"}],"j4ejR":[function(require,module,exports,__globalThis) {
+},{"215aa3dc58930590":"fRH70","aefe8f4abc7008fe":"5P0On"}],"j4ejR":[function(require,module,exports,__globalThis) {
 "use strict";
 /*
  * Copyright 2021 SpinalCom - www.spinalcom.com
@@ -1159,84 +1141,23 @@ exports.default = SpinalMonitorInfoModel;
 });
 exports.SpinalPilotModel = void 0;
 const spinal_core_connectorjs_type_1 = require("b96878e6c0ee0ad1");
-const uuid_1 = require("308104debf5db104");
-class SpinalPilotModel extends spinal_core_connectorjs_type_1.Model {
+const spinal_connector_service_1 = require("b2aba3a9d45f099b");
+class SpinalPilotModel extends spinal_connector_service_1.SpinalPilot {
     constructor(organ, request){
-        super();
+        super(organ, request);
         if (!organ || !request) return;
-        this.add_attr({
-            id: (0, uuid_1.v4)(),
-            state: new spinal_core_connectorjs_type_1.Choice(0, [
-                "normal",
-                "process",
-                "success",
-                "error"
-            ]),
-            organ: organ,
-            requests: Array.isArray(request) ? request : [
-                request
-            ]
-        });
-    }
-    setNormalMode() {
-        this.state.set("normal");
-    }
-    setProcessMode() {
-        this.state.set("process");
-    }
-    setSuccessMode() {
-        this.state.set("success");
-    }
-    setErrorMode() {
-        this.state.set("error");
     }
     isNormal() {
-        return this.state.get() === "normal";
-    }
-    addToNode(endpoint) {
-        return new Promise((resolve)=>{
-            if (!endpoint.info.pilot) {
-                const model = new spinal_core_connectorjs_type_1.Lst();
-                model.push(this);
-                endpoint.info.add_attr({
-                    pilot: new spinal_core_connectorjs_type_1.Ptr(model)
-                });
-                resolve(model);
-            } else endpoint.info.pilot.load((lst)=>{
-                lst.push(this);
-                resolve(lst);
-            });
-        }).then((res)=>{
-            this.add_attr({
-                node: endpoint
-            });
-            return res;
-        });
-    }
-    removeToNode() {
-        return new Promise((resolve, reject)=>{
-            if (this.node) this.node.info.pilot.load((lst)=>{
-                for(let i = 0; i < lst.length; i++){
-                    const element = lst[i];
-                    if (element.id.get() === this.id.get()) {
-                        lst.splice(i);
-                        break;
-                    }
-                }
-                resolve(true);
-            });
-            else resolve(false);
-        });
+        return this.state.get() === spinal_connector_service_1.STATES.initial;
     }
 }
 exports.SpinalPilotModel = SpinalPilotModel;
-//@ts-ignore
 spinal_core_connectorjs_type_1.spinalCore.register_models([
     SpinalPilotModel
 ]);
 exports.default = SpinalPilotModel;
 
-},{"b96878e6c0ee0ad1":"fRH70","308104debf5db104":"j4KJi"}],"fY8Ic":[function(require,module,exports,__globalThis) {
+},{"b96878e6c0ee0ad1":"fRH70","b2aba3a9d45f099b":"ffL4j"}],"fY8Ic":[function(require,module,exports,__globalThis) {
 "use strict";
 /*
  * Copyright 2021 SpinalCom - www.spinalcom.com
@@ -1265,49 +1186,43 @@ exports.default = SpinalPilotModel;
 });
 exports.SpinalOrganConfigModel = void 0;
 const spinal_core_connectorjs_type_1 = require("eaff646cd57dc381");
-const uuid_1 = require("7c21300510fdadb6");
 const constants_1 = require("ae254f37488da623");
-class SpinalOrganConfigModel extends spinal_core_connectorjs_type_1.Model {
+const spinal_connector_service_1 = require("2462e2b3a641a792");
+class SpinalOrganConfigModel extends spinal_connector_service_1.SpinalOrganModel {
     constructor(name, type = constants_1.BACNET_ORGAN_TYPE){
-        super();
+        super(name, type);
         if (!name) return;
         this.add_attr({
-            id: (0, uuid_1.v4)(),
-            name,
-            type,
-            references: {},
-            restart: false
+            allBacnetValues: new spinal_connector_service_1.ModelsInfo()
         });
     }
-    addReference(contextId, spinalNode) {
-        if (this.references[contextId]) return new Promise((resolve, reject)=>{
-            this.references[contextId].load((e)=>{
-                if (typeof e !== "undefined") return reject("The organ is already linked to this context");
-                this.references.mod_attr(contextId, new spinal_core_connectorjs_type_1.Pbr(spinalNode));
-                resolve(spinalNode);
-            });
+    initializeModelsList() {
+        if (!this.discover) this.add_attr({
+            discover: new spinal_connector_service_1.ModelsInfo()
         });
-        this.references.add_attr({
-            [contextId]: new spinal_core_connectorjs_type_1.Pbr(spinalNode)
+        if (!this.pilot) this.add_attr({
+            pilot: new spinal_connector_service_1.ModelsInfo()
         });
-        return Promise.resolve(spinalNode);
-    }
-    isReferencedInContext(contextId) {
-        if (typeof this.references[contextId] === "undefined") return Promise.resolve(false);
-        return new Promise((resolve, reject)=>{
-            this.references[contextId].load((e)=>{
-                if (typeof e === "undefined") return resolve(false);
-                resolve(true);
-            });
+        if (!this.listener) this.add_attr({
+            listener: new spinal_connector_service_1.ModelsInfo()
+        });
+        if (!this.allBacnetValues) this.add_attr({
+            allBacnetValues: new spinal_connector_service_1.ModelsInfo()
         });
     }
-    removeReference(contextId) {
-        if (this.references[contextId]) return new Promise((resolve, reject)=>{
-            this.references[contextId].load((node)=>{
-                this.references.rem_attr(contextId);
-                resolve(node);
-            });
+    addBacnetValuesModelToGraph(allBacnetValues) {
+        if (!this.allBacnetValues) this.add_attr({
+            allBacnetValues: new spinal_connector_service_1.ModelsInfo()
         });
+        return this.allBacnetValues.addModel(allBacnetValues);
+    }
+    removeBacnetValuesModelFromGraph(bacnetValuesModel) {
+        if (this.allBacnetValues) return this.allBacnetValues.removeModel(bacnetValuesModel);
+        return Promise.resolve(false);
+    }
+    getBacnetValuesModelFromGraph() {
+        if (!this.allBacnetValues) return Promise.resolve(undefined);
+        return this.allBacnetValues.getList();
     }
 }
 exports.SpinalOrganConfigModel = SpinalOrganConfigModel;
@@ -1319,7 +1234,7 @@ spinal_core_connectorjs_type_1.spinalCore.register_models([
 ]);
 exports.default = SpinalOrganConfigModel;
 
-},{"eaff646cd57dc381":"fRH70","7c21300510fdadb6":"j4KJi","ae254f37488da623":"cRfg2"}],"cRfg2":[function(require,module,exports,__globalThis) {
+},{"eaff646cd57dc381":"fRH70","ae254f37488da623":"cRfg2","2462e2b3a641a792":"ffL4j"}],"3M9TP":[function(require,module,exports,__globalThis) {
 "use strict";
 /*
  * Copyright 2021 SpinalCom - www.spinalcom.com
@@ -1346,38 +1261,19 @@ exports.default = SpinalOrganConfigModel;
  */ Object.defineProperty(exports, "__esModule", {
     value: true
 });
-exports.BACNET_ORGAN_TYPE = void 0;
-const BACNET_ORGAN_TYPE = "BACNET_ORGAN";
-exports.BACNET_ORGAN_TYPE = BACNET_ORGAN_TYPE;
 
-},{}],"3M9TP":[function(require,module,exports,__globalThis) {
+},{}],"a8cTe":[function(require,module,exports,__globalThis) {
 "use strict";
-/*
- * Copyright 2021 SpinalCom - www.spinalcom.com
- *
- * This file is part of SpinalCore.
- *
- * Please read all of the following terms and conditions
- * of the Free Software license Agreement ("Agreement")
- * carefully.
- *
- * This Agreement is a legally binding contract between
- * the Licensee (as defined below) and SpinalCom that
- * sets forth the terms and conditions that govern your
- * use of the Program. By installing and/or using the
- * Program, you agree to abide by all the terms and
- * conditions stated or referenced herein.
- *
- * If you do not agree to abide by these terms and
- * conditions, do not demonstrate your acceptance and do
- * not install or use the Program.
- * You should have received a copy of the license along
- * with this file. If not, see
- * <http://resources.spinalcom.com/licenses.pdf>.
- */ Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+
+},{}],"7vqmH":[function(require,module,exports,__globalThis) {
+"use strict";
+Object.defineProperty(exports, "__esModule", {
     value: true
 });
 
 },{}]},[], null, "parcelRequire94c2")
 
-//# sourceMappingURL=spinal-env-viewer-plugin-network-tree.6800d51a.js.map
+//# sourceMappingURL=spinal-env-viewer-plugin-network-tree.a3019227.js.map

@@ -359,6 +359,13 @@ let store = new (0, _vuexDefault.default).Store({
         pullChildren (context, id) {
             return (0, _spinalEnvViewerGraphService.SpinalGraphService).getChildren(id, []).then((children)=>{
                 context.commit('ADD_NODES', children);
+                return children;
+            });
+        },
+        pullChildrenInContext (context, { contextId, id }) {
+            return (0, _spinalEnvViewerGraphService.SpinalGraphService).getChildrenInContext(id, contextId).then((children)=>{
+                context.commit('ADD_NODES', children);
+                return children;
             });
         }
     },

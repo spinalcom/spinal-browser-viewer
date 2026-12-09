@@ -184,9 +184,8 @@ var callBindBasic = require("79b99f4b8fc521d");
     GetIntrinsic('%String.prototype.indexOf%')
 ]);
 /** @type {import('.')} */ module.exports = function callBoundIntrinsic(name, allowMissing) {
-    // eslint-disable-next-line no-extra-parens
-    var intrinsic = /** @type {Parameters<typeof callBindBasic>[0][0]} */ GetIntrinsic(name, !!allowMissing);
-    if (typeof intrinsic === 'function' && $indexOf(name, '.prototype.') > -1) return callBindBasic([
+    /* eslint no-extra-parens: 0 */ var intrinsic = /** @type {(this: unknown, ...args: unknown[]) => unknown} */ GetIntrinsic(name, !!allowMissing);
+    if (typeof intrinsic === 'function' && $indexOf(name, '.prototype.') > -1) return callBindBasic(/** @type {const} */ [
         intrinsic
     ]);
     return intrinsic;
@@ -208,6 +207,8 @@ var floor = require("d01cf04757c5320b");
 var max = require("a2657a92cb7dae87");
 var min = require("6367c0241be1f01");
 var pow = require("9bee48b90a8c96d");
+var round = require("b5cc049891156ba3");
+var sign = require("8d956274d8c0407e");
 var $Function = Function;
 // eslint-disable-next-line consistent-return
 var getEvalledConstructor = function(expressionSyntax) {
@@ -235,8 +236,9 @@ var ThrowTypeError = $gOPD ? function() {
     }
 }() : throwTypeError;
 var hasSymbols = require("1f00f712d594ccf")();
-var getDunderProto = require("c7397f86a826071e");
-var getProto = typeof Reflect === 'function' && Reflect.getPrototypeOf || $Object.getPrototypeOf || getDunderProto;
+var getProto = require("89cf41d095fe5a0a");
+var $ObjectGPO = require("a5e781ace21741c8");
+var $ReflectGPO = require("db08b186beb7f382");
 var $apply = require("213af9137f841281");
 var $call = require("56d5af438508fcc0");
 var needsEval = {};
@@ -266,6 +268,7 @@ var INTRINSICS = {
     '%Error%': $Error,
     '%eval%': eval,
     '%EvalError%': $EvalError,
+    '%Float16Array%': typeof Float16Array === 'undefined' ? undefined : Float16Array,
     '%Float32Array%': typeof Float32Array === 'undefined' ? undefined : Float32Array,
     '%Float64Array%': typeof Float64Array === 'undefined' ? undefined : Float64Array,
     '%FinalizationRegistry%': typeof FinalizationRegistry === 'undefined' ? undefined : FinalizationRegistry,
@@ -313,11 +316,15 @@ var INTRINSICS = {
     '%Function.prototype.call%': $call,
     '%Function.prototype.apply%': $apply,
     '%Object.defineProperty%': $defineProperty,
+    '%Object.getPrototypeOf%': $ObjectGPO,
     '%Math.abs%': abs,
     '%Math.floor%': floor,
     '%Math.max%': max,
     '%Math.min%': min,
-    '%Math.pow%': pow
+    '%Math.pow%': pow,
+    '%Math.round%': round,
+    '%Math.sign%': sign,
+    '%Reflect.getPrototypeOf%': $ReflectGPO
 };
 if (getProto) try {
     null.error; // eslint-disable-line no-unused-expressions
@@ -650,7 +657,7 @@ module.exports = function GetIntrinsic(name, allowMissing) {
     return value;
 };
 
-},{"2664640474097f21":"TtYyW","ff34c740859aa28e":"eDsor","349515b7ea9b6cef":"hIiFU","9da01653b2dd9abf":"11MNe","68586abd6b0136da":"2YV8d","662263fdbc077fc8":"8jeeH","abdfc34e5f6bb86":"6oWLR","daca1f932429e03e":"a04Um","6a52a0c0ffccac74":"h0j9f","d01cf04757c5320b":"29Rdc","a2657a92cb7dae87":"9admQ","6367c0241be1f01":"fqFst","9bee48b90a8c96d":"4r2Wo","7f0abb73c570ef31":"eOTQB","3cbcb7341b0412ef":"5SmXK","1f00f712d594ccf":"3dK91","c7397f86a826071e":"3dID4","213af9137f841281":"7xbND","56d5af438508fcc0":"fvkNV","7c5e688e48cd07b0":"6J4ob","af36d49b4b8c6c7c":"9Wb6f"}],"TtYyW":[function(require,module,exports,__globalThis) {
+},{"2664640474097f21":"TtYyW","ff34c740859aa28e":"eDsor","349515b7ea9b6cef":"hIiFU","9da01653b2dd9abf":"11MNe","68586abd6b0136da":"2YV8d","662263fdbc077fc8":"8jeeH","abdfc34e5f6bb86":"6oWLR","daca1f932429e03e":"a04Um","6a52a0c0ffccac74":"h0j9f","d01cf04757c5320b":"29Rdc","a2657a92cb7dae87":"9admQ","6367c0241be1f01":"fqFst","9bee48b90a8c96d":"4r2Wo","b5cc049891156ba3":"c1LD1","8d956274d8c0407e":"aARhC","7f0abb73c570ef31":"eOTQB","3cbcb7341b0412ef":"5SmXK","1f00f712d594ccf":"3dK91","89cf41d095fe5a0a":"jKlXf","a5e781ace21741c8":"2dv7z","db08b186beb7f382":"5oM3R","213af9137f841281":"7xbND","56d5af438508fcc0":"fvkNV","7c5e688e48cd07b0":"6J4ob","af36d49b4b8c6c7c":"9Wb6f"}],"TtYyW":[function(require,module,exports,__globalThis) {
 'use strict';
 /** @type {import('.')} */ module.exports = Object;
 
@@ -688,7 +695,7 @@ module.exports = function GetIntrinsic(name, allowMissing) {
 
 },{}],"29Rdc":[function(require,module,exports,__globalThis) {
 'use strict';
-/** @type {import('./abs')} */ module.exports = Math.floor;
+/** @type {import('./floor')} */ module.exports = Math.floor;
 
 },{}],"9admQ":[function(require,module,exports,__globalThis) {
 'use strict';
@@ -701,6 +708,24 @@ module.exports = function GetIntrinsic(name, allowMissing) {
 },{}],"4r2Wo":[function(require,module,exports,__globalThis) {
 'use strict';
 /** @type {import('./pow')} */ module.exports = Math.pow;
+
+},{}],"c1LD1":[function(require,module,exports,__globalThis) {
+'use strict';
+/** @type {import('./round')} */ module.exports = Math.round;
+
+},{}],"aARhC":[function(require,module,exports,__globalThis) {
+'use strict';
+var $isNaN = require("d292273fa9eecbef");
+/** @type {import('./sign')} */ module.exports = function sign(number) {
+    if ($isNaN(number) || number === 0) return number;
+    return number < 0 ? -1 : 1;
+};
+
+},{"d292273fa9eecbef":"lfoom"}],"lfoom":[function(require,module,exports,__globalThis) {
+'use strict';
+/** @type {import('./isNaN')} */ module.exports = Number.isNaN || function isNaN(a) {
+    return a !== a;
+};
 
 },{}],"eOTQB":[function(require,module,exports,__globalThis) {
 'use strict';
@@ -742,7 +767,33 @@ var hasSymbolSham = require("3fb25678c62d2fce");
     return hasSymbolSham();
 };
 
-},{"3fb25678c62d2fce":"euYk7"}],"3dID4":[function(require,module,exports,__globalThis) {
+},{"3fb25678c62d2fce":"euYk7"}],"jKlXf":[function(require,module,exports,__globalThis) {
+'use strict';
+var reflectGetProto = require("ba0ea764912daf49");
+var originalGetProto = require("1bd809a13f9b0f46");
+var getDunderProto = require("fbec8086c64f7968");
+/** @type {import('.')} */ module.exports = reflectGetProto ? function getProto(O) {
+    // @ts-expect-error TS can't narrow inside a closure, for some reason
+    return reflectGetProto(O);
+} : originalGetProto ? function getProto(O) {
+    if (!O || typeof O !== 'object' && typeof O !== 'function') throw new TypeError('getProto: not an object');
+    // @ts-expect-error TS can't narrow inside a closure, for some reason
+    return originalGetProto(O);
+} : getDunderProto ? function getProto(O) {
+    // @ts-expect-error TS can't narrow inside a closure, for some reason
+    return getDunderProto(O);
+} : null;
+
+},{"ba0ea764912daf49":"5oM3R","1bd809a13f9b0f46":"2dv7z","fbec8086c64f7968":"3dID4"}],"5oM3R":[function(require,module,exports,__globalThis) {
+'use strict';
+/** @type {import('./Reflect.getPrototypeOf')} */ module.exports = typeof Reflect !== 'undefined' && Reflect.getPrototypeOf || null;
+
+},{}],"2dv7z":[function(require,module,exports,__globalThis) {
+'use strict';
+var $Object = require("23f06d8f004a91fb");
+/** @type {import('./Object.getPrototypeOf')} */ module.exports = $Object.getPrototypeOf || null;
+
+},{"23f06d8f004a91fb":"TtYyW"}],"3dID4":[function(require,module,exports,__globalThis) {
 'use strict';
 var callBind = require("20202e6273970ec3");
 var gOPD = require("6e9e415ed4ed192c");
@@ -770,7 +821,7 @@ var bind = require("d6d8aee3c61fa381");
 var $TypeError = require("3ad70b4ee76fdc3");
 var $call = require("79792e7530a25b0e");
 var $actualApply = require("1883a23d55f655c3");
-/** @type {import('.')} */ module.exports = function callBindBasic(args) {
+/** @type {(args: [Function, thisArg?: unknown, ...args: unknown[]]) => Function} TODO FIXME, find a way to use import('.') */ module.exports = function callBindBasic(args) {
     if (args.length < 1 || typeof args[0] !== 'function') throw new $TypeError('a function is required');
     return $actualApply(bind, $call, args);
 };
@@ -860,4 +911,4 @@ var bind = require("126cb75e62f8e17b");
 
 },{"126cb75e62f8e17b":"6J4ob"}]},[], null, "parcelRequire94c2")
 
-//# sourceMappingURL=spinal-env-viewer-plugin-bacnet-manager.c684fcc2.js.map
+//# sourceMappingURL=spinal-env-viewer-plugin-network-tree.a92c0832.js.map

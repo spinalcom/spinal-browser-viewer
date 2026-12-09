@@ -1,36 +1,36 @@
-.information .title[data-v-9ab3c5] {
+.information .title[data-v-437cfe] {
   font-style: oblique !important;
   font-weight: bold !important;
 }
 
-.information .description[data-v-9ab3c5] {
+.information .description[data-v-437cfe] {
   color: gray !important;
 }
 
-._dialogContent[data-v-696d18] {
+._dialogContent[data-v-1655ac] {
   width: 600px;
 }
 
-.title[data-v-696d18] {
+.title[data-v-1655ac] {
   flex-direction: row;
   justify-content: space-between;
   display: flex;
 }
 
-._leftSide[data-v-696d18] {
+._leftSide[data-v-1655ac] {
   border-right: 1px solid;
 }
 
-.subTitle[data-v-696d18] {
+.subTitle[data-v-1655ac] {
   text-align: center;
 }
 
-._container[data-v-be8a17] {
+._container[data-v-b03ba2] {
   width: 100%;
   height: 100%;
 }
 
-._container .header[data-v-be8a17] {
+._container .header[data-v-b03ba2] {
   flex-direction: row;
   justify-content: center;
   width: 100%;
@@ -38,12 +38,12 @@
   display: flex;
 }
 
-._container .header ._btn[data-v-be8a17] {
+._container .header ._btn[data-v-b03ba2] {
   border: 1px solid #448aff;
   padding-right: 10px;
 }
 
-._container ._content[data-v-be8a17] {
+._container ._content[data-v-b03ba2] {
   background-color: #0000;
   width: 100%;
   height: 150px;
@@ -52,58 +52,58 @@
   overflow: auto;
 }
 
-._container ._content ._items[data-v-be8a17] {
+._container ._content ._items[data-v-b03ba2] {
   flex-direction: row;
   justify-content: space-between;
   align-items: center;
   display: flex;
 }
 
-._mdField[data-v-be8a17] {
+._mdField[data-v-b03ba2] {
   margin-right: 15px;
 }
 
-.iconButton[data-v-be8a17] {
+.iconButton[data-v-b03ba2] {
   flex-direction: row;
   justify-content: space-between;
   display: flex;
 }
 
-._icon[data-v-be8a17] {
+._icon[data-v-b03ba2] {
   margin-left: -15px;
 }
 
-._tableComponent[data-v-417982] {
+._tableComponent[data-v-797c83] {
   background-color: #0000;
   width: 100%;
   height: 100%;
   overflow: auto;
 }
 
-.historySelected[data-v-3869a6] {
+.historySelected[data-v-3bf194] {
   color: green;
   height: 150px;
   margin-top: 20px;
   font-size: 20px;
 }
 
-._container ._btn[data-v-68a5df] {
+._container ._btn[data-v-3dae67] {
   border: 1px solid #448aff;
   padding-right: 10px;
 }
 
-._container .launchBtn[data-v-68a5df] {
+._container .launchBtn[data-v-3dae67] {
   margin-top: 30px;
 }
 
-.isLoaded[data-v-778421] {
+.isLoaded[data-v-ef8ef1] {
   flex-direction: column;
   justify-content: center;
   margin: auto;
   display: flex;
 }
 
-.spiner[data-v-778421] {
+.spiner[data-v-ef8ef1] {
   position: absolute;
   top: calc(50% - 30px);
   right: calc(50% - 30px);

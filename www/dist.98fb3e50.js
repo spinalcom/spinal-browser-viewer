@@ -167,11 +167,18 @@ var global = arguments[3];
  * You should have received a copy of the license along
  * with this file. If not, see
  * <http://resources.spinalcom.com/licenses.pdf>.
- */ exports.__esModule = true;
+ */ Object.defineProperty(exports, "__esModule", {
+    value: true
+});
 exports.SpinalForgeViewer = void 0;
-var SpinalForgeViewer_1 = require("20d41fec0f5c41e1");
-exports.SpinalForgeViewer = SpinalForgeViewer_1.SpinalForgeViewer;
-var g_win = typeof window === "undefined" ? global : window;
+const SpinalForgeViewer_1 = require("20d41fec0f5c41e1");
+Object.defineProperty(exports, "SpinalForgeViewer", {
+    enumerable: true,
+    get: function() {
+        return SpinalForgeViewer_1.SpinalForgeViewer;
+    }
+});
+const g_win = typeof window === "undefined" ? global : window;
 if (typeof g_win.spinal === "undefined") g_win.spinal = {};
 if (typeof g_win.spinal.SpinalForgeViewer === "undefined") {
     g_win.spinal.SpinalForgeViewer = new SpinalForgeViewer_1.SpinalForgeViewer();
@@ -202,343 +209,151 @@ if (typeof g_win.spinal.SpinalForgeViewer === "undefined") {
  * You should have received a copy of the license along
  * with this file. If not, see
  * <http://resources.spinalcom.com/licenses.pdf>.
- */ var __awaiter = this && this.__awaiter || function(thisArg, _arguments, P, generator) {
-    function adopt(value) {
-        return value instanceof P ? value : new P(function(resolve) {
-            resolve(value);
-        });
-    }
-    return new (P || (P = Promise))(function(resolve, reject) {
-        function fulfilled(value) {
-            try {
-                step(generator.next(value));
-            } catch (e) {
-                reject(e);
-            }
-        }
-        function rejected(value) {
-            try {
-                step(generator["throw"](value));
-            } catch (e) {
-                reject(e);
-            }
-        }
-        function step(result) {
-            result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected);
-        }
-        step((generator = generator.apply(thisArg, _arguments || [])).next());
-    });
-};
-var __generator = this && this.__generator || function(thisArg, body) {
-    var _ = {
-        label: 0,
-        sent: function() {
-            if (t[0] & 1) throw t[1];
-            return t[1];
-        },
-        trys: [],
-        ops: []
-    }, f, y, t, g;
-    return g = {
-        next: verb(0),
-        "throw": verb(1),
-        "return": verb(2)
-    }, typeof Symbol === "function" && (g[Symbol.iterator] = function() {
-        return this;
-    }), g;
-    function verb(n) {
-        return function(v) {
-            return step([
-                n,
-                v
-            ]);
-        };
-    }
-    function step(op) {
-        if (f) throw new TypeError("Generator is already executing.");
-        while(g && (g = 0, op[0] && (_ = 0)), _)try {
-            if (f = 1, y && (t = op[0] & 2 ? y["return"] : op[0] ? y["throw"] || ((t = y["return"]) && t.call(y), 0) : y.next) && !(t = t.call(y, op[1])).done) return t;
-            if (y = 0, t) op = [
-                op[0] & 2,
-                t.value
-            ];
-            switch(op[0]){
-                case 0:
-                case 1:
-                    t = op;
-                    break;
-                case 4:
-                    _.label++;
-                    return {
-                        value: op[1],
-                        done: false
-                    };
-                case 5:
-                    _.label++;
-                    y = op[1];
-                    op = [
-                        0
-                    ];
-                    continue;
-                case 7:
-                    op = _.ops.pop();
-                    _.trys.pop();
-                    continue;
-                default:
-                    if (!(t = _.trys, t = t.length > 0 && t[t.length - 1]) && (op[0] === 6 || op[0] === 2)) {
-                        _ = 0;
-                        continue;
-                    }
-                    if (op[0] === 3 && (!t || op[1] > t[0] && op[1] < t[3])) {
-                        _.label = op[1];
-                        break;
-                    }
-                    if (op[0] === 6 && _.label < t[1]) {
-                        _.label = t[1];
-                        t = op;
-                        break;
-                    }
-                    if (t && _.label < t[2]) {
-                        _.label = t[2];
-                        _.ops.push(op);
-                        break;
-                    }
-                    if (t[2]) _.ops.pop();
-                    _.trys.pop();
-                    continue;
-            }
-            op = body.call(thisArg, _);
-        } catch (e) {
-            op = [
-                6,
-                e
-            ];
-            y = 0;
-        } finally{
-            f = t = 0;
-        }
-        if (op[0] & 5) throw op[1];
-        return {
-            value: op[0] ? op[1] : void 0,
-            done: true
-        };
-    }
-};
-exports.__esModule = true;
+ */ Object.defineProperty(exports, "__esModule", {
+    value: true
+});
 exports.SpinalForgeViewer = void 0;
-var spinal_env_viewer_graph_service_1 = require("b56d331c57e6f89d");
-var BimObjectService_1 = require("cdacbcd213eb7723");
-var Constants_1 = require("420a4315dd6dd12e");
-var utils_1 = require("7ea57096748cb98d");
-var SceneHelper_1 = require("13f6dc54f0606a8");
-var axios_1 = require("718e3a65d8e0425d");
-var SceneAlignMethod_1 = require("1d4ddc000ca7a7ff");
+const spinal_env_viewer_graph_service_1 = require("b56d331c57e6f89d");
+const BimObjectService_1 = require("cdacbcd213eb7723");
+const Constants_1 = require("420a4315dd6dd12e");
+const utils_1 = require("7ea57096748cb98d");
+const SceneHelper_1 = require("13f6dc54f0606a8");
+const axios_1 = require("718e3a65d8e0425d");
+const SceneAlignMethod_1 = require("1d4ddc000ca7a7ff");
 var THREE = require("cd8d1b969b97234d");
-var SpinalForgeViewer = /** @class */ function() {
-    function SpinalForgeViewer() {
+class SpinalForgeViewer {
+    constructor(){
         this.bimObjectService = new BimObjectService_1.BimObjectService();
         this.overlayName = 'spinal-material-overlay';
     }
-    SpinalForgeViewer.prototype.initialize = function(viewerManager) {
-        var _this = this;
-        if (typeof this.initialized === 'undefined') this.initialized = new Promise(function(resolve) {
-            _this.viewerManager = viewerManager;
-            var addEventListen = function() {
-                _this.viewerManager.viewer.addEventListener(Autodesk.Viewing.AGGREGATE_SELECTION_CHANGED_EVENT, function(event) {
+    initialize(viewerManager) {
+        if (typeof this.initialized === 'undefined') this.initialized = new Promise((resolve)=>{
+            this.viewerManager = viewerManager;
+            const addEventListen = ()=>{
+                this.viewerManager.viewer.addEventListener(Autodesk.Viewing.AGGREGATE_SELECTION_CHANGED_EVENT, (event)=>{
                     if (typeof event.selections !== 'undefined' && event.selections.length > 0) {
-                        _this.viewerManager.setCurrentModel(event.selections[0].model);
-                        _this.bimObjectService.setCurrentModel(event.selections[0].model);
+                        this.viewerManager.setCurrentModel(event.selections[0].model);
+                        this.bimObjectService.setCurrentModel(event.selections[0].model);
                     }
                 });
                 clearInterval(inter);
                 resolve(true);
             };
-            var inter = setInterval(addEventListen, 200);
+            const inter = setInterval(addEventListen, 200);
         });
         return this.initialized;
-    };
-    SpinalForgeViewer.prototype.isInitialize = function() {
+    }
+    isInitialize() {
         return typeof this.initialized !== 'undefined';
-    };
-    SpinalForgeViewer.prototype.waitForInitialization = function() {
-        var _this = this;
-        return new Promise(function(resolve) {
-            var interval = setInterval(function() {
-                if (typeof _this.initialized !== 'undefined') {
+    }
+    waitForInitialization() {
+        return new Promise((resolve)=>{
+            const interval = setInterval(()=>{
+                if (typeof this.initialized !== 'undefined') {
                     clearInterval(interval);
-                    _this.initialized.then(function() {
-                        return resolve(true);
-                    });
+                    this.initialized.then(()=>resolve(true));
                 }
             }, 200);
         });
-    };
-    SpinalForgeViewer.prototype.getScene = function(modelId) {
-        return this.scenes.filter(function(scene) {
+    }
+    getScene(modelId) {
+        return this.scenes.filter((scene)=>{
             return scene.modelIds.indexOf(modelId) !== -1;
         });
-    };
-    SpinalForgeViewer.prototype.getSVFListFromBimFile = function(bimFileId) {
-        return __awaiter(this, void 0, void 0, function() {
-            var bimFileRNode, elem1, elem, res, i, thumbnail;
-            return __generator(this, function(_a) {
-                switch(_a.label){
-                    case 0:
-                        bimFileRNode = spinal_env_viewer_graph_service_1.SpinalGraphService.getRealNode(bimFileId);
-                        return [
-                            4 /*yield*/ ,
-                            (0, utils_1.loadModelPtr)(bimFileRNode.element.ptr)
-                        ];
-                    case 1:
-                        elem1 = _a.sent();
-                        return [
-                            4 /*yield*/ ,
-                            (0, utils_1.loadModelPtr)(elem1.currentVersion)
-                        ];
-                    case 2:
-                        elem = _a.sent();
-                        res = [];
-                        if (elem.hasOwnProperty('items')) {
-                            for(i = 0; i < elem.items.length; i++)if (elem.items[i].path.get().indexOf('svf') !== -1) {
-                                thumbnail = elem.items[i].thumbnail ? elem.items[i].thumbnail.get() : elem.items[i].path.get() + '.png';
-                                res.push({
-                                    path: elem.items[i].path.get(),
-                                    name: elem.items[i].name.get(),
-                                    thumbnail: thumbnail
-                                });
-                            }
-                        }
-                        return [
-                            2 /*return*/ ,
-                            res
-                        ];
-                }
-            });
-        });
-    };
-    SpinalForgeViewer.prototype.getBimFileDefautPath = function(bimFileId) {
-        var bimFileRNode = spinal_env_viewer_graph_service_1.SpinalGraphService.getRealNode(bimFileId);
+    }
+    async getSVFListFromBimFile(bimFileId) {
+        const bimFileRNode = spinal_env_viewer_graph_service_1.SpinalGraphService.getRealNode(bimFileId);
+        const elem1 = await (0, utils_1.loadModelPtr)(bimFileRNode.element.ptr);
+        const elem = await (0, utils_1.loadModelPtr)(elem1.currentVersion);
+        const res = [];
+        if (elem.hasOwnProperty('items')) {
+            for(let i = 0; i < elem.items.length; i++)if (elem.items[i].path.get().indexOf('svf') !== -1) {
+                const thumbnail = elem.items[i].thumbnail ? elem.items[i].thumbnail.get() : elem.items[i].path.get() + '.png';
+                res.push({
+                    path: elem.items[i].path.get(),
+                    name: elem.items[i].name.get(),
+                    thumbnail
+                });
+            }
+        }
+        return res;
+    }
+    getBimFileDefautPath(bimFileId) {
+        const bimFileRNode = spinal_env_viewer_graph_service_1.SpinalGraphService.getRealNode(bimFileId);
         if (bimFileRNode && bimFileRNode.info.defaultItem) return bimFileRNode.info.defaultItem.get();
-    };
-    SpinalForgeViewer.prototype.setBimFileDefautPath = function(bimFileId, path) {
-        var bimFileRNode = spinal_env_viewer_graph_service_1.SpinalGraphService.getRealNode(bimFileId);
+    }
+    setBimFileDefautPath(bimFileId, path) {
+        const bimFileRNode = spinal_env_viewer_graph_service_1.SpinalGraphService.getRealNode(bimFileId);
         if (bimFileRNode) {
             if (bimFileRNode.info.defaultItem) return bimFileRNode.info.defaultItem.set(path);
             else return bimFileRNode.info.add_attr('defaultItem', path);
         }
-    };
-    SpinalForgeViewer.prototype.getSVF = function(element, nodeId, name) {
+    }
+    async getSVF(element, nodeId, name) {
         var _a, _b;
-        return __awaiter(this, void 0, void 0, function() {
-            var elem1, elem, bimFileRNode, defaultPath, i, thumbnail, i, thumbnail;
-            return __generator(this, function(_c) {
-                switch(_c.label){
-                    case 0:
-                        return [
-                            4 /*yield*/ ,
-                            (0, utils_1.loadModelPtr)(element.ptr)
-                        ];
-                    case 1:
-                        elem1 = _c.sent();
-                        return [
-                            4 /*yield*/ ,
-                            (0, utils_1.loadModelPtr)(elem1.currentVersion)
-                        ];
-                    case 2:
-                        elem = _c.sent();
-                        if (elem.hasOwnProperty('items')) {
-                            bimFileRNode = spinal_env_viewer_graph_service_1.SpinalGraphService.getRealNode(nodeId);
-                            if (bimFileRNode && bimFileRNode.info.defaultItem) {
-                                defaultPath = bimFileRNode.info.defaultItem.get();
-                                for(i = 0; i < elem.items.length; i++)if (elem.items[i].path.get().indexOf('svf') !== -1 && defaultPath === elem.items[i].path.get()) {
-                                    thumbnail = elem.items[i].thumbnail ? elem.items[i].thumbnail.get() : elem.items[i].path.get() + '.png';
-                                    return [
-                                        2 /*return*/ ,
-                                        {
-                                            version: elem.versionId,
-                                            path: elem.items[i].path.get(),
-                                            id: nodeId,
-                                            name: name,
-                                            thumbnail: thumbnail,
-                                            aecPath: (_a = elem.aecPath) === null || _a === void 0 ? void 0 : _a.get()
-                                        }
-                                    ];
-                                }
-                            }
-                            for(i = 0; i < elem.items.length; i++)if (elem.items[i].path.get().indexOf('svf') !== -1) {
-                                thumbnail = elem.items[i].thumbnail ? elem.items[i].thumbnail.get() : elem.items[i].path.get() + '.png';
-                                return [
-                                    2 /*return*/ ,
-                                    {
-                                        version: elem.versionId,
-                                        path: elem.items[i].path.get(),
-                                        id: nodeId,
-                                        name: name,
-                                        thumbnail: thumbnail,
-                                        aecPath: (_b = elem.aecPath) === null || _b === void 0 ? void 0 : _b.get()
-                                    }
-                                ];
-                            }
-                        }
-                        return [
-                            2 /*return*/ ,
-                            undefined
-                        ];
+        const elem1 = await (0, utils_1.loadModelPtr)(element.ptr);
+        const elem = await (0, utils_1.loadModelPtr)(elem1.currentVersion);
+        if (elem.hasOwnProperty('items')) {
+            // 1ere passe pour default path
+            const bimFileRNode = spinal_env_viewer_graph_service_1.SpinalGraphService.getRealNode(nodeId);
+            if (bimFileRNode && bimFileRNode.info.defaultItem) {
+                const defaultPath = bimFileRNode.info.defaultItem.get();
+                for(let i = 0; i < elem.items.length; i++)if (elem.items[i].path.get().indexOf('svf') !== -1 && defaultPath === elem.items[i].path.get()) {
+                    const thumbnail = elem.items[i].thumbnail ? elem.items[i].thumbnail.get() : elem.items[i].path.get() + '.png';
+                    return {
+                        version: elem.versionId,
+                        path: elem.items[i].path.get(),
+                        id: nodeId,
+                        name,
+                        thumbnail,
+                        aecPath: (_a = elem.aecPath) === null || _a === void 0 ? void 0 : _a.get()
+                    };
                 }
-            });
-        });
-    };
-    SpinalForgeViewer.prototype.getAecModelData = function(aecPath) {
-        return axios_1["default"].get(aecPath).then(function(a) {
+            }
+            for(let i = 0; i < elem.items.length; i++)if (elem.items[i].path.get().indexOf('svf') !== -1) {
+                const thumbnail = elem.items[i].thumbnail ? elem.items[i].thumbnail.get() : elem.items[i].path.get() + '.png';
+                return {
+                    version: elem.versionId,
+                    path: elem.items[i].path.get(),
+                    id: nodeId,
+                    name,
+                    thumbnail,
+                    aecPath: (_b = elem.aecPath) === null || _b === void 0 ? void 0 : _b.get()
+                };
+            }
+        }
+        return undefined;
+    }
+    getAecModelData(aecPath) {
+        return axios_1.default.get(aecPath).then(function(a) {
             return a.data;
         });
-    };
-    SpinalForgeViewer.prototype.get1stGlobalOffset = function() {
+    }
+    get1stGlobalOffset() {
         var _a;
         if (!this.globalOffset) this.globalOffset = (_a = this.viewerManager.viewer.model) === null || _a === void 0 ? void 0 : _a.getData().globalOffset;
         return this.globalOffset;
-    };
-    SpinalForgeViewer.prototype.addOffsetFromAEC = function(aecPath) {
-        return __awaiter(this, void 0, void 0, function() {
-            var globalOffset, aecModelData, tf, refPoint, MaxDistSqr, distSqr;
-            return __generator(this, function(_a) {
-                switch(_a.label){
-                    case 0:
-                        globalOffset = this.get1stGlobalOffset();
-                        return [
-                            4 /*yield*/ ,
-                            this.getAecModelData(aecPath)
-                        ];
-                    case 1:
-                        aecModelData = _a.sent();
-                        if (aecModelData) {
-                            tf = aecModelData && aecModelData.refPointTransformation;
-                            refPoint = tf ? {
-                                x: tf[9],
-                                y: tf[10],
-                                z: 0
-                            } : {
-                                x: 0,
-                                y: 0,
-                                z: 0
-                            };
-                            MaxDistSqr = 4.0e6;
-                            distSqr = globalOffset && THREE.Vector3.prototype.distanceToSquared.call(refPoint, globalOffset);
-                            if (!globalOffset || distSqr > MaxDistSqr) // @ts-ignore
-                            return [
-                                2 /*return*/ ,
-                                new THREE.Vector3().copy(refPoint)
-                            ];
-                        }
-                        return [
-                            2 /*return*/ ,
-                            globalOffset
-                        ];
-                }
-            });
-        });
-    };
-    SpinalForgeViewer.prototype.getOption = function(options, svfVersionFile) {
+    }
+    async addOffsetFromAEC(aecPath) {
+        const globalOffset = this.get1stGlobalOffset();
+        const aecModelData = await this.getAecModelData(aecPath);
+        if (aecModelData) {
+            const tf = aecModelData && aecModelData.refPointTransformation;
+            const refPoint = tf ? {
+                x: tf[9],
+                y: tf[10],
+                z: 0
+            } : {
+                x: 0,
+                y: 0,
+                z: 0
+            };
+            if (!globalOffset) // @ts-ignore
+            return new THREE.Vector3().copy(refPoint);
+        }
+        return globalOffset;
+    }
+    getOption(options, svfVersionFile) {
         for(var i = 0; i < options.length; i++)if (options[i].urn.get().includes(svfVersionFile.path)) {
             var opt = options[i].get();
             opt.modelNameOverride = svfVersionFile.name;
@@ -547,274 +362,113 @@ var SpinalForgeViewer = /** @class */ function() {
         return {
             modelNameOverride: svfVersionFile.name
         };
-    };
-    SpinalForgeViewer.prototype.addDbIdToOption = function(option) {
+    }
+    addDbIdToOption(option) {
         if (option.hasOwnProperty('dbIds') && option.dbIds.length > 0) option.ids = option.dbIds;
-    };
-    SpinalForgeViewer.prototype.loadBimFile = function(bimFile, scene, options) {
-        if (options === void 0) options = [];
-        return __awaiter(this, void 0, void 0, function() {
-            var is1stModel, svfVersionFile, option, _a, path, model;
-            return __generator(this, function(_b) {
-                switch(_b.label){
-                    case 0:
-                        is1stModel = !this.viewerManager.viewer.model;
-                        return [
-                            4 /*yield*/ ,
-                            this.getSVF(bimFile.element, bimFile.id.get(), bimFile.name.get())
-                        ];
-                    case 1:
-                        svfVersionFile = _b.sent();
-                        option = null;
-                        if (!(typeof scene.sceneAlignMethod === 'undefined')) return [
-                            3 /*break*/ ,
-                            2
-                        ];
-                        // old scene handle
-                        option = this.getOption(options, svfVersionFile);
-                        if (option.loadOption && option.loadOption.hasOwnProperty('globalOffset')) {
-                            if (!this.globalOffset) this.globalOffset = option.loadOption.globalOffset;
-                            option.globalOffset = this.globalOffset;
-                        }
-                        return [
-                            3 /*break*/ ,
-                            5
-                        ];
-                    case 2:
-                        option = this.getOption(options, svfVersionFile);
-                        if (!(scene.sceneAlignMethod.get() === SceneAlignMethod_1.SceneAlignMethod.OriginToOrigin)) return [
-                            3 /*break*/ ,
-                            3
-                        ];
-                        option.globalOffset = this.get1stGlobalOffset();
-                        return [
-                            3 /*break*/ ,
-                            5
-                        ];
-                    case 3:
-                        if (!(scene.sceneAlignMethod.get() === SceneAlignMethod_1.SceneAlignMethod.ShareCoordinates && svfVersionFile.aecPath)) return [
-                            3 /*break*/ ,
-                            5
-                        ];
-                        option.applyRefPoint = true;
-                        _a = option;
-                        return [
-                            4 /*yield*/ ,
-                            this.addOffsetFromAEC(svfVersionFile.aecPath)
-                        ];
-                    case 4:
-                        _a.globalOffset = _b.sent();
-                        _b.label = 5;
-                    case 5:
-                        this.addDbIdToOption(option);
-                        path = this.getNormalisePath(svfVersionFile.path);
-                        return [
-                            4 /*yield*/ ,
-                            this.viewerManager.loadModel(path, option, is1stModel)
-                        ];
-                    case 6:
-                        model = _b.sent();
-                        this.bimObjectService.addModel(bimFile.id.get(), model, svfVersionFile.version, scene, bimFile.name.get());
-                        return [
-                            2 /*return*/ ,
-                            {
-                                bimFileId: bimFile.id.get(),
-                                model: model
-                            }
-                        ];
-                }
+    }
+    async loadBimFile(bimFile, scene, options = []) {
+        const is1stModel = !this.viewerManager.viewer.model;
+        const svfVersionFile = await this.getSVF(bimFile.element, bimFile.id.get(), bimFile.name.get());
+        let option = null;
+        if (typeof scene.sceneAlignMethod === 'undefined') {
+            // old scene handle
+            option = this.getOption(options, svfVersionFile);
+            if (option.loadOption && option.loadOption.hasOwnProperty('globalOffset')) {
+                if (!this.globalOffset) this.globalOffset = option.loadOption.globalOffset;
+                option.globalOffset = this.globalOffset;
+            }
+        } else {
+            option = this.getOption(options, svfVersionFile);
+            if (scene.sceneAlignMethod.get() === SceneAlignMethod_1.SceneAlignMethod.OriginToOrigin) option.globalOffset = this.get1stGlobalOffset();
+            else if (scene.sceneAlignMethod.get() === SceneAlignMethod_1.SceneAlignMethod.ShareCoordinates && svfVersionFile.aecPath) {
+                option.applyRefPoint = true;
+                option.globalOffset = await this.addOffsetFromAEC(svfVersionFile.aecPath);
+            }
+        }
+        this.addDbIdToOption(option);
+        const path = this.getNormalisePath(svfVersionFile.path);
+        const model = await this.viewerManager.loadModel(path, option, is1stModel);
+        this.bimObjectService.addModel(bimFile.id.get(), model, svfVersionFile.version, scene, bimFile.name.get());
+        return {
+            bimFileId: bimFile.id.get(),
+            model: model
+        };
+    }
+    async load1stThenAll(tasks, callback) {
+        const results = [];
+        let idx = 0;
+        if (tasks.length > 0 && !this.viewerManager.viewer.model) {
+            idx = 1;
+            await callback(tasks[0]).then((res)=>{
+                results.push(res);
             });
-        });
-    };
-    SpinalForgeViewer.prototype.load1stThenAll = function(tasks, callback) {
-        return __awaiter(this, void 0, void 0, function() {
-            var results, idx, proms;
-            return __generator(this, function(_a) {
-                switch(_a.label){
-                    case 0:
-                        results = [];
-                        idx = 0;
-                        if (!(tasks.length > 0 && !this.viewerManager.viewer.model)) return [
-                            3 /*break*/ ,
-                            2
-                        ];
-                        idx = 1;
-                        return [
-                            4 /*yield*/ ,
-                            callback(tasks[0]).then(function(res) {
-                                results.push(res);
-                            })
-                        ];
-                    case 1:
-                        _a.sent();
-                        _a.label = 2;
-                    case 2:
-                        proms = [];
-                        for(; idx < tasks.length; idx++)proms.push(callback(tasks[idx]).then(function(res) {
-                            results.push(res);
-                        }));
-                        return [
-                            2 /*return*/ ,
-                            Promise.all(proms).then(function() {
-                                return results;
-                            })
-                        ];
-                }
-            });
-        });
-    };
-    SpinalForgeViewer.prototype.loadModelFromNode = function(nodeId) {
-        return __awaiter(this, void 0, void 0, function() {
-            var node, scene_1, children, option_1, data, scenes, res, _i, scenes_1, scene, r, e_1;
-            var _this = this;
-            return __generator(this, function(_a) {
-                switch(_a.label){
-                    case 0:
-                        _a.trys.push([
-                            0,
-                            9,
-                            ,
-                            10
-                        ]);
-                        return [
-                            4 /*yield*/ ,
-                            spinal_env_viewer_graph_service_1.SpinalGraphService.getNodeAsync(nodeId)
-                        ];
-                    case 1:
-                        node = _a.sent();
-                        if (!(node.type.get() === Constants_1.SCENE_TYPE)) return [
-                            3 /*break*/ ,
-                            3
-                        ];
-                        scene_1 = node;
-                        return [
-                            4 /*yield*/ ,
-                            SceneHelper_1.SceneHelper.getBimFilesFromScene(nodeId)
-                        ];
-                    case 2:
-                        children = _a.sent();
-                        option_1 = typeof node.options !== 'undefined' ? node.options : [];
-                        data = children.map(function(child) {
-                            return {
-                                child: child,
-                                scene: scene_1,
-                                option: option_1
-                            };
-                        });
-                        return [
-                            2 /*return*/ ,
-                            this.load1stThenAll(data, function(_a) {
-                                var child = _a.child, scene = _a.scene, option = _a.option;
-                                return _this.loadBimFile(child, scene, option);
-                            })
-                        ];
-                    case 3:
-                        return [
-                            4 /*yield*/ ,
-                            SceneHelper_1.SceneHelper.getSceneFromNode(nodeId)
-                        ];
-                    case 4:
-                        scenes = _a.sent();
-                        res = [];
-                        _i = 0, scenes_1 = scenes;
-                        _a.label = 5;
-                    case 5:
-                        if (!(_i < scenes_1.length)) return [
-                            3 /*break*/ ,
-                            8
-                        ];
-                        scene = scenes_1[_i];
-                        return [
-                            4 /*yield*/ ,
-                            this.loadModelFromNode(scene.id.get())
-                        ];
-                    case 6:
-                        r = _a.sent();
-                        res.push.apply(res, r);
-                        _a.label = 7;
-                    case 7:
-                        _i++;
-                        return [
-                            3 /*break*/ ,
-                            5
-                        ];
-                    case 8:
-                        return [
-                            2 /*return*/ ,
-                            res
-                        ];
-                    case 9:
-                        e_1 = _a.sent();
-                        console.error(e_1);
-                        return [
-                            3 /*break*/ ,
-                            10
-                        ];
-                    case 10:
-                        return [
-                            2 /*return*/ 
-                        ];
-                }
-            });
-        });
-    };
-    SpinalForgeViewer.prototype.getNormalisePath = function(path) {
-        var res = path;
+        }
+        const proms = [];
+        for(; idx < tasks.length; idx++)proms.push(callback(tasks[idx]).then(function(res) {
+            results.push(res);
+        }));
+        return Promise.all(proms).then(()=>results);
+    }
+    async loadModelFromNode(nodeId) {
+        try {
+            const node = await spinal_env_viewer_graph_service_1.SpinalGraphService.getNodeAsync(nodeId);
+            if (node.type.get() === Constants_1.SCENE_TYPE) {
+                const scene = node;
+                const children = await SceneHelper_1.SceneHelper.getBimFilesFromScene(nodeId);
+                const option = typeof node.options !== 'undefined' ? node.options : [];
+                const data = children.map((child)=>{
+                    return {
+                        child,
+                        scene,
+                        option
+                    };
+                });
+                return this.load1stThenAll(data, ({ child, scene, option })=>{
+                    return this.loadBimFile(child, scene, option);
+                });
+            }
+            const scenes = await SceneHelper_1.SceneHelper.getSceneFromNode(nodeId);
+            const res = [];
+            for (const scene of scenes){
+                const r = await this.loadModelFromNode(scene.id.get());
+                res.push.apply(res, r);
+            }
+            return res;
+        } catch (e) {
+            console.error(e);
+        }
+    }
+    getNormalisePath(path) {
+        let res = path;
         if (!/https?:\/\//.test(path)) res = window.location.origin + path;
         return res;
-    };
+    }
     /**
      * return the model associated to the bimfile
      * @param bimFileId
      * @param dbId
-     */ SpinalForgeViewer.prototype.getModel = function(bimObject) {
+     */ getModel(bimObject) {
         return this.bimObjectService.getModel(bimObject.dbid.get(), bimObject.bimFileId.get());
-    };
-    SpinalForgeViewer.prototype.loadModelFromBimFile = function(bimFile) {
-        return __awaiter(this, void 0, void 0, function() {
-            var svfVersionFile, path, is1stModelLoaded, model;
-            return __generator(this, function(_a) {
-                switch(_a.label){
-                    case 0:
-                        return [
-                            4 /*yield*/ ,
-                            this.getSVF(bimFile.element, bimFile.id.get(), bimFile.name.get())
-                        ];
-                    case 1:
-                        svfVersionFile = _a.sent();
-                        path = this.getNormalisePath(svfVersionFile.path);
-                        is1stModelLoaded = !spinal.SpinalForgeViewer.viewerManager.viewer.model;
-                        return [
-                            4 /*yield*/ ,
-                            this.viewerManager.loadModel(path, {}, is1stModelLoaded)
-                        ];
-                    case 2:
-                        model = _a.sent();
-                        return [
-                            4 /*yield*/ ,
-                            this.bimObjectService._addModel(bimFile.id.get(), model, svfVersionFile.name)
-                        ];
-                    case 3:
-                        _a.sent();
-                        return [
-                            2 /*return*/ ,
-                            {
-                                model: model
-                            }
-                        ];
-                }
-            });
-        });
-    };
-    SpinalForgeViewer.prototype.addMaterial = function(color) {
+    }
+    async loadModelFromBimFile(bimFile) {
+        const svfVersionFile = await this.getSVF(bimFile.element, bimFile.id.get(), bimFile.name.get());
+        const path = this.getNormalisePath(svfVersionFile.path);
+        const is1stModelLoaded = !spinal.SpinalForgeViewer.viewerManager.viewer.model;
+        const model = await this.viewerManager.loadModel(path, {}, is1stModelLoaded);
+        await this.bimObjectService._addModel(bimFile.id.get(), model, svfVersionFile.name);
+        return {
+            model
+        };
+    }
+    addMaterial(color) {
         // @ts-ignore
-        var material = new THREE.MeshPhongMaterial({
+        const material = new THREE.MeshPhongMaterial({
             color: color
         });
         this.viewerManager.viewer.impl.createOverlayScene(this.overlayName, material, material);
         return material;
-    };
-    SpinalForgeViewer.prototype.setModelColorMaterial = function(model, color, ids) {
+    }
+    setModelColorMaterial(model, color, ids) {
         var material = this.addMaterial(color);
         for(var i = 0; i < ids.length; i++){
             var dbid = ids[i];
@@ -832,22 +486,22 @@ var SpinalForgeViewer = /** @class */ function() {
                 this.viewerManager.viewer.impl.invalidate(true);
             }).bind(this), false);
         }
-    };
-    SpinalForgeViewer.prototype.setColorMaterial = function(aggregateSelection, color) {
-        for(var i = 0; i < aggregateSelection.length; i++){
-            var model = aggregateSelection[i].model;
-            var ids = aggregateSelection[i].selection;
+    }
+    setColorMaterial(aggregateSelection, color) {
+        for(let i = 0; i < aggregateSelection.length; i++){
+            const model = aggregateSelection[i].model;
+            const ids = aggregateSelection[i].selection;
             this.setModelColorMaterial(model, color, ids);
         }
-    };
-    SpinalForgeViewer.prototype.restoreColorMaterial = function(aggregateSelection) {
-        for(var i = 0; i < aggregateSelection.length; i++){
-            var model = aggregateSelection[1].model;
-            var ids = aggregateSelection[1].selection;
+    }
+    restoreColorMaterial(aggregateSelection) {
+        for(let i = 0; i < aggregateSelection.length; i++){
+            const model = aggregateSelection[1].model;
+            const ids = aggregateSelection[1].selection;
             this.restoreModelColorMaterial(model, ids);
         }
-    };
-    SpinalForgeViewer.prototype.restoreModelColorMaterial = function(model, ids) {
+    }
+    restoreModelColorMaterial(model, ids) {
         for(var i = 0; i < ids.length; i++){
             var dbid = ids[i];
             //from dbid to node, to fragid
@@ -864,9 +518,8 @@ var SpinalForgeViewer = /** @class */ function() {
                 }
             }, true);
         }
-    };
-    return SpinalForgeViewer;
-}();
+    }
+}
 exports.SpinalForgeViewer = SpinalForgeViewer;
 
 },{"b56d331c57e6f89d":"9n7zp","cdacbcd213eb7723":"kUTUC","420a4315dd6dd12e":"f3Ny6","7ea57096748cb98d":"iQm5n","13f6dc54f0606a8":"fBUOh","718e3a65d8e0425d":"jo6P5","1d4ddc000ca7a7ff":"feevh","cd8d1b969b97234d":"ktPTu"}],"kUTUC":[function(require,module,exports,__globalThis) {
@@ -893,137 +546,17 @@ exports.SpinalForgeViewer = SpinalForgeViewer;
  * You should have received a copy of the license along
  * with this file. If not, see
  * <http://resources.spinalcom.com/licenses.pdf>.
- */ var __awaiter = this && this.__awaiter || function(thisArg, _arguments, P, generator) {
-    function adopt(value) {
-        return value instanceof P ? value : new P(function(resolve) {
-            resolve(value);
-        });
-    }
-    return new (P || (P = Promise))(function(resolve, reject) {
-        function fulfilled(value) {
-            try {
-                step(generator.next(value));
-            } catch (e) {
-                reject(e);
-            }
-        }
-        function rejected(value) {
-            try {
-                step(generator["throw"](value));
-            } catch (e) {
-                reject(e);
-            }
-        }
-        function step(result) {
-            result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected);
-        }
-        step((generator = generator.apply(thisArg, _arguments || [])).next());
-    });
-};
-var __generator = this && this.__generator || function(thisArg, body) {
-    var _ = {
-        label: 0,
-        sent: function() {
-            if (t[0] & 1) throw t[1];
-            return t[1];
-        },
-        trys: [],
-        ops: []
-    }, f, y, t, g;
-    return g = {
-        next: verb(0),
-        "throw": verb(1),
-        "return": verb(2)
-    }, typeof Symbol === "function" && (g[Symbol.iterator] = function() {
-        return this;
-    }), g;
-    function verb(n) {
-        return function(v) {
-            return step([
-                n,
-                v
-            ]);
-        };
-    }
-    function step(op) {
-        if (f) throw new TypeError("Generator is already executing.");
-        while(g && (g = 0, op[0] && (_ = 0)), _)try {
-            if (f = 1, y && (t = op[0] & 2 ? y["return"] : op[0] ? y["throw"] || ((t = y["return"]) && t.call(y), 0) : y.next) && !(t = t.call(y, op[1])).done) return t;
-            if (y = 0, t) op = [
-                op[0] & 2,
-                t.value
-            ];
-            switch(op[0]){
-                case 0:
-                case 1:
-                    t = op;
-                    break;
-                case 4:
-                    _.label++;
-                    return {
-                        value: op[1],
-                        done: false
-                    };
-                case 5:
-                    _.label++;
-                    y = op[1];
-                    op = [
-                        0
-                    ];
-                    continue;
-                case 7:
-                    op = _.ops.pop();
-                    _.trys.pop();
-                    continue;
-                default:
-                    if (!(t = _.trys, t = t.length > 0 && t[t.length - 1]) && (op[0] === 6 || op[0] === 2)) {
-                        _ = 0;
-                        continue;
-                    }
-                    if (op[0] === 3 && (!t || op[1] > t[0] && op[1] < t[3])) {
-                        _.label = op[1];
-                        break;
-                    }
-                    if (op[0] === 6 && _.label < t[1]) {
-                        _.label = t[1];
-                        t = op;
-                        break;
-                    }
-                    if (t && _.label < t[2]) {
-                        _.label = t[2];
-                        _.ops.push(op);
-                        break;
-                    }
-                    if (t[2]) _.ops.pop();
-                    _.trys.pop();
-                    continue;
-            }
-            op = body.call(thisArg, _);
-        } catch (e) {
-            op = [
-                6,
-                e
-            ];
-            y = 0;
-        } finally{
-            f = t = 0;
-        }
-        if (op[0] & 5) throw op[1];
-        return {
-            value: op[0] ? op[1] : void 0,
-            done: true
-        };
-    }
-};
-exports.__esModule = true;
+ */ Object.defineProperty(exports, "__esModule", {
+    value: true
+});
 exports.BimObjectService = void 0;
-var spinal_env_viewer_graph_service_1 = require("b20fefd9d72f6b2d");
-var Constants_1 = require("6a074d843bf1b8ea");
+const spinal_env_viewer_graph_service_1 = require("b20fefd9d72f6b2d");
+const Constants_1 = require("6a074d843bf1b8ea");
 /**
  * @export
  * @class BimObjectService
- */ var BimObjectService = /** @class */ function() {
-    function BimObjectService() {
+ */ class BimObjectService {
+    constructor(){
         /**
          * @type {{ [modelId: number]: { bimFileId: string, version: number, scene: any } }}
          * @memberof BimObjectService
@@ -1040,68 +573,36 @@ var Constants_1 = require("6a074d843bf1b8ea");
     /**
      * @param {Model} model
      * @memberof BimObjectService
-     */ BimObjectService.prototype.setCurrentModel = function(model) {
+     */ setCurrentModel(model) {
         this.currentModel = model;
-    };
+    }
     /**
      * Return the node where to attach BIMObject
      * @param {string} bimFileId id of the BIMFile
      * @returns {Promise<SpinalNodeRef>}
      * @memberof BimObjectService
-     */ BimObjectService.prototype.getBimFileContext = function(bimFileId) {
-        return __awaiter(this, void 0, void 0, function() {
-            var children, e_1;
-            return __generator(this, function(_a) {
-                switch(_a.label){
-                    case 0:
-                        _a.trys.push([
-                            0,
-                            2,
-                            ,
-                            3
-                        ]);
-                        return [
-                            4 /*yield*/ ,
-                            spinal_env_viewer_graph_service_1.SpinalGraphService.getChildren(bimFileId, [
-                                Constants_1.BIM_CONTEXT_RELATION_NAME
-                            ])
-                        ];
-                    case 1:
-                        children = _a.sent();
-                        if (children.length > 0) return [
-                            2 /*return*/ ,
-                            children[0]
-                        ];
-                        else return [
-                            2 /*return*/ ,
-                            undefined
-                        ];
-                        return [
-                            3 /*break*/ ,
-                            3
-                        ];
-                    case 2:
-                        e_1 = _a.sent();
-                        console.error('BimObjectService.getBimFileContext', e_1);
-                        throw e_1;
-                    case 3:
-                        return [
-                            2 /*return*/ 
-                        ];
-                }
-            });
-        });
-    };
+     */ async getBimFileContext(bimFileId) {
+        try {
+            const children = await spinal_env_viewer_graph_service_1.SpinalGraphService.getChildren(bimFileId, [
+                Constants_1.BIM_CONTEXT_RELATION_NAME
+            ]);
+            if (children.length > 0) return children[0];
+            else return undefined;
+        } catch (e) {
+            console.error('BimObjectService.getBimFileContext', e);
+            throw e;
+        }
+    }
     /**
      * @param {string} bimFileId
      * @returns {Promise<boolean>}
      * @memberof BimObjectService
-     */ BimObjectService.prototype.createBIMFileContext = function(bimFileId) {
-        var contextId = spinal_env_viewer_graph_service_1.SpinalGraphService.createNode({
+     */ createBIMFileContext(bimFileId) {
+        const contextId = spinal_env_viewer_graph_service_1.SpinalGraphService.createNode({
             name: "BIMContext"
         }, undefined);
         return spinal_env_viewer_graph_service_1.SpinalGraphService.addChild(bimFileId, contextId, Constants_1.BIM_CONTEXT_RELATION_NAME, Constants_1.BIM_CONTEXT_RELATION_TYPE);
-    };
+    }
     /**
      * create a BIMObject for the corresponding dbid and model
      * @param {number} dbid
@@ -1109,191 +610,70 @@ var Constants_1 = require("6a074d843bf1b8ea");
      * @param {Model} [model=this.currentModel]
      * @returns {Promise<BimObjectRef>} the BIMObjectRef has been created
      * @memberof BimObjectService
-     */ BimObjectService.prototype.createBIMObject = function(dbid, name, model) {
-        if (model === void 0) model = this.currentModel;
-        return __awaiter(this, void 0, void 0, function() {
-            var bimObject, externalId, modelMeta, bimId, node, n, e_2;
-            return __generator(this, function(_a) {
-                switch(_a.label){
-                    case 0:
-                        _a.trys.push([
-                            0,
-                            10,
-                            ,
-                            11
-                        ]);
-                        return [
-                            4 /*yield*/ ,
-                            this.getBIMObject(dbid, model)
-                        ];
-                    case 1:
-                        bimObject = _a.sent();
-                        //BIMObject already exist
-                        if (typeof bimObject !== "undefined") return [
-                            2 /*return*/ ,
-                            bimObject
-                        ];
-                        return [
-                            4 /*yield*/ ,
-                            BimObjectService.getExternalId(dbid, model)
-                        ];
-                    case 2:
-                        externalId = _a.sent();
-                        modelMeta = this.mappingModelIdBimFileId[model.id];
-                        bimId = spinal_env_viewer_graph_service_1.SpinalGraphService.createNode({
-                            type: Constants_1.BIM_OBJECT_TYPE,
-                            bimFileId: modelMeta.bimFileId,
-                            version: modelMeta.version,
-                            externalId: externalId,
-                            dbid: dbid,
-                            name: name
-                        }, undefined);
-                        return [
-                            4 /*yield*/ ,
-                            this.getBimFileContext(modelMeta.bimFileId)
-                        ];
-                    case 3:
-                        node = _a.sent();
-                        if (!(typeof node !== "undefined")) return [
-                            3 /*break*/ ,
-                            5
-                        ];
-                        return [
-                            4 /*yield*/ ,
-                            spinal_env_viewer_graph_service_1.SpinalGraphService.addChild(node.id, bimId, Constants_1.BIM_OBJECT_RELATION_NAME, Constants_1.BIM_OBJECT_RELATION_TYPE)
-                        ];
-                    case 4:
-                        _a.sent();
-                        return [
-                            2 /*return*/ ,
-                            spinal_env_viewer_graph_service_1.SpinalGraphService.getInfo(bimId)
-                        ];
-                    case 5:
-                        return [
-                            4 /*yield*/ ,
-                            this.createBIMFileContext(modelMeta.bimFileId)
-                        ];
-                    case 6:
-                        _a.sent();
-                        return [
-                            4 /*yield*/ ,
-                            this.getBimFileContext(modelMeta.bimFileId)
-                        ];
-                    case 7:
-                        n = _a.sent();
-                        if (!(typeof n !== "undefined")) return [
-                            3 /*break*/ ,
-                            9
-                        ];
-                        return [
-                            4 /*yield*/ ,
-                            spinal_env_viewer_graph_service_1.SpinalGraphService.addChild(n.id, bimId, Constants_1.BIM_OBJECT_RELATION_NAME, Constants_1.BIM_OBJECT_RELATION_TYPE)
-                        ];
-                    case 8:
-                        _a.sent();
-                        return [
-                            2 /*return*/ ,
-                            spinal_env_viewer_graph_service_1.SpinalGraphService.getInfo(bimId)
-                        ];
-                    case 9:
-                        return [
-                            3 /*break*/ ,
-                            11
-                        ];
-                    case 10:
-                        e_2 = _a.sent();
-                        console.error('createBIMObject', e_2);
-                        throw e_2;
-                    case 11:
-                        return [
-                            2 /*return*/ 
-                        ];
+     */ async createBIMObject(dbid, name, model = this.currentModel) {
+        try {
+            const bimObject = await this.getBIMObject(dbid, model);
+            //BIMObject already exist
+            if (typeof bimObject !== "undefined") return bimObject;
+            const externalId = await BimObjectService.getExternalId(dbid, model);
+            // @ts-ignore
+            const modelMeta = this.mappingModelIdBimFileId[model.id];
+            const bimId = spinal_env_viewer_graph_service_1.SpinalGraphService.createNode({
+                type: Constants_1.BIM_OBJECT_TYPE,
+                bimFileId: modelMeta.bimFileId,
+                version: modelMeta.version,
+                externalId,
+                dbid,
+                name
+            }, undefined);
+            const node = await this.getBimFileContext(modelMeta.bimFileId);
+            if (typeof node !== "undefined") {
+                await spinal_env_viewer_graph_service_1.SpinalGraphService.addChild(node.id, bimId, Constants_1.BIM_OBJECT_RELATION_NAME, Constants_1.BIM_OBJECT_RELATION_TYPE);
+                return spinal_env_viewer_graph_service_1.SpinalGraphService.getInfo(bimId);
+            } else {
+                await this.createBIMFileContext(modelMeta.bimFileId);
+                const n = await this.getBimFileContext(modelMeta.bimFileId);
+                if (typeof n !== "undefined") {
+                    await spinal_env_viewer_graph_service_1.SpinalGraphService.addChild(n.id, bimId, Constants_1.BIM_OBJECT_RELATION_NAME, Constants_1.BIM_OBJECT_RELATION_TYPE);
+                    return spinal_env_viewer_graph_service_1.SpinalGraphService.getInfo(bimId);
                 }
-            });
-        });
-    };
+            }
+        } catch (e) {
+            console.error('createBIMObject', e);
+            throw e;
+        }
+    }
     /**
      * Return the BIMObject corresponding dbid and the model
      * @param {number} dbId
      * @param {Model} [model=this.currentModel]
      * @returns {Promise<BimObjectRef>}
      * @memberof BimObjectService
-     */ BimObjectService.prototype.getBIMObject = function(dbId, model) {
-        if (model === void 0) model = this.currentModel;
-        return __awaiter(this, void 0, void 0, function() {
-            var externalId_1, modelMeta, n, node, children, child, e_3;
-            return __generator(this, function(_a) {
-                switch(_a.label){
-                    case 0:
-                        _a.trys.push([
-                            0,
-                            6,
-                            ,
-                            7
-                        ]);
-                        return [
-                            4 /*yield*/ ,
-                            BimObjectService.getExternalId(dbId, model)
-                        ];
-                    case 1:
-                        externalId_1 = _a.sent();
-                        modelMeta = this.mappingModelIdBimFileId[model.id];
-                        return [
-                            4 /*yield*/ ,
-                            this.getBimFileContext(modelMeta.bimFileId)
-                        ];
-                    case 2:
-                        n = _a.sent();
-                        if (!(typeof n !== "undefined")) return [
-                            3 /*break*/ ,
-                            4
-                        ];
-                        node = spinal_env_viewer_graph_service_1.SpinalGraphService.getRealNode(n.id.get());
-                        return [
-                            4 /*yield*/ ,
-                            node.getChildren([
-                                Constants_1.BIM_OBJECT_RELATION_NAME
-                            ])
-                        ];
-                    case 3:
-                        children = _a.sent();
-                        child = children.find(function(node) {
-                            return node.info.externalId.get() === externalId_1;
-                        });
-                        if (child) {
-                            // @ts-ignore
-                            spinal_env_viewer_graph_service_1.SpinalGraphService._addNode(child);
-                            return [
-                                2 /*return*/ ,
-                                spinal_env_viewer_graph_service_1.SpinalGraphService.getInfo(child.info.id.get())
-                            ];
-                        }
-                        return [
-                            3 /*break*/ ,
-                            5
-                        ];
-                    case 4:
-                        return [
-                            2 /*return*/ ,
-                            undefined
-                        ];
-                    case 5:
-                        return [
-                            3 /*break*/ ,
-                            7
-                        ];
-                    case 6:
-                        e_3 = _a.sent();
-                        console.error('getBIMObject', e_3);
-                        throw e_3;
-                    case 7:
-                        return [
-                            2 /*return*/ 
-                        ];
+     */ async getBIMObject(dbId, model = this.currentModel) {
+        try {
+            const externalId = await BimObjectService.getExternalId(dbId, model);
+            // @ts-ignore
+            const modelMeta = this.mappingModelIdBimFileId[model.id];
+            const n = await this.getBimFileContext(modelMeta.bimFileId);
+            if (typeof n !== "undefined") {
+                const node = spinal_env_viewer_graph_service_1.SpinalGraphService.getRealNode(n.id.get());
+                const children = await node.getChildren([
+                    Constants_1.BIM_OBJECT_RELATION_NAME
+                ]);
+                const child = children.find((node)=>{
+                    return node.info.externalId.get() === externalId;
+                });
+                if (child) {
+                    // @ts-ignore
+                    spinal_env_viewer_graph_service_1.SpinalGraphService._addNode(child);
+                    return spinal_env_viewer_graph_service_1.SpinalGraphService.getInfo(child.info.id.get());
                 }
-            });
-        });
-    };
+            } else return undefined;
+        } catch (e) {
+            console.error('getBIMObject', e);
+            throw e;
+        }
+    }
     /**
      * Return the external id for the given dbid
      * @static
@@ -1301,54 +681,53 @@ var Constants_1 = require("6a074d843bf1b8ea");
      * @param {Model} model
      * @returns {Promise<string>} external id for the given dbid
      * @memberof BimObjectService
-     */ BimObjectService.getExternalId = function(dbId, model) {
-        return new Promise(function(resolve, reject) {
-            model.getProperties(dbId, function(props) {
+     */ static getExternalId(dbId, model) {
+        return new Promise((resolve, reject)=>{
+            model.getProperties(dbId, (props)=>{
                 resolve(props.externalId);
             }, reject);
         });
-    };
+    }
     /**
      * Return the dbid corresponding to the external id
      * @param externalId
      * @param bimFileId {String} id of the BIMFile
      * @returns {number} dbid of the given external id
-     */ BimObjectService.prototype.getDbIdFromExternalId = function(externalId, bimFileId) {
-        var _this = this;
-        return new Promise(function(resolve, reject) {
-            var modelMeta = _this.mappingBimFileIdModelId[bimFileId];
-            var model = modelMeta.modelScene[0].model;
-            model.getExternalIdMapping(function(res) {
+     */ getDbIdFromExternalId(externalId, bimFileId) {
+        return new Promise((resolve, reject)=>{
+            const modelMeta = this.mappingBimFileIdModelId[bimFileId];
+            const model = modelMeta.modelScene[0].model;
+            model.getExternalIdMapping((res)=>{
                 resolve(res[externalId]);
             }, reject);
         });
-    };
+    }
     /**
      * @param {string} externalId
      * @param {Model} model
      * @returns {Promise<number>}
      * @memberof BimObjectService
-     */ BimObjectService.prototype.getDdIdFromExternalIdFromModel = function(externalId, model) {
-        return new Promise(function(resolve, reject) {
-            model.getExternalIdMapping(function(res) {
+     */ getDdIdFromExternalIdFromModel(externalId, model) {
+        return new Promise((resolve, reject)=>{
+            model.getExternalIdMapping((res)=>{
                 resolve(res[externalId]);
             }, reject);
         });
-    };
+    }
     /**
      * @param {string[]} externalIds
      * @param {Model} model
      * @returns {Promise<number[]>}
      * @memberof BimObjectService
-     */ BimObjectService.prototype.getDdIdsFromExternalIds = function(externalIds, model) {
-        return new Promise(function(resolve, reject) {
-            model.getExternalIdMapping(function(mapping) {
-                var res = [];
-                for(var i = 0; i < externalIds.length; i++)res.push(mapping[externalIds[i]]);
+     */ getDdIdsFromExternalIds(externalIds, model) {
+        return new Promise((resolve, reject)=>{
+            model.getExternalIdMapping((mapping)=>{
+                const res = [];
+                for(let i = 0; i < externalIds.length; i++)res.push(mapping[externalIds[i]]);
                 resolve(res);
             }, reject);
         });
-    };
+    }
     /**
      * Add a BIMObject to a node
      * @param {string} contextId context id where the BIMObject supposed to be
@@ -1358,131 +737,57 @@ var Constants_1 = require("6a074d843bf1b8ea");
      * @param {Model} [model=this.currentModel]
      * @returns {Promise<SpinalNodeRef>}
      * @memberof BimObjectService
-     */ BimObjectService.prototype.addBIMObject = function(contextId, parentId, dbId, name, model) {
-        if (model === void 0) model = this.currentModel;
-        return __awaiter(this, void 0, void 0, function() {
-            var bimObject, node_1, parent_1, context_1, child, node, parent_2, context, e_4;
-            return __generator(this, function(_a) {
-                switch(_a.label){
-                    case 0:
-                        _a.trys.push([
-                            0,
-                            6,
-                            ,
-                            7
-                        ]);
-                        return [
-                            4 /*yield*/ ,
-                            this.getBIMObject(dbId, model)
-                        ];
-                    case 1:
-                        bimObject = _a.sent();
-                        if (!(typeof bimObject !== "undefined")) return [
-                            3 /*break*/ ,
-                            3
-                        ];
-                        node_1 = spinal_env_viewer_graph_service_1.SpinalGraphService.getRealNode(bimObject.id.get());
-                        parent_1 = spinal_env_viewer_graph_service_1.SpinalGraphService.getRealNode(parentId);
-                        context_1 = spinal_env_viewer_graph_service_1.SpinalGraphService.getRealNode(contextId);
-                        return [
-                            4 /*yield*/ ,
-                            parent_1.addChildInContext(node_1, Constants_1.BIM_OBJECT_RELATION_NAME, Constants_1.BIM_NODE_RELATION_TYPE, context_1)
-                        ];
-                    case 2:
-                        _a.sent();
-                        return [
-                            2 /*return*/ ,
-                            bimObject
-                        ];
-                    case 3:
-                        return [
-                            4 /*yield*/ ,
-                            this.createBIMObject(dbId, name, model)
-                        ];
-                    case 4:
-                        child = _a.sent();
-                        node = spinal_env_viewer_graph_service_1.SpinalGraphService.getRealNode(child.id.get());
-                        parent_2 = spinal_env_viewer_graph_service_1.SpinalGraphService.getRealNode(parentId);
-                        context = spinal_env_viewer_graph_service_1.SpinalGraphService.getRealNode(contextId);
-                        return [
-                            4 /*yield*/ ,
-                            parent_2.addChildInContext(node, Constants_1.BIM_OBJECT_RELATION_NAME, Constants_1.BIM_NODE_RELATION_TYPE, context)
-                        ];
-                    case 5:
-                        _a.sent();
-                        return [
-                            2 /*return*/ ,
-                            child
-                        ];
-                    case 6:
-                        e_4 = _a.sent();
-                        console.error(e_4);
-                        throw e_4;
-                    case 7:
-                        return [
-                            2 /*return*/ 
-                        ];
-                }
-            });
-        });
-    };
+     */ async addBIMObject(contextId, parentId, dbId, name, model = this.currentModel) {
+        try {
+            const bimObject = await this.getBIMObject(dbId, model);
+            if (typeof bimObject !== "undefined") {
+                const node = spinal_env_viewer_graph_service_1.SpinalGraphService.getRealNode(bimObject.id.get());
+                const parent = spinal_env_viewer_graph_service_1.SpinalGraphService.getRealNode(parentId);
+                const context = spinal_env_viewer_graph_service_1.SpinalGraphService.getRealNode(contextId);
+                await parent.addChildInContext(node, Constants_1.BIM_OBJECT_RELATION_NAME, Constants_1.BIM_NODE_RELATION_TYPE, context);
+                return bimObject;
+            }
+            const child = await this.createBIMObject(dbId, name, model);
+            const node = spinal_env_viewer_graph_service_1.SpinalGraphService.getRealNode(child.id.get());
+            const parent = spinal_env_viewer_graph_service_1.SpinalGraphService.getRealNode(parentId);
+            const context = spinal_env_viewer_graph_service_1.SpinalGraphService.getRealNode(contextId);
+            await parent.addChildInContext(node, Constants_1.BIM_OBJECT_RELATION_NAME, Constants_1.BIM_NODE_RELATION_TYPE, context);
+            return child;
+        } catch (e) {
+            console.error(e);
+            throw e;
+        }
+    }
     /**
      * Remove a BIMObject from a parent
      * @param {string} parentId
      * @param {string} bimObjectId
      * @returns {Promise<boolean>}
      * @memberof BimObjectService
-     */ BimObjectService.prototype.removeBIMObject = function(parentId, bimObjectId) {
+     */ removeBIMObject(parentId, bimObjectId) {
         // @ts-ignore
         return spinal_env_viewer_graph_service_1.SpinalGraphService.removeChild(parentId, bimObjectId, Constants_1.BIM_NODE_RELATION_NAME, Constants_1.BIM_NODE_RELATION_TYPE);
-    };
+    }
     /**
      * Delete a BIMObject from graph
      * @param {number} dbId
      * @param {Model} [model=this.currentModel]
      * @returns {Promise<void>}
      * @memberof BimObjectService
-     */ BimObjectService.prototype.deleteBImObject = function(dbId, model) {
-        if (model === void 0) model = this.currentModel;
-        return __awaiter(this, void 0, void 0, function() {
-            var modelId, modelMetaData, bimObject, e_5;
-            return __generator(this, function(_a) {
-                switch(_a.label){
-                    case 0:
-                        modelId = model.id;
-                        modelMetaData = this.mappingModelIdBimFileId[modelId];
-                        _a.label = 1;
-                    case 1:
-                        _a.trys.push([
-                            1,
-                            3,
-                            ,
-                            4
-                        ]);
-                        return [
-                            4 /*yield*/ ,
-                            this.getBIMObject(dbId, model)
-                        ];
-                    case 2:
-                        bimObject = _a.sent();
-                        delete this.mappingModelIdBimFileId[modelId];
-                        delete this.mappingBimFileIdModelId[modelMetaData.bimFileId];
-                        return [
-                            2 /*return*/ ,
-                            spinal_env_viewer_graph_service_1.SpinalGraphService.removeFromGraph(bimObject.id.get())
-                        ];
-                    case 3:
-                        e_5 = _a.sent();
-                        console.error('deleteBImObject', e_5);
-                        throw e_5;
-                    case 4:
-                        return [
-                            2 /*return*/ 
-                        ];
-                }
-            });
-        });
-    };
+     */ async deleteBImObject(dbId, model = this.currentModel) {
+        // @ts-ignore
+        const modelId = model.id;
+        const modelMetaData = this.mappingModelIdBimFileId[modelId];
+        try {
+            const bimObject = await this.getBIMObject(dbId, model);
+            delete this.mappingModelIdBimFileId[modelId];
+            delete this.mappingBimFileIdModelId[modelMetaData.bimFileId];
+            return spinal_env_viewer_graph_service_1.SpinalGraphService.removeFromGraph(bimObject.id.get());
+        } catch (e) {
+            console.error('deleteBImObject', e);
+            throw e;
+        }
+    }
     /**
      * Add a reference object to a node
      * @param {string} parentId
@@ -1491,80 +796,25 @@ var Constants_1 = require("6a074d843bf1b8ea");
      * @param {Model} [model=this.currentModel]
      * @returns {Promise<BimObjectRef>}
      * @memberof BimObjectService
-     */ BimObjectService.prototype.addReferenceObject = function(parentId, dbId, name, model) {
-        if (model === void 0) model = this.currentModel;
-        return __awaiter(this, void 0, void 0, function() {
-            var child, BIMObj;
-            return __generator(this, function(_a) {
-                switch(_a.label){
-                    case 0:
-                        return [
-                            4 /*yield*/ ,
-                            this.getBIMObject(dbId, model)
-                        ];
-                    case 1:
-                        child = _a.sent();
-                        if (!(typeof child === "undefined")) return [
-                            3 /*break*/ ,
-                            4
-                        ];
-                        return [
-                            4 /*yield*/ ,
-                            this.createBIMObject(dbId, name, model)
-                        ];
-                    case 2:
-                        BIMObj = _a.sent();
-                        return [
-                            4 /*yield*/ ,
-                            spinal_env_viewer_graph_service_1.SpinalGraphService.addChild(parentId, BIMObj.id.get(), Constants_1.REFERENCE_OBJECT_RELATION_NAME, Constants_1.REFERENCE_OBJECT_RELATION_TYPE)
-                        ];
-                    case 3:
-                        _a.sent();
-                        return [
-                            2 /*return*/ ,
-                            BIMObj
-                        ];
-                    case 4:
-                        return [
-                            4 /*yield*/ ,
-                            spinal_env_viewer_graph_service_1.SpinalGraphService.addChild(parentId, child.id.get(), Constants_1.REFERENCE_OBJECT_RELATION_NAME, Constants_1.REFERENCE_OBJECT_RELATION_TYPE)
-                        ];
-                    case 5:
-                        _a.sent();
-                        return [
-                            2 /*return*/ ,
-                            child
-                        ];
-                }
-            });
-        });
-    };
+     */ async addReferenceObject(parentId, dbId, name, model = this.currentModel) {
+        const child = await this.getBIMObject(dbId, model);
+        if (typeof child === "undefined") {
+            const BIMObj = await this.createBIMObject(dbId, name, model);
+            await spinal_env_viewer_graph_service_1.SpinalGraphService.addChild(parentId, BIMObj.id.get(), Constants_1.REFERENCE_OBJECT_RELATION_NAME, Constants_1.REFERENCE_OBJECT_RELATION_TYPE);
+            return BIMObj;
+        }
+        await spinal_env_viewer_graph_service_1.SpinalGraphService.addChild(parentId, child.id.get(), Constants_1.REFERENCE_OBJECT_RELATION_NAME, Constants_1.REFERENCE_OBJECT_RELATION_TYPE);
+        return child;
+    }
     /**
      *
      * @param parentId
      * @param dbid
      * @param model
-     */ BimObjectService.prototype.removeReferenceObject = function(parentId, dbid, model) {
-        if (model === void 0) model = this.currentModel;
-        return __awaiter(this, void 0, void 0, function() {
-            var child;
-            return __generator(this, function(_a) {
-                switch(_a.label){
-                    case 0:
-                        return [
-                            4 /*yield*/ ,
-                            this.getBIMObject(dbid, model)
-                        ];
-                    case 1:
-                        child = _a.sent();
-                        return [
-                            2 /*return*/ ,
-                            spinal_env_viewer_graph_service_1.SpinalGraphService.removeChild(parentId, child.id.get(), Constants_1.REFERENCE_OBJECT_RELATION_NAME, Constants_1.REFERENCE_OBJECT_RELATION_TYPE)
-                        ];
-                }
-            });
-        });
-    };
+     */ async removeReferenceObject(parentId, dbid, model = this.currentModel) {
+        const child = await this.getBIMObject(dbid, model);
+        return spinal_env_viewer_graph_service_1.SpinalGraphService.removeChild(parentId, child.id.get(), Constants_1.REFERENCE_OBJECT_RELATION_NAME, Constants_1.REFERENCE_OBJECT_RELATION_TYPE);
+    }
     /**
      * notify the service that a new model has been load into the viewer
      * @param bimFileId {String} id of the BIMFile
@@ -1572,73 +822,72 @@ var Constants_1 = require("6a074d843bf1b8ea");
      * @param model {Model} model loaded into the viewer
      * @param scene {any} scene loaded
      * @param name
-     */ BimObjectService.prototype.addModel = function(bimFileId, model, version, scene, name) {
+     */ addModel(bimFileId, model, version, scene, name) {
         // @ts-ignore
-        var modelId = model.id;
+        const modelId = model.id;
         this.mappingModelIdBimFileId[modelId] = {
-            bimFileId: bimFileId,
-            version: version,
-            scene: scene
+            bimFileId,
+            version,
+            scene
         };
         this.mappingNameByModel[name] = model;
-        var mapping = this.mappingBimFileIdModelId[bimFileId];
+        let mapping = this.mappingBimFileIdModelId[bimFileId];
         if (typeof mapping === "undefined") mapping = {
             modelId: modelId,
             version: version,
             modelScene: [
                 {
-                    model: model,
-                    scene: scene
+                    model,
+                    scene
                 }
             ]
         };
         else mapping.modelScene.push({
-            model: model,
-            scene: scene
+            model,
+            scene
         });
         this.mappingBimFileIdModelId[bimFileId] = mapping;
-    };
-    BimObjectService.prototype._addModel = function(bimFileId, model, name) {
+    }
+    _addModel(bimFileId, model, name) {
         // @ts-ignore
-        var modelId = model.id;
+        const modelId = model.id;
         this.mappingModelIdBimFileId[modelId] = {
-            bimFileId: bimFileId,
+            bimFileId,
             version: 0,
             scene: undefined
         };
         this.mappingNameByModel[name] = model;
-    };
+    }
     /**
      * Get the model corresponding to the dbid and the bimfile
      * @param dbId {number} dbId of the BIMObject
      * @param bimFileId {string} id of the BIMfile
-     */ BimObjectService.prototype.getModel = function(dbId, bimFileId) {
-        var mapping = this.mappingBimFileIdModelId[bimFileId];
-        if (typeof mapping !== "undefined") for(var i = 0; i < mapping.modelScene.length; i++){
+     */ getModel(dbId, bimFileId) {
+        const mapping = this.mappingBimFileIdModelId[bimFileId];
+        if (typeof mapping !== "undefined") for(let i = 0; i < mapping.modelScene.length; i++){
             if (mapping.modelScene[i].scene.hasOwnProperty('options') && mapping.modelScene[i].scene['options'].dbIds.contains(dbId)) return mapping.modelScene[i].model;
         }
         return undefined;
-    };
-    BimObjectService.prototype.getModelByBimfile = function(bimFileId) {
-        var mapping = this.mappingBimFileIdModelId[bimFileId];
+    }
+    getModelByBimfile(bimFileId) {
+        const mapping = this.mappingBimFileIdModelId[bimFileId];
         //one bimFile is not supposed to be load multipe time
         if (typeof mapping !== "undefined") return mapping.modelScene[0].model;
         return undefined;
-    };
+    }
     /**
      * Get a model corresponding to the name use with caution
      * @param name
-     */ BimObjectService.prototype.getModelByName = function(name) {
+     */ getModelByName(name) {
         return this.mappingNameByModel[name];
-    };
-    /**
-     * @static
-     * @type {number}
-     * @memberof BimObjectService
-     */ BimObjectService.num = 0;
-    return BimObjectService;
-}();
+    }
+}
 exports.BimObjectService = BimObjectService;
+/**
+ * @static
+ * @type {number}
+ * @memberof BimObjectService
+ */ BimObjectService.num = 0;
 
 },{"b20fefd9d72f6b2d":"9n7zp","6a074d843bf1b8ea":"f3Ny6"}],"f3Ny6":[function(require,module,exports,__globalThis) {
 "use strict";
@@ -1664,10 +913,12 @@ exports.BimObjectService = BimObjectService;
  * You should have received a copy of the license along
  * with this file. If not, see
  * <http://resources.spinalcom.com/licenses.pdf>.
- */ exports.__esModule = true;
+ */ Object.defineProperty(exports, "__esModule", {
+    value: true
+});
 exports.REFERENCE_OBJECT_RELATION_TYPE = exports.BIM_OBJECT_RELATION_TYPE = exports.BIM_NODE_RELATION_TYPE = exports.BIM_OBJECT_VERSION_RELATION_TYPE = exports.REFERENCE_OBJECT_RELATION_NAME = exports.BIM_OBJECT_VERSION_RELATION_NAME = exports.BIM_OBJECT_RELATION_NAME = exports.BIM_NODE_RELATION_NAME = exports.BIM_CONTEXT_RELATION_TYPE = exports.BIM_CONTEXT_RELATION_NAME = exports.BIM_OBJECT_TYPE = exports.PART_RELATION_TYPE = exports.SCENE_RELATION_TYPE = exports.PART_RELATION_NAME = exports.SCENE_TYPE = exports.SCENE_RELATION_NAME = void 0;
-var spinal_env_viewer_graph_service_1 = require("44f946b368e03b14");
-var constants_js_1 = require("3c0117970d993dce");
+const spinal_env_viewer_graph_service_1 = require("44f946b368e03b14");
+const constants_js_1 = require("3c0117970d993dce");
 exports.SCENE_RELATION_NAME = 'hasScene';
 exports.SCENE_TYPE = "scene";
 exports.PART_RELATION_NAME = 'hasParts';
@@ -1848,10 +1099,12 @@ exports.MAP_RELATION_TYPE = MAP_RELATION_TYPE;
 
 },{}],"iQm5n":[function(require,module,exports,__globalThis) {
 "use strict";
-exports.__esModule = true;
-exports.loadModelPtr = void 0;
-var spinal_core_connectorjs_type_1 = require("be10f1e5016f21cc");
-var mapModelDictionary = new Map();
+Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+exports.loadModelPtr = loadModelPtr;
+const spinal_core_connectorjs_type_1 = require("be10f1e5016f21cc");
+const mapModelDictionary = new Map();
 function loadModelPtr(model) {
     if (model instanceof spinal_core_connectorjs_type_1.File) return loadModelPtr(model._ptr);
     if (!(model instanceof spinal_core_connectorjs_type_1.Ptr)) throw new Error('loadModelPtr must take Ptr as parameter');
@@ -1859,14 +1112,14 @@ function loadModelPtr(model) {
     else if (!model.data.value) throw new Error('Trying to load a Ptr to 0');
     if (mapModelDictionary.has(model.data.value)) return mapModelDictionary.get(model.data.value);
     if (typeof spinal_core_connectorjs_type_1.FileSystem._objects[model.data.value] !== 'undefined') {
-        var promise_1 = Promise.resolve(spinal_core_connectorjs_type_1.FileSystem._objects[model.data.value]);
-        mapModelDictionary.set(model.data.value, promise_1);
-        return promise_1;
+        const promise = Promise.resolve(spinal_core_connectorjs_type_1.FileSystem._objects[model.data.value]);
+        mapModelDictionary.set(model.data.value, promise);
+        return promise;
     }
-    var promise = new Promise(function(resolve, reject) {
-        model.load(function(m) {
+    const promise = new Promise((resolve, reject)=>{
+        model.load((m)=>{
             if (!m) {
-                mapModelDictionary["delete"](model.data.value);
+                mapModelDictionary.delete(model.data.value);
                 reject(new Error('Error in load Ptr'));
             } else resolve(m);
         });
@@ -1874,7 +1127,6 @@ function loadModelPtr(model) {
     mapModelDictionary.set(model.data.value, promise);
     return promise;
 }
-exports.loadModelPtr = loadModelPtr;
 
 },{"be10f1e5016f21cc":"fRH70"}],"fBUOh":[function(require,module,exports,__globalThis) {
 "use strict";
@@ -1900,201 +1152,64 @@ exports.loadModelPtr = loadModelPtr;
  * You should have received a copy of the license along
  * with this file. If not, see
  * <http://resources.spinalcom.com/licenses.pdf>.
- */ var __awaiter = this && this.__awaiter || function(thisArg, _arguments, P, generator) {
-    function adopt(value) {
-        return value instanceof P ? value : new P(function(resolve) {
-            resolve(value);
-        });
-    }
-    return new (P || (P = Promise))(function(resolve, reject) {
-        function fulfilled(value) {
-            try {
-                step(generator.next(value));
-            } catch (e) {
-                reject(e);
-            }
-        }
-        function rejected(value) {
-            try {
-                step(generator["throw"](value));
-            } catch (e) {
-                reject(e);
-            }
-        }
-        function step(result) {
-            result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected);
-        }
-        step((generator = generator.apply(thisArg, _arguments || [])).next());
-    });
-};
-var __generator = this && this.__generator || function(thisArg, body) {
-    var _ = {
-        label: 0,
-        sent: function() {
-            if (t[0] & 1) throw t[1];
-            return t[1];
-        },
-        trys: [],
-        ops: []
-    }, f, y, t, g;
-    return g = {
-        next: verb(0),
-        "throw": verb(1),
-        "return": verb(2)
-    }, typeof Symbol === "function" && (g[Symbol.iterator] = function() {
-        return this;
-    }), g;
-    function verb(n) {
-        return function(v) {
-            return step([
-                n,
-                v
-            ]);
-        };
-    }
-    function step(op) {
-        if (f) throw new TypeError("Generator is already executing.");
-        while(g && (g = 0, op[0] && (_ = 0)), _)try {
-            if (f = 1, y && (t = op[0] & 2 ? y["return"] : op[0] ? y["throw"] || ((t = y["return"]) && t.call(y), 0) : y.next) && !(t = t.call(y, op[1])).done) return t;
-            if (y = 0, t) op = [
-                op[0] & 2,
-                t.value
-            ];
-            switch(op[0]){
-                case 0:
-                case 1:
-                    t = op;
-                    break;
-                case 4:
-                    _.label++;
-                    return {
-                        value: op[1],
-                        done: false
-                    };
-                case 5:
-                    _.label++;
-                    y = op[1];
-                    op = [
-                        0
-                    ];
-                    continue;
-                case 7:
-                    op = _.ops.pop();
-                    _.trys.pop();
-                    continue;
-                default:
-                    if (!(t = _.trys, t = t.length > 0 && t[t.length - 1]) && (op[0] === 6 || op[0] === 2)) {
-                        _ = 0;
-                        continue;
-                    }
-                    if (op[0] === 3 && (!t || op[1] > t[0] && op[1] < t[3])) {
-                        _.label = op[1];
-                        break;
-                    }
-                    if (op[0] === 6 && _.label < t[1]) {
-                        _.label = t[1];
-                        t = op;
-                        break;
-                    }
-                    if (t && _.label < t[2]) {
-                        _.label = t[2];
-                        _.ops.push(op);
-                        break;
-                    }
-                    if (t[2]) _.ops.pop();
-                    _.trys.pop();
-                    continue;
-            }
-            op = body.call(thisArg, _);
-        } catch (e) {
-            op = [
-                6,
-                e
-            ];
-            y = 0;
-        } finally{
-            f = t = 0;
-        }
-        if (op[0] & 5) throw op[1];
-        return {
-            value: op[0] ? op[1] : void 0,
-            done: true
-        };
-    }
-};
-exports.__esModule = true;
+ */ Object.defineProperty(exports, "__esModule", {
+    value: true
+});
 exports.SceneHelper = void 0;
-var spinal_env_viewer_graph_service_1 = require("8f37b5693929b675");
-var Constants_1 = require("c7802459ec641ae1");
-var SceneHelper = /** @class */ function() {
-    function SceneHelper() {}
-    SceneHelper.initialize = function() {
+const spinal_env_viewer_graph_service_1 = require("8f37b5693929b675");
+const Constants_1 = require("c7802459ec641ae1");
+class SceneHelper {
+    static initialize() {
         if (typeof SceneHelper.initialized !== "undefined" && SceneHelper.initialized !== null) return SceneHelper.initialized;
-        SceneHelper.initialized = new Promise(function(resolve, reject) {
+        SceneHelper.initialized = new Promise((resolve, reject)=>{
             SceneHelper.context = spinal_env_viewer_graph_service_1.SpinalGraphService.getContext(SceneHelper.contextName);
-            if (typeof SceneHelper.context === "undefined") return spinal_env_viewer_graph_service_1.SpinalGraphService.addContext(SceneHelper.contextName, SceneHelper.type).then(function(context) {
+            if (typeof SceneHelper.context === "undefined") return spinal_env_viewer_graph_service_1.SpinalGraphService.addContext(SceneHelper.contextName, SceneHelper.type).then((context)=>{
                 SceneHelper.context = context;
                 SceneHelper.contextId = context.getId().get();
                 resolve(true);
-            })["catch"](reject);
+            }).catch(reject);
             resolve(true);
         });
         return SceneHelper.initialized;
-    };
-    SceneHelper.createScene = function(name, description, autoLoad) {
-        return SceneHelper.initialize().then(function() {
-            var sceneId = spinal_env_viewer_graph_service_1.SpinalGraphService.createNode({
-                name: name,
-                description: description,
-                autoLoad: autoLoad,
+    }
+    static createScene(name, description, autoLoad) {
+        return SceneHelper.initialize().then(()=>{
+            const sceneId = spinal_env_viewer_graph_service_1.SpinalGraphService.createNode({
+                name,
+                description,
+                autoLoad,
                 type: Constants_1.SCENE_TYPE
             }, undefined);
             return spinal_env_viewer_graph_service_1.SpinalGraphService.addChildInContext(SceneHelper.contextId, sceneId, SceneHelper.contextId, Constants_1.SCENE_RELATION_NAME, Constants_1.SCENE_RELATION_TYPE);
         });
-    };
-    SceneHelper.addModelToScene = function(sceneId, bimFileId) {
-        return SceneHelper.initialize().then(function() {
+    }
+    static addModelToScene(sceneId, bimFileId) {
+        return SceneHelper.initialize().then(()=>{
             return spinal_env_viewer_graph_service_1.SpinalGraphService.addChildInContext(sceneId, bimFileId, SceneHelper.contextId, Constants_1.PART_RELATION_NAME, Constants_1.PART_RELATION_TYPE);
         });
-    };
-    SceneHelper.getBimFilesFromScene = function(sceneId) {
-        return SceneHelper.initialize().then(function() {
+    }
+    static getBimFilesFromScene(sceneId) {
+        return SceneHelper.initialize().then(()=>{
             return spinal_env_viewer_graph_service_1.SpinalGraphService.getChildren(sceneId, [
                 Constants_1.PART_RELATION_NAME
             ]);
         });
-    };
-    SceneHelper.getSceneFromNode = function(nodeId) {
-        return __awaiter(this, void 0, void 0, function() {
-            return __generator(this, function(_a) {
-                switch(_a.label){
-                    case 0:
-                        return [
-                            4 /*yield*/ ,
-                            SceneHelper.initialize()
-                        ];
-                    case 1:
-                        _a.sent();
-                        return [
-                            2 /*return*/ ,
-                            spinal_env_viewer_graph_service_1.SpinalGraphService.getChildren(nodeId, [
-                                Constants_1.SCENE_RELATION_NAME
-                            ])
-                        ];
-                }
-            });
-        });
-    };
-    SceneHelper.addSceneToNode = function(nodeId, sceneId) {
-        return SceneHelper.initialize().then(function() {
+    }
+    static async getSceneFromNode(nodeId) {
+        await SceneHelper.initialize();
+        return spinal_env_viewer_graph_service_1.SpinalGraphService.getChildren(nodeId, [
+            Constants_1.SCENE_RELATION_NAME
+        ]);
+    }
+    static addSceneToNode(nodeId, sceneId) {
+        return SceneHelper.initialize().then(()=>{
             return spinal_env_viewer_graph_service_1.SpinalGraphService.addChildInContext(nodeId, sceneId, SceneHelper.contextId, Constants_1.SCENE_RELATION_NAME, Constants_1.SCENE_RELATION_TYPE);
         });
-    };
-    SceneHelper.contextName = "Scenes";
-    SceneHelper.type = "SpinalService";
-    return SceneHelper;
-}();
+    }
+}
 exports.SceneHelper = SceneHelper;
+SceneHelper.contextName = "Scenes";
+SceneHelper.type = "SpinalService";
 
 },{"8f37b5693929b675":"9n7zp","c7802459ec641ae1":"f3Ny6"}],"feevh":[function(require,module,exports,__globalThis) {
 "use strict";
@@ -2120,14 +1235,16 @@ exports.SceneHelper = SceneHelper;
  * You should have received a copy of the license along
  * with this file. If not, see
  * <http://resources.spinalcom.com/licenses.pdf>.
- */ exports.__esModule = true;
+ */ Object.defineProperty(exports, "__esModule", {
+    value: true
+});
 exports.SceneAlignMethod = void 0;
 var SceneAlignMethod;
 (function(SceneAlignMethod) {
     SceneAlignMethod[SceneAlignMethod["CenterToCenter"] = 0] = "CenterToCenter";
     SceneAlignMethod[SceneAlignMethod["OriginToOrigin"] = 1] = "OriginToOrigin";
     SceneAlignMethod[SceneAlignMethod["ShareCoordinates"] = 2] = "ShareCoordinates";
-})(SceneAlignMethod = exports.SceneAlignMethod || (exports.SceneAlignMethod = {}));
+})(SceneAlignMethod || (exports.SceneAlignMethod = SceneAlignMethod = {}));
 
 },{}]},[], null, "parcelRequire94c2")
 

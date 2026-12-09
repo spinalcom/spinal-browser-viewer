@@ -202,8 +202,16 @@ if (typeof gRoot.spinal.SpinalServiceTicket === 'undefined') {
 const spinalServiceTicket = serviceTicketPersonalized;
 exports.spinalServiceTicket = spinalServiceTicket;
 __exportStar(require("d2cb0826984d670"), exports);
+__exportStar(require("1326d1e177fc05d6"), exports);
+__exportStar(require("fa3bd7211b9fddb"), exports);
+__exportStar(require("96f6b39da68b3342"), exports);
+__exportStar(require("e7d13c20df2f7bdf"), exports);
+__exportStar(require("f4df1ad0caef2403"), exports);
+__exportStar(require("53f17a8a74e0d610"), exports);
+__exportStar(require("185f050df204f10"), exports);
+__exportStar(require("8ee35da2a116202c"), exports);
 
-},{"e88dd105af6ef26d":"6XZ7C","d2cb0826984d670":"i0rBD"}],"6XZ7C":[function(require,module,exports,__globalThis) {
+},{"e88dd105af6ef26d":"6XZ7C","d2cb0826984d670":"i0rBD","1326d1e177fc05d6":"68Rw2","fa3bd7211b9fddb":"9l36b","96f6b39da68b3342":"29OcZ","e7d13c20df2f7bdf":"ecucm","f4df1ad0caef2403":"iYXAw","53f17a8a74e0d610":"gaRXd","185f050df204f10":"hhomD","8ee35da2a116202c":"4iGMK"}],"6XZ7C":[function(require,module,exports,__globalThis) {
 "use strict";
 /*
  * Copyright 2020 SpinalCom - www.spinalcom.com
@@ -212,6 +220,3307 @@ __exportStar(require("d2cb0826984d670"), exports);
  *
  * Please read all of the following terms and conditions
  * of the Free Software license Agreement ("Agreement")
+ * carefully.
+ *
+ * This Agreement is a legally binding contract between
+ * the Licensee (as defined below) and SpinalCom that
+ * sets forth the terms and conditions that govern your
+ * use of the Program. By installing and/or using the
+ * Program, you agree to abide by all the terms and
+ * conditions stated or referenced herein.
+ *
+ * If you do not agree to abide by these terms and
+ * conditions, do not demonstrate your acceptance and do
+ * not install or use the Program.
+ * You should have received a copy of the license along
+ * with this file. If not, see
+ * <http://resources.spinalcom.com/licenses.pdf>.
+ */ var __awaiter = this && this.__awaiter || function(thisArg, _arguments, P, generator) {
+    function adopt(value) {
+        return value instanceof P ? value : new P(function(resolve) {
+            resolve(value);
+        });
+    }
+    return new (P || (P = Promise))(function(resolve, reject) {
+        function fulfilled(value) {
+            try {
+                step(generator.next(value));
+            } catch (e) {
+                reject(e);
+            }
+        }
+        function rejected(value) {
+            try {
+                step(generator["throw"](value));
+            } catch (e) {
+                reject(e);
+            }
+        }
+        function step(result) {
+            result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected);
+        }
+        step((generator = generator.apply(thisArg, _arguments || [])).next());
+    });
+};
+Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+exports.ServiceTicket = void 0;
+const GraphService_1 = require("3ea7e052f822efc7");
+const createTicketContext_1 = require("dd191f87a7a0db78");
+const getTicketContexts_1 = require("4c1035024fa4463");
+const updateTicketContexts_1 = require("dcedd88cab5cbea7");
+const createTicketProcess_1 = require("a32594b44397d1be");
+const getAllTicketProcess_1 = require("2600047c7c86c7b7");
+const createStepToProcess_1 = require("9c443baa4630e20b");
+const removeStepFromProcess_1 = require("6b8f90bcbe4b5d5c");
+const addStepNodeToProcess_1 = require("8827b704a57ba1c8");
+const getStepNodesFromProcess_1 = require("c7971865dca363be");
+const getFirstStepNode_1 = require("2da1ef91bcc3bf0a");
+const getNextStepNode_1 = require("393424e0d7a8952b");
+const getPreviousStepNode_1 = require("c7df9d79099836fd");
+const getSuperiorsStepNodes_1 = require("cbab9ec0827ad1ab");
+const getInferiorsStepNodes_1 = require("79e65dc1a1a37903");
+const insertStepNode_1 = require("4411cacf15a9c026");
+const addTicket_1 = require("b1042061b4f814b9");
+const getTicketsFromNode_1 = require("89927c7d7e2f4f18");
+const getAlarmsFromNode_1 = require("272c03f502292c86");
+const getTicketsFromStep_1 = require("106bcd8812ffdf68");
+const getProcessFromTicket_1 = require("f0efc3e629453a07");
+const moveTicketNode_1 = require("b288ca2870a90ffc");
+const moveTicketToStep_1 = require("c6a9a5c75b588a06");
+const moveTicketToNextStep_1 = require("3c495e4cdfcc0063");
+const moveTicketToPreviousStep_1 = require("8091a35fd723c1ab");
+const archiveTickets_1 = require("63883919412beef6");
+const unarchiveTicket_1 = require("2511e32b32eda5fa");
+const getTicketContextId_1 = require("a4bebad4ef96eb3b");
+const changeTicketProcess_1 = require("84fbd7cd52bacbd8");
+const changeTicketNodeTarget_1 = require("32d8c7f50a45d312");
+const addLogToTicketNode_1 = require("78ac1ffa8d20221d");
+const createTicketLog_1 = require("c096f597fd203652");
+const getTicketLogs_1 = require("6c3cbf6ad91bb052");
+const addCommonIncident_1 = require("2c248638ae8fecfd");
+const getCommonIncident_1 = require("55453860b44ceb");
+const getTicketsFromArchive_1 = require("a36b52982055533b");
+const deleteTicketFromArchive_1 = require("e0f16e0350d2d518");
+const updateArchivePartData_1 = require("2b872e781aa321ba");
+const archiveTicketFromProcess_1 = require("d03bdb87cc59c321");
+const archiveTicketFromSpatial_1 = require("c8b5d3e4c80b6841");
+class ServiceTicket {
+    constructor(){}
+    //////////////////////////////////////////////////////////
+    //                      CONTEXTS                        //
+    //////////////////////////////////////////////////////////
+    createContext(contextName, steps = new Array(), contextSubType = 'Ticket') {
+        return (0, createTicketContext_1.createTicketContext)(contextName, steps, contextSubType);
+    }
+    getContexts(name) {
+        return __awaiter(this, void 0, void 0, function*() {
+            const contexts = yield (0, getTicketContexts_1.getTicketContexts)(name);
+            return Array.isArray(contexts) ? contexts.map((el)=>el.info.get()) : contexts;
+        });
+    }
+    updateContexts(contextId, newInfo) {
+        return __awaiter(this, void 0, void 0, function*() {
+            const contextNode = (0, GraphService_1.graphServiceGetRealNode)(contextId);
+            return (0, updateTicketContexts_1.updateTicketContexts)(contextNode, newInfo);
+        });
+    }
+    //////////////////////////////////////////////////////////
+    //                      PROCESS                         //
+    //////////////////////////////////////////////////////////
+    createProcess(process, contextId) {
+        return __awaiter(this, void 0, void 0, function*() {
+            const res = yield (0, createTicketProcess_1.createTicketProcess)(process, (0, GraphService_1.graphServiceGetRealNode)(contextId));
+            (0, GraphService_1.graphServiceAddNode)(res);
+            return res.info.id.get();
+        });
+    }
+    getAllProcess(contextId) {
+        return __awaiter(this, void 0, void 0, function*() {
+            const res = yield (0, getAllTicketProcess_1.getAllTicketProcess)((0, GraphService_1.graphServiceGetRealNode)(contextId));
+            return res.map((node)=>(0, GraphService_1.graphServiceGetRef)(node));
+        });
+    }
+    //////////////////////////////////////////////////////////
+    //                      STEPS                           //
+    //////////////////////////////////////////////////////////
+    addStep(processId, contextId, name, color, order) {
+        return __awaiter(this, void 0, void 0, function*() {
+            const res = yield (0, createStepToProcess_1.createStepToProcess)((0, GraphService_1.graphServiceGetRealNode)(processId), (0, GraphService_1.graphServiceGetRealNode)(contextId), name, color, order);
+            (0, GraphService_1.graphServiceAddNode)(res);
+            return res.info.id.get();
+        });
+    }
+    removeStep(processId, contextId, stepId) {
+        return __awaiter(this, void 0, void 0, function*() {
+            const res = yield (0, removeStepFromProcess_1.removeStepFromProcess)((0, GraphService_1.graphServiceGetRealNode)(processId), (0, GraphService_1.graphServiceGetRealNode)(contextId), (0, GraphService_1.graphServiceGetRealNode)(stepId));
+            (0, GraphService_1.graphServiceAddNode)(res);
+            return res.info.id.get();
+        });
+    }
+    addStepById(stepId, processId, contextId) {
+        return __awaiter(this, void 0, void 0, function*() {
+            return (0, addStepNodeToProcess_1.addStepNodeToProcess)((0, GraphService_1.graphServiceGetRealNode)(stepId), (0, GraphService_1.graphServiceGetRealNode)(processId), (0, GraphService_1.graphServiceGetRealNode)(contextId));
+        });
+    }
+    getStepsFromProcess(processId, contextId) {
+        return __awaiter(this, void 0, void 0, function*() {
+            const data = yield (0, getStepNodesFromProcess_1.getStepNodesFromProcess)((0, GraphService_1.graphServiceGetRealNode)(processId), (0, GraphService_1.graphServiceGetRealNode)(contextId));
+            return data.map((step)=>{
+                return (0, GraphService_1.graphServiceGetRef)(step);
+            });
+        });
+    }
+    getFirstStep(processId, contextId) {
+        return __awaiter(this, void 0, void 0, function*() {
+            const step = yield (0, getFirstStepNode_1.getFirstStepNode)((0, GraphService_1.graphServiceGetRealNode)(processId), (0, GraphService_1.graphServiceGetRealNode)(contextId));
+            (0, GraphService_1.graphServiceAddNode)(step);
+            return step.info.id.get();
+        });
+    }
+    getNextStep(processId, stepId, contextId) {
+        return __awaiter(this, void 0, void 0, function*() {
+            const step = yield (0, getNextStepNode_1.getNextStepNode)((0, GraphService_1.graphServiceGetRealNode)(processId), (0, GraphService_1.graphServiceGetRealNode)(stepId), (0, GraphService_1.graphServiceGetRealNode)(contextId));
+            if (step) return (0, GraphService_1.graphServiceGetRef)(step);
+        });
+    }
+    getPreviousStep(processId, stepId, contextId) {
+        return __awaiter(this, void 0, void 0, function*() {
+            const step = yield (0, getPreviousStepNode_1.getPreviousStepNode)((0, GraphService_1.graphServiceGetRealNode)(processId), (0, GraphService_1.graphServiceGetRealNode)(stepId), (0, GraphService_1.graphServiceGetRealNode)(contextId));
+            if (step) return (0, GraphService_1.graphServiceGetRef)(step);
+        });
+    }
+    getSuperiorsSteps(contextId, processId, stepOrder, equals = false) {
+        return __awaiter(this, void 0, void 0, function*() {
+            const steps = yield (0, getSuperiorsStepNodes_1.getSuperiorsStepNodes)((0, GraphService_1.graphServiceGetRealNode)(contextId), (0, GraphService_1.graphServiceGetRealNode)(processId), stepOrder, equals);
+            return steps.map((step)=>(0, GraphService_1.graphServiceGetInfo)(step));
+        });
+    }
+    getInferiorsSteps(contextId, processId, stepOrder, equals = false) {
+        return __awaiter(this, void 0, void 0, function*() {
+            const steps = yield (0, getInferiorsStepNodes_1.getInferiorsStepNodes)((0, GraphService_1.graphServiceGetRealNode)(contextId), (0, GraphService_1.graphServiceGetRealNode)(processId), stepOrder, equals);
+            return steps.map((step)=>(0, GraphService_1.graphServiceGetInfo)(step));
+        });
+    }
+    insertStep(contextId, processId, stepInfo) {
+        return __awaiter(this, void 0, void 0, function*() {
+            const stepNode = yield (0, insertStepNode_1.insertStepNode)((0, GraphService_1.graphServiceGetRealNode)(contextId), (0, GraphService_1.graphServiceGetRealNode)(processId), stepInfo);
+            (0, GraphService_1.graphServiceAddNode)(stepNode);
+            return stepNode.info.id.get();
+        });
+    }
+    //////////////////////////////////////////////////////////
+    //                      TICKETS                         //
+    //////////////////////////////////////////////////////////
+    addTicket(ticketInfo, processId, contextId, nodeId, ticketType = 'Ticket', existingTicketNode // Api Server optimization requires creation of ticket node and fast return.
+    ) {
+        return __awaiter(this, void 0, void 0, function*() {
+            const existingTicketRealNode = typeof existingTicketNode === 'string' ? (0, GraphService_1.graphServiceGetRealNode)(existingTicketNode) : existingTicketNode;
+            const ticketNode = yield (0, addTicket_1.addTicket)(ticketInfo, (0, GraphService_1.graphServiceGetRealNode)(processId), (0, GraphService_1.graphServiceGetRealNode)(contextId), (0, GraphService_1.graphServiceGetRealNode)(nodeId), ticketType, existingTicketRealNode);
+            (0, GraphService_1.graphServiceAddNode)(ticketNode);
+            return ticketNode.info.id.get();
+        });
+    }
+    getTicketsFromNode(nodeId) {
+        return __awaiter(this, void 0, void 0, function*() {
+            const data = yield (0, getTicketsFromNode_1.getTicketsFromNode)((0, GraphService_1.graphServiceGetRealNode)(nodeId));
+            return data.map((ticket)=>{
+                return (0, GraphService_1.graphServiceGetInfo)(ticket);
+            });
+        });
+    }
+    getAlarmsFromNode(nodeId) {
+        return __awaiter(this, void 0, void 0, function*() {
+            const data = yield (0, getAlarmsFromNode_1.getAlarmsFromNode)((0, GraphService_1.graphServiceGetRealNode)(nodeId));
+            return data.map((alarm)=>(0, GraphService_1.graphServiceGetInfo)(alarm));
+        });
+    }
+    getTicketsFromStep(stepId) {
+        return __awaiter(this, void 0, void 0, function*() {
+            const data = yield (0, getTicketsFromStep_1.getTicketsFromStep)((0, GraphService_1.graphServiceGetRealNode)(stepId));
+            return data.map((ticket)=>(0, GraphService_1.graphServiceGetRef)(ticket));
+        });
+    }
+    getTicketProcess(ticketId) {
+        return __awaiter(this, void 0, void 0, function*() {
+            const data = yield (0, getProcessFromTicket_1.getProcessFromTicket)((0, GraphService_1.graphServiceGetRealNode)(ticketId));
+            (0, GraphService_1.graphServiceAddNode)(data);
+            return data;
+        });
+    }
+    moveTicket(ticketId, stepFromId, stepToId, contextId) {
+        return __awaiter(this, void 0, void 0, function*() {
+            return (0, moveTicketNode_1.moveTicketNode)((0, GraphService_1.graphServiceGetRealNode)(ticketId), (0, GraphService_1.graphServiceGetRealNode)(stepFromId), (0, GraphService_1.graphServiceGetRealNode)(stepToId), (0, GraphService_1.graphServiceGetRealNode)(contextId));
+        });
+    }
+    moveTicketToStep(ticketId, stepFromId, stepToId, contextId) {
+        return __awaiter(this, void 0, void 0, function*() {
+            return (0, moveTicketToStep_1.moveTicketToStep)((0, GraphService_1.graphServiceGetRealNode)(ticketId), (0, GraphService_1.graphServiceGetRealNode)(stepFromId), (0, GraphService_1.graphServiceGetRealNode)(stepToId), (0, GraphService_1.graphServiceGetRealNode)(contextId));
+        });
+    }
+    moveTicketToNextStep(contextId, processId, ticketId, userInfo = {}) {
+        return __awaiter(this, void 0, void 0, function*() {
+            const data = yield (0, moveTicketToNextStep_1.moveTicketToNextStep)((0, GraphService_1.graphServiceGetRealNode)(contextId), (0, GraphService_1.graphServiceGetRealNode)(processId), (0, GraphService_1.graphServiceGetRealNode)(ticketId), userInfo);
+            return (0, GraphService_1.graphServiceGetInfo)(data);
+        });
+    }
+    moveTicketToPreviousStep(contextId, processId, ticketId, userInfo = {}) {
+        return __awaiter(this, void 0, void 0, function*() {
+            const data = yield (0, moveTicketToPreviousStep_1.moveTicketToPreviousStep)((0, GraphService_1.graphServiceGetRealNode)(contextId), (0, GraphService_1.graphServiceGetRealNode)(processId), (0, GraphService_1.graphServiceGetRealNode)(ticketId), userInfo);
+            return (0, GraphService_1.graphServiceGetInfo)(data);
+        });
+    }
+    ArchiveTickets(contextId, processId, ticketId, userInfo = {}) {
+        return __awaiter(this, void 0, void 0, function*() {
+            const data = yield (0, archiveTickets_1.archiveTickets)((0, GraphService_1.graphServiceGetRealNode)(contextId), (0, GraphService_1.graphServiceGetRealNode)(processId), (0, GraphService_1.graphServiceGetRealNode)(ticketId), userInfo);
+            return (0, GraphService_1.graphServiceGetInfo)(data);
+        });
+    }
+    unarchiveTicket(contextId, processId, ticketId, userInfo = {}) {
+        return __awaiter(this, void 0, void 0, function*() {
+            const data = yield (0, unarchiveTicket_1.unarchiveTicket)((0, GraphService_1.graphServiceGetRealNode)(contextId), (0, GraphService_1.graphServiceGetRealNode)(processId), (0, GraphService_1.graphServiceGetRealNode)(ticketId), userInfo);
+            return (0, GraphService_1.graphServiceGetInfo)(data);
+        });
+    }
+    unlinkTicketToProcess(ticketId) {}
+    getTicketContextId(ticketId) {
+        return (0, getTicketContextId_1.getTicketContextId)((0, GraphService_1.graphServiceGetRealNode)(ticketId));
+    }
+    changeTicketProcess(ticketId, newProcessId, newContextId) {
+        return __awaiter(this, void 0, void 0, function*() {
+            const data = yield (0, changeTicketProcess_1.changeTicketProcess)((0, GraphService_1.graphServiceGetRealNode)(ticketId), (0, GraphService_1.graphServiceGetRealNode)(newProcessId), (0, GraphService_1.graphServiceGetRealNode)(newContextId));
+            (0, GraphService_1.graphServiceAddNode)(data);
+            return data.info.id.get();
+        });
+    }
+    /**
+     * Changes the target node of a ticket element.
+     * e.g change the room linked to a ticket.
+     * @param {string} ticketId
+     * @param {string} newElementId
+     * @return {*}
+     * @memberof ServiceTicket
+     */ changeTicketElementNode(ticketId, newElementId) {
+        return __awaiter(this, void 0, void 0, function*() {
+            const data = yield (0, changeTicketNodeTarget_1.changeTicketNodeTarget)((0, GraphService_1.graphServiceGetRealNode)(ticketId), (0, GraphService_1.graphServiceGetRealNode)(newElementId));
+            (0, GraphService_1.graphServiceAddNode)(data);
+            return data.info.id.get();
+        });
+    }
+    //////////////////////////////////////////////////////////
+    //                      LOGS                            //
+    //////////////////////////////////////////////////////////
+    addLogToTicket(ticketId, event, userInfo = {}, fromId, toId) {
+        return __awaiter(this, void 0, void 0, function*() {
+            try {
+                const data = yield (0, addLogToTicketNode_1.addLogToTicketNode)((0, GraphService_1.graphServiceGetRealNode)(ticketId), event, userInfo, fromId, toId);
+                (0, GraphService_1.graphServiceAddNode)(data);
+                return true;
+            } catch (error) {
+                return false;
+            }
+        });
+    }
+    createLog(info) {
+        const data = (0, createTicketLog_1.createTicketLog)(info);
+        (0, GraphService_1.graphServiceAddNode)(data);
+        return data.info.id.get();
+    }
+    getLogs(ticketId) {
+        return __awaiter(this, void 0, void 0, function*() {
+            return (0, getTicketLogs_1.getTicketLogs)((0, GraphService_1.graphServiceGetRealNode)(ticketId));
+        });
+    }
+    //////////////////////////////////////////////////////////
+    //                      COMMON INCIDENT                 //
+    //////////////////////////////////////////////////////////
+    addCommonIncident(processId, sentence) {
+        return __awaiter(this, void 0, void 0, function*() {
+            const data = yield (0, addCommonIncident_1.addCommonIncident)((0, GraphService_1.graphServiceGetRealNode)(processId), sentence);
+            (0, GraphService_1.graphServiceAddNode)(data);
+            return data.info.id.get();
+        });
+    }
+    getCommonIncident(processId) {
+        return __awaiter(this, void 0, void 0, function*() {
+            const data = yield (0, getCommonIncident_1.getCommonIncident)((0, GraphService_1.graphServiceGetRealNode)(processId));
+            return data.map((incident)=>{
+                return (0, GraphService_1.graphServiceGetInfo)(incident);
+            });
+        });
+    }
+    //////////////////////////////////////////////////////////////////////////////////////////////////
+    //                                              ARCHIVE                                         //
+    //////////////////////////////////////////////////////////////////////////////////////////////////
+    getTicketsFromArchive(processOrSpatialNode, begin, end) {
+        return __awaiter(this, void 0, void 0, function*() {
+            processOrSpatialNode = typeof processOrSpatialNode === 'string' ? (0, GraphService_1.graphServiceGetRealNode)(processOrSpatialNode) : processOrSpatialNode;
+            return (0, getTicketsFromArchive_1.getTicketsFromArchive)(processOrSpatialNode, begin, end);
+        });
+    }
+    deleteTicketFromArchive(processOrSpatialNode, begin, end) {
+        return __awaiter(this, void 0, void 0, function*() {
+            processOrSpatialNode = typeof processOrSpatialNode === 'string' ? (0, GraphService_1.graphServiceGetRealNode)(processOrSpatialNode) : processOrSpatialNode;
+            if (!processOrSpatialNode) throw new Error("deleteTicketFromArchive process or spatial node ID given don't exist in graph service.");
+            return (0, deleteTicketFromArchive_1.deleteTicketFromArchive)(processOrSpatialNode, begin, end);
+        });
+    }
+    updateArchivePartData(archivePart, archiveTicketNode, timeStampAttr) {
+        return __awaiter(this, void 0, void 0, function*() {
+            return (0, updateArchivePartData_1.updateArchivePartData)(archivePart, archiveTicketNode, timeStampAttr);
+        });
+    }
+    archiveTicketFromProcess(ticketNode, processNode, date, maxArchiveSize = 200) {
+        ticketNode = typeof ticketNode === 'string' ? (0, GraphService_1.graphServiceGetRealNode)(ticketNode) : ticketNode;
+        processNode = typeof processNode === 'string' ? (0, GraphService_1.graphServiceGetRealNode)(processNode) : processNode;
+        if (!processNode) throw new Error("archiveTicket process node ID given don't exist in graph service.");
+        return (0, archiveTicketFromProcess_1.archiveTicketFromProcess)(ticketNode, processNode, date, maxArchiveSize);
+    }
+    archiveTicketFromSpatial(ticketNode, spatialNode, date, maxArchiveSize = 200) {
+        ticketNode = typeof ticketNode === 'string' ? (0, GraphService_1.graphServiceGetRealNode)(ticketNode) : ticketNode;
+        spatialNode = typeof spatialNode === 'string' ? (0, GraphService_1.graphServiceGetRealNode)(spatialNode) : spatialNode;
+        if (!spatialNode) throw new Error("archiveTicket spatial node ID given don't exist in graph service.");
+        return (0, archiveTicketFromSpatial_1.archiveTicketFromSpatial)(ticketNode, spatialNode, date, maxArchiveSize);
+    }
+}
+exports.ServiceTicket = ServiceTicket;
+
+},{"3ea7e052f822efc7":"5yGgD","dd191f87a7a0db78":"2uh2o","4c1035024fa4463":"dD5Nh","dcedd88cab5cbea7":"3oknr","a32594b44397d1be":"j1qPt","2600047c7c86c7b7":"aUsVb","9c443baa4630e20b":"bUTXc","6b8f90bcbe4b5d5c":"aiLCT","8827b704a57ba1c8":"A1Yyy","c7971865dca363be":"9AS4s","2da1ef91bcc3bf0a":"2njoh","393424e0d7a8952b":"lcUPi","c7df9d79099836fd":"3B9sD","cbab9ec0827ad1ab":"dVeUz","79e65dc1a1a37903":"97kcp","4411cacf15a9c026":"iP7lO","b1042061b4f814b9":"j5F8q","89927c7d7e2f4f18":"ezKbb","272c03f502292c86":"hKkHU","106bcd8812ffdf68":"3ZPGO","f0efc3e629453a07":"6fqh3","b288ca2870a90ffc":"smq6J","c6a9a5c75b588a06":"475vt","3c495e4cdfcc0063":"klWkp","8091a35fd723c1ab":"1jrdF","63883919412beef6":"l8ggK","2511e32b32eda5fa":"642cw","a4bebad4ef96eb3b":"24IsL","84fbd7cd52bacbd8":"gcTdo","32d8c7f50a45d312":"3CP9p","78ac1ffa8d20221d":"k72qJ","c096f597fd203652":"29And","6c3cbf6ad91bb052":"lms7T","2c248638ae8fecfd":"kby1V","55453860b44ceb":"5q2jL","a36b52982055533b":"9U0gl","e0f16e0350d2d518":"fxsi8","2b872e781aa321ba":"hCNzj","d03bdb87cc59c321":"eAbzz","c8b5d3e4c80b6841":"cuw3y"}],"5yGgD":[function(require,module,exports,__globalThis) {
+"use strict";
+/*
+ * Copyright 2025 SpinalCom - www.spinalcom.com
+ *
+ * This file is part of SpinalCore.
+ *
+ * Please read all of the following terms and conditions
+ * of the Software license Agreement ("Agreement")
+ * carefully.
+ *
+ * This Agreement is a legally binding contract between
+ * the Licensee (as defined below) and SpinalCom that
+ * sets forth the terms and conditions that govern your
+ * use of the Program. By installing and/or using the
+ * Program, you agree to abide by all the terms and
+ * conditions stated or referenced herein.
+ *
+ * If you do not agree to abide by these terms and
+ * conditions, do not demonstrate your acceptance and do
+ * not install or use the Program.
+ * You should have received a copy of the license along
+ * with this file. If not, see
+ * <http://resources.spinalcom.com/licenses.pdf>.
+ */ var __awaiter = this && this.__awaiter || function(thisArg, _arguments, P, generator) {
+    function adopt(value) {
+        return value instanceof P ? value : new P(function(resolve) {
+            resolve(value);
+        });
+    }
+    return new (P || (P = Promise))(function(resolve, reject) {
+        function fulfilled(value) {
+            try {
+                step(generator.next(value));
+            } catch (e) {
+                reject(e);
+            }
+        }
+        function rejected(value) {
+            try {
+                step(generator["throw"](value));
+            } catch (e) {
+                reject(e);
+            }
+        }
+        function step(result) {
+            result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected);
+        }
+        step((generator = generator.apply(thisArg, _arguments || [])).next());
+    });
+};
+Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+exports.graphServiceGetRealNode = exports.graphServiceGetInfo = exports.graphServiceGetRef = exports.graphServiceAddNode = exports.graphServiceGetContextWithType = exports.graphServiceAddContext = exports.graphServiceGetGraph = void 0;
+const spinal_env_viewer_graph_service_1 = require("70b48375841fef2e");
+const spinal_model_graph_1 = require("ad1c3c0d453e4693");
+function graphServiceGetGraph() {
+    return spinal_env_viewer_graph_service_1.SpinalGraphService.getGraph();
+}
+exports.graphServiceGetGraph = graphServiceGetGraph;
+function graphServiceAddContext(contextName, contextType, elt) {
+    return __awaiter(this, void 0, void 0, function*() {
+        const graph = graphServiceGetGraph();
+        const context = new spinal_model_graph_1.SpinalContext(contextName, contextType, elt);
+        yield graph.addContext(context);
+        graphServiceAddNode(context);
+        return context;
+    });
+}
+exports.graphServiceAddContext = graphServiceAddContext;
+function graphServiceGetContextWithType(contextType) {
+    return __awaiter(this, void 0, void 0, function*() {
+        const graph = graphServiceGetGraph();
+        const contexts = yield graph.getChildren();
+        return contexts.filter((context)=>context instanceof spinal_model_graph_1.SpinalContext && context.getType().get() === contextType);
+    });
+}
+exports.graphServiceGetContextWithType = graphServiceGetContextWithType;
+function graphServiceAddNode(node) {
+    if (node) spinal_env_viewer_graph_service_1.SpinalGraphService._addNode(node);
+}
+exports.graphServiceAddNode = graphServiceAddNode;
+function graphServiceGetRef(node) {
+    if (node) {
+        spinal_env_viewer_graph_service_1.SpinalGraphService._addNode(node);
+        return spinal_env_viewer_graph_service_1.SpinalGraphService.getInfo(node.info.id.get());
+    }
+}
+exports.graphServiceGetRef = graphServiceGetRef;
+function graphServiceGetInfo(node) {
+    if (node) {
+        spinal_env_viewer_graph_service_1.SpinalGraphService._addNode(node);
+        return node.info.get();
+    }
+}
+exports.graphServiceGetInfo = graphServiceGetInfo;
+function graphServiceGetRealNode(id) {
+    return spinal_env_viewer_graph_service_1.SpinalGraphService.getRealNode(id);
+}
+exports.graphServiceGetRealNode = graphServiceGetRealNode;
+
+},{"70b48375841fef2e":"9n7zp","ad1c3c0d453e4693":"fkEXw"}],"2uh2o":[function(require,module,exports,__globalThis) {
+"use strict";
+/*
+ * Copyright 2025 SpinalCom - www.spinalcom.com
+ *
+ * This file is part of SpinalCore.
+ *
+ * Please read all of the following terms and conditions
+ * of the Software license Agreement ("Agreement")
+ * carefully.
+ *
+ * This Agreement is a legally binding contract between
+ * the Licensee (as defined below) and SpinalCom that
+ * sets forth the terms and conditions that govern your
+ * use of the Program. By installing and/or using the
+ * Program, you agree to abide by all the terms and
+ * conditions stated or referenced herein.
+ *
+ * If you do not agree to abide by these terms and
+ * conditions, do not demonstrate your acceptance and do
+ * not install or use the Program.
+ * You should have received a copy of the license along
+ * with this file. If not, see
+ * <http://resources.spinalcom.com/licenses.pdf>.
+ */ var __awaiter = this && this.__awaiter || function(thisArg, _arguments, P, generator) {
+    function adopt(value) {
+        return value instanceof P ? value : new P(function(resolve) {
+            resolve(value);
+        });
+    }
+    return new (P || (P = Promise))(function(resolve, reject) {
+        function fulfilled(value) {
+            try {
+                step(generator.next(value));
+            } catch (e) {
+                reject(e);
+            }
+        }
+        function rejected(value) {
+            try {
+                step(generator["throw"](value));
+            } catch (e) {
+                reject(e);
+            }
+        }
+        function step(result) {
+            result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected);
+        }
+        step((generator = generator.apply(thisArg, _arguments || [])).next());
+    });
+};
+Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+exports.createTicketContext = void 0;
+const spinal_core_connectorjs_1 = require("6818e6f2ee57d4d0");
+const GraphService_1 = require("34b8960c3d099d2d");
+const Constants_1 = require("1785e78ebb60c193");
+const Errors_1 = require("924e9238736552a5");
+function createTicketContext(contextName, steps = new Array(), contextSubType = 'Ticket') {
+    return __awaiter(this, void 0, void 0, function*() {
+        try {
+            const context = yield (0, GraphService_1.graphServiceAddContext)(contextName, Constants_1.SERVICE_TYPE);
+            const stepsModel = new spinal_core_connectorjs_1.Lst(steps);
+            context.info.add_attr('steps', new spinal_core_connectorjs_1.Ptr(stepsModel));
+            if (Constants_1.TICKET_CONTEXT_SUBTYPE_LIST.includes(contextSubType)) context.info.add_attr('subType', contextSubType);
+            return context;
+        } catch (error) {
+            throw new Error(Errors_1.CANNOT_CREATE_CONTEXT_INTERNAL_ERROR);
+        }
+    });
+}
+exports.createTicketContext = createTicketContext;
+
+},{"6818e6f2ee57d4d0":"2uyD7","34b8960c3d099d2d":"5yGgD","1785e78ebb60c193":"i0rBD","924e9238736552a5":"2TWu9"}],"2TWu9":[function(require,module,exports,__globalThis) {
+"use strict";
+/*
+ * Copyright 2019 SpinalCom - www.spinalcom.com
+ *
+ *  This file is part of SpinalCore.
+ *
+ *  Please read all of the following terms and conditions
+ *  of the Free Software license Agreement ("Agreement")
+ *  carefully.
+ *
+ *  This Agreement is a legally binding contract between
+ *  the Licensee (as defined below) and SpinalCom that
+ *  sets forth the terms and conditions that govern your
+ *  use of the Program. By installing and/or using the
+ *  Program, you agree to abide by all the terms and
+ *  conditions stated or referenced herein.
+ *
+ *  If you do not agree to abide by these terms and
+ *  conditions, do not demonstrate your acceptance and do
+ *  not install or use the Program.
+ *  You should have received a copy of the license along
+ *  with this file. If not, see
+ *  <http://resources.spinalcom.com/licenses.pdf>.
+ */ Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+exports.STEP_ORDER_NOT_VALID = exports.TICKET_SECTION_ALREADY_EXIST = exports.DEFAULT_SENTENCE_SECTION_ALREADY_EXIST = exports.TICKET_ID_DOES_NOT_EXIST = exports.STEP_ID_DOES_NOT_EXIST = exports.PROCESS_ID_DOES_NOT_EXIST = exports.CANNOT_ADD_STEP_TO_PROCESS = exports.CANNOT_CREATE_CONTEXT_INTERNAL_ERROR = exports.CANNOT_CREATE_PROCESS_INTERNAL_ERROR = exports.PROCESS_NAME_ALREADY_USED = void 0;
+const ERROR_PREFIX = 'Spinal Service Ticket Error: ';
+exports.PROCESS_NAME_ALREADY_USED = ERROR_PREFIX + 'Process name already used';
+exports.CANNOT_CREATE_PROCESS_INTERNAL_ERROR = ERROR_PREFIX + 'Internal error: cannot create process';
+exports.CANNOT_CREATE_CONTEXT_INTERNAL_ERROR = ERROR_PREFIX + 'Internal error: cannot create context';
+exports.CANNOT_ADD_STEP_TO_PROCESS = ERROR_PREFIX + 'Internal error: cannot create context';
+exports.PROCESS_ID_DOES_NOT_EXIST = ERROR_PREFIX + "Process id doesn't exist";
+exports.STEP_ID_DOES_NOT_EXIST = ERROR_PREFIX + "Step id doesn't exist";
+exports.TICKET_ID_DOES_NOT_EXIST = ERROR_PREFIX + "Ticket id doesn't exist";
+exports.DEFAULT_SENTENCE_SECTION_ALREADY_EXIST = ERROR_PREFIX + 'Default sentence section already exits';
+exports.TICKET_SECTION_ALREADY_EXIST = ERROR_PREFIX + 'Ticket' + ' already exits';
+exports.STEP_ORDER_NOT_VALID = ERROR_PREFIX + ' step order not valid';
+
+},{}],"dD5Nh":[function(require,module,exports,__globalThis) {
+"use strict";
+var __awaiter = this && this.__awaiter || function(thisArg, _arguments, P, generator) {
+    function adopt(value) {
+        return value instanceof P ? value : new P(function(resolve) {
+            resolve(value);
+        });
+    }
+    return new (P || (P = Promise))(function(resolve, reject) {
+        function fulfilled(value) {
+            try {
+                step(generator.next(value));
+            } catch (e) {
+                reject(e);
+            }
+        }
+        function rejected(value) {
+            try {
+                step(generator["throw"](value));
+            } catch (e) {
+                reject(e);
+            }
+        }
+        function step(result) {
+            result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected);
+        }
+        step((generator = generator.apply(thisArg, _arguments || [])).next());
+    });
+};
+Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+exports.getTicketContexts = void 0;
+const GraphService_1 = require("c92481e620b4a805");
+const Constants_1 = require("cfe05ffe4521b209");
+function getTicketContexts(name) {
+    return __awaiter(this, void 0, void 0, function*() {
+        const contexts = yield (0, GraphService_1.graphServiceGetContextWithType)(Constants_1.SERVICE_TYPE);
+        if (name && name.trim().length > 0) return contexts.find((el)=>el.info.name.get() === name);
+        return contexts;
+    });
+}
+exports.getTicketContexts = getTicketContexts;
+
+},{"c92481e620b4a805":"5yGgD","cfe05ffe4521b209":"i0rBD"}],"3oknr":[function(require,module,exports,__globalThis) {
+"use strict";
+var __awaiter = this && this.__awaiter || function(thisArg, _arguments, P, generator) {
+    function adopt(value) {
+        return value instanceof P ? value : new P(function(resolve) {
+            resolve(value);
+        });
+    }
+    return new (P || (P = Promise))(function(resolve, reject) {
+        function fulfilled(value) {
+            try {
+                step(generator.next(value));
+            } catch (e) {
+                reject(e);
+            }
+        }
+        function rejected(value) {
+            try {
+                step(generator["throw"](value));
+            } catch (e) {
+                reject(e);
+            }
+        }
+        function step(result) {
+            result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected);
+        }
+        step((generator = generator.apply(thisArg, _arguments || [])).next());
+    });
+};
+Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+exports.updateTicketContexts = void 0;
+function updateTicketContexts(contextNode, newInfo) {
+    return __awaiter(this, void 0, void 0, function*() {
+        if (newInfo.name && newInfo.name.trim().length === 0) throw new Error('Context name must have at less 1 character');
+        if (contextNode) {
+            if (newInfo.name && newInfo.name.trim().length > 0) contextNode.info.name.set(newInfo.name);
+        }
+    });
+}
+exports.updateTicketContexts = updateTicketContexts;
+
+},{}],"j1qPt":[function(require,module,exports,__globalThis) {
+"use strict";
+/*
+ * Copyright 2025 SpinalCom - www.spinalcom.com
+ *
+ * This file is part of SpinalCore.
+ *
+ * Please read all of the following terms and conditions
+ * of the Software license Agreement ("Agreement")
+ * carefully.
+ *
+ * This Agreement is a legally binding contract between
+ * the Licensee (as defined below) and SpinalCom that
+ * sets forth the terms and conditions that govern your
+ * use of the Program. By installing and/or using the
+ * Program, you agree to abide by all the terms and
+ * conditions stated or referenced herein.
+ *
+ * If you do not agree to abide by these terms and
+ * conditions, do not demonstrate your acceptance and do
+ * not install or use the Program.
+ * You should have received a copy of the license along
+ * with this file. If not, see
+ * <http://resources.spinalcom.com/licenses.pdf>.
+ */ var __awaiter = this && this.__awaiter || function(thisArg, _arguments, P, generator) {
+    function adopt(value) {
+        return value instanceof P ? value : new P(function(resolve) {
+            resolve(value);
+        });
+    }
+    return new (P || (P = Promise))(function(resolve, reject) {
+        function fulfilled(value) {
+            try {
+                step(generator.next(value));
+            } catch (e) {
+                reject(e);
+            }
+        }
+        function rejected(value) {
+            try {
+                step(generator["throw"](value));
+            } catch (e) {
+                reject(e);
+            }
+        }
+        function step(result) {
+            result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected);
+        }
+        step((generator = generator.apply(thisArg, _arguments || [])).next());
+    });
+};
+Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+exports.createTicketProcess = void 0;
+const spinal_model_graph_1 = require("9f6322ecc7e616b0");
+const _initializeStepNode_1 = require("f4b04b8e2fe155e8");
+const _createArchivedStep_1 = require("a81c64903508de15");
+const Constants_1 = require("1a76727807e3626d");
+const Errors_1 = require("3670d54b7c308e5a");
+function createTicketProcess(processInfo, contextNodeTicket) {
+    return __awaiter(this, void 0, void 0, function*() {
+        if (typeof processInfo === 'string') processInfo = {
+            name: processInfo
+        };
+        try {
+            processInfo.type = Constants_1.PROCESS_TYPE;
+            const processNode = new spinal_model_graph_1.SpinalNode();
+            for(const key in processInfo)if (Object.prototype.hasOwnProperty.call(processInfo, key)) {
+                const element = processInfo[key];
+                processNode.info.add_attr(key, element);
+            }
+            yield contextNodeTicket.addChildInContext(processNode, Constants_1.SPINAL_TICKET_SERVICE_PROCESS_RELATION_NAME, Constants_1.SPINAL_TICKET_SERVICE_PROCESS_RELATION_TYPE, contextNodeTicket);
+            const steps = yield getContextSteps(contextNodeTicket);
+            for (const step of steps)yield (0, _initializeStepNode_1._initializeStepNode)(step.name.get(), step.color.get(), step.order.get(), processNode, contextNodeTicket);
+            yield (0, _createArchivedStep_1._createArchivedStep)(processNode, contextNodeTicket);
+            return processNode;
+        } catch (e) {
+            console.error(e);
+            throw new Error(Errors_1.CANNOT_CREATE_PROCESS_INTERNAL_ERROR);
+        }
+    });
+}
+exports.createTicketProcess = createTicketProcess;
+function getContextSteps(contextNodeTicket) {
+    var _a;
+    return __awaiter(this, void 0, void 0, function*() {
+        if ((_a = contextNodeTicket === null || contextNodeTicket === void 0 ? void 0 : contextNodeTicket.info) === null || _a === void 0 ? void 0 : _a.steps) {
+            const stepsLst = yield contextNodeTicket.info.steps.load();
+            return Array.from(stepsLst);
+        }
+    });
+}
+
+},{"9f6322ecc7e616b0":"fkEXw","f4b04b8e2fe155e8":"cPGjm","a81c64903508de15":"2WWbs","1a76727807e3626d":"i0rBD","3670d54b7c308e5a":"2TWu9"}],"cPGjm":[function(require,module,exports,__globalThis) {
+"use strict";
+var __awaiter = this && this.__awaiter || function(thisArg, _arguments, P, generator) {
+    function adopt(value) {
+        return value instanceof P ? value : new P(function(resolve) {
+            resolve(value);
+        });
+    }
+    return new (P || (P = Promise))(function(resolve, reject) {
+        function fulfilled(value) {
+            try {
+                step(generator.next(value));
+            } catch (e) {
+                reject(e);
+            }
+        }
+        function rejected(value) {
+            try {
+                step(generator["throw"](value));
+            } catch (e) {
+                reject(e);
+            }
+        }
+        function step(result) {
+            result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected);
+        }
+        step((generator = generator.apply(thisArg, _arguments || [])).next());
+    });
+};
+Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+exports._initializeStepNode = void 0;
+const _modifyStepProcessId_1 = require("82f4476d10d77510");
+const _createStepNode_1 = require("4ac208114d2f736f");
+const Constants_1 = require("c1f61ed91d980c68");
+const Errors_1 = require("e3eeabdcc3837c48");
+function _initializeStepNode(name, color, order, processNode, contextNodeTicket) {
+    return __awaiter(this, void 0, void 0, function*() {
+        try {
+            const stepNode = (0, _createStepNode_1._createStepNode)(name, color, order);
+            yield processNode.addChildInContext(stepNode, Constants_1.SPINAL_TICKET_SERVICE_STEP_RELATION_NAME, Constants_1.SPINAL_TICKET_SERVICE_STEP_RELATION_TYPE, contextNodeTicket);
+            yield (0, _modifyStepProcessId_1._modifyStepProcessId)(stepNode, processNode.info.id.get());
+            return stepNode;
+        } catch (e) {
+            throw Error(Errors_1.CANNOT_ADD_STEP_TO_PROCESS + e);
+        }
+    });
+}
+exports._initializeStepNode = _initializeStepNode;
+
+},{"82f4476d10d77510":"1uycM","4ac208114d2f736f":"3wJCl","c1f61ed91d980c68":"i0rBD","e3eeabdcc3837c48":"2TWu9"}],"1uycM":[function(require,module,exports,__globalThis) {
+"use strict";
+/*
+ * Copyright 2025 SpinalCom - www.spinalcom.com
+ *
+ * This file is part of SpinalCore.
+ *
+ * Please read all of the following terms and conditions
+ * of the Software license Agreement ("Agreement")
+ * carefully.
+ *
+ * This Agreement is a legally binding contract between
+ * the Licensee (as defined below) and SpinalCom that
+ * sets forth the terms and conditions that govern your
+ * use of the Program. By installing and/or using the
+ * Program, you agree to abide by all the terms and
+ * conditions stated or referenced herein.
+ *
+ * If you do not agree to abide by these terms and
+ * conditions, do not demonstrate your acceptance and do
+ * not install or use the Program.
+ * You should have received a copy of the license along
+ * with this file. If not, see
+ * <http://resources.spinalcom.com/licenses.pdf>.
+ */ var __awaiter = this && this.__awaiter || function(thisArg, _arguments, P, generator) {
+    function adopt(value) {
+        return value instanceof P ? value : new P(function(resolve) {
+            resolve(value);
+        });
+    }
+    return new (P || (P = Promise))(function(resolve, reject) {
+        function fulfilled(value) {
+            try {
+                step(generator.next(value));
+            } catch (e) {
+                reject(e);
+            }
+        }
+        function rejected(value) {
+            try {
+                step(generator["throw"](value));
+            } catch (e) {
+                reject(e);
+            }
+        }
+        function step(result) {
+            result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected);
+        }
+        step((generator = generator.apply(thisArg, _arguments || [])).next());
+    });
+};
+Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+exports._modifyStepProcessId = void 0;
+function _modifyStepProcessId(stepNode, processId) {
+    return __awaiter(this, void 0, void 0, function*() {
+        if (!stepNode.info.processId) stepNode.info.add_attr('processId', processId);
+        else stepNode.info.processId.set(processId);
+    });
+}
+exports._modifyStepProcessId = _modifyStepProcessId;
+
+},{}],"3wJCl":[function(require,module,exports,__globalThis) {
+"use strict";
+Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+exports._createStepNode = void 0;
+const spinal_model_graph_1 = require("f30d07e7d77ffc81");
+const Constants_1 = require("aab57fe5b28da471");
+function _createStepNode(name, color, order) {
+    const node = new spinal_model_graph_1.SpinalNode(name, Constants_1.SPINAL_TICKET_SERVICE_STEP_TYPE);
+    node.info.add_attr('color', color);
+    node.info.add_attr('order', order);
+    return node;
+}
+exports._createStepNode = _createStepNode;
+
+},{"f30d07e7d77ffc81":"fkEXw","aab57fe5b28da471":"i0rBD"}],"2WWbs":[function(require,module,exports,__globalThis) {
+"use strict";
+var __awaiter = this && this.__awaiter || function(thisArg, _arguments, P, generator) {
+    function adopt(value) {
+        return value instanceof P ? value : new P(function(resolve) {
+            resolve(value);
+        });
+    }
+    return new (P || (P = Promise))(function(resolve, reject) {
+        function fulfilled(value) {
+            try {
+                step(generator.next(value));
+            } catch (e) {
+                reject(e);
+            }
+        }
+        function rejected(value) {
+            try {
+                step(generator["throw"](value));
+            } catch (e) {
+                reject(e);
+            }
+        }
+        function step(result) {
+            result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected);
+        }
+        step((generator = generator.apply(thisArg, _arguments || [])).next());
+    });
+};
+Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+exports._createArchivedStep = void 0;
+const _initializeStepNode_1 = require("81beb1ed88279e2a");
+const getStepNodesFromProcess_1 = require("db3aa5f207e0bd2a");
+const Constants_1 = require("e939ac69076fa774");
+function _createArchivedStep(processNode, contextNodeTicket) {
+    return __awaiter(this, void 0, void 0, function*() {
+        const processSteps = yield (0, getStepNodesFromProcess_1.getStepNodesFromProcess)(processNode, contextNodeTicket);
+        const found = processSteps.find((el)=>el.info.name.get() === Constants_1.ARCHIVED_STEP.name && el.info.order.get() === Constants_1.ARCHIVED_STEP.order);
+        if (found) return found;
+        return (0, _initializeStepNode_1._initializeStepNode)(Constants_1.ARCHIVED_STEP.name, Constants_1.ARCHIVED_STEP.color, Constants_1.ARCHIVED_STEP.order, processNode, contextNodeTicket);
+    });
+}
+exports._createArchivedStep = _createArchivedStep;
+
+},{"81beb1ed88279e2a":"cPGjm","db3aa5f207e0bd2a":"9AS4s","e939ac69076fa774":"i0rBD"}],"9AS4s":[function(require,module,exports,__globalThis) {
+"use strict";
+Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+exports.getStepNodesFromProcess = void 0;
+const Constants_1 = require("8dedfb7b6be53a1b");
+/** Only the children linked by the step relation. */ function getStepNodesFromProcess(processNode, contextNodeTicket) {
+    return processNode.getChildrenInContext(contextNodeTicket, Constants_1.SPINAL_TICKET_SERVICE_STEP_RELATION_NAME);
+}
+exports.getStepNodesFromProcess = getStepNodesFromProcess;
+
+},{"8dedfb7b6be53a1b":"i0rBD"}],"aUsVb":[function(require,module,exports,__globalThis) {
+"use strict";
+/*
+ * Copyright 2025 SpinalCom - www.spinalcom.com
+ *
+ * This file is part of SpinalCore.
+ *
+ * Please read all of the following terms and conditions
+ * of the Software license Agreement ("Agreement")
+ * carefully.
+ *
+ * This Agreement is a legally binding contract between
+ * the Licensee (as defined below) and SpinalCom that
+ * sets forth the terms and conditions that govern your
+ * use of the Program. By installing and/or using the
+ * Program, you agree to abide by all the terms and
+ * conditions stated or referenced herein.
+ *
+ * If you do not agree to abide by these terms and
+ * conditions, do not demonstrate your acceptance and do
+ * not install or use the Program.
+ * You should have received a copy of the license along
+ * with this file. If not, see
+ * <http://resources.spinalcom.com/licenses.pdf>.
+ */ var __awaiter = this && this.__awaiter || function(thisArg, _arguments, P, generator) {
+    function adopt(value) {
+        return value instanceof P ? value : new P(function(resolve) {
+            resolve(value);
+        });
+    }
+    return new (P || (P = Promise))(function(resolve, reject) {
+        function fulfilled(value) {
+            try {
+                step(generator.next(value));
+            } catch (e) {
+                reject(e);
+            }
+        }
+        function rejected(value) {
+            try {
+                step(generator["throw"](value));
+            } catch (e) {
+                reject(e);
+            }
+        }
+        function step(result) {
+            result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected);
+        }
+        step((generator = generator.apply(thisArg, _arguments || [])).next());
+    });
+};
+Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+exports.getAllTicketProcess = void 0;
+const Constants_1 = require("c320dfeed8cb42f4");
+/**
+ * Only the children linked by the process relation: any other node added to
+ * the ticket context (e.g. a BmsNetwork) is not a process.
+ * SpinalContext.getChildrenInContext() takes no relation filter, hence getChildren().
+ */ function getAllTicketProcess(contextNodeTicket) {
+    return __awaiter(this, void 0, void 0, function*() {
+        const children = yield contextNodeTicket.getChildren(Constants_1.SPINAL_TICKET_SERVICE_PROCESS_RELATION_NAME);
+        return children.filter((node)=>node.belongsToContext(contextNodeTicket));
+    });
+}
+exports.getAllTicketProcess = getAllTicketProcess;
+
+},{"c320dfeed8cb42f4":"i0rBD"}],"bUTXc":[function(require,module,exports,__globalThis) {
+"use strict";
+/*
+ * Copyright 2025 SpinalCom - www.spinalcom.com
+ *
+ * This file is part of SpinalCore.
+ *
+ * Please read all of the following terms and conditions
+ * of the Software license Agreement ("Agreement")
+ * carefully.
+ *
+ * This Agreement is a legally binding contract between
+ * the Licensee (as defined below) and SpinalCom that
+ * sets forth the terms and conditions that govern your
+ * use of the Program. By installing and/or using the
+ * Program, you agree to abide by all the terms and
+ * conditions stated or referenced herein.
+ *
+ * If you do not agree to abide by these terms and
+ * conditions, do not demonstrate your acceptance and do
+ * not install or use the Program.
+ * You should have received a copy of the license along
+ * with this file. If not, see
+ * <http://resources.spinalcom.com/licenses.pdf>.
+ */ var __awaiter = this && this.__awaiter || function(thisArg, _arguments, P, generator) {
+    function adopt(value) {
+        return value instanceof P ? value : new P(function(resolve) {
+            resolve(value);
+        });
+    }
+    return new (P || (P = Promise))(function(resolve, reject) {
+        function fulfilled(value) {
+            try {
+                step(generator.next(value));
+            } catch (e) {
+                reject(e);
+            }
+        }
+        function rejected(value) {
+            try {
+                step(generator["throw"](value));
+            } catch (e) {
+                reject(e);
+            }
+        }
+        function step(result) {
+            result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected);
+        }
+        step((generator = generator.apply(thisArg, _arguments || [])).next());
+    });
+};
+Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+exports.createStepToProcess = void 0;
+const getStepNodesFromProcess_1 = require("48b4567c5b763839");
+const insertStepNode_1 = require("d7b58ff7bda7375f");
+const _initializeStepNode_1 = require("1fa343ef9594b5b0");
+function createStepToProcess(processNode, contextNodeTicket, name, color, order) {
+    return __awaiter(this, void 0, void 0, function*() {
+        const steps = yield (0, getStepNodesFromProcess_1.getStepNodesFromProcess)(processNode, contextNodeTicket);
+        const max = Math.max(...steps.map((el)=>el.info.order.get()));
+        if (max === -Infinity) order = 0;
+        else if (!order || max - order > 1) order = max + 1;
+        if (order >= 0 && order <= max) return (0, insertStepNode_1.insertStepNode)(contextNodeTicket, processNode, {
+            name,
+            color,
+            order
+        });
+        else return (0, _initializeStepNode_1._initializeStepNode)(name, color, order, processNode, contextNodeTicket);
+    });
+}
+exports.createStepToProcess = createStepToProcess;
+
+},{"48b4567c5b763839":"9AS4s","d7b58ff7bda7375f":"iP7lO","1fa343ef9594b5b0":"cPGjm"}],"iP7lO":[function(require,module,exports,__globalThis) {
+"use strict";
+/*
+ * Copyright 2025 SpinalCom - www.spinalcom.com
+ *
+ * This file is part of SpinalCore.
+ *
+ * Please read all of the following terms and conditions
+ * of the Software license Agreement ("Agreement")
+ * carefully.
+ *
+ * This Agreement is a legally binding contract between
+ * the Licensee (as defined below) and SpinalCom that
+ * sets forth the terms and conditions that govern your
+ * use of the Program. By installing and/or using the
+ * Program, you agree to abide by all the terms and
+ * conditions stated or referenced herein.
+ *
+ * If you do not agree to abide by these terms and
+ * conditions, do not demonstrate your acceptance and do
+ * not install or use the Program.
+ * You should have received a copy of the license along
+ * with this file. If not, see
+ * <http://resources.spinalcom.com/licenses.pdf>.
+ */ var __awaiter = this && this.__awaiter || function(thisArg, _arguments, P, generator) {
+    function adopt(value) {
+        return value instanceof P ? value : new P(function(resolve) {
+            resolve(value);
+        });
+    }
+    return new (P || (P = Promise))(function(resolve, reject) {
+        function fulfilled(value) {
+            try {
+                step(generator.next(value));
+            } catch (e) {
+                reject(e);
+            }
+        }
+        function rejected(value) {
+            try {
+                step(generator["throw"](value));
+            } catch (e) {
+                reject(e);
+            }
+        }
+        function step(result) {
+            result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected);
+        }
+        step((generator = generator.apply(thisArg, _arguments || [])).next());
+    });
+};
+Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+exports.insertStepNode = void 0;
+const _initializeStepNode_1 = require("6c3d6eccd25e40c9");
+const getSuperiorsStepNodes_1 = require("bc1ddb8e3415301a");
+function insertStepNode(contextNodeTicket, processNode, stepInfo) {
+    return __awaiter(this, void 0, void 0, function*() {
+        const steps = yield (0, getSuperiorsStepNodes_1.getSuperiorsStepNodes)(contextNodeTicket, processNode, stepInfo.order, true);
+        const stepNode = yield (0, _initializeStepNode_1._initializeStepNode)(stepInfo.name, stepInfo.color, stepInfo.order, processNode, contextNodeTicket);
+        for (const step of steps)step.info.order.set(step.info.order.get() + 1);
+        return stepNode;
+    });
+}
+exports.insertStepNode = insertStepNode;
+
+},{"6c3d6eccd25e40c9":"cPGjm","bc1ddb8e3415301a":"dVeUz"}],"dVeUz":[function(require,module,exports,__globalThis) {
+"use strict";
+/*
+ * Copyright 2025 SpinalCom - www.spinalcom.com
+ *
+ * This file is part of SpinalCore.
+ *
+ * Please read all of the following terms and conditions
+ * of the Software license Agreement ("Agreement")
+ * carefully.
+ *
+ * This Agreement is a legally binding contract between
+ * the Licensee (as defined below) and SpinalCom that
+ * sets forth the terms and conditions that govern your
+ * use of the Program. By installing and/or using the
+ * Program, you agree to abide by all the terms and
+ * conditions stated or referenced herein.
+ *
+ * If you do not agree to abide by these terms and
+ * conditions, do not demonstrate your acceptance and do
+ * not install or use the Program.
+ * You should have received a copy of the license along
+ * with this file. If not, see
+ * <http://resources.spinalcom.com/licenses.pdf>.
+ */ var __awaiter = this && this.__awaiter || function(thisArg, _arguments, P, generator) {
+    function adopt(value) {
+        return value instanceof P ? value : new P(function(resolve) {
+            resolve(value);
+        });
+    }
+    return new (P || (P = Promise))(function(resolve, reject) {
+        function fulfilled(value) {
+            try {
+                step(generator.next(value));
+            } catch (e) {
+                reject(e);
+            }
+        }
+        function rejected(value) {
+            try {
+                step(generator["throw"](value));
+            } catch (e) {
+                reject(e);
+            }
+        }
+        function step(result) {
+            result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected);
+        }
+        step((generator = generator.apply(thisArg, _arguments || [])).next());
+    });
+};
+Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+exports.getSuperiorsStepNodes = void 0;
+const getStepNodesFromProcess_1 = require("9ba8ec390cb81350");
+function getSuperiorsStepNodes(contextNodeTicket, processNode, stepOrder, equals = false) {
+    return __awaiter(this, void 0, void 0, function*() {
+        const steps = yield (0, getStepNodesFromProcess_1.getStepNodesFromProcess)(processNode, contextNodeTicket);
+        return steps.filter((step)=>{
+            const order = step.info.order.get();
+            if (equals && order === stepOrder) return true;
+            return order > stepOrder;
+        });
+    });
+}
+exports.getSuperiorsStepNodes = getSuperiorsStepNodes;
+
+},{"9ba8ec390cb81350":"9AS4s"}],"aiLCT":[function(require,module,exports,__globalThis) {
+"use strict";
+/*
+ * Copyright 2025 SpinalCom - www.spinalcom.com
+ *
+ * This file is part of SpinalCore.
+ *
+ * Please read all of the following terms and conditions
+ * of the Software license Agreement ("Agreement")
+ * carefully.
+ *
+ * This Agreement is a legally binding contract between
+ * the Licensee (as defined below) and SpinalCom that
+ * sets forth the terms and conditions that govern your
+ * use of the Program. By installing and/or using the
+ * Program, you agree to abide by all the terms and
+ * conditions stated or referenced herein.
+ *
+ * If you do not agree to abide by these terms and
+ * conditions, do not demonstrate your acceptance and do
+ * not install or use the Program.
+ * You should have received a copy of the license along
+ * with this file. If not, see
+ * <http://resources.spinalcom.com/licenses.pdf>.
+ */ var __awaiter = this && this.__awaiter || function(thisArg, _arguments, P, generator) {
+    function adopt(value) {
+        return value instanceof P ? value : new P(function(resolve) {
+            resolve(value);
+        });
+    }
+    return new (P || (P = Promise))(function(resolve, reject) {
+        function fulfilled(value) {
+            try {
+                step(generator.next(value));
+            } catch (e) {
+                reject(e);
+            }
+        }
+        function rejected(value) {
+            try {
+                step(generator["throw"](value));
+            } catch (e) {
+                reject(e);
+            }
+        }
+        function step(result) {
+            result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected);
+        }
+        step((generator = generator.apply(thisArg, _arguments || [])).next());
+    });
+};
+Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+exports.removeStepFromProcess = void 0;
+const getSuperiorsStepNodes_1 = require("9f27d2d6645d2e9b");
+function removeStepFromProcess(processNode, contextNodeTicket, stepNode) {
+    return __awaiter(this, void 0, void 0, function*() {
+        const steps = yield (0, getSuperiorsStepNodes_1.getSuperiorsStepNodes)(contextNodeTicket, processNode, stepNode.info.order.get(), true);
+        yield stepNode.removeFromGraph();
+        for (const step of steps)step.info.order.set(step.info.order.get() - 1);
+        return stepNode;
+    });
+}
+exports.removeStepFromProcess = removeStepFromProcess;
+
+},{"9f27d2d6645d2e9b":"dVeUz"}],"A1Yyy":[function(require,module,exports,__globalThis) {
+"use strict";
+/*
+ * Copyright 2025 SpinalCom - www.spinalcom.com
+ *
+ * This file is part of SpinalCore.
+ *
+ * Please read all of the following terms and conditions
+ * of the Software license Agreement ("Agreement")
+ * carefully.
+ *
+ * This Agreement is a legally binding contract between
+ * the Licensee (as defined below) and SpinalCom that
+ * sets forth the terms and conditions that govern your
+ * use of the Program. By installing and/or using the
+ * Program, you agree to abide by all the terms and
+ * conditions stated or referenced herein.
+ *
+ * If you do not agree to abide by these terms and
+ * conditions, do not demonstrate your acceptance and do
+ * not install or use the Program.
+ * You should have received a copy of the license along
+ * with this file. If not, see
+ * <http://resources.spinalcom.com/licenses.pdf>.
+ */ var __awaiter = this && this.__awaiter || function(thisArg, _arguments, P, generator) {
+    function adopt(value) {
+        return value instanceof P ? value : new P(function(resolve) {
+            resolve(value);
+        });
+    }
+    return new (P || (P = Promise))(function(resolve, reject) {
+        function fulfilled(value) {
+            try {
+                step(generator.next(value));
+            } catch (e) {
+                reject(e);
+            }
+        }
+        function rejected(value) {
+            try {
+                step(generator["throw"](value));
+            } catch (e) {
+                reject(e);
+            }
+        }
+        function step(result) {
+            result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected);
+        }
+        step((generator = generator.apply(thisArg, _arguments || [])).next());
+    });
+};
+Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+exports.addStepNodeToProcess = void 0;
+const _modifyStepProcessId_1 = require("7baf46be92e1f16");
+const Constants_1 = require("c3eac31946dd071c");
+const Errors_1 = require("a404454b435c33ea");
+function addStepNodeToProcess(stepNode, processNode, contextNodeTicket) {
+    return __awaiter(this, void 0, void 0, function*() {
+        try {
+            yield processNode.addChildInContext(stepNode, Constants_1.SPINAL_TICKET_SERVICE_STEP_RELATION_NAME, Constants_1.SPINAL_TICKET_SERVICE_STEP_RELATION_TYPE, contextNodeTicket);
+            (0, _modifyStepProcessId_1._modifyStepProcessId)(stepNode, processNode.info.id.get());
+        } catch (error) {
+            throw Error(Errors_1.CANNOT_ADD_STEP_TO_PROCESS + error);
+        }
+    });
+}
+exports.addStepNodeToProcess = addStepNodeToProcess;
+
+},{"7baf46be92e1f16":"1uycM","c3eac31946dd071c":"i0rBD","a404454b435c33ea":"2TWu9"}],"2njoh":[function(require,module,exports,__globalThis) {
+"use strict";
+/*
+ * Copyright 2025 SpinalCom - www.spinalcom.com
+ *
+ * This file is part of SpinalCore.
+ *
+ * Please read all of the following terms and conditions
+ * of the Software license Agreement ("Agreement")
+ * carefully.
+ *
+ * This Agreement is a legally binding contract between
+ * the Licensee (as defined below) and SpinalCom that
+ * sets forth the terms and conditions that govern your
+ * use of the Program. By installing and/or using the
+ * Program, you agree to abide by all the terms and
+ * conditions stated or referenced herein.
+ *
+ * If you do not agree to abide by these terms and
+ * conditions, do not demonstrate your acceptance and do
+ * not install or use the Program.
+ * You should have received a copy of the license along
+ * with this file. If not, see
+ * <http://resources.spinalcom.com/licenses.pdf>.
+ */ var __awaiter = this && this.__awaiter || function(thisArg, _arguments, P, generator) {
+    function adopt(value) {
+        return value instanceof P ? value : new P(function(resolve) {
+            resolve(value);
+        });
+    }
+    return new (P || (P = Promise))(function(resolve, reject) {
+        function fulfilled(value) {
+            try {
+                step(generator.next(value));
+            } catch (e) {
+                reject(e);
+            }
+        }
+        function rejected(value) {
+            try {
+                step(generator["throw"](value));
+            } catch (e) {
+                reject(e);
+            }
+        }
+        function step(result) {
+            result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected);
+        }
+        step((generator = generator.apply(thisArg, _arguments || [])).next());
+    });
+};
+Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+exports.getFirstStepNode = void 0;
+const getStepNodesFromProcess_1 = require("a46c72e665963c7e");
+const addStepNodeToProcess_1 = require("a4fa3f9ab4074503");
+const _createStepNode_1 = require("325e7be058dc318e");
+const Constants_1 = require("b79e0dab7751bcb2");
+function getFirstStepNode(processNode, contextNodeTicket) {
+    return __awaiter(this, void 0, void 0, function*() {
+        const steps = yield (0, getStepNodesFromProcess_1.getStepNodesFromProcess)(processNode, contextNodeTicket);
+        let first = steps.find((el)=>el.info.order.get() == 0);
+        if (first) return first;
+        const defaultStep = Constants_1.DEFAULT_STEPS.find((it)=>it.order === 0);
+        if (!defaultStep) throw Error('Default step not found from constants config');
+        let stepNode = (0, _createStepNode_1._createStepNode)(defaultStep.name, defaultStep.color, defaultStep.order);
+        yield (0, addStepNodeToProcess_1.addStepNodeToProcess)(stepNode, processNode, contextNodeTicket);
+        return stepNode;
+    });
+}
+exports.getFirstStepNode = getFirstStepNode;
+
+},{"a46c72e665963c7e":"9AS4s","a4fa3f9ab4074503":"A1Yyy","325e7be058dc318e":"3wJCl","b79e0dab7751bcb2":"i0rBD"}],"lcUPi":[function(require,module,exports,__globalThis) {
+"use strict";
+/*
+ * Copyright 2025 SpinalCom - www.spinalcom.com
+ *
+ * This file is part of SpinalCore.
+ *
+ * Please read all of the following terms and conditions
+ * of the Software license Agreement ("Agreement")
+ * carefully.
+ *
+ * This Agreement is a legally binding contract between
+ * the Licensee (as defined below) and SpinalCom that
+ * sets forth the terms and conditions that govern your
+ * use of the Program. By installing and/or using the
+ * Program, you agree to abide by all the terms and
+ * conditions stated or referenced herein.
+ *
+ * If you do not agree to abide by these terms and
+ * conditions, do not demonstrate your acceptance and do
+ * not install or use the Program.
+ * You should have received a copy of the license along
+ * with this file. If not, see
+ * <http://resources.spinalcom.com/licenses.pdf>.
+ */ var __awaiter = this && this.__awaiter || function(thisArg, _arguments, P, generator) {
+    function adopt(value) {
+        return value instanceof P ? value : new P(function(resolve) {
+            resolve(value);
+        });
+    }
+    return new (P || (P = Promise))(function(resolve, reject) {
+        function fulfilled(value) {
+            try {
+                step(generator.next(value));
+            } catch (e) {
+                reject(e);
+            }
+        }
+        function rejected(value) {
+            try {
+                step(generator["throw"](value));
+            } catch (e) {
+                reject(e);
+            }
+        }
+        function step(result) {
+            result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected);
+        }
+        step((generator = generator.apply(thisArg, _arguments || [])).next());
+    });
+};
+Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+exports.getNextStepNodeByStepId = exports.getNextStepNode = void 0;
+const getStepNodesFromProcess_1 = require("534b7407cfc37ae7");
+function getNextStepNode(processNode, stepNode, contextNodeTicket) {
+    var _a, _b;
+    return __awaiter(this, void 0, void 0, function*() {
+        if (stepNode && ((_b = (_a = stepNode === null || stepNode === void 0 ? void 0 : stepNode.info) === null || _a === void 0 ? void 0 : _a.order) === null || _b === void 0 ? void 0 : _b.get()) >= 0) {
+            const steps = yield (0, getStepNodesFromProcess_1.getStepNodesFromProcess)(processNode, contextNodeTicket);
+            const nextOrder = parseInt(stepNode.info.order.get()) + 1;
+            return steps.find((el)=>el.info.order.get() == nextOrder);
+        }
+    });
+}
+exports.getNextStepNode = getNextStepNode;
+function getNextStepNodeByStepId(processNode, stepId, contextNodeTicket) {
+    var _a, _b;
+    return __awaiter(this, void 0, void 0, function*() {
+        if (!stepId) return undefined;
+        const steps = yield (0, getStepNodesFromProcess_1.getStepNodesFromProcess)(processNode, contextNodeTicket);
+        const stepNode = steps.find((el)=>el.info.id.get() === stepId);
+        if (stepNode && ((_b = (_a = stepNode === null || stepNode === void 0 ? void 0 : stepNode.info) === null || _a === void 0 ? void 0 : _a.order) === null || _b === void 0 ? void 0 : _b.get()) >= 0) {
+            const nextOrder = stepNode.info.order.get() + 1;
+            return steps.find((el)=>el.info.order.get() == nextOrder);
+        }
+    });
+}
+exports.getNextStepNodeByStepId = getNextStepNodeByStepId;
+
+},{"534b7407cfc37ae7":"9AS4s"}],"3B9sD":[function(require,module,exports,__globalThis) {
+"use strict";
+/*
+ * Copyright 2025 SpinalCom - www.spinalcom.com
+ *
+ * This file is part of SpinalCore.
+ *
+ * Please read all of the following terms and conditions
+ * of the Software license Agreement ("Agreement")
+ * carefully.
+ *
+ * This Agreement is a legally binding contract between
+ * the Licensee (as defined below) and SpinalCom that
+ * sets forth the terms and conditions that govern your
+ * use of the Program. By installing and/or using the
+ * Program, you agree to abide by all the terms and
+ * conditions stated or referenced herein.
+ *
+ * If you do not agree to abide by these terms and
+ * conditions, do not demonstrate your acceptance and do
+ * not install or use the Program.
+ * You should have received a copy of the license along
+ * with this file. If not, see
+ * <http://resources.spinalcom.com/licenses.pdf>.
+ */ var __awaiter = this && this.__awaiter || function(thisArg, _arguments, P, generator) {
+    function adopt(value) {
+        return value instanceof P ? value : new P(function(resolve) {
+            resolve(value);
+        });
+    }
+    return new (P || (P = Promise))(function(resolve, reject) {
+        function fulfilled(value) {
+            try {
+                step(generator.next(value));
+            } catch (e) {
+                reject(e);
+            }
+        }
+        function rejected(value) {
+            try {
+                step(generator["throw"](value));
+            } catch (e) {
+                reject(e);
+            }
+        }
+        function step(result) {
+            result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected);
+        }
+        step((generator = generator.apply(thisArg, _arguments || [])).next());
+    });
+};
+Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+exports.getPreviousStepNode = void 0;
+const getStepNodesFromProcess_1 = require("ea2423f2376b2c5e");
+function getPreviousStepNode(processNode, stepNode, contextNodeTicket) {
+    var _a, _b;
+    return __awaiter(this, void 0, void 0, function*() {
+        if (stepNode && ((_b = (_a = stepNode === null || stepNode === void 0 ? void 0 : stepNode.info) === null || _a === void 0 ? void 0 : _a.order) === null || _b === void 0 ? void 0 : _b.get()) > 0) {
+            const steps = yield (0, getStepNodesFromProcess_1.getStepNodesFromProcess)(processNode, contextNodeTicket);
+            const previousStepOrder = parseInt(stepNode.info.order.get()) - 1;
+            return steps.find((el)=>el.info.order.get() == previousStepOrder);
+        }
+    });
+}
+exports.getPreviousStepNode = getPreviousStepNode;
+
+},{"ea2423f2376b2c5e":"9AS4s"}],"97kcp":[function(require,module,exports,__globalThis) {
+"use strict";
+/*
+ * Copyright 2025 SpinalCom - www.spinalcom.com
+ *
+ * This file is part of SpinalCore.
+ *
+ * Please read all of the following terms and conditions
+ * of the Software license Agreement ("Agreement")
+ * carefully.
+ *
+ * This Agreement is a legally binding contract between
+ * the Licensee (as defined below) and SpinalCom that
+ * sets forth the terms and conditions that govern your
+ * use of the Program. By installing and/or using the
+ * Program, you agree to abide by all the terms and
+ * conditions stated or referenced herein.
+ *
+ * If you do not agree to abide by these terms and
+ * conditions, do not demonstrate your acceptance and do
+ * not install or use the Program.
+ * You should have received a copy of the license along
+ * with this file. If not, see
+ * <http://resources.spinalcom.com/licenses.pdf>.
+ */ var __awaiter = this && this.__awaiter || function(thisArg, _arguments, P, generator) {
+    function adopt(value) {
+        return value instanceof P ? value : new P(function(resolve) {
+            resolve(value);
+        });
+    }
+    return new (P || (P = Promise))(function(resolve, reject) {
+        function fulfilled(value) {
+            try {
+                step(generator.next(value));
+            } catch (e) {
+                reject(e);
+            }
+        }
+        function rejected(value) {
+            try {
+                step(generator["throw"](value));
+            } catch (e) {
+                reject(e);
+            }
+        }
+        function step(result) {
+            result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected);
+        }
+        step((generator = generator.apply(thisArg, _arguments || [])).next());
+    });
+};
+Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+exports.getInferiorsStepNodes = void 0;
+const getStepNodesFromProcess_1 = require("10d434c6d697736e");
+function getInferiorsStepNodes(contextNodeTicket, processNode, stepOrder, equals = false) {
+    return __awaiter(this, void 0, void 0, function*() {
+        const steps = yield (0, getStepNodesFromProcess_1.getStepNodesFromProcess)(processNode, contextNodeTicket);
+        return steps.filter((step)=>{
+            const order = step.info.order.get();
+            if (equals && order === stepOrder) return true;
+            return order < stepOrder;
+        });
+    });
+}
+exports.getInferiorsStepNodes = getInferiorsStepNodes;
+
+},{"10d434c6d697736e":"9AS4s"}],"j5F8q":[function(require,module,exports,__globalThis) {
+"use strict";
+/*
+ * Copyright 2025 SpinalCom - www.spinalcom.com
+ *
+ * This file is part of SpinalCore.
+ *
+ * Please read all of the following terms and conditions
+ * of the Software license Agreement ("Agreement")
+ * carefully.
+ *
+ * This Agreement is a legally binding contract between
+ * the Licensee (as defined below) and SpinalCom that
+ * sets forth the terms and conditions that govern your
+ * use of the Program. By installing and/or using the
+ * Program, you agree to abide by all the terms and
+ * conditions stated or referenced herein.
+ *
+ * If you do not agree to abide by these terms and
+ * conditions, do not demonstrate your acceptance and do
+ * not install or use the Program.
+ * You should have received a copy of the license along
+ * with this file. If not, see
+ * <http://resources.spinalcom.com/licenses.pdf>.
+ */ var __awaiter = this && this.__awaiter || function(thisArg, _arguments, P, generator) {
+    function adopt(value) {
+        return value instanceof P ? value : new P(function(resolve) {
+            resolve(value);
+        });
+    }
+    return new (P || (P = Promise))(function(resolve, reject) {
+        function fulfilled(value) {
+            try {
+                step(generator.next(value));
+            } catch (e) {
+                reject(e);
+            }
+        }
+        function rejected(value) {
+            try {
+                step(generator["throw"](value));
+            } catch (e) {
+                reject(e);
+            }
+        }
+        function step(result) {
+            result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected);
+        }
+        step((generator = generator.apply(thisArg, _arguments || [])).next());
+    });
+};
+Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+exports.addTicket = void 0;
+const spinal_model_graph_1 = require("b55869aa66c9d69c");
+const getFirstStepNode_1 = require("2436fbb43bfe8fdb");
+const addLogToTicketNode_1 = require("606b6720282ebab5");
+const Constants_1 = require("e93db86cd5abe07b");
+const updateTicketAttributes_1 = require("935a0ed4217429fa");
+function addTicket(ticketInfo, processNode, contextNodeTicket, targetNode, ticketType = 'Ticket', existingTicketNode) {
+    return __awaiter(this, void 0, void 0, function*() {
+        const stepNode = yield (0, getFirstStepNode_1.getFirstStepNode)(processNode, contextNodeTicket);
+        ticketInfo.processId = processNode.info.id.get();
+        ticketInfo.stepId = stepNode.info.id.get();
+        ticketInfo.contextId = contextNodeTicket.info.id.get();
+        Object.assign(ticketInfo, {
+            creationDate: Date.now().toString()
+        });
+        const ticketNode = yield createTicketNode(ticketInfo, existingTicketNode);
+        yield stepNode.addChildInContext(ticketNode, Constants_1.SPINAL_TICKET_SERVICE_TICKET_RELATION_NAME, Constants_1.SPINAL_TICKET_SERVICE_TICKET_RELATION_TYPE, contextNodeTicket);
+        yield targetNode.addChild(ticketNode, ticketType == 'Alarm' ? Constants_1.ALARM_RELATION_NAME : Constants_1.SPINAL_TICKET_SERVICE_TICKET_RELATION_NAME, Constants_1.SPINAL_TICKET_SERVICE_TICKET_RELATION_TYPE);
+        const userInfo = ticketInfo.user ? ticketInfo.user : {};
+        yield (0, addLogToTicketNode_1.addLogToTicketNode)(ticketNode, Constants_1.LOGS_EVENTS.creation, userInfo, stepNode.info.id.get());
+        return ticketNode;
+    });
+}
+exports.addTicket = addTicket;
+function createTicketNode(elementInfo, existingTicketNode) {
+    return __awaiter(this, void 0, void 0, function*() {
+        if (!elementInfo.declarer_id) elementInfo.declarer_id = 'unknow';
+        const ticket = existingTicketNode !== null && existingTicketNode !== void 0 ? existingTicketNode : new spinal_model_graph_1.SpinalNode(elementInfo.name, Constants_1.SPINAL_TICKET_SERVICE_TICKET_TYPE);
+        yield (0, updateTicketAttributes_1.updateTicketAttributes)(ticket, elementInfo);
+        return ticket;
+    });
+}
+
+},{"b55869aa66c9d69c":"fkEXw","2436fbb43bfe8fdb":"2njoh","606b6720282ebab5":"k72qJ","e93db86cd5abe07b":"i0rBD","935a0ed4217429fa":"a4iro"}],"k72qJ":[function(require,module,exports,__globalThis) {
+"use strict";
+/*
+ * Copyright 2025 SpinalCom - www.spinalcom.com
+ *
+ * This file is part of SpinalCore.
+ *
+ * Please read all of the following terms and conditions
+ * of the Software license Agreement ("Agreement")
+ * carefully.
+ *
+ * This Agreement is a legally binding contract between
+ * the Licensee (as defined below) and SpinalCom that
+ * sets forth the terms and conditions that govern your
+ * use of the Program. By installing and/or using the
+ * Program, you agree to abide by all the terms and
+ * conditions stated or referenced herein.
+ *
+ * If you do not agree to abide by these terms and
+ * conditions, do not demonstrate your acceptance and do
+ * not install or use the Program.
+ * You should have received a copy of the license along
+ * with this file. If not, see
+ * <http://resources.spinalcom.com/licenses.pdf>.
+ */ var __awaiter = this && this.__awaiter || function(thisArg, _arguments, P, generator) {
+    function adopt(value) {
+        return value instanceof P ? value : new P(function(resolve) {
+            resolve(value);
+        });
+    }
+    return new (P || (P = Promise))(function(resolve, reject) {
+        function fulfilled(value) {
+            try {
+                step(generator.next(value));
+            } catch (e) {
+                reject(e);
+            }
+        }
+        function rejected(value) {
+            try {
+                step(generator["throw"](value));
+            } catch (e) {
+                reject(e);
+            }
+        }
+        function step(result) {
+            result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected);
+        }
+        step((generator = generator.apply(thisArg, _arguments || [])).next());
+    });
+};
+Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+exports.addLogToTicketNode = void 0;
+const Constants_1 = require("badea57395c60c29");
+const createTicketLog_1 = require("6b54021f617656d9");
+function addLogToTicketNode(ticketNode, event, userInfo = {}, fromId, toId) {
+    return __awaiter(this, void 0, void 0, function*() {
+        let info = {
+            ticketId: ticketNode.info.id.get(),
+            event: event,
+            action: Constants_1.EVENTS_TO_LOG[event],
+            user: userInfo,
+            steps: []
+        };
+        if (fromId) info.steps.push(fromId);
+        if (toId) info.steps.push(toId);
+        const logId = (0, createTicketLog_1.createTicketLog)(info);
+        return ticketNode.addChild(logId, Constants_1.SPINAL_TICKET_SERVICE_LOG_RELATION_NAME, Constants_1.SPINAL_TICKET_SERVICE_LOG_RELATION_TYPE);
+    });
+}
+exports.addLogToTicketNode = addLogToTicketNode;
+
+},{"badea57395c60c29":"i0rBD","6b54021f617656d9":"29And"}],"29And":[function(require,module,exports,__globalThis) {
+"use strict";
+/*
+ * Copyright 2025 SpinalCom - www.spinalcom.com
+ *
+ * This file is part of SpinalCore.
+ *
+ * Please read all of the following terms and conditions
+ * of the Software license Agreement ("Agreement")
+ * carefully.
+ *
+ * This Agreement is a legally binding contract between
+ * the Licensee (as defined below) and SpinalCom that
+ * sets forth the terms and conditions that govern your
+ * use of the Program. By installing and/or using the
+ * Program, you agree to abide by all the terms and
+ * conditions stated or referenced herein.
+ *
+ * If you do not agree to abide by these terms and
+ * conditions, do not demonstrate your acceptance and do
+ * not install or use the Program.
+ * You should have received a copy of the license along
+ * with this file. If not, see
+ * <http://resources.spinalcom.com/licenses.pdf>.
+ */ Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+exports.createTicketLog = void 0;
+const spinal_model_graph_1 = require("951102070a8e550d");
+const spinal_models_ticket_1 = require("e0dddee6a2c2a4f");
+const old_constants_1 = require("b5df2d82cae63cb2");
+function createTicketLog(info) {
+    const logNode = new spinal_model_graph_1.SpinalNode('log', old_constants_1.SERVICE_LOG_TYPE, new spinal_models_ticket_1.SpinalLogTicket(info));
+    return logNode;
+}
+exports.createTicketLog = createTicketLog;
+
+},{"951102070a8e550d":"fkEXw","e0dddee6a2c2a4f":"hcHSt","b5df2d82cae63cb2":"79Wiu"}],"hcHSt":[function(require,module,exports,__globalThis) {
+"use strict";
+/*
+ * Copyright 2020 SpinalCom - www.spinalcom.com
+ *
+ * This file is part of SpinalCore.
+ *
+ * Please read all of the following terms and conditions
+ * of the Free Software license Agreement ("Agreement")
+ * carefully.
+ *
+ * This Agreement is a legally binding contract between
+ * the Licensee (as defined below) and SpinalCom that
+ * sets forth the terms and conditions that govern your
+ * use of the Program. By installing and/or using the
+ * Program, you agree to abide by all the terms and
+ * conditions stated or referenced herein.
+ *
+ * If you do not agree to abide by these terms and
+ * conditions, do not demonstrate your acceptance and do
+ * not install or use the Program.
+ * You should have received a copy of the license along
+ * with this file. If not, see
+ * <http://resources.spinalcom.com/licenses.pdf>.
+ */ var __createBinding = this && this.__createBinding || (Object.create ? function(o, m, k, k2) {
+    if (k2 === undefined) k2 = k;
+    var desc = Object.getOwnPropertyDescriptor(m, k);
+    if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) desc = {
+        enumerable: true,
+        get: function() {
+            return m[k];
+        }
+    };
+    Object.defineProperty(o, k2, desc);
+} : function(o, m, k, k2) {
+    if (k2 === undefined) k2 = k;
+    o[k2] = m[k];
+});
+var __exportStar = this && this.__exportStar || function(m, exports1) {
+    for(var p in m)if (p !== "default" && !Object.prototype.hasOwnProperty.call(exports1, p)) __createBinding(exports1, m, p);
+};
+Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+__exportStar(require("7b00837d72999c57"), exports);
+__exportStar(require("8f348fe4ecc4a247"), exports);
+__exportStar(require("6b00f8d2e9d58e56"), exports);
+__exportStar(require("c87fad1e6144a718"), exports);
+
+},{"7b00837d72999c57":"6zdQ1","8f348fe4ecc4a247":"SdGma","6b00f8d2e9d58e56":"dTPlL","c87fad1e6144a718":"bBjK0"}],"6zdQ1":[function(require,module,exports,__globalThis) {
+"use strict";
+/*
+ * Copyright 2019 SpinalCom - www.spinalcom.com
+ *
+ *  This file is part of SpinalCore.
+ *
+ *  Please read all of the following terms and conditions
+ *  of the Free Software license Agreement ("Agreement")
+ *  carefully.
+ *
+ *  This Agreement is a legally binding contract between
+ *  the Licensee (as defined below) and SpinalCom that
+ *  sets forth the terms and conditions that govern your
+ *  use of the Program. By installing and/or using the
+ *  Program, you agree to abide by all the terms and
+ *  conditions stated or referenced herein.
+ *
+ *  If you do not agree to abide by these terms and
+ *  conditions, do not demonstrate your acceptance and do
+ *  not install or use the Program.
+ *  You should have received a copy of the license along
+ *  with this file. If not, see
+ *  <http://resources.spinalcom.com/licenses.pdf>.
+ */ Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+exports.SpinalLogTicket = void 0;
+const spinal_core_connectorjs_1 = require("ab4acafee3a1701");
+class SpinalLogTicket extends spinal_core_connectorjs_1.Model {
+    constructor(log){
+        super();
+        if (!!log) {
+            log['creationDate'] = Date.now();
+            this.add_attr(log);
+        }
+    }
+}
+exports.SpinalLogTicket = SpinalLogTicket;
+spinal_core_connectorjs_1.spinalCore.register_models(SpinalLogTicket);
+
+},{"ab4acafee3a1701":"2uyD7"}],"SdGma":[function(require,module,exports,__globalThis) {
+"use strict";
+/*
+ * Copyright 2019 SpinalCom - www.spinalcom.com
+ *
+ *  This file is part of SpinalCore.
+ *
+ *  Please read all of the following terms and conditions
+ *  of the Free Software license Agreement ("Agreement")
+ *  carefully.
+ *
+ *  This Agreement is a legally binding contract between
+ *  the Licensee (as defined below) and SpinalCom that
+ *  sets forth the terms and conditions that govern your
+ *  use of the Program. By installing and/or using the
+ *  Program, you agree to abide by all the terms and
+ *  conditions stated or referenced herein.
+ *
+ *  If you do not agree to abide by these terms and
+ *  conditions, do not demonstrate your acceptance and do
+ *  not install or use the Program.
+ *  You should have received a copy of the license along
+ *  with this file. If not, see
+ *  <http://resources.spinalcom.com/licenses.pdf>.
+ */ Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+
+},{}],"dTPlL":[function(require,module,exports,__globalThis) {
+"use strict";
+/*
+ * Copyright 2019 SpinalCom - www.spinalcom.com
+ *
+ *  This file is part of SpinalCore.
+ *
+ *  Please read all of the following terms and conditions
+ *  of the Free Software license Agreement ("Agreement")
+ *  carefully.
+ *
+ *  This Agreement is a legally binding contract between
+ *  the Licensee (as defined below) and SpinalCom that
+ *  sets forth the terms and conditions that govern your
+ *  use of the Program. By installing and/or using the
+ *  Program, you agree to abide by all the terms and
+ *  conditions stated or referenced herein.
+ *
+ *  If you do not agree to abide by these terms and
+ *  conditions, do not demonstrate your acceptance and do
+ *  not install or use the Program.
+ *  You should have received a copy of the license along
+ *  with this file. If not, see
+ *  <http://resources.spinalcom.com/licenses.pdf>.
+ */ Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+
+},{}],"bBjK0":[function(require,module,exports,__globalThis) {
+"use strict";
+/*
+ * Copyright 2019 SpinalCom - www.spinalcom.com
+ *
+ *  This file is part of SpinalCore.
+ *
+ *  Please read all of the following terms and conditions
+ *  of the Free Software license Agreement ("Agreement")
+ *  carefully.
+ *
+ *  This Agreement is a legally binding contract between
+ *  the Licensee (as defined below) and SpinalCom that
+ *  sets forth the terms and conditions that govern your
+ *  use of the Program. By installing and/or using the
+ *  Program, you agree to abide by all the terms and
+ *  conditions stated or referenced herein.
+ *
+ *  If you do not agree to abide by these terms and
+ *  conditions, do not demonstrate your acceptance and do
+ *  not install or use the Program.
+ *  You should have received a copy of the license along
+ *  with this file. If not, see
+ *  <http://resources.spinalcom.com/licenses.pdf>.
+ */ Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+exports.SpinalTicket = void 0;
+const spinal_core_connectorjs_1 = require("a7e731aef75ec11a");
+class SpinalTicket extends spinal_core_connectorjs_1.Model {
+    constructor(ticket){
+        super();
+        if (!!ticket) {
+            ticket['creationDate'] = Date.now();
+            this.add_attr(ticket);
+        }
+    }
+}
+exports.SpinalTicket = SpinalTicket;
+spinal_core_connectorjs_1.spinalCore.register_models(SpinalTicket);
+
+},{"a7e731aef75ec11a":"2uyD7"}],"a4iro":[function(require,module,exports,__globalThis) {
+"use strict";
+/*
+ * Copyright 2025 SpinalCom - www.spinalcom.com
+ *
+ * This file is part of SpinalCore.
+ *
+ * Please read all of the following terms and conditions
+ * of the Software license Agreement ("Agreement")
+ * carefully.
+ *
+ * This Agreement is a legally binding contract between
+ * the Licensee (as defined below) and SpinalCom that
+ * sets forth the terms and conditions that govern your
+ * use of the Program. By installing and/or using the
+ * Program, you agree to abide by all the terms and
+ * conditions stated or referenced herein.
+ *
+ * If you do not agree to abide by these terms and
+ * conditions, do not demonstrate your acceptance and do
+ * not install or use the Program.
+ * You should have received a copy of the license along
+ * with this file. If not, see
+ * <http://resources.spinalcom.com/licenses.pdf>.
+ */ Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+exports.updateTicketAttributes = void 0;
+const spinal_env_viewer_plugin_documentation_service_1 = require("cf411c29a666ae72");
+const Constants_1 = require("da38ccac28d4ca5e");
+function updateTicketAttributes(ticketNode, /**
+ * The attributes to set on the ticket, usually the value is a string but it will flatten if it's an object
+ * @example
+ * {
+ *   "priority": "high",
+ *   "status": "open",
+ *   "customField": {
+ *     "status": "blabla",
+ *     "field2": "value2"
+ *   }
+ * }
+ * This will result in:
+ * {
+ *   "priority": "high",
+ *   "status": "open",
+ *   "field2": "value2"
+ * }
+ * @param attrToSet - The attributes to set on the ticket
+ */ attrToSet) {
+    const res = sanatizeAttributes(attrToSet);
+    if (Object.keys(res).length === 0) return Promise.resolve();
+    return spinal_env_viewer_plugin_documentation_service_1.attributeService.createOrUpdateAttrsAndCategories(ticketNode, Constants_1.TICKET_ATTRIBUTE_CATEGORY_NAME, res);
+}
+exports.updateTicketAttributes = updateTicketAttributes;
+/**
+ * Sanatize the attributes to ensure all values are strings.
+ * This function will flatten the attributes if they are objects.
+ * It will convert all non-string values to strings.
+ * If the value is an object, it will recursively call itself to flatten the object.
+ * @param {Record<string, any>} attributes
+ * @param {Record<string, string>} [res={}]
+ * @return {*}  {Record<string, string>}
+ */ function sanatizeAttributes(attributes, res = {}) {
+    for(const key in attributes)if (Object.prototype.hasOwnProperty.call(attributes, key)) {
+        const element = attributes[key];
+        if (typeof element === 'object') // call recursively if the element is an object
+        sanatizeAttributes(element, res);
+        else if (typeof element !== 'string') Object.assign(res, {
+            [key]: element.toString()
+        });
+        else Object.assign(res, {
+            [key]: element.toString()
+        });
+    }
+    return res;
+}
+
+},{"cf411c29a666ae72":"5rYVR","da38ccac28d4ca5e":"i0rBD"}],"ezKbb":[function(require,module,exports,__globalThis) {
+"use strict";
+var __awaiter = this && this.__awaiter || function(thisArg, _arguments, P, generator) {
+    function adopt(value) {
+        return value instanceof P ? value : new P(function(resolve) {
+            resolve(value);
+        });
+    }
+    return new (P || (P = Promise))(function(resolve, reject) {
+        function fulfilled(value) {
+            try {
+                step(generator.next(value));
+            } catch (e) {
+                reject(e);
+            }
+        }
+        function rejected(value) {
+            try {
+                step(generator["throw"](value));
+            } catch (e) {
+                reject(e);
+            }
+        }
+        function step(result) {
+            result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected);
+        }
+        step((generator = generator.apply(thisArg, _arguments || [])).next());
+    });
+};
+Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+exports.getTicketsFromNode = void 0;
+const Constants_1 = require("6dea23572028d268");
+function getTicketsFromNode(node) {
+    return __awaiter(this, void 0, void 0, function*() {
+        return node.getChildren([
+            Constants_1.SPINAL_TICKET_SERVICE_TICKET_RELATION_NAME
+        ]);
+    });
+}
+exports.getTicketsFromNode = getTicketsFromNode;
+
+},{"6dea23572028d268":"i0rBD"}],"hKkHU":[function(require,module,exports,__globalThis) {
+"use strict";
+Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+exports.getAlarmsFromNode = void 0;
+const Constants_1 = require("fb3f2abff15a4740");
+function getAlarmsFromNode(node) {
+    return node.getChildren([
+        Constants_1.ALARM_RELATION_NAME
+    ]);
+}
+exports.getAlarmsFromNode = getAlarmsFromNode;
+
+},{"fb3f2abff15a4740":"i0rBD"}],"3ZPGO":[function(require,module,exports,__globalThis) {
+"use strict";
+/*
+ * Copyright 2025 SpinalCom - www.spinalcom.com
+ *
+ * This file is part of SpinalCore.
+ *
+ * Please read all of the following terms and conditions
+ * of the Software license Agreement ("Agreement")
+ * carefully.
+ *
+ * This Agreement is a legally binding contract between
+ * the Licensee (as defined below) and SpinalCom that
+ * sets forth the terms and conditions that govern your
+ * use of the Program. By installing and/or using the
+ * Program, you agree to abide by all the terms and
+ * conditions stated or referenced herein.
+ *
+ * If you do not agree to abide by these terms and
+ * conditions, do not demonstrate your acceptance and do
+ * not install or use the Program.
+ * You should have received a copy of the license along
+ * with this file. If not, see
+ * <http://resources.spinalcom.com/licenses.pdf>.
+ */ Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+exports.getTicketsFromStep = void 0;
+const Constants_1 = require("de04a652477bffea");
+function getTicketsFromStep(stepNode) {
+    return stepNode.getChildren([
+        Constants_1.SPINAL_TICKET_SERVICE_TICKET_RELATION_NAME
+    ]);
+}
+exports.getTicketsFromStep = getTicketsFromStep;
+
+},{"de04a652477bffea":"i0rBD"}],"6fqh3":[function(require,module,exports,__globalThis) {
+"use strict";
+/*
+ * Copyright 2025 SpinalCom - www.spinalcom.com
+ *
+ * This file is part of SpinalCore.
+ *
+ * Please read all of the following terms and conditions
+ * of the Software license Agreement ("Agreement")
+ * carefully.
+ *
+ * This Agreement is a legally binding contract between
+ * the Licensee (as defined below) and SpinalCom that
+ * sets forth the terms and conditions that govern your
+ * use of the Program. By installing and/or using the
+ * Program, you agree to abide by all the terms and
+ * conditions stated or referenced herein.
+ *
+ * If you do not agree to abide by these terms and
+ * conditions, do not demonstrate your acceptance and do
+ * not install or use the Program.
+ * You should have received a copy of the license along
+ * with this file. If not, see
+ * <http://resources.spinalcom.com/licenses.pdf>.
+ */ var __awaiter = this && this.__awaiter || function(thisArg, _arguments, P, generator) {
+    function adopt(value) {
+        return value instanceof P ? value : new P(function(resolve) {
+            resolve(value);
+        });
+    }
+    return new (P || (P = Promise))(function(resolve, reject) {
+        function fulfilled(value) {
+            try {
+                step(generator.next(value));
+            } catch (e) {
+                reject(e);
+            }
+        }
+        function rejected(value) {
+            try {
+                step(generator["throw"](value));
+            } catch (e) {
+                reject(e);
+            }
+        }
+        function step(result) {
+            result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected);
+        }
+        step((generator = generator.apply(thisArg, _arguments || [])).next());
+    });
+};
+var __asyncValues = this && this.__asyncValues || function(o) {
+    if (!Symbol.asyncIterator) throw new TypeError("Symbol.asyncIterator is not defined.");
+    var m = o[Symbol.asyncIterator], i;
+    return m ? m.call(o) : (o = typeof __values === "function" ? __values(o) : o[Symbol.iterator](), i = {}, verb("next"), verb("throw"), verb("return"), i[Symbol.asyncIterator] = function() {
+        return this;
+    }, i);
+    function verb(n) {
+        i[n] = o[n] && function(v) {
+            return new Promise(function(resolve, reject) {
+                v = o[n](v), settle(resolve, reject, v.done, v.value);
+            });
+        };
+    }
+    function settle(resolve, reject, d, v) {
+        Promise.resolve(v).then(function(v) {
+            resolve({
+                value: v,
+                done: d
+            });
+        }, reject);
+    }
+};
+Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+exports.getProcessFromTicket = void 0;
+const Constants_1 = require("1829880b1aceb7af");
+function getProcessFromTicket(ticketNode, contextNodeTicket) {
+    var _a, e_1, _b, _c, _d, e_2, _e, _f;
+    return __awaiter(this, void 0, void 0, function*() {
+        // try with to find via the context
+        if (contextNodeTicket) try {
+            for(var _g = true, _h = __asyncValues(ticketNode.visitParentsInContext(contextNodeTicket)), _j; _j = yield _h.next(), _a = _j.done, !_a;){
+                _c = _j.value;
+                _g = false;
+                try {
+                    const item = _c;
+                    if (Constants_1.PROCESS_TYPE === item.info.type.get()) return item;
+                } finally{
+                    _g = true;
+                }
+            }
+        } catch (e_1_1) {
+            e_1 = {
+                error: e_1_1
+            };
+        } finally{
+            try {
+                if (!_g && !_a && (_b = _h.return)) yield _b.call(_h);
+            } finally{
+                if (e_1) throw e_1.error;
+            }
+        }
+        try {
+            // try with to find via the relations
+            for(var _k = true, _l = __asyncValues(ticketNode.visitParents([
+                Constants_1.SPINAL_TICKET_SERVICE_STEP_RELATION_NAME,
+                Constants_1.SPINAL_TICKET_SERVICE_TICKET_RELATION_NAME
+            ])), _m; _m = yield _l.next(), _d = _m.done, !_d;){
+                _f = _m.value;
+                _k = false;
+                try {
+                    const item = _f;
+                    if (Constants_1.PROCESS_TYPE === item.info.type.get()) return item;
+                } finally{
+                    _k = true;
+                }
+            }
+        } catch (e_2_1) {
+            e_2 = {
+                error: e_2_1
+            };
+        } finally{
+            try {
+                if (!_k && !_d && (_e = _l.return)) yield _e.call(_l);
+            } finally{
+                if (e_2) throw e_2.error;
+            }
+        }
+    });
+}
+exports.getProcessFromTicket = getProcessFromTicket;
+
+},{"1829880b1aceb7af":"i0rBD"}],"smq6J":[function(require,module,exports,__globalThis) {
+"use strict";
+/*
+ * Copyright 2025 SpinalCom - www.spinalcom.com
+ *
+ * This file is part of SpinalCore.
+ *
+ * Please read all of the following terms and conditions
+ * of the Software license Agreement ("Agreement")
+ * carefully.
+ *
+ * This Agreement is a legally binding contract between
+ * the Licensee (as defined below) and SpinalCom that
+ * sets forth the terms and conditions that govern your
+ * use of the Program. By installing and/or using the
+ * Program, you agree to abide by all the terms and
+ * conditions stated or referenced herein.
+ *
+ * If you do not agree to abide by these terms and
+ * conditions, do not demonstrate your acceptance and do
+ * not install or use the Program.
+ * You should have received a copy of the license along
+ * with this file. If not, see
+ * <http://resources.spinalcom.com/licenses.pdf>.
+ */ var __awaiter = this && this.__awaiter || function(thisArg, _arguments, P, generator) {
+    function adopt(value) {
+        return value instanceof P ? value : new P(function(resolve) {
+            resolve(value);
+        });
+    }
+    return new (P || (P = Promise))(function(resolve, reject) {
+        function fulfilled(value) {
+            try {
+                step(generator.next(value));
+            } catch (e) {
+                reject(e);
+            }
+        }
+        function rejected(value) {
+            try {
+                step(generator["throw"](value));
+            } catch (e) {
+                reject(e);
+            }
+        }
+        function step(result) {
+            result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected);
+        }
+        step((generator = generator.apply(thisArg, _arguments || [])).next());
+    });
+};
+Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+exports.moveTicketNode = void 0;
+const updateTicketAttributes_1 = require("8f396d927ff306b9");
+const Constants_1 = require("738457d47442bc2b");
+function moveTicketNode(ticketNode, fromStepNode, toStepNode, contextNodeTicket) {
+    return __awaiter(this, void 0, void 0, function*() {
+        if (typeof ticketNode === 'undefined' || typeof fromStepNode === 'undefined' || typeof toStepNode === 'undefined' || typeof contextNodeTicket === 'undefined') return;
+        // get process id
+        const processes = yield toStepNode.getParentsInContext(contextNodeTicket);
+        const attrToSet = {
+            stepId: toStepNode.info.id.get()
+        };
+        // should have length === 1
+        if (processes.length > 0) attrToSet.processId = processes[0].info.id.get();
+        // move the ticket
+        yield fromStepNode.removeChild(ticketNode, Constants_1.SPINAL_TICKET_SERVICE_TICKET_RELATION_NAME, Constants_1.SPINAL_TICKET_SERVICE_TICKET_RELATION_TYPE);
+        yield toStepNode.addChildInContext(ticketNode, Constants_1.SPINAL_TICKET_SERVICE_TICKET_RELATION_NAME, Constants_1.SPINAL_TICKET_SERVICE_TICKET_RELATION_TYPE, contextNodeTicket);
+        // setAttributes
+        yield (0, updateTicketAttributes_1.updateTicketAttributes)(ticketNode, attrToSet);
+    });
+}
+exports.moveTicketNode = moveTicketNode;
+
+},{"8f396d927ff306b9":"a4iro","738457d47442bc2b":"i0rBD"}],"475vt":[function(require,module,exports,__globalThis) {
+"use strict";
+var __awaiter = this && this.__awaiter || function(thisArg, _arguments, P, generator) {
+    function adopt(value) {
+        return value instanceof P ? value : new P(function(resolve) {
+            resolve(value);
+        });
+    }
+    return new (P || (P = Promise))(function(resolve, reject) {
+        function fulfilled(value) {
+            try {
+                step(generator.next(value));
+            } catch (e) {
+                reject(e);
+            }
+        }
+        function rejected(value) {
+            try {
+                step(generator["throw"](value));
+            } catch (e) {
+                reject(e);
+            }
+        }
+        function step(result) {
+            result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected);
+        }
+        step((generator = generator.apply(thisArg, _arguments || [])).next());
+    });
+};
+Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+exports.moveTicketToStep = void 0;
+const moveTicketNode_1 = require("775f6b881c45e0e9");
+const addLogToTicketNode_1 = require("583c3161f2926dcb");
+const old_constants_1 = require("d1f0f425460b32fb");
+function moveTicketToStep(ticketNode, stepNodeOrigin, stepNodeTarget, contextNodeTicket) {
+    return __awaiter(this, void 0, void 0, function*() {
+        yield (0, moveTicketNode_1.moveTicketNode)(ticketNode, stepNodeOrigin, stepNodeTarget, contextNodeTicket);
+        yield (0, addLogToTicketNode_1.addLogToTicketNode)(ticketNode, old_constants_1.LOGS_EVENTS.move, undefined, stepNodeOrigin.info.id.get(), stepNodeTarget.info.id.get());
+    });
+}
+exports.moveTicketToStep = moveTicketToStep;
+
+},{"775f6b881c45e0e9":"smq6J","583c3161f2926dcb":"k72qJ","d1f0f425460b32fb":"79Wiu"}],"klWkp":[function(require,module,exports,__globalThis) {
+"use strict";
+var __awaiter = this && this.__awaiter || function(thisArg, _arguments, P, generator) {
+    function adopt(value) {
+        return value instanceof P ? value : new P(function(resolve) {
+            resolve(value);
+        });
+    }
+    return new (P || (P = Promise))(function(resolve, reject) {
+        function fulfilled(value) {
+            try {
+                step(generator.next(value));
+            } catch (e) {
+                reject(e);
+            }
+        }
+        function rejected(value) {
+            try {
+                step(generator["throw"](value));
+            } catch (e) {
+                reject(e);
+            }
+        }
+        function step(result) {
+            result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected);
+        }
+        step((generator = generator.apply(thisArg, _arguments || [])).next());
+    });
+};
+Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+exports.moveTicketToNextStep = void 0;
+const addLogToTicketNode_1 = require("767c62cf583570f6");
+const getNextStepNode_1 = require("c4b5eb2b0d2540a8");
+const getStepNodesFromProcess_1 = require("368a60609b167922");
+const getTicketInfo_1 = require("b1831165885c3224");
+const moveTicketNode_1 = require("28ddc5d1c001e23e");
+const Constants_1 = require("5a93691432073d61");
+function moveTicketToNextStep(contextNodeTicket, processNode, ticketNode, userInfo = {}) {
+    return __awaiter(this, void 0, void 0, function*() {
+        const ticketInfo = yield (0, getTicketInfo_1.getTicketInfo)(ticketNode, [
+            'stepId'
+        ]);
+        if (ticketInfo.stepId) {
+            const steps = yield (0, getStepNodesFromProcess_1.getStepNodesFromProcess)(processNode, contextNodeTicket);
+            const stepNode = steps.find((el)=>el.info.id.get() === ticketInfo.stepId);
+            const nextStep = yield (0, getNextStepNode_1.getNextStepNode)(processNode, stepNode, contextNodeTicket);
+            if (nextStep) {
+                yield (0, moveTicketNode_1.moveTicketNode)(ticketNode, stepNode, nextStep, contextNodeTicket);
+                yield (0, addLogToTicketNode_1.addLogToTicketNode)(ticketNode, Constants_1.LOGS_EVENTS.moveToNext, userInfo, stepNode.info.id.get(), nextStep.info.id.get());
+                return nextStep;
+            }
+        }
+    });
+}
+exports.moveTicketToNextStep = moveTicketToNextStep;
+
+},{"767c62cf583570f6":"k72qJ","c4b5eb2b0d2540a8":"lcUPi","368a60609b167922":"9AS4s","b1831165885c3224":"14kg4","28ddc5d1c001e23e":"smq6J","5a93691432073d61":"i0rBD"}],"14kg4":[function(require,module,exports,__globalThis) {
+"use strict";
+/*
+ * Copyright 2025 SpinalCom - www.spinalcom.com
+ *
+ * This file is part of SpinalCore.
+ *
+ * Please read all of the following terms and conditions
+ * of the Software license Agreement ("Agreement")
+ * carefully.
+ *
+ * This Agreement is a legally binding contract between
+ * the Licensee (as defined below) and SpinalCom that
+ * sets forth the terms and conditions that govern your
+ * use of the Program. By installing and/or using the
+ * Program, you agree to abide by all the terms and
+ * conditions stated or referenced herein.
+ *
+ * If you do not agree to abide by these terms and
+ * conditions, do not demonstrate your acceptance and do
+ * not install or use the Program.
+ * You should have received a copy of the license along
+ * with this file. If not, see
+ * <http://resources.spinalcom.com/licenses.pdf>.
+ */ var __awaiter = this && this.__awaiter || function(thisArg, _arguments, P, generator) {
+    function adopt(value) {
+        return value instanceof P ? value : new P(function(resolve) {
+            resolve(value);
+        });
+    }
+    return new (P || (P = Promise))(function(resolve, reject) {
+        function fulfilled(value) {
+            try {
+                step(generator.next(value));
+            } catch (e) {
+                reject(e);
+            }
+        }
+        function rejected(value) {
+            try {
+                step(generator["throw"](value));
+            } catch (e) {
+                reject(e);
+            }
+        }
+        function step(result) {
+            result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected);
+        }
+        step((generator = generator.apply(thisArg, _arguments || [])).next());
+    });
+};
+Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+exports.getTicketInfo = void 0;
+const spinal_env_viewer_plugin_documentation_service_1 = require("53103574ff86846a");
+function getTicketInfo(ticketNode, attributesToGet) {
+    return __awaiter(this, void 0, void 0, function*() {
+        if (Array.isArray(attributesToGet) && attributesToGet.length > 0) {
+            const data = yield spinal_env_viewer_plugin_documentation_service_1.attributeService.getAttrBySchema(ticketNode, {
+                default: attributesToGet
+            });
+            return data.default;
+        }
+        const category = yield spinal_env_viewer_plugin_documentation_service_1.attributeService.getCategoryByName(ticketNode, 'default');
+        if (!category) return;
+        const attributes = yield spinal_env_viewer_plugin_documentation_service_1.attributeService.getAttributesByCategory(ticketNode, category);
+        const data = {};
+        for (const attr of attributes){
+            const label = attr.label.get();
+            const value = attr.value.get();
+            if (label && value) data[label] = value;
+        }
+        return data;
+    });
+}
+exports.getTicketInfo = getTicketInfo;
+
+},{"53103574ff86846a":"5rYVR"}],"1jrdF":[function(require,module,exports,__globalThis) {
+"use strict";
+var __awaiter = this && this.__awaiter || function(thisArg, _arguments, P, generator) {
+    function adopt(value) {
+        return value instanceof P ? value : new P(function(resolve) {
+            resolve(value);
+        });
+    }
+    return new (P || (P = Promise))(function(resolve, reject) {
+        function fulfilled(value) {
+            try {
+                step(generator.next(value));
+            } catch (e) {
+                reject(e);
+            }
+        }
+        function rejected(value) {
+            try {
+                step(generator["throw"](value));
+            } catch (e) {
+                reject(e);
+            }
+        }
+        function step(result) {
+            result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected);
+        }
+        step((generator = generator.apply(thisArg, _arguments || [])).next());
+    });
+};
+Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+exports.moveTicketToPreviousStep = void 0;
+const addLogToTicketNode_1 = require("2b4070efa8878c69");
+const getTicketInfo_1 = require("529e86c3d20805a5");
+const moveTicketNode_1 = require("3396bac664f982d2");
+const Constants_1 = require("afd343cca3a9e3fc");
+const getPreviousStepNode_1 = require("3c11044af575a257");
+const getStepFromProcessByStepId_1 = require("cb886d5aeca71d8b");
+function moveTicketToPreviousStep(contextNodeTicket, processNode, ticketNode, userInfo = {}) {
+    return __awaiter(this, void 0, void 0, function*() {
+        const ticketInfo = yield (0, getTicketInfo_1.getTicketInfo)(ticketNode, [
+            'stepId'
+        ]);
+        if (ticketInfo.stepId) {
+            const stepNode = yield (0, getStepFromProcessByStepId_1.getStepFromProcessByStepId)(contextNodeTicket, processNode, ticketInfo.stepId);
+            const previousStep = yield (0, getPreviousStepNode_1.getPreviousStepNode)(processNode, stepNode, contextNodeTicket);
+            if (previousStep) {
+                yield (0, moveTicketNode_1.moveTicketNode)(ticketNode, stepNode, previousStep, contextNodeTicket);
+                yield (0, addLogToTicketNode_1.addLogToTicketNode)(ticketNode, Constants_1.LOGS_EVENTS.moveToPrevious, userInfo, stepNode.info.id.get(), previousStep.info.id.get());
+                return previousStep;
+            }
+        }
+    });
+}
+exports.moveTicketToPreviousStep = moveTicketToPreviousStep;
+
+},{"2b4070efa8878c69":"k72qJ","529e86c3d20805a5":"14kg4","3396bac664f982d2":"smq6J","afd343cca3a9e3fc":"i0rBD","3c11044af575a257":"3B9sD","cb886d5aeca71d8b":"1DQce"}],"1DQce":[function(require,module,exports,__globalThis) {
+"use strict";
+/*
+ * Copyright 2025 SpinalCom - www.spinalcom.com
+ *
+ * This file is part of SpinalCore.
+ *
+ * Please read all of the following terms and conditions
+ * of the Software license Agreement ("Agreement")
+ * carefully.
+ *
+ * This Agreement is a legally binding contract between
+ * the Licensee (as defined below) and SpinalCom that
+ * sets forth the terms and conditions that govern your
+ * use of the Program. By installing and/or using the
+ * Program, you agree to abide by all the terms and
+ * conditions stated or referenced herein.
+ *
+ * If you do not agree to abide by these terms and
+ * conditions, do not demonstrate your acceptance and do
+ * not install or use the Program.
+ * You should have received a copy of the license along
+ * with this file. If not, see
+ * <http://resources.spinalcom.com/licenses.pdf>.
+ */ var __awaiter = this && this.__awaiter || function(thisArg, _arguments, P, generator) {
+    function adopt(value) {
+        return value instanceof P ? value : new P(function(resolve) {
+            resolve(value);
+        });
+    }
+    return new (P || (P = Promise))(function(resolve, reject) {
+        function fulfilled(value) {
+            try {
+                step(generator.next(value));
+            } catch (e) {
+                reject(e);
+            }
+        }
+        function rejected(value) {
+            try {
+                step(generator["throw"](value));
+            } catch (e) {
+                reject(e);
+            }
+        }
+        function step(result) {
+            result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected);
+        }
+        step((generator = generator.apply(thisArg, _arguments || [])).next());
+    });
+};
+Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+exports.getStepFromProcessByStepId = void 0;
+const getStepNodesFromProcess_1 = require("8cf9486940d1cf66");
+function getStepFromProcessByStepId(contextNodeTicket, processNode, stepId) {
+    return __awaiter(this, void 0, void 0, function*() {
+        const steps = yield (0, getStepNodesFromProcess_1.getStepNodesFromProcess)(processNode, contextNodeTicket);
+        return steps.find((step)=>step.info.id.get() === stepId);
+    });
+}
+exports.getStepFromProcessByStepId = getStepFromProcessByStepId;
+
+},{"8cf9486940d1cf66":"9AS4s"}],"l8ggK":[function(require,module,exports,__globalThis) {
+"use strict";
+/*
+ * Copyright 2025 SpinalCom - www.spinalcom.com
+ *
+ * This file is part of SpinalCore.
+ *
+ * Please read all of the following terms and conditions
+ * of the Software license Agreement ("Agreement")
+ * carefully.
+ *
+ * This Agreement is a legally binding contract between
+ * the Licensee (as defined below) and SpinalCom that
+ * sets forth the terms and conditions that govern your
+ * use of the Program. By installing and/or using the
+ * Program, you agree to abide by all the terms and
+ * conditions stated or referenced herein.
+ *
+ * If you do not agree to abide by these terms and
+ * conditions, do not demonstrate your acceptance and do
+ * not install or use the Program.
+ * You should have received a copy of the license along
+ * with this file. If not, see
+ * <http://resources.spinalcom.com/licenses.pdf>.
+ */ var __awaiter = this && this.__awaiter || function(thisArg, _arguments, P, generator) {
+    function adopt(value) {
+        return value instanceof P ? value : new P(function(resolve) {
+            resolve(value);
+        });
+    }
+    return new (P || (P = Promise))(function(resolve, reject) {
+        function fulfilled(value) {
+            try {
+                step(generator.next(value));
+            } catch (e) {
+                reject(e);
+            }
+        }
+        function rejected(value) {
+            try {
+                step(generator["throw"](value));
+            } catch (e) {
+                reject(e);
+            }
+        }
+        function step(result) {
+            result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected);
+        }
+        step((generator = generator.apply(thisArg, _arguments || [])).next());
+    });
+};
+Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+exports.archiveTickets = void 0;
+const addLogToTicketNode_1 = require("b04a6045fab619f0");
+const moveTicketNode_1 = require("7a1b0da28a585f49");
+const getStepNodesFromProcess_1 = require("118b03cc38746990");
+const getTicketInfo_1 = require("fbf17ee98ce64b94");
+const getStepFromProcessByStepId_1 = require("3a1afcf35a3b1557");
+const _initializeStepNode_1 = require("6f3afff58afbcd62");
+const Constants_1 = require("bfb955dbd356d483");
+function archiveTickets(contextNodeTicket, processNode, ticketNode, userInfo = {}) {
+    return __awaiter(this, void 0, void 0, function*() {
+        const achiveStep = yield createArchivedStep(processNode, contextNodeTicket);
+        const ticketInfo = yield (0, getTicketInfo_1.getTicketInfo)(ticketNode, [
+            'stepId'
+        ]);
+        if (ticketInfo && achiveStep) {
+            const currentStep = yield (0, getStepFromProcessByStepId_1.getStepFromProcessByStepId)(contextNodeTicket, processNode, ticketInfo.stepId);
+            yield (0, moveTicketNode_1.moveTicketNode)(ticketNode, currentStep, achiveStep, contextNodeTicket);
+            yield (0, addLogToTicketNode_1.addLogToTicketNode)(ticketNode, Constants_1.LOGS_EVENTS.archived, userInfo, currentStep.info.id.get(), achiveStep.info.id.get());
+            return achiveStep;
+        }
+    });
+}
+exports.archiveTickets = archiveTickets;
+function createArchivedStep(processNode, contextNodeTicket) {
+    return __awaiter(this, void 0, void 0, function*() {
+        const result = yield (0, getStepNodesFromProcess_1.getStepNodesFromProcess)(processNode, contextNodeTicket);
+        const found = result.find((el)=>el.info.name.get() === Constants_1.ARCHIVED_STEP.name && el.info.order.get() === Constants_1.ARCHIVED_STEP.order);
+        if (found) return found;
+        return (0, _initializeStepNode_1._initializeStepNode)(Constants_1.ARCHIVED_STEP.name, Constants_1.ARCHIVED_STEP.color, Constants_1.ARCHIVED_STEP.order, processNode, contextNodeTicket);
+    });
+}
+
+},{"b04a6045fab619f0":"k72qJ","7a1b0da28a585f49":"smq6J","118b03cc38746990":"9AS4s","fbf17ee98ce64b94":"14kg4","3a1afcf35a3b1557":"1DQce","6f3afff58afbcd62":"cPGjm","bfb955dbd356d483":"i0rBD"}],"642cw":[function(require,module,exports,__globalThis) {
+"use strict";
+var __awaiter = this && this.__awaiter || function(thisArg, _arguments, P, generator) {
+    function adopt(value) {
+        return value instanceof P ? value : new P(function(resolve) {
+            resolve(value);
+        });
+    }
+    return new (P || (P = Promise))(function(resolve, reject) {
+        function fulfilled(value) {
+            try {
+                step(generator.next(value));
+            } catch (e) {
+                reject(e);
+            }
+        }
+        function rejected(value) {
+            try {
+                step(generator["throw"](value));
+            } catch (e) {
+                reject(e);
+            }
+        }
+        function step(result) {
+            result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected);
+        }
+        step((generator = generator.apply(thisArg, _arguments || [])).next());
+    });
+};
+Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+exports.unarchiveTicket = void 0;
+const addLogToTicketNode_1 = require("eccf4a66063354c");
+const moveTicketNode_1 = require("7bc27c5fab3ee6c1");
+const Constants_1 = require("4e5da209c37831fc");
+const getTicketInfo_1 = require("70764ee8aa640b97");
+const getStepFromProcessByStepId_1 = require("dba961e47258e3aa");
+const getFirstStepNode_1 = require("361ad8b92a0ff57");
+function unarchiveTicket(contextNodeTicket, processNode, ticketNode, userInfo = {}) {
+    return __awaiter(this, void 0, void 0, function*() {
+        const ticketInfo = yield (0, getTicketInfo_1.getTicketInfo)(ticketNode, [
+            'stepId'
+        ]);
+        const firstStep = yield (0, getFirstStepNode_1.getFirstStepNode)(processNode, contextNodeTicket);
+        if (ticketInfo && firstStep) {
+            const currentStep = yield (0, getStepFromProcessByStepId_1.getStepFromProcessByStepId)(contextNodeTicket, processNode, ticketInfo.stepId);
+            yield (0, moveTicketNode_1.moveTicketNode)(ticketNode, currentStep, firstStep, contextNodeTicket);
+            yield (0, addLogToTicketNode_1.addLogToTicketNode)(ticketNode, Constants_1.LOGS_EVENTS.unarchive, userInfo, currentStep.info.id.get(), firstStep.info.id.get());
+            return firstStep;
+        }
+    });
+}
+exports.unarchiveTicket = unarchiveTicket;
+
+},{"eccf4a66063354c":"k72qJ","7bc27c5fab3ee6c1":"smq6J","4e5da209c37831fc":"i0rBD","70764ee8aa640b97":"14kg4","dba961e47258e3aa":"1DQce","361ad8b92a0ff57":"2njoh"}],"24IsL":[function(require,module,exports,__globalThis) {
+"use strict";
+/*
+ * Copyright 2025 SpinalCom - www.spinalcom.com
+ *
+ * This file is part of SpinalCore.
+ *
+ * Please read all of the following terms and conditions
+ * of the Software license Agreement ("Agreement")
+ * carefully.
+ *
+ * This Agreement is a legally binding contract between
+ * the Licensee (as defined below) and SpinalCom that
+ * sets forth the terms and conditions that govern your
+ * use of the Program. By installing and/or using the
+ * Program, you agree to abide by all the terms and
+ * conditions stated or referenced herein.
+ *
+ * If you do not agree to abide by these terms and
+ * conditions, do not demonstrate your acceptance and do
+ * not install or use the Program.
+ * You should have received a copy of the license along
+ * with this file. If not, see
+ * <http://resources.spinalcom.com/licenses.pdf>.
+ */ Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+exports.getTicketContextId = void 0;
+const GraphService_1 = require("3f2b9148ea2c1642");
+const Constants_1 = require("653f322512071c10");
+function getTicketContextId(ticketNode) {
+    if (ticketNode) return ticketNode.contextIds._attribute_names.find((id)=>{
+        const node = (0, GraphService_1.graphServiceGetRealNode)(id);
+        if (!node) return false;
+        return node.getType().get() === Constants_1.SERVICE_TYPE;
+    });
+}
+exports.getTicketContextId = getTicketContextId;
+
+},{"3f2b9148ea2c1642":"5yGgD","653f322512071c10":"i0rBD"}],"gcTdo":[function(require,module,exports,__globalThis) {
+"use strict";
+var __awaiter = this && this.__awaiter || function(thisArg, _arguments, P, generator) {
+    function adopt(value) {
+        return value instanceof P ? value : new P(function(resolve) {
+            resolve(value);
+        });
+    }
+    return new (P || (P = Promise))(function(resolve, reject) {
+        function fulfilled(value) {
+            try {
+                step(generator.next(value));
+            } catch (e) {
+                reject(e);
+            }
+        }
+        function rejected(value) {
+            try {
+                step(generator["throw"](value));
+            } catch (e) {
+                reject(e);
+            }
+        }
+        function step(result) {
+            result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected);
+        }
+        step((generator = generator.apply(thisArg, _arguments || [])).next());
+    });
+};
+Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+exports.changeTicketProcess = void 0;
+const getTicketContextId_1 = require("469555f979d79b8a");
+const getFirstStepNode_1 = require("742be470c6bd6d89");
+const GraphService_1 = require("5374b315a7fbd2ae");
+const getTicketInfo_1 = require("f56844965a1875f6");
+const addLogToTicketNode_1 = require("1449e9d5ff01f18e");
+const _modifyTicketStepId_1 = require("d5e132fe8d79660a");
+const Constants_1 = require("213b838490b802d9");
+function changeTicketProcess(ticketNode, newProcessNode, newContextTicketNode) {
+    return __awaiter(this, void 0, void 0, function*() {
+        const ticketInfo = yield (0, getTicketInfo_1.getTicketInfo)(ticketNode, [
+            'stepId'
+        ]);
+        const oldContextId = (0, getTicketContextId_1.getTicketContextId)(ticketNode);
+        const oldContextTicketNode = (0, GraphService_1.graphServiceGetRealNode)(oldContextId);
+        const contextNodeTicket = newContextTicketNode || oldContextTicketNode;
+        const toStepNode = yield (0, getFirstStepNode_1.getFirstStepNode)(newProcessNode, contextNodeTicket);
+        const fromStepNode = yield getOldStep(ticketNode, oldContextTicketNode);
+        if (contextNodeTicket === oldContextTicketNode) yield fromStepNode.removeChild(ticketNode, Constants_1.SPINAL_TICKET_SERVICE_TICKET_RELATION_NAME, Constants_1.SPINAL_TICKET_SERVICE_TICKET_RELATION_TYPE);
+        else yield removeFromContext(ticketNode, fromStepNode, oldContextTicketNode);
+        yield toStepNode.addChildInContext(ticketNode, Constants_1.SPINAL_TICKET_SERVICE_TICKET_RELATION_NAME, Constants_1.SPINAL_TICKET_SERVICE_TICKET_RELATION_TYPE, contextNodeTicket);
+        yield (0, _modifyTicketStepId_1._modifyTicketStepId)(ticketNode, toStepNode.info.id.get());
+        yield (0, addLogToTicketNode_1.addLogToTicketNode)(ticketNode, Constants_1.LOGS_EVENTS.creation, {}, toStepNode === null || toStepNode === void 0 ? void 0 : toStepNode.info.id.get(), fromStepNode === null || fromStepNode === void 0 ? void 0 : fromStepNode.info.id.get());
+        return ticketNode;
+    });
+}
+exports.changeTicketProcess = changeTicketProcess;
+function getOldStep(ticketNode, oldContextTicketNode) {
+    return __awaiter(this, void 0, void 0, function*() {
+        const parents = yield ticketNode.getParentsInContext(oldContextTicketNode);
+        for (const parent of parents){
+            if (parent.info.type.get() === Constants_1.SPINAL_TICKET_SERVICE_STEP_TYPE) return parent;
+        }
+    });
+}
+function removeFromContext(ticketNode, fromStepNode, oldContextTicketNode) {
+    return __awaiter(this, void 0, void 0, function*() {
+        try {
+            yield fromStepNode.removeChild(ticketNode, Constants_1.SPINAL_TICKET_SERVICE_TICKET_RELATION_NAME, Constants_1.SPINAL_TICKET_SERVICE_TICKET_RELATION_TYPE);
+            ticketNode.removeContextId(oldContextTicketNode.info.id.get());
+            return true;
+        } catch (error) {
+            return false;
+        }
+    });
+}
+
+},{"469555f979d79b8a":"24IsL","742be470c6bd6d89":"2njoh","5374b315a7fbd2ae":"5yGgD","f56844965a1875f6":"14kg4","1449e9d5ff01f18e":"k72qJ","d5e132fe8d79660a":"gUfst","213b838490b802d9":"i0rBD"}],"gUfst":[function(require,module,exports,__globalThis) {
+"use strict";
+/*
+ * Copyright 2025 SpinalCom - www.spinalcom.com
+ *
+ * This file is part of SpinalCore.
+ *
+ * Please read all of the following terms and conditions
+ * of the Software license Agreement ("Agreement")
+ * carefully.
+ *
+ * This Agreement is a legally binding contract between
+ * the Licensee (as defined below) and SpinalCom that
+ * sets forth the terms and conditions that govern your
+ * use of the Program. By installing and/or using the
+ * Program, you agree to abide by all the terms and
+ * conditions stated or referenced herein.
+ *
+ * If you do not agree to abide by these terms and
+ * conditions, do not demonstrate your acceptance and do
+ * not install or use the Program.
+ * You should have received a copy of the license along
+ * with this file. If not, see
+ * <http://resources.spinalcom.com/licenses.pdf>.
+ */ Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+exports._modifyTicketStepId = void 0;
+const updateTicketAttributes_1 = require("6465f979e0f764f5");
+function _modifyTicketStepId(ticketNode, stepId) {
+    return (0, updateTicketAttributes_1.updateTicketAttributes)(ticketNode, {
+        stepId
+    });
+}
+exports._modifyTicketStepId = _modifyTicketStepId;
+
+},{"6465f979e0f764f5":"a4iro"}],"3CP9p":[function(require,module,exports,__globalThis) {
+"use strict";
+/*
+ * Copyright 2025 SpinalCom - www.spinalcom.com
+ *
+ * This file is part of SpinalCore.
+ *
+ * Please read all of the following terms and conditions
+ * of the Software license Agreement ("Agreement")
+ * carefully.
+ *
+ * This Agreement is a legally binding contract between
+ * the Licensee (as defined below) and SpinalCom that
+ * sets forth the terms and conditions that govern your
+ * use of the Program. By installing and/or using the
+ * Program, you agree to abide by all the terms and
+ * conditions stated or referenced herein.
+ *
+ * If you do not agree to abide by these terms and
+ * conditions, do not demonstrate your acceptance and do
+ * not install or use the Program.
+ * You should have received a copy of the license along
+ * with this file. If not, see
+ * <http://resources.spinalcom.com/licenses.pdf>.
+ */ var __awaiter = this && this.__awaiter || function(thisArg, _arguments, P, generator) {
+    function adopt(value) {
+        return value instanceof P ? value : new P(function(resolve) {
+            resolve(value);
+        });
+    }
+    return new (P || (P = Promise))(function(resolve, reject) {
+        function fulfilled(value) {
+            try {
+                step(generator.next(value));
+            } catch (e) {
+                reject(e);
+            }
+        }
+        function rejected(value) {
+            try {
+                step(generator["throw"](value));
+            } catch (e) {
+                reject(e);
+            }
+        }
+        function step(result) {
+            result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected);
+        }
+        step((generator = generator.apply(thisArg, _arguments || [])).next());
+    });
+};
+Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+exports.changeTicketNodeTarget = void 0;
+const Constants_1 = require("ad8f0e8facf9d41a");
+/**
+ * Changes the target node of a ticket element.
+ * e.g change the room linked to a ticket.
+ * @export
+ * @param {SpinalNode} ticketNode
+ * @param {SpinalNode} targetNode
+ * @return {*} the ticket node
+ */ function changeTicketNodeTarget(ticketNode, targetNode) {
+    return __awaiter(this, void 0, void 0, function*() {
+        const parents = yield ticketNode.getParents(Constants_1.SPINAL_TICKET_SERVICE_TICKET_RELATION_NAME);
+        const filteredParents = parents.filter((parent)=>parent.info.type.get() !== Constants_1.SPINAL_TICKET_SERVICE_STEP_TYPE);
+        const promises = filteredParents.map((parent)=>{
+            return parent.removeChild(ticketNode, Constants_1.SPINAL_TICKET_SERVICE_TICKET_RELATION_NAME, Constants_1.SPINAL_TICKET_SERVICE_TICKET_RELATION_TYPE);
+        });
+        yield Promise.all(promises);
+        targetNode.addChild(ticketNode, Constants_1.SPINAL_TICKET_SERVICE_TICKET_RELATION_NAME, Constants_1.SPINAL_TICKET_SERVICE_TICKET_RELATION_TYPE);
+        return ticketNode;
+    });
+}
+exports.changeTicketNodeTarget = changeTicketNodeTarget;
+
+},{"ad8f0e8facf9d41a":"i0rBD"}],"lms7T":[function(require,module,exports,__globalThis) {
+"use strict";
+var __awaiter = this && this.__awaiter || function(thisArg, _arguments, P, generator) {
+    function adopt(value) {
+        return value instanceof P ? value : new P(function(resolve) {
+            resolve(value);
+        });
+    }
+    return new (P || (P = Promise))(function(resolve, reject) {
+        function fulfilled(value) {
+            try {
+                step(generator.next(value));
+            } catch (e) {
+                reject(e);
+            }
+        }
+        function rejected(value) {
+            try {
+                step(generator["throw"](value));
+            } catch (e) {
+                reject(e);
+            }
+        }
+        function step(result) {
+            result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected);
+        }
+        step((generator = generator.apply(thisArg, _arguments || [])).next());
+    });
+};
+Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+exports.getTicketLogs = void 0;
+const Constants_1 = require("34206115feefa97a");
+function getTicketLogs(ticketNode) {
+    return __awaiter(this, void 0, void 0, function*() {
+        const logs = yield ticketNode.getChildren(Constants_1.SPINAL_TICKET_SERVICE_LOG_RELATION_NAME);
+        const elements = yield Promise.all(logs.map((el)=>el.element.load()));
+        return elements.map((el)=>{
+            const res = el.get();
+            if (typeof res.action == 'undefined') res.action = Constants_1.EVENTS_TO_LOG[res.event];
+            return res;
+        });
+    });
+}
+exports.getTicketLogs = getTicketLogs;
+
+},{"34206115feefa97a":"i0rBD"}],"kby1V":[function(require,module,exports,__globalThis) {
+"use strict";
+var __awaiter = this && this.__awaiter || function(thisArg, _arguments, P, generator) {
+    function adopt(value) {
+        return value instanceof P ? value : new P(function(resolve) {
+            resolve(value);
+        });
+    }
+    return new (P || (P = Promise))(function(resolve, reject) {
+        function fulfilled(value) {
+            try {
+                step(generator.next(value));
+            } catch (e) {
+                reject(e);
+            }
+        }
+        function rejected(value) {
+            try {
+                step(generator["throw"](value));
+            } catch (e) {
+                reject(e);
+            }
+        }
+        function step(result) {
+            result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected);
+        }
+        step((generator = generator.apply(thisArg, _arguments || [])).next());
+    });
+};
+Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+exports.addCommonIncident = void 0;
+/*
+ * Copyright 2025 SpinalCom - www.spinalcom.com
+ *
+ * This file is part of SpinalCore.
+ *
+ * Please read all of the following terms and conditions
+ * of the Software license Agreement ("Agreement")
+ * carefully.
+ *
+ * This Agreement is a legally binding contract between
+ * the Licensee (as defined below) and SpinalCom that
+ * sets forth the terms and conditions that govern your
+ * use of the Program. By installing and/or using the
+ * Program, you agree to abide by all the terms and
+ * conditions stated or referenced herein.
+ *
+ * If you do not agree to abide by these terms and
+ * conditions, do not demonstrate your acceptance and do
+ * not install or use the Program.
+ * You should have received a copy of the license along
+ * with this file. If not, see
+ * <http://resources.spinalcom.com/licenses.pdf>.
+ */ const spinal_model_graph_1 = require("60eb77c4b60d994a");
+const Constants_1 = require("589ceed55eac7a52");
+function addCommonIncident(processNode, sentence) {
+    return __awaiter(this, void 0, void 0, function*() {
+        const children = yield processNode.getChildren(Constants_1.SPINAL_TICKET_SERVICE_INCIDENT_SECTION_RELATION_NAME);
+        if (children.length > 0) {
+            const sectionNode = children[0];
+            const sentenceNode = new spinal_model_graph_1.SpinalNode(sentence, Constants_1.SPINAL_TICKET_SERVICE_INCIDENT_TYPE);
+            yield sectionNode.addChild(sentenceNode, Constants_1.SPINAL_TICKET_SERVICE_INCIDENT_RELATION_NAME, Constants_1.SPINAL_TICKET_SERVICE_INCIDENT_RELATION_TYPE);
+            return sentenceNode;
+        }
+        const success = yield addSentenceSection(processNode);
+        if (success) return addCommonIncident(processNode, sentence);
+    });
+}
+exports.addCommonIncident = addCommonIncident;
+function addSentenceSection(processNode) {
+    return __awaiter(this, void 0, void 0, function*() {
+        const sentenceNode = new spinal_model_graph_1.SpinalNode(Constants_1.DEFAULT_INCIDENTS_NAME, Constants_1.SPINAL_TICKET_SERVICE_INCIDENT_SECTION_TYPE);
+        try {
+            sentenceNode.info.add_attr('processId', processNode.info.id.get());
+            yield processNode.addChild(sentenceNode, Constants_1.SPINAL_TICKET_SERVICE_INCIDENT_SECTION_RELATION_NAME, Constants_1.SPINAL_TICKET_SERVICE_INCIDENT_SECTION_RELATION_TYPE);
+            return true;
+        } catch (error) {
+            return false;
+        }
+    });
+}
+
+},{"60eb77c4b60d994a":"fkEXw","589ceed55eac7a52":"i0rBD"}],"5q2jL":[function(require,module,exports,__globalThis) {
+"use strict";
+/*
+ * Copyright 2025 SpinalCom - www.spinalcom.com
+ *
+ * This file is part of SpinalCore.
+ *
+ * Please read all of the following terms and conditions
+ * of the Software license Agreement ("Agreement")
+ * carefully.
+ *
+ * This Agreement is a legally binding contract between
+ * the Licensee (as defined below) and SpinalCom that
+ * sets forth the terms and conditions that govern your
+ * use of the Program. By installing and/or using the
+ * Program, you agree to abide by all the terms and
+ * conditions stated or referenced herein.
+ *
+ * If you do not agree to abide by these terms and
+ * conditions, do not demonstrate your acceptance and do
+ * not install or use the Program.
+ * You should have received a copy of the license along
+ * with this file. If not, see
+ * <http://resources.spinalcom.com/licenses.pdf>.
+ */ var __awaiter = this && this.__awaiter || function(thisArg, _arguments, P, generator) {
+    function adopt(value) {
+        return value instanceof P ? value : new P(function(resolve) {
+            resolve(value);
+        });
+    }
+    return new (P || (P = Promise))(function(resolve, reject) {
+        function fulfilled(value) {
+            try {
+                step(generator.next(value));
+            } catch (e) {
+                reject(e);
+            }
+        }
+        function rejected(value) {
+            try {
+                step(generator["throw"](value));
+            } catch (e) {
+                reject(e);
+            }
+        }
+        function step(result) {
+            result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected);
+        }
+        step((generator = generator.apply(thisArg, _arguments || [])).next());
+    });
+};
+Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+exports.getCommonIncident = void 0;
+const Constants_1 = require("43d27d3cf8a80794");
+function getCommonIncident(processNode) {
+    return __awaiter(this, void 0, void 0, function*() {
+        const children = yield processNode.getChildren(Constants_1.SPINAL_TICKET_SERVICE_INCIDENT_SECTION_RELATION_NAME);
+        if (children && children.length > 0) {
+            const section = children[0];
+            const sentences = yield section.getChildren(Constants_1.SPINAL_TICKET_SERVICE_INCIDENT_RELATION_NAME);
+            return sentences;
+        }
+        return [];
+    });
+}
+exports.getCommonIncident = getCommonIncident;
+
+},{"43d27d3cf8a80794":"i0rBD"}],"9U0gl":[function(require,module,exports,__globalThis) {
+"use strict";
+/*
+ * Copyright 2025 SpinalCom - www.spinalcom.com
+ *
+ * This file is part of SpinalCore.
+ *
+ * Please read all of the following terms and conditions
+ * of the Software license Agreement ("Agreement")
  * carefully.
  *
  * This Agreement is a legally binding contract between
@@ -320,874 +3629,1739 @@ var __asyncGenerator = this && this.__asyncGenerator || function(thisArg, _argum
 Object.defineProperty(exports, "__esModule", {
     value: true
 });
-exports.ServiceTicket = void 0;
-const Constants_1 = require("eada8b92ac65cdb");
-const Errors_1 = require("92a36f049738893d");
-const spinal_env_viewer_graph_service_1 = require("a7a446fc22c950a1");
-const SpinalLogTicket_1 = require("6db78b4b5f498d1");
-const SpinalTicket_1 = require("b3e576311065f5e9");
-const spinal_core_connectorjs_type_1 = require("d9c46edbdd9f4307");
-const spinal_env_viewer_plugin_documentation_service_1 = require("391da2fc601416ca");
-const moment = require("db108f09e02cf75d");
-class ServiceTicket {
-    constructor(){}
-    //////////////////////////////////////////////////////////
-    //                      CONTEXTS                        //
-    //////////////////////////////////////////////////////////
-    createContext(contextName, steps = new Array(), contextSubType = 'Ticket') {
-        return spinal_env_viewer_graph_service_1.SpinalGraphService.addContext(contextName, Constants_1.SERVICE_TYPE, undefined).then((context)=>{
-            const stepsModel = new spinal_core_connectorjs_type_1.Lst(steps);
-            context.info.add_attr('steps', new spinal_core_connectorjs_type_1.Ptr(stepsModel));
-            if (Constants_1.TICKET_CONTEXT_SUBTYPE_LIST.includes(contextSubType)) context.info.add_attr('subType', contextSubType);
-            return context;
-        }).catch((e)=>{
-            return Promise.reject(Error(Errors_1.CANNOT_CREATE_CONTEXT_INTERNAL_ERROR));
-        });
-    }
-    getContexts(name) {
-        const contexts = spinal_env_viewer_graph_service_1.SpinalGraphService.getContextWithType(Constants_1.SERVICE_TYPE);
-        if (name && name.trim().length > 0) {
-            const found = contexts.find((el)=>el.getName().get() === name);
-            return found ? found.info.get() : undefined;
-        }
-        return contexts.map((el)=>el.info.get());
-    }
-    updateContexts(contextId, newInfo) {
-        return __awaiter(this, void 0, void 0, function*() {
-            if (newInfo.name && newInfo.name.trim().length === 0) throw new Error('Context name must have at less 1 character');
-            const contextNode = spinal_env_viewer_graph_service_1.SpinalGraphService.getRealNode(contextId);
-            if (contextNode) {
-                if (newInfo.name && newInfo.name.trim().length > 0) contextNode.info.name.set(newInfo.name);
-                if (!newInfo.steps || newInfo.steps.length > 0) return;
-                const oldSteps = yield this.getContextSteps(contextId);
-                const stepsSorted = this.sortStepByOrder(newInfo.steps);
-            }
-        });
-    }
-    //////////////////////////////////////////////////////////
-    //                      PROCESS                         //
-    //////////////////////////////////////////////////////////
-    createProcess(process, contextId) {
-        if (typeof process === 'string') process = {
-            name: process
-        };
-        process.type = Constants_1.PROCESS_TYPE;
-        const processId = spinal_env_viewer_graph_service_1.SpinalGraphService.createNode(process, undefined);
-        return spinal_env_viewer_graph_service_1.SpinalGraphService.addChildInContext(contextId, processId, contextId, Constants_1.SPINAL_TICKET_SERVICE_PROCESS_RELATION_NAME, Constants_1.SPINAL_TICKET_SERVICE_PROCESS_RELATION_TYPE).then(()=>__awaiter(this, void 0, void 0, function*() {
-                const steps = yield this.getContextSteps(contextId);
-                const promises = steps.map((step)=>this.createStepNode(step.name, step.color, step.order, processId, contextId));
-                yield Promise.all([
-                    ...promises,
-                    this.createArchivedStep(processId, contextId)
-                ]);
-                return processId;
-            })).catch((e)=>{
-            console.error(e);
-            return Promise.reject(Error(Errors_1.CANNOT_CREATE_PROCESS_INTERNAL_ERROR));
-        });
-    }
-    getAllProcess(contextId) {
-        return spinal_env_viewer_graph_service_1.SpinalGraphService.getChildrenInContext(contextId, contextId);
-    }
-    //////////////////////////////////////////////////////////
-    //                      STEPS                           //
-    //////////////////////////////////////////////////////////
-    addStep(processId, contextId, name, color, order) {
-        return __awaiter(this, void 0, void 0, function*() {
-            if (order < 0) return Promise.reject(Error(Errors_1.STEP_ORDER_NOT_VALID));
-            return this.getStepsFromProcess(processId, contextId).then((steps)=>{
-                const max = Math.max(...steps.map((el)=>el.order.get()));
-                if (order != 0 && !order) order = max + 1;
-                if (order > max && max - order > 1) return Promise.reject(Error(Errors_1.STEP_ORDER_NOT_VALID));
-                if (order >= 0 && order <= max) return this.insertStep(contextId, processId, {
-                    name,
-                    color,
-                    order
-                });
-                else return this.createStepNode(name, color, order, processId, contextId);
-            });
-        });
-    }
-    removeStep(processId, contextId, stepId) {
-        return __awaiter(this, void 0, void 0, function*() {
-            // const stepInfo = SpinalGraphService.getInfo(stepId).get();
-            const step = spinal_env_viewer_graph_service_1.SpinalGraphService.getRealNode(stepId);
-            const stepInfo = step.info;
-            return this.getSuperiorsSteps(contextId, processId, stepInfo.order, true).then((steps)=>__awaiter(this, void 0, void 0, function*() {
-                    spinal_env_viewer_graph_service_1.SpinalGraphService.removeFromGraph(stepId);
-                    for (const step of steps){
-                        const realNode = spinal_env_viewer_graph_service_1.SpinalGraphService.getRealNode(step.id);
-                        realNode.info.order.set(step.order - 1);
-                    }
-                    return stepId;
-                }));
-        });
-    }
-    addStepById(stepId, processId, contextId) {
-        return spinal_env_viewer_graph_service_1.SpinalGraphService.addChildInContext(processId, stepId, contextId, Constants_1.SPINAL_TICKET_SERVICE_STEP_RELATION_NAME, Constants_1.SPINAL_TICKET_SERVICE_STEP_RELATION_TYPE).then(()=>{
-            return this.modifyStepProcessId(stepId, processId);
-        }).catch((e)=>{
-            return Promise.reject(Error(Errors_1.CANNOT_ADD_STEP_TO_PROCESS + e));
-        });
-    }
-    getStepsFromProcess(processId, contextId) {
-        return spinal_env_viewer_graph_service_1.SpinalGraphService.findInContext(processId, contextId, (node)=>{
-            spinal_env_viewer_graph_service_1.SpinalGraphService._addNode(node);
-            return node.getType().get() === Constants_1.SPINAL_TICKET_SERVICE_STEP_TYPE;
-        });
-    // .then(nodes => {
-    //     return SpinalGraphService.getChildren(node.id.get(),
-    //         [SPINAL_TICKET_SERVICE_STEP_RELATION_NAME]);
-    // });
-    }
-    getFirstStep(processId, contextId) {
-        return __awaiter(this, void 0, void 0, function*() {
-            const steps = yield this.getStepsFromProcess(processId, contextId);
-            let first = steps.find((el)=>el.order.get() == 0);
-            if (first) return first.id.get();
-            let stepId = yield this.createStep('declared', '#ff0000', 0);
-            yield this.addStepById(stepId, processId, contextId);
-            return stepId;
-        });
-    }
-    getNextStep(processId, stepId, contextId) {
-        return __awaiter(this, void 0, void 0, function*() {
-            const steps = yield this.getStepsFromProcess(processId, contextId);
-            if (steps) {
-                const step = steps.find((el)=>el.id.get() === stepId);
-                if (step && step.order.get() !== -1) {
-                    const nextOrder = parseInt(step.order.get()) + 1;
-                    return steps.find((el)=>el.order.get() == nextOrder);
-                }
-            }
-        });
-    }
-    getPreviousStep(processId, stepId, contextId) {
-        return __awaiter(this, void 0, void 0, function*() {
-            const steps = yield this.getStepsFromProcess(processId, contextId);
-            if (steps) {
-                const step = steps.find((el)=>el.id.get() === stepId);
-                if (step && step.order.get() > 0) {
-                    const nextOrder = parseInt(step.order.get()) - 1;
-                    return steps.find((el)=>el.order.get() == nextOrder);
-                }
-            }
-        });
-    }
-    getSuperiorsSteps(contextId, processId, stepOrder, equals = false) {
-        return __awaiter(this, void 0, void 0, function*() {
-            return this.getStepsFromProcess(processId, contextId).then((steps)=>{
-                return steps.filter((step)=>{
-                    const order = step.order.get();
-                    if (equals && order === stepOrder) return true;
-                    return order > stepOrder;
-                }).map((el)=>el.get());
-            });
-        });
-    }
-    getInferiorsSteps(contextId, processId, stepOrder, equals = false) {
-        return __awaiter(this, void 0, void 0, function*() {
-            return this.getStepsFromProcess(processId, contextId).then((steps)=>{
-                return steps.filter((step)=>{
-                    const order = step.order.get();
-                    if (equals && order === stepOrder) return true;
-                    return order < stepOrder;
-                }).map((el)=>el.get());
-            });
-        });
-    }
-    insertStep(contextId, processId, stepInfo) {
-        return __awaiter(this, void 0, void 0, function*() {
-            return this.getSuperiorsSteps(contextId, processId, stepInfo.order, true).then((steps)=>__awaiter(this, void 0, void 0, function*() {
-                    const stepId = yield this.createStepNode(stepInfo.name, stepInfo.color, stepInfo.order, processId, contextId);
-                    for (const step of steps){
-                        const realNode = spinal_env_viewer_graph_service_1.SpinalGraphService.getRealNode(step.id);
-                        realNode.info.order.set(step.order + 1);
-                    }
-                    return stepId;
-                }));
-        });
-    }
-    //////////////////////////////////////////////////////////
-    //                      TICKETS                         //
-    //////////////////////////////////////////////////////////
-    addTicket(ticketInfo, processId, contextId, nodeId, ticketType = 'Ticket') {
-        return __awaiter(this, void 0, void 0, function*() {
-            const stepId = yield this.getFirstStep(processId, contextId);
-            ticketInfo.processId = processId;
-            ticketInfo.stepId = stepId;
-            ticketInfo.contextId = contextId;
-            const ticketId = yield this.createTicket(ticketInfo);
-            if (ticketType == 'Alarm') {
-                yield spinal_env_viewer_graph_service_1.SpinalGraphService.addChildInContext(stepId, ticketId, contextId, Constants_1.SPINAL_TICKET_SERVICE_TICKET_RELATION_NAME, Constants_1.SPINAL_TICKET_SERVICE_TICKET_RELATION_TYPE);
-                yield spinal_env_viewer_graph_service_1.SpinalGraphService.addChild(nodeId, ticketId, Constants_1.ALARM_RELATION_NAME, Constants_1.SPINAL_TICKET_SERVICE_TICKET_RELATION_TYPE);
-                yield this.modifyTicketStepId(ticketId, stepId);
-                const userInfo = ticketInfo.user ? ticketInfo.user : {};
-                yield this.addLogToTicket(ticketId, Constants_1.LOGS_EVENTS.creation, userInfo, stepId);
-                return ticketId;
-            } else {
-                yield spinal_env_viewer_graph_service_1.SpinalGraphService.addChildInContext(stepId, ticketId, contextId, Constants_1.SPINAL_TICKET_SERVICE_TICKET_RELATION_NAME, Constants_1.SPINAL_TICKET_SERVICE_TICKET_RELATION_TYPE);
-                yield spinal_env_viewer_graph_service_1.SpinalGraphService.addChild(nodeId, ticketId, Constants_1.SPINAL_TICKET_SERVICE_TICKET_RELATION_NAME, Constants_1.SPINAL_TICKET_SERVICE_TICKET_RELATION_TYPE);
-                yield this.modifyTicketStepId(ticketId, stepId);
-                const userInfo = ticketInfo.user ? ticketInfo.user : {};
-                yield this.addLogToTicket(ticketId, Constants_1.LOGS_EVENTS.creation, userInfo, stepId);
-                return ticketId;
-            }
-        });
-    }
-    getTicketsFromNode(nodeId) {
-        return spinal_env_viewer_graph_service_1.SpinalGraphService.getChildren(nodeId, [
-            Constants_1.SPINAL_TICKET_SERVICE_TICKET_RELATION_NAME
-        ]).then((children)=>children.map((el)=>el.get()));
-    }
-    getAlarmsFromNode(nodeId) {
-        return spinal_env_viewer_graph_service_1.SpinalGraphService.getChildren(nodeId, [
-            Constants_1.ALARM_RELATION_NAME
-        ]).then((children)=>children.map((el)=>el.get()));
-    }
-    getTicketsFromStep(stepId) {
-        return spinal_env_viewer_graph_service_1.SpinalGraphService.findNode(stepId).then((node)=>{
-            return spinal_env_viewer_graph_service_1.SpinalGraphService.getChildren(node.id.get(), [
-                Constants_1.SPINAL_TICKET_SERVICE_TICKET_RELATION_NAME
-            ]);
-        });
-    }
-    moveTicket(ticketId, stepFromId, stepToId, contextId) {
-        return __awaiter(this, void 0, void 0, function*() {
-            if (typeof ticketId === 'undefined' || typeof stepFromId === 'undefined' || typeof stepToId === 'undefined') return;
-            const step = yield spinal_env_viewer_graph_service_1.SpinalGraphService.getNodeAsync(stepToId);
-            yield spinal_env_viewer_graph_service_1.SpinalGraphService.modifyNode(ticketId, {
-                stepId: stepToId
-            });
-            return spinal_env_viewer_graph_service_1.SpinalGraphService.moveChildInContext(stepFromId, stepToId, ticketId, contextId, Constants_1.SPINAL_TICKET_SERVICE_TICKET_RELATION_NAME, Constants_1.SPINAL_TICKET_SERVICE_TICKET_RELATION_TYPE);
-        });
-    }
-    moveTicketToNextStep(contextId, processId, ticketId, userInfo = {}) {
-        return __awaiter(this, void 0, void 0, function*() {
-            // const ticketInfo = SpinalGraphService.getInfo(ticketId);
-            const ticket = spinal_env_viewer_graph_service_1.SpinalGraphService.getRealNode(ticketId);
-            const ticketInfo = ticket.info;
-            if (ticketInfo) {
-                const stepId = ticketInfo.stepId.get();
-                const nextStep = yield this.getNextStep(processId, stepId, contextId);
-                if (nextStep) return this.moveTicket(ticketId, stepId, nextStep.id.get(), contextId).then(()=>__awaiter(this, void 0, void 0, function*() {
-                        yield this.addLogToTicket(ticketId, Constants_1.LOGS_EVENTS.moveToNext, userInfo, stepId, nextStep.id.get());
-                        return nextStep.get();
-                    }));
-            }
-        });
-    }
-    moveTicketToPreviousStep(contextId, processId, ticketId, userInfo = {}) {
-        return __awaiter(this, void 0, void 0, function*() {
-            // const ticketInfo = SpinalGraphService.getInfo(ticketId);
-            const ticket = spinal_env_viewer_graph_service_1.SpinalGraphService.getRealNode(ticketId);
-            const ticketInfo = ticket.info;
-            if (ticketInfo) {
-                const stepId = ticketInfo.stepId.get();
-                const previousStep = yield this.getPreviousStep(processId, stepId, contextId);
-                if (previousStep) return this.moveTicket(ticketId, stepId, previousStep.id.get(), contextId).then(()=>__awaiter(this, void 0, void 0, function*() {
-                        yield this.addLogToTicket(ticketId, Constants_1.LOGS_EVENTS.moveToPrevious, userInfo, stepId, previousStep.id.get());
-                        return previousStep.get();
-                    }));
-            }
-        });
-    }
-    ArchiveTickets(contextId, processId, ticketId, userInfo = {}) {
-        return __awaiter(this, void 0, void 0, function*() {
-            const archiveId = yield this.createArchivedStep(processId, contextId);
-            // const ticketInfo = SpinalGraphService.getInfo(ticketId);
-            const ticket = spinal_env_viewer_graph_service_1.SpinalGraphService.getRealNode(ticketId);
-            const ticketInfo = ticket.info;
-            if (ticketInfo && archiveId) {
-                const fromId = ticketInfo.stepId.get();
-                yield this.moveTicket(ticketId, fromId, archiveId, contextId);
-                yield this.addLogToTicket(ticketId, Constants_1.LOGS_EVENTS.archived, userInfo, fromId, archiveId);
-                return spinal_env_viewer_graph_service_1.SpinalGraphService.getInfo(archiveId).get();
-            }
-        });
-    }
-    unarchiveTicket(contextId, processId, ticketId, userInfo = {}) {
-        return __awaiter(this, void 0, void 0, function*() {
-            // const ticketInfo = SpinalGraphService.getInfo(ticketId);
-            const ticket = spinal_env_viewer_graph_service_1.SpinalGraphService.getRealNode(ticketId);
-            const ticketInfo = ticket.info;
-            const firstStep = yield this.getFirstStep(processId, contextId);
-            if (ticketInfo && firstStep) {
-                const fromId = ticketInfo.stepId.get();
-                yield this.moveTicket(ticketId, fromId, firstStep, contextId);
-                yield this.addLogToTicket(ticketId, Constants_1.LOGS_EVENTS.unarchive, userInfo, fromId, firstStep);
-                return spinal_env_viewer_graph_service_1.SpinalGraphService.getInfo(firstStep).get();
-            }
-        });
-    }
-    unlinkTicketToProcess(ticketId) {}
-    getTicketContextId(ticketId) {
-        const realNode = spinal_env_viewer_graph_service_1.SpinalGraphService.getRealNode(ticketId);
-        if (realNode) return realNode.contextIds._attribute_names.find((id)=>{
-            const node = spinal_env_viewer_graph_service_1.SpinalGraphService.getRealNode(id);
-            if (!node) return false;
-            return node.getType().get() === Constants_1.SERVICE_TYPE;
-        });
-    }
-    changeTicketProcess(ticketId, newProcessId, newContextId) {
-        return __awaiter(this, void 0, void 0, function*() {
-            // let ticketInfo = SpinalGraphService.getInfo(ticketId);
-            const ticket = spinal_env_viewer_graph_service_1.SpinalGraphService.getRealNode(ticketId);
-            const ticketInfo = ticket.info;
-            let oldContextId = this.getTicketContextId(ticketId);
-            const contextId = newContextId || oldContextId;
-            const stepId = yield this.getFirstStep(newProcessId, contextId);
-            const oldStepId = yield this.getOldStepId(ticketInfo.get(), oldContextId);
-            if (contextId === oldContextId) yield spinal_env_viewer_graph_service_1.SpinalGraphService.moveChildInContext(oldStepId, stepId, ticketId, contextId, Constants_1.SPINAL_TICKET_SERVICE_TICKET_RELATION_NAME, Constants_1.SPINAL_TICKET_SERVICE_TICKET_RELATION_TYPE);
-            else {
-                yield this.removeFromContextId(ticketId, oldStepId, oldContextId);
-                yield spinal_env_viewer_graph_service_1.SpinalGraphService.addChildInContext(stepId, ticketId, contextId, Constants_1.SPINAL_TICKET_SERVICE_TICKET_RELATION_NAME, Constants_1.SPINAL_TICKET_SERVICE_TICKET_RELATION_TYPE);
-            }
-            yield this.modifyTicketStepId(ticketId, stepId);
-            const userInfo = ticketInfo && ticketInfo.user ? ticketInfo.user.get() : {};
-            yield this.addLogToTicket(ticketId, Constants_1.LOGS_EVENTS.creation, userInfo, stepId);
-            return ticketId;
-        });
-    }
-    changeTicketElementNode(ticketId, newElementId) {
-        return __awaiter(this, void 0, void 0, function*() {
-            const realNode = spinal_env_viewer_graph_service_1.SpinalGraphService.getRealNode(ticketId);
-            const parents = yield realNode.getParents(Constants_1.SPINAL_TICKET_SERVICE_TICKET_RELATION_NAME);
-            const promises = parents.map((parent)=>{
-                spinal_env_viewer_graph_service_1.SpinalGraphService._addNode(parent);
-                const id = parent.getId().get();
-                return spinal_env_viewer_graph_service_1.SpinalGraphService.removeChild(id, ticketId, Constants_1.SPINAL_TICKET_SERVICE_TICKET_RELATION_NAME, Constants_1.SPINAL_TICKET_SERVICE_TICKET_RELATION_TYPE);
-            });
-            yield Promise.all(promises);
-            yield spinal_env_viewer_graph_service_1.SpinalGraphService.addChild(newElementId, ticketId, Constants_1.SPINAL_TICKET_SERVICE_TICKET_RELATION_NAME, Constants_1.SPINAL_TICKET_SERVICE_TICKET_RELATION_TYPE);
-            return ticketId;
-        });
-    }
-    //////////////////////////////////////////////////////////
-    //                      LOGS                            //
-    //////////////////////////////////////////////////////////
-    addLogToTicket(ticketId, event, userInfo = {}, fromId, toId) {
-        let info = {
-            ticketId: ticketId,
-            event: event,
-            action: Constants_1.EVENTS_TO_LOG[event],
-            user: userInfo,
-            steps: []
-        };
-        if (fromId) info.steps.push(fromId);
-        if (toId) info.steps.push(toId);
-        const logId = this.createLog(info);
-        return spinal_env_viewer_graph_service_1.SpinalGraphService.addChild(ticketId, logId, Constants_1.SPINAL_TICKET_SERVICE_LOG_RELATION_NAME, Constants_1.SPINAL_TICKET_SERVICE_LOG_RELATION_TYPE);
-    }
-    createLog(info) {
-        const logId = spinal_env_viewer_graph_service_1.SpinalGraphService.createNode({
-            name: 'log',
-            type: Constants_1.SERVICE_LOG_TYPE
-        }, new SpinalLogTicket_1.SpinalLogTicket(info));
-        return logId;
-    }
-    getLogs(ticketId) {
-        return spinal_env_viewer_graph_service_1.SpinalGraphService.getChildren(ticketId, [
-            Constants_1.SPINAL_TICKET_SERVICE_LOG_RELATION_NAME
-        ]).then((logs)=>{
-            const promises = logs.map((el)=>el.element.load());
-            return Promise.all(promises).then((elements)=>{
-                return elements.map((el)=>{
-                    const res = el.get();
-                    if (typeof res.action == 'undefined') res.action = Constants_1.EVENTS_TO_LOG[res.event];
-                    return res;
-                });
-            });
-        });
-    }
-    //////////////////////////////////////////////////////////
-    //                      COMMON INCIDENT                 //
-    //////////////////////////////////////////////////////////
-    addCommonIncident(processId, sentence) {
-        return spinal_env_viewer_graph_service_1.SpinalGraphService.getChildren(processId, [
-            Constants_1.SPINAL_TICKET_SERVICE_INCIDENT_SECTION_RELATION_NAME
-        ]).then((children)=>{
-            if (children.length > 0) {
-                const sectionId = children[0].id.get();
-                const sentenceId = spinal_env_viewer_graph_service_1.SpinalGraphService.createNode({
-                    name: sentence,
-                    type: Constants_1.SPINAL_TICKET_SERVICE_INCIDENT_TYPE
-                }, undefined);
-                return spinal_env_viewer_graph_service_1.SpinalGraphService.addChild(sectionId, sentenceId, Constants_1.SPINAL_TICKET_SERVICE_INCIDENT_RELATION_NAME, Constants_1.SPINAL_TICKET_SERVICE_INCIDENT_RELATION_TYPE).then(()=>{
-                    return sentenceId;
-                });
-            }
-            return this.addSentenceSection(processId).then((bool)=>{
-                if (bool) return this.addCommonIncident(processId, sentence);
-            });
-        });
-    }
-    getCommonIncident(processId) {
-        return __awaiter(this, void 0, void 0, function*() {
-            const children = yield spinal_env_viewer_graph_service_1.SpinalGraphService.getChildren(processId, [
-                Constants_1.SPINAL_TICKET_SERVICE_INCIDENT_SECTION_RELATION_NAME
-            ]);
-            if (children && children.length > 0) {
-                const sectionId = children[0].id.get();
-                const sentences = yield spinal_env_viewer_graph_service_1.SpinalGraphService.getChildren(sectionId, [
-                    Constants_1.SPINAL_TICKET_SERVICE_INCIDENT_RELATION_NAME
-                ]);
-                return sentences.map((el)=>el.get());
-            }
-            return [];
-        });
-    }
-    //////////////////////////////////////////////////////////////////////////////////////////////////
-    //                                              PRIVATE                                         //
-    //////////////////////////////////////////////////////////////////////////////////////////////////
-    modifyStepProcessId(stepId, processId) {
-        return spinal_env_viewer_graph_service_1.SpinalGraphService.modifyNode(stepId, {
-            processId
-        });
-    }
-    modifyTicketStepId(ticketId, stepId) {
-        return __awaiter(this, void 0, void 0, function*() {
-            const step = yield spinal_env_viewer_graph_service_1.SpinalGraphService.getNodeAsync(stepId);
-            return spinal_env_viewer_graph_service_1.SpinalGraphService.modifyNode(ticketId, {
-                stepId
-            });
-        });
-    }
-    createTicket(elementInfo, infoNode) {
-        let infoNodeRef = infoNode;
-        if (!infoNodeRef) infoNodeRef = elementInfo;
-        infoNodeRef.type = Constants_1.SPINAL_TICKET_SERVICE_TICKET_TYPE;
-        if (!infoNodeRef.declarer_id) infoNodeRef.declarer_id = 'unknow';
-        const ticket = new SpinalTicket_1.SpinalTicket(elementInfo);
-        const ticketId = spinal_env_viewer_graph_service_1.SpinalGraphService.createNode(infoNodeRef, ticket);
-        // this.tickets.add(ticketId);
-        return this.createAttribute(ticketId, elementInfo).then(()=>ticketId);
-    }
-    createAttribute(ticketId, elementInfo) {
-        const node = spinal_env_viewer_graph_service_1.SpinalGraphService.getRealNode(ticketId);
-        const categoryName = 'default';
-        return spinal_env_viewer_plugin_documentation_service_1.serviceDocumentation.addCategoryAttribute(node, categoryName).then((attributeCategory)=>{
-            const promises = [];
-            if (node) {
-                const attributes = Object.keys(elementInfo);
-                for (const element of attributes)promises.push(spinal_env_viewer_plugin_documentation_service_1.serviceDocumentation.addAttributeByCategory(node, attributeCategory, element, this.getObjData(element, node.info[element])));
-                promises.push(spinal_env_viewer_plugin_documentation_service_1.serviceDocumentation.addAttributeByCategory(node, attributeCategory, Constants_1.TICKET_ATTRIBUTE_OCCURENCE_NAME, '0', 'number'));
-                return Promise.all(promises);
-            }
-        });
-    }
-    createStep(name, color, order, processId) {
-        // this.stepOrderIsValid(processId, order);
-        const stepId = spinal_env_viewer_graph_service_1.SpinalGraphService.createNode({
-            name,
-            color,
-            order,
-            type: Constants_1.SPINAL_TICKET_SERVICE_STEP_TYPE
-        }, undefined);
-        // this.steps.add(stepId);
-        return stepId;
-    }
-    getContextSteps(contextId) {
-        const realNode = spinal_env_viewer_graph_service_1.SpinalGraphService.getRealNode(contextId);
-        if (realNode && realNode.info.steps) return new Promise((resolve, reject)=>{
-            realNode.info.steps.load((stepsLst)=>{
-                const steps = stepsLst.get();
-                resolve(steps);
-            });
-        });
-        return Promise.resolve([]);
-    }
-    addSentenceSection(processId) {
-        return spinal_env_viewer_graph_service_1.SpinalGraphService.getChildren(processId, [
-            Constants_1.SPINAL_TICKET_SERVICE_INCIDENT_SECTION_RELATION_NAME
-        ]).then((children)=>{
-            if (children.length > 0) return Promise.reject(Errors_1.DEFAULT_SENTENCE_SECTION_ALREADY_EXIST);
-            const sentenceId = spinal_env_viewer_graph_service_1.SpinalGraphService.createNode({
-                processId,
-                name: Constants_1.DEFAULT_INCIDENTS_NAME,
-                type: Constants_1.SPINAL_TICKET_SERVICE_INCIDENT_SECTION_TYPE
-            }, undefined);
-            return spinal_env_viewer_graph_service_1.SpinalGraphService.addChild(processId, sentenceId, Constants_1.SPINAL_TICKET_SERVICE_INCIDENT_SECTION_RELATION_NAME, Constants_1.SPINAL_TICKET_SERVICE_INCIDENT_SECTION_RELATION_TYPE).then((e)=>{
-                return Promise.resolve(true);
-            }).catch((e)=>{
-                return Promise.reject(e);
-            });
-        });
-    }
-    getObjData(key, valueModel) {
-        switch(key){
-            case 'name':
-                return valueModel;
-            case 'priority':
-                const found = Object.keys(Constants_1.TICKET_PRIORITIES).find((el)=>Constants_1.TICKET_PRIORITIES[el] == valueModel.get());
-                return found ? found : '-';
-            case 'user':
-                return valueModel && valueModel.name ? valueModel.name.get() : valueModel.username ? valueModel.username.get() : 'unknown';
-            case 'creationDate':
-                return moment(valueModel.get()).format('MMMM Do YYYY, h:mm:ss a');
-            default:
-                return valueModel ? valueModel.get() : '';
-        }
-    }
-    createArchivedStep(processId, contextId) {
-        return this.getStepsFromProcess(processId, contextId).then((result)=>{
-            const found = result.find((el)=>el.name.get() === Constants_1.ARCHIVED_STEP.name && el.order.get() === Constants_1.ARCHIVED_STEP.order);
-            if (found) return found.id.get();
-            return this.createStepNode(Constants_1.ARCHIVED_STEP.name, Constants_1.ARCHIVED_STEP.color, Constants_1.ARCHIVED_STEP.order, processId, contextId);
-        });
-    }
-    createStepNode(name, color, order, processId, contextId) {
-        return __awaiter(this, void 0, void 0, function*() {
-            const stepId = yield this.createStep(name, color, order, processId);
-            return spinal_env_viewer_graph_service_1.SpinalGraphService.addChildInContext(processId, stepId, contextId, Constants_1.SPINAL_TICKET_SERVICE_STEP_RELATION_NAME, Constants_1.SPINAL_TICKET_SERVICE_STEP_RELATION_TYPE).then(()=>__awaiter(this, void 0, void 0, function*() {
-                    yield this.modifyStepProcessId(stepId, processId);
-                    return stepId;
-                })).catch((e)=>{
-                return Promise.reject(Error(Errors_1.CANNOT_ADD_STEP_TO_PROCESS + e));
-            });
-        });
-    }
-    sortStepByOrder(steps) {
-        const stepsSorted = [
-            ...steps
-        ].sort((a, b)=>a.order - b.order);
-        for(let index = 0; index < stepsSorted.length; index++)stepsSorted[index].order = index;
-        return stepsSorted;
-    }
-    removeFromContextId(ticketId, oldStepId, oldContextId) {
-        return __awaiter(this, void 0, void 0, function*() {
-            return spinal_env_viewer_graph_service_1.SpinalGraphService.removeChild(oldStepId, ticketId, Constants_1.SPINAL_TICKET_SERVICE_TICKET_RELATION_NAME, Constants_1.SPINAL_TICKET_SERVICE_TICKET_RELATION_TYPE).then((result)=>{
-                const realNode = spinal_env_viewer_graph_service_1.SpinalGraphService.getRealNode(ticketId);
+exports.getTicketsFromArchiveGen = exports.getTicketsFromArchive = void 0;
+const moment = require("49ac24079a785567");
+const _getAchivePartsFromArchive_1 = require("b0501ee473457701");
+const _getArchive_1 = require("a100ccbe19799e61");
+const Constants_1 = require("1060669e73e35620");
+function getTicketsFromArchive(processOrSpatialNode, begin, end) {
+    var _a, e_1, _b, _c;
+    return __awaiter(this, void 0, void 0, function*() {
+        const res = [];
+        try {
+            for(var _d = true, _e = __asyncValues(getTicketsFromArchiveGen(processOrSpatialNode, begin, end)), _f; _f = yield _e.next(), _a = _f.done, !_a;){
+                _c = _f.value;
+                _d = false;
                 try {
-                    realNode.contextIds.delete(oldContextId);
-                    return true;
-                } catch (error) {
-                    return false;
-                }
-            });
-        });
-    }
-    getOldStepId(ticketInfo, contextId) {
-        return __awaiter(this, void 0, void 0, function*() {
-            const stepId = ticketInfo.stepId;
-            const step = spinal_env_viewer_graph_service_1.SpinalGraphService.getRealNode(stepId);
-            const stepInfo = step.info;
-            if (stepInfo) return stepId;
-            let id2;
-            yield spinal_env_viewer_graph_service_1.SpinalGraphService.findInContext(contextId, contextId, (node)=>{
-                if (node.getId().get() === stepId) {
-                    spinal_env_viewer_graph_service_1.SpinalGraphService._addNode(node);
-                    id2 = node.getId().get();
-                    return true;
-                }
-                return false;
-            });
-            return id2;
-        });
-    }
-    getTicketsFromArchive(processOrSpatialNode, begin, end) {
-        var _a, e_1, _b, _c;
-        return __awaiter(this, void 0, void 0, function*() {
-            const res = [];
-            try {
-                for(var _d = true, _e = __asyncValues(this.getTicketsFromArchiveGen(processOrSpatialNode, begin, end)), _f; _f = yield _e.next(), _a = _f.done, !_a;){
-                    _c = _f.value;
-                    _d = false;
-                    try {
-                        const ticket = _c;
-                        res.push(ticket);
-                    } finally{
-                        _d = true;
-                    }
-                }
-            } catch (e_1_1) {
-                e_1 = {
-                    error: e_1_1
-                };
-            } finally{
-                try {
-                    if (!_d && !_a && (_b = _e.return)) yield _b.call(_e);
+                    const ticket = _c;
+                    res.push(ticket);
                 } finally{
-                    if (e_1) throw e_1.error;
+                    _d = true;
                 }
             }
-            return res;
-        });
-    }
-    getTicketsFromArchiveGen(processOrSpatialNode, begin, end) {
-        var _a, _b;
-        return __asyncGenerator(this, arguments, function* getTicketsFromArchiveGen_1() {
-            processOrSpatialNode = typeof processOrSpatialNode === 'string' ? spinal_env_viewer_graph_service_1.SpinalGraphService.getRealNode(processOrSpatialNode) : processOrSpatialNode;
-            const tsBegin = moment(begin).valueOf();
-            const tsEnd = moment(end).valueOf();
-            const isProcess = processOrSpatialNode.info.type.get() === Constants_1.PROCESS_TYPE;
-            const timeStampAttr = isProcess ? Constants_1.ARCHIVE_TICKET_TIMESTAMP_ATTR_PROCESS : Constants_1.ARCHIVE_TICKET_TIMESTAMP_ATTR_SPATIAL;
-            const relationName = isProcess ? Constants_1.PROCESS_ARCHIVE_TICKET_RELATION : Constants_1.SPATIAL_ARCHIVE_TICKET_RELATION;
-            const archiveTicketType = isProcess ? Constants_1.PROCESS_ARCHIVE_TICKET_TYPE : Constants_1.SPATIAL_ARCHIVE_TICKET_TYPE;
-            const archiveTicketNode = yield __await(this.getArchive(processOrSpatialNode, relationName, archiveTicketType));
-            const archiveParts = yield __await(this.getAchivePartsFromArchive(archiveTicketNode));
-            for (const archivePart of archiveParts){
-                if (archivePart.info.end.get() < tsBegin || archivePart.info.start.get() > tsEnd) continue;
-                const tickets = yield __await(archivePart.getChildren(Constants_1.ARCHIVE_TICKET_PART_TICKET_RELATION));
-                for (const ticket of tickets)if (((_a = ticket.info[timeStampAttr]) === null || _a === void 0 ? void 0 : _a.get()) >= tsBegin && ((_b = ticket.info[timeStampAttr]) === null || _b === void 0 ? void 0 : _b.get()) <= tsEnd) yield yield __await(ticket);
+        } catch (e_1_1) {
+            e_1 = {
+                error: e_1_1
+            };
+        } finally{
+            try {
+                if (!_d && !_a && (_b = _e.return)) yield _b.call(_e);
+            } finally{
+                if (e_1) throw e_1.error;
             }
+        }
+        return res;
+    });
+}
+exports.getTicketsFromArchive = getTicketsFromArchive;
+function getTicketsFromArchiveGen(processOrSpatialNode, begin, end) {
+    var _a, _b;
+    return __asyncGenerator(this, arguments, function* getTicketsFromArchiveGen_1() {
+        const tsBegin = moment(begin).valueOf();
+        const tsEnd = moment(end).valueOf();
+        const isProcess = processOrSpatialNode.info.type.get() === Constants_1.PROCESS_TYPE;
+        const timeStampAttr = isProcess ? Constants_1.ARCHIVE_TICKET_TIMESTAMP_ATTR_PROCESS : Constants_1.ARCHIVE_TICKET_TIMESTAMP_ATTR_SPATIAL;
+        const relationName = isProcess ? Constants_1.PROCESS_ARCHIVE_TICKET_RELATION : Constants_1.SPATIAL_ARCHIVE_TICKET_RELATION;
+        const archiveTicketType = isProcess ? Constants_1.PROCESS_ARCHIVE_TICKET_TYPE : Constants_1.SPATIAL_ARCHIVE_TICKET_TYPE;
+        const archiveTicketNode = yield __await((0, _getArchive_1._getArchive)(processOrSpatialNode, relationName, archiveTicketType));
+        const archiveParts = yield __await((0, _getAchivePartsFromArchive_1._getAchivePartsFromArchive)(archiveTicketNode));
+        for (const archivePart of archiveParts){
+            if (archivePart.info.end.get() < tsBegin || archivePart.info.start.get() > tsEnd) continue;
+            const tickets = yield __await(archivePart.getChildren(Constants_1.ARCHIVE_TICKET_PART_TICKET_RELATION));
+            for (const ticket of tickets)if (((_a = ticket.info[timeStampAttr]) === null || _a === void 0 ? void 0 : _a.get()) >= tsBegin && ((_b = ticket.info[timeStampAttr]) === null || _b === void 0 ? void 0 : _b.get()) <= tsEnd) yield yield __await(ticket);
+        }
+    });
+}
+exports.getTicketsFromArchiveGen = getTicketsFromArchiveGen;
+
+},{"49ac24079a785567":"jwcsj","b0501ee473457701":"aEwLM","a100ccbe19799e61":"jlGnO","1060669e73e35620":"i0rBD"}],"aEwLM":[function(require,module,exports,__globalThis) {
+"use strict";
+/*
+ * Copyright 2025 SpinalCom - www.spinalcom.com
+ *
+ * This file is part of SpinalCore.
+ *
+ * Please read all of the following terms and conditions
+ * of the Software license Agreement ("Agreement")
+ * carefully.
+ *
+ * This Agreement is a legally binding contract between
+ * the Licensee (as defined below) and SpinalCom that
+ * sets forth the terms and conditions that govern your
+ * use of the Program. By installing and/or using the
+ * Program, you agree to abide by all the terms and
+ * conditions stated or referenced herein.
+ *
+ * If you do not agree to abide by these terms and
+ * conditions, do not demonstrate your acceptance and do
+ * not install or use the Program.
+ * You should have received a copy of the license along
+ * with this file. If not, see
+ * <http://resources.spinalcom.com/licenses.pdf>.
+ */ Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+exports._getAchivePartsFromArchive = void 0;
+const Constants_1 = require("5fce543885964b08");
+function _getAchivePartsFromArchive(archive) {
+    return archive.getChildren(Constants_1.ARCHIVE_TICKET_RELATIONS);
+}
+exports._getAchivePartsFromArchive = _getAchivePartsFromArchive;
+
+},{"5fce543885964b08":"i0rBD"}],"jlGnO":[function(require,module,exports,__globalThis) {
+"use strict";
+var __awaiter = this && this.__awaiter || function(thisArg, _arguments, P, generator) {
+    function adopt(value) {
+        return value instanceof P ? value : new P(function(resolve) {
+            resolve(value);
         });
     }
-    deleteTicketFromArchive(processOrSpatialNode, begin, end) {
-        return __awaiter(this, void 0, void 0, function*() {
-            processOrSpatialNode = typeof processOrSpatialNode === 'string' ? spinal_env_viewer_graph_service_1.SpinalGraphService.getRealNode(processOrSpatialNode) : processOrSpatialNode;
-            if (!processOrSpatialNode) throw new Error("deleteTicketFromArchive process or spatial node ID given don't exist in graph service.");
-            const isProcess = processOrSpatialNode.info.type.get() === Constants_1.PROCESS_TYPE;
-            const timeStampAttr = isProcess ? Constants_1.ARCHIVE_TICKET_TIMESTAMP_ATTR_PROCESS : Constants_1.ARCHIVE_TICKET_TIMESTAMP_ATTR_SPATIAL;
-            const relationName = isProcess ? Constants_1.PROCESS_ARCHIVE_TICKET_RELATION : Constants_1.SPATIAL_ARCHIVE_TICKET_RELATION;
-            const archiveTicketType = isProcess ? Constants_1.PROCESS_ARCHIVE_TICKET_TYPE : Constants_1.SPATIAL_ARCHIVE_TICKET_TYPE;
-            const tsBegin = moment(begin).valueOf();
-            const tsEnd = moment(end).valueOf();
-            const archiveTicketNode = yield this.getArchive(processOrSpatialNode, relationName, archiveTicketType);
-            const archiveParts = yield this.getAchivePartsFromArchive(archiveTicketNode);
-            for (const archivePart of archiveParts){
-                if (archivePart.info.end.get() < tsBegin || archivePart.info.start.get() > tsEnd) continue;
-                const tickets = yield archivePart.getChildren(Constants_1.ARCHIVE_TICKET_PART_TICKET_RELATION);
-                const ticketsToRm = tickets.filter((ticket)=>{
-                    var _a, _b;
-                    return ((_a = ticket.info[timeStampAttr]) === null || _a === void 0 ? void 0 : _a.get()) >= tsBegin && ((_b = ticket.info[timeStampAttr]) === null || _b === void 0 ? void 0 : _b.get()) <= tsEnd;
-                });
-                try {
-                    yield archivePart.removeChildren(ticketsToRm, Constants_1.ARCHIVE_TICKET_PART_TICKET_RELATION, Constants_1.ARCHIVE_TICKET_RELATION_TYPE);
-                } catch (error) {}
-                ticketsToRm.forEach((ticket)=>ticket.setIndirectModificationDate(Date.now()));
-                yield this.updateArchivePartData(archivePart, archiveTicketNode, timeStampAttr);
+    return new (P || (P = Promise))(function(resolve, reject) {
+        function fulfilled(value) {
+            try {
+                step(generator.next(value));
+            } catch (e) {
+                reject(e);
             }
+        }
+        function rejected(value) {
+            try {
+                step(generator["throw"](value));
+            } catch (e) {
+                reject(e);
+            }
+        }
+        function step(result) {
+            result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected);
+        }
+        step((generator = generator.apply(thisArg, _arguments || [])).next());
+    });
+};
+Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+exports._getArchive = void 0;
+function _getArchive(node, parentRelationNames, childNodeType) {
+    return __awaiter(this, void 0, void 0, function*() {
+        const children = yield node.getChildren(parentRelationNames);
+        for (const child of children){
+            if (child.info.type.get() === childNodeType) return child;
+        }
+    });
+}
+exports._getArchive = _getArchive;
+
+},{}],"fxsi8":[function(require,module,exports,__globalThis) {
+"use strict";
+/*
+ * Copyright 2025 SpinalCom - www.spinalcom.com
+ *
+ * This file is part of SpinalCore.
+ *
+ * Please read all of the following terms and conditions
+ * of the Software license Agreement ("Agreement")
+ * carefully.
+ *
+ * This Agreement is a legally binding contract between
+ * the Licensee (as defined below) and SpinalCom that
+ * sets forth the terms and conditions that govern your
+ * use of the Program. By installing and/or using the
+ * Program, you agree to abide by all the terms and
+ * conditions stated or referenced herein.
+ *
+ * If you do not agree to abide by these terms and
+ * conditions, do not demonstrate your acceptance and do
+ * not install or use the Program.
+ * You should have received a copy of the license along
+ * with this file. If not, see
+ * <http://resources.spinalcom.com/licenses.pdf>.
+ */ var __awaiter = this && this.__awaiter || function(thisArg, _arguments, P, generator) {
+    function adopt(value) {
+        return value instanceof P ? value : new P(function(resolve) {
+            resolve(value);
         });
     }
-    updateArchivePartData(archivePart, archiveTicketNode, timeStampAttr) {
-        var _a, _b, _c, _d;
-        return __awaiter(this, void 0, void 0, function*() {
+    return new (P || (P = Promise))(function(resolve, reject) {
+        function fulfilled(value) {
+            try {
+                step(generator.next(value));
+            } catch (e) {
+                reject(e);
+            }
+        }
+        function rejected(value) {
+            try {
+                step(generator["throw"](value));
+            } catch (e) {
+                reject(e);
+            }
+        }
+        function step(result) {
+            result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected);
+        }
+        step((generator = generator.apply(thisArg, _arguments || [])).next());
+    });
+};
+Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+exports.deleteTicketFromArchive = void 0;
+const moment = require("b515ff162f422547");
+const _getAchivePartsFromArchive_1 = require("123495558cfe42c2");
+const _getArchive_1 = require("db75bb5a3a8b4700");
+const Constants_1 = require("5157a7f0b10c33f7");
+const _getArchivePartNameDate_1 = require("68a2ab5909216353");
+function deleteTicketFromArchive(processOrSpatialNode, begin, end) {
+    return __awaiter(this, void 0, void 0, function*() {
+        if (!processOrSpatialNode) throw new Error("deleteTicketFromArchive process or spatial node ID given don't exist in graph service.");
+        const isProcess = processOrSpatialNode.info.type.get() === Constants_1.PROCESS_TYPE;
+        const timeStampAttr = isProcess ? Constants_1.ARCHIVE_TICKET_TIMESTAMP_ATTR_PROCESS : Constants_1.ARCHIVE_TICKET_TIMESTAMP_ATTR_SPATIAL;
+        const relationName = isProcess ? Constants_1.PROCESS_ARCHIVE_TICKET_RELATION : Constants_1.SPATIAL_ARCHIVE_TICKET_RELATION;
+        const archiveTicketType = isProcess ? Constants_1.PROCESS_ARCHIVE_TICKET_TYPE : Constants_1.SPATIAL_ARCHIVE_TICKET_TYPE;
+        const tsBegin = moment(begin).valueOf();
+        const tsEnd = moment(end).valueOf();
+        const archiveTicketNode = yield (0, _getArchive_1._getArchive)(processOrSpatialNode, relationName, archiveTicketType);
+        const archiveParts = yield (0, _getAchivePartsFromArchive_1._getAchivePartsFromArchive)(archiveTicketNode);
+        for (const archivePart of archiveParts){
+            if (archivePart.info.end.get() < tsBegin || archivePart.info.start.get() > tsEnd) continue;
             const tickets = yield archivePart.getChildren(Constants_1.ARCHIVE_TICKET_PART_TICKET_RELATION);
-            if (tickets.length === 0) yield archiveTicketNode.removeChild(archivePart, Constants_1.ARCHIVE_TICKET_PART_TICKET_RELATION, Constants_1.ARCHIVE_TICKET_RELATION_TYPE);
-            else {
-                const start = (_b = (_a = tickets[0]) === null || _a === void 0 ? void 0 : _a.info[timeStampAttr]) === null || _b === void 0 ? void 0 : _b.get();
-                const end = (_d = (_c = tickets[tickets.length - 1]) === null || _c === void 0 ? void 0 : _c.info[timeStampAttr]) === null || _d === void 0 ? void 0 : _d.get();
-                archivePart.info.start.set(start);
-                archivePart.info.end.set(end);
-                archivePart.info.name.set(this.getArchivePartNameDate(start, end));
-            }
-        });
-    }
-    archiveTicketFromProcess(ticketNode, processNode, date, maxArchiveSize = 200) {
-        return this.archiveTicket(ticketNode, processNode, date, maxArchiveSize, Constants_1.PROCESS_ARCHIVE_TICKET_RELATION, Constants_1.PROCESS_ARCHIVE_TICKET_TYPE, [
-            Constants_1.STEP_TYPE
-        ], Constants_1.ARCHIVE_TICKET_TIMESTAMP_ATTR_PROCESS);
-    }
-    archiveTicketFromSpatial(ticketNode, spatialNode, date, maxArchiveSize = 200) {
-        return this.archiveTicket(ticketNode, spatialNode, date, maxArchiveSize, Constants_1.SPATIAL_ARCHIVE_TICKET_RELATION, Constants_1.SPATIAL_ARCHIVE_TICKET_TYPE, Constants_1.GEO_TYPES, Constants_1.ARCHIVE_TICKET_TIMESTAMP_ATTR_SPATIAL);
-    }
-    archiveTicket(ticketNode, processOrSpatialNode, date, maxArchiveSize, archiveRelationName, archiveNodeType, parentTypes, timestampAttr) {
-        var _a, _b;
-        return __awaiter(this, void 0, void 0, function*() {
-            // make sure we work with spianlNode
-            ticketNode = typeof ticketNode === 'string' ? spinal_env_viewer_graph_service_1.SpinalGraphService.getRealNode(ticketNode) : ticketNode;
-            processOrSpatialNode = typeof processOrSpatialNode === 'string' ? spinal_env_viewer_graph_service_1.SpinalGraphService.getRealNode(processOrSpatialNode) : processOrSpatialNode;
-            if (!processOrSpatialNode) throw new Error("archiveTicket process or spatial node ID given don't exist in graph service.");
-            // getOrCreateArchive
-            const archiveTicketNode = yield this.getOrCreateArchive(processOrSpatialNode, archiveRelationName, archiveNodeType);
-            // getOrCreateArchivePart with date
-            const timestamp = moment(date).valueOf();
-            const archivePartNode = yield this.getArchivePartFromArchive(archiveTicketNode, Constants_1.ARCHIVE_TICKET_PART_RELATION, Constants_1.ARCHIVE_TICKET_PART_TYPE, timestamp, maxArchiveSize);
-            // add ticket to the part
-            yield archivePartNode.addChild(ticketNode, Constants_1.ARCHIVE_TICKET_PART_TICKET_RELATION, Constants_1.ARCHIVE_TICKET_RELATION_TYPE);
-            // update part info
-            const start = archivePartNode.info.start.get();
-            (_a = archivePartNode.info.start) === null || _a === void 0 || _a.set(start);
-            (_b = archivePartNode.info.end) === null || _b === void 0 || _b.set(timestamp);
-            archivePartNode.info.name.set(this.getArchivePartNameDate(start, timestamp));
-            // add archiveTimestamp to ticket node
-            if (!ticketNode.info[timestampAttr]) ticketNode.info.add_attr(timestampAttr, timestamp);
-            else ticketNode.info[timestampAttr].set(timestamp);
-            ticketNode.setIndirectModificationDate(Date.now());
-            // remove parent step
-            yield this.removeTicketFromParent(ticketNode, Constants_1.SPINAL_TICKET_SERVICE_TICKET_RELATION_NAME, parentTypes);
-        });
-    }
-    removeTicketFromParent(ticketNode, relationName, parentTypes) {
-        return __awaiter(this, void 0, void 0, function*() {
-            const parents = yield ticketNode.getParents(relationName);
-            const parentsFiltered = parents.filter((parent)=>parentTypes.includes(parent.info.type.get()));
-            const proms = parentsFiltered.map((parent)=>{
-                return parent.removeChild(ticketNode, relationName, Constants_1.SPINAL_TICKET_SERVICE_TICKET_RELATION_TYPE).catch(()=>console.log(`catch erreor remove child for ${ticketNode.info.name.get()}`));
+            const ticketsToRm = tickets.filter((ticket)=>{
+                var _a, _b;
+                return ((_a = ticket.info[timeStampAttr]) === null || _a === void 0 ? void 0 : _a.get()) >= tsBegin && ((_b = ticket.info[timeStampAttr]) === null || _b === void 0 ? void 0 : _b.get()) <= tsEnd;
             });
-            yield Promise.all(proms);
+            try {
+                yield archivePart.removeChildren(ticketsToRm, Constants_1.ARCHIVE_TICKET_PART_TICKET_RELATION, Constants_1.ARCHIVE_TICKET_RELATION_TYPE);
+            } catch (error) {}
+            ticketsToRm.forEach((ticket)=>ticket.setIndirectModificationDate(Date.now()));
+            yield updateArchivePartData(archivePart, archiveTicketNode, timeStampAttr);
+        }
+    });
+}
+exports.deleteTicketFromArchive = deleteTicketFromArchive;
+function updateArchivePartData(archivePart, archiveTicketNode, timeStampAttr) {
+    var _a, _b, _c, _d;
+    return __awaiter(this, void 0, void 0, function*() {
+        const tickets = yield archivePart.getChildren(Constants_1.ARCHIVE_TICKET_PART_TICKET_RELATION);
+        if (tickets.length === 0) yield archiveTicketNode.removeChild(archivePart, Constants_1.ARCHIVE_TICKET_PART_TICKET_RELATION, Constants_1.ARCHIVE_TICKET_RELATION_TYPE);
+        else {
+            const start = (_b = (_a = tickets[0]) === null || _a === void 0 ? void 0 : _a.info[timeStampAttr]) === null || _b === void 0 ? void 0 : _b.get();
+            const end = (_d = (_c = tickets[tickets.length - 1]) === null || _c === void 0 ? void 0 : _c.info[timeStampAttr]) === null || _d === void 0 ? void 0 : _d.get();
+            archivePart.info.start.set(start);
+            archivePart.info.end.set(end);
+            archivePart.info.name.set((0, _getArchivePartNameDate_1._getArchivePartNameDate)(start, end));
+        }
+    });
+}
+
+},{"b515ff162f422547":"jwcsj","123495558cfe42c2":"aEwLM","db75bb5a3a8b4700":"jlGnO","5157a7f0b10c33f7":"i0rBD","68a2ab5909216353":"cLyXz"}],"cLyXz":[function(require,module,exports,__globalThis) {
+"use strict";
+/*
+ * Copyright 2025 SpinalCom - www.spinalcom.com
+ *
+ * This file is part of SpinalCore.
+ *
+ * Please read all of the following terms and conditions
+ * of the Software license Agreement ("Agreement")
+ * carefully.
+ *
+ * This Agreement is a legally binding contract between
+ * the Licensee (as defined below) and SpinalCom that
+ * sets forth the terms and conditions that govern your
+ * use of the Program. By installing and/or using the
+ * Program, you agree to abide by all the terms and
+ * conditions stated or referenced herein.
+ *
+ * If you do not agree to abide by these terms and
+ * conditions, do not demonstrate your acceptance and do
+ * not install or use the Program.
+ * You should have received a copy of the license along
+ * with this file. If not, see
+ * <http://resources.spinalcom.com/licenses.pdf>.
+ */ Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+exports._getArchivePartNameDate = void 0;
+const moment = require("95b7a60c71983854");
+function _getArchivePartNameDate(start, end) {
+    const s = moment(start).format();
+    const e = moment(end).format();
+    return `${s} - ${e}`;
+}
+exports._getArchivePartNameDate = _getArchivePartNameDate;
+
+},{"95b7a60c71983854":"jwcsj"}],"hCNzj":[function(require,module,exports,__globalThis) {
+"use strict";
+/*
+ * Copyright 2025 SpinalCom - www.spinalcom.com
+ *
+ * This file is part of SpinalCore.
+ *
+ * Please read all of the following terms and conditions
+ * of the Software license Agreement ("Agreement")
+ * carefully.
+ *
+ * This Agreement is a legally binding contract between
+ * the Licensee (as defined below) and SpinalCom that
+ * sets forth the terms and conditions that govern your
+ * use of the Program. By installing and/or using the
+ * Program, you agree to abide by all the terms and
+ * conditions stated or referenced herein.
+ *
+ * If you do not agree to abide by these terms and
+ * conditions, do not demonstrate your acceptance and do
+ * not install or use the Program.
+ * You should have received a copy of the license along
+ * with this file. If not, see
+ * <http://resources.spinalcom.com/licenses.pdf>.
+ */ var __awaiter = this && this.__awaiter || function(thisArg, _arguments, P, generator) {
+    function adopt(value) {
+        return value instanceof P ? value : new P(function(resolve) {
+            resolve(value);
         });
     }
-    getAchivePartsFromArchive(archive) {
-        return archive.getChildren(Constants_1.ARCHIVE_TICKET_RELATIONS);
+    return new (P || (P = Promise))(function(resolve, reject) {
+        function fulfilled(value) {
+            try {
+                step(generator.next(value));
+            } catch (e) {
+                reject(e);
+            }
+        }
+        function rejected(value) {
+            try {
+                step(generator["throw"](value));
+            } catch (e) {
+                reject(e);
+            }
+        }
+        function step(result) {
+            result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected);
+        }
+        step((generator = generator.apply(thisArg, _arguments || [])).next());
+    });
+};
+Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+exports.updateArchivePartData = void 0;
+const Constants_1 = require("e327a2761baaeda2");
+const _getArchivePartNameDate_1 = require("5049ab778b2d7566");
+function updateArchivePartData(archivePart, archiveTicketNode, timeStampAttr) {
+    var _a, _b, _c, _d;
+    return __awaiter(this, void 0, void 0, function*() {
+        const tickets = yield archivePart.getChildren(Constants_1.ARCHIVE_TICKET_PART_TICKET_RELATION);
+        if (tickets.length === 0) yield archiveTicketNode.removeChild(archivePart, Constants_1.ARCHIVE_TICKET_PART_TICKET_RELATION, Constants_1.ARCHIVE_TICKET_RELATION_TYPE);
+        else {
+            const start = (_b = (_a = tickets[0]) === null || _a === void 0 ? void 0 : _a.info[timeStampAttr]) === null || _b === void 0 ? void 0 : _b.get();
+            const end = (_d = (_c = tickets[tickets.length - 1]) === null || _c === void 0 ? void 0 : _c.info[timeStampAttr]) === null || _d === void 0 ? void 0 : _d.get();
+            archivePart.info.start.set(start);
+            archivePart.info.end.set(end);
+            archivePart.info.name.set((0, _getArchivePartNameDate_1._getArchivePartNameDate)(start, end));
+        }
+    });
+}
+exports.updateArchivePartData = updateArchivePartData;
+
+},{"e327a2761baaeda2":"i0rBD","5049ab778b2d7566":"cLyXz"}],"eAbzz":[function(require,module,exports,__globalThis) {
+"use strict";
+Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+exports.archiveTicketFromProcess = void 0;
+const _archiveTicket_1 = require("dfb99e4edebb46b9");
+const Constants_1 = require("d2b5620c623c6acc");
+function archiveTicketFromProcess(ticketNode, processNode, date, maxArchiveSize = 200) {
+    return (0, _archiveTicket_1._archiveTicket)(ticketNode, processNode, date, maxArchiveSize, Constants_1.PROCESS_ARCHIVE_TICKET_RELATION, Constants_1.PROCESS_ARCHIVE_TICKET_TYPE, [
+        Constants_1.STEP_TYPE
+    ], Constants_1.ARCHIVE_TICKET_TIMESTAMP_ATTR_PROCESS);
+}
+exports.archiveTicketFromProcess = archiveTicketFromProcess;
+
+},{"dfb99e4edebb46b9":"aqjHw","d2b5620c623c6acc":"i0rBD"}],"aqjHw":[function(require,module,exports,__globalThis) {
+"use strict";
+/*
+ * Copyright 2025 SpinalCom - www.spinalcom.com
+ *
+ * This file is part of SpinalCore.
+ *
+ * Please read all of the following terms and conditions
+ * of the Software license Agreement ("Agreement")
+ * carefully.
+ *
+ * This Agreement is a legally binding contract between
+ * the Licensee (as defined below) and SpinalCom that
+ * sets forth the terms and conditions that govern your
+ * use of the Program. By installing and/or using the
+ * Program, you agree to abide by all the terms and
+ * conditions stated or referenced herein.
+ *
+ * If you do not agree to abide by these terms and
+ * conditions, do not demonstrate your acceptance and do
+ * not install or use the Program.
+ * You should have received a copy of the license along
+ * with this file. If not, see
+ * <http://resources.spinalcom.com/licenses.pdf>.
+ */ var __awaiter = this && this.__awaiter || function(thisArg, _arguments, P, generator) {
+    function adopt(value) {
+        return value instanceof P ? value : new P(function(resolve) {
+            resolve(value);
+        });
     }
-    getArchivePartFromArchive(archive, parentRelationName, childNodeType, date, maxArchiveSize) {
-        return __awaiter(this, void 0, void 0, function*() {
-            const children = yield archive.getChildren(parentRelationName);
-            const child = children[children.length - 1];
-            if (child && child.info.type.get() === childNodeType && maxArchiveSize > child.getNbChildren()) return child;
-            const name = this.getArchivePartNameDate(date, date);
-            const archivePart = new spinal_env_viewer_graph_service_1.SpinalNode(name, childNodeType);
-            const timestamp = moment(date).valueOf();
-            archivePart.info.add_attr({
-                start: timestamp,
-                end: timestamp
+    return new (P || (P = Promise))(function(resolve, reject) {
+        function fulfilled(value) {
+            try {
+                step(generator.next(value));
+            } catch (e) {
+                reject(e);
+            }
+        }
+        function rejected(value) {
+            try {
+                step(generator["throw"](value));
+            } catch (e) {
+                reject(e);
+            }
+        }
+        function step(result) {
+            result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected);
+        }
+        step((generator = generator.apply(thisArg, _arguments || [])).next());
+    });
+};
+Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+exports._archiveTicket = void 0;
+const moment = require("18a6078a86ebc994");
+const spinal_model_graph_1 = require("2c76b8efd641289c");
+const Constants_1 = require("879b77f13f34d815");
+const _getArchivePartNameDate_1 = require("1439fc57d3920423");
+function _archiveTicket(ticketNode, processOrSpatialNode, date, maxArchiveSize, archiveRelationName, archiveNodeType, parentTypes, timestampAttr) {
+    var _a, _b;
+    return __awaiter(this, void 0, void 0, function*() {
+        // getOrCreateArchive
+        const archiveTicketNode = yield getOrCreateArchive(processOrSpatialNode, archiveRelationName, archiveNodeType);
+        // getOrCreateArchivePart with date
+        const timestamp = moment(date).valueOf();
+        const archivePartNode = yield getArchivePartFromArchive(archiveTicketNode, Constants_1.ARCHIVE_TICKET_PART_RELATION, Constants_1.ARCHIVE_TICKET_PART_TYPE, timestamp, maxArchiveSize);
+        // add ticket to the part
+        yield archivePartNode.addChild(ticketNode, Constants_1.ARCHIVE_TICKET_PART_TICKET_RELATION, Constants_1.ARCHIVE_TICKET_RELATION_TYPE);
+        // update part info
+        const start = archivePartNode.info.start.get();
+        (_a = archivePartNode.info.start) === null || _a === void 0 || _a.set(start);
+        (_b = archivePartNode.info.end) === null || _b === void 0 || _b.set(timestamp);
+        archivePartNode.info.name.set((0, _getArchivePartNameDate_1._getArchivePartNameDate)(start, timestamp));
+        // add archiveTimestamp to ticket node
+        if (!ticketNode.info[timestampAttr]) ticketNode.info.add_attr(timestampAttr, timestamp);
+        else ticketNode.info[timestampAttr].set(timestamp);
+        ticketNode.setIndirectModificationDate(Date.now());
+        // remove parent step
+        yield removeTicketFromParent(ticketNode, Constants_1.SPINAL_TICKET_SERVICE_TICKET_RELATION_NAME, parentTypes);
+    });
+}
+exports._archiveTicket = _archiveTicket;
+function getOrCreateArchive(node, parentRelationName, childNodeType) {
+    return __awaiter(this, void 0, void 0, function*() {
+        const children = yield node.getChildren(parentRelationName);
+        for (const child of children){
+            if (child.info.type.get() === childNodeType) return child;
+        }
+        const archive = new spinal_model_graph_1.SpinalNode(childNodeType, childNodeType);
+        yield node.addChild(archive, parentRelationName, Constants_1.ARCHIVE_TICKET_RELATION_TYPE);
+        return archive;
+    });
+}
+function getArchivePartFromArchive(archive, parentRelationName, childNodeType, date, maxArchiveSize) {
+    return __awaiter(this, void 0, void 0, function*() {
+        const children = yield archive.getChildren(parentRelationName);
+        const child = children[children.length - 1];
+        if (child && child.info.type.get() === childNodeType && maxArchiveSize > child.getNbChildren()) return child;
+        const name = (0, _getArchivePartNameDate_1._getArchivePartNameDate)(date, date);
+        const archivePart = new spinal_model_graph_1.SpinalNode(name, childNodeType);
+        const timestamp = moment(date).valueOf();
+        archivePart.info.add_attr({
+            start: timestamp,
+            end: timestamp
+        });
+        yield archive.addChild(archivePart, parentRelationName, Constants_1.ARCHIVE_TICKET_RELATION_TYPE);
+        return archivePart;
+    });
+}
+function removeTicketFromParent(ticketNode, relationName, parentTypes) {
+    return __awaiter(this, void 0, void 0, function*() {
+        const parents = yield ticketNode.getParents(relationName);
+        const parentsFiltered = parents.filter((parent)=>parentTypes.includes(parent.info.type.get()));
+        const proms = parentsFiltered.map((parent)=>{
+            return parent.removeChild(ticketNode, relationName, Constants_1.SPINAL_TICKET_SERVICE_TICKET_RELATION_TYPE).catch(()=>console.log(`catch erreor remove child for ${ticketNode.info.name.get()}`));
+        });
+        yield Promise.all(proms);
+    });
+}
+
+},{"18a6078a86ebc994":"jwcsj","2c76b8efd641289c":"fkEXw","879b77f13f34d815":"i0rBD","1439fc57d3920423":"cLyXz"}],"cuw3y":[function(require,module,exports,__globalThis) {
+"use strict";
+Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+exports.archiveTicketFromSpatial = void 0;
+const _archiveTicket_1 = require("dcbea35e352f496f");
+const Constants_1 = require("a39889e614fb938f");
+function archiveTicketFromSpatial(ticketNode, spatialNode, date, maxArchiveSize = 200) {
+    return (0, _archiveTicket_1._archiveTicket)(ticketNode, spatialNode, date, maxArchiveSize, Constants_1.SPATIAL_ARCHIVE_TICKET_RELATION, Constants_1.SPATIAL_ARCHIVE_TICKET_TYPE, Constants_1.GEO_TYPES, Constants_1.ARCHIVE_TICKET_TIMESTAMP_ATTR_SPATIAL);
+}
+exports.archiveTicketFromSpatial = archiveTicketFromSpatial;
+
+},{"dcbea35e352f496f":"aqjHw","a39889e614fb938f":"i0rBD"}],"68Rw2":[function(require,module,exports,__globalThis) {
+"use strict";
+/*
+ * Copyright 2025 SpinalCom - www.spinalcom.com
+ *
+ * This file is part of SpinalCore.
+ *
+ * Please read all of the following terms and conditions
+ * of the Software license Agreement ("Agreement")
+ * carefully.
+ *
+ * This Agreement is a legally binding contract between
+ * the Licensee (as defined below) and SpinalCom that
+ * sets forth the terms and conditions that govern your
+ * use of the Program. By installing and/or using the
+ * Program, you agree to abide by all the terms and
+ * conditions stated or referenced herein.
+ *
+ * If you do not agree to abide by these terms and
+ * conditions, do not demonstrate your acceptance and do
+ * not install or use the Program.
+ * You should have received a copy of the license along
+ * with this file. If not, see
+ * <http://resources.spinalcom.com/licenses.pdf>.
+ */ var __createBinding = this && this.__createBinding || (Object.create ? function(o, m, k, k2) {
+    if (k2 === undefined) k2 = k;
+    var desc = Object.getOwnPropertyDescriptor(m, k);
+    if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) desc = {
+        enumerable: true,
+        get: function() {
+            return m[k];
+        }
+    };
+    Object.defineProperty(o, k2, desc);
+} : function(o, m, k, k2) {
+    if (k2 === undefined) k2 = k;
+    o[k2] = m[k];
+});
+var __exportStar = this && this.__exportStar || function(m, exports1) {
+    for(var p in m)if (p !== "default" && !Object.prototype.hasOwnProperty.call(exports1, p)) __createBinding(exports1, m, p);
+};
+Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+__exportStar(require("db6888d257e2f3c6"), exports);
+__exportStar(require("98f6577c93aff93f"), exports);
+__exportStar(require("7ceaea79f2eaaf4c"), exports);
+__exportStar(require("ddaf6f93e3624d63"), exports);
+__exportStar(require("bdb320eee7b31cf6"), exports);
+__exportStar(require("abde199d0080f551"), exports);
+__exportStar(require("bdd70c991e5a8258"), exports);
+__exportStar(require("236cf6a222691e43"), exports);
+__exportStar(require("e67e319cf67ad476"), exports);
+
+},{"db6888d257e2f3c6":"eAbzz","98f6577c93aff93f":"cuw3y","7ceaea79f2eaaf4c":"fxsi8","ddaf6f93e3624d63":"9U0gl","bdb320eee7b31cf6":"hCNzj","abde199d0080f551":"aEwLM","bdd70c991e5a8258":"cLyXz","236cf6a222691e43":"aqjHw","e67e319cf67ad476":"jlGnO"}],"9l36b":[function(require,module,exports,__globalThis) {
+"use strict";
+/*
+ * Copyright 2025 SpinalCom - www.spinalcom.com
+ *
+ * This file is part of SpinalCore.
+ *
+ * Please read all of the following terms and conditions
+ * of the Software license Agreement ("Agreement")
+ * carefully.
+ *
+ * This Agreement is a legally binding contract between
+ * the Licensee (as defined below) and SpinalCom that
+ * sets forth the terms and conditions that govern your
+ * use of the Program. By installing and/or using the
+ * Program, you agree to abide by all the terms and
+ * conditions stated or referenced herein.
+ *
+ * If you do not agree to abide by these terms and
+ * conditions, do not demonstrate your acceptance and do
+ * not install or use the Program.
+ * You should have received a copy of the license along
+ * with this file. If not, see
+ * <http://resources.spinalcom.com/licenses.pdf>.
+ */ var __createBinding = this && this.__createBinding || (Object.create ? function(o, m, k, k2) {
+    if (k2 === undefined) k2 = k;
+    var desc = Object.getOwnPropertyDescriptor(m, k);
+    if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) desc = {
+        enumerable: true,
+        get: function() {
+            return m[k];
+        }
+    };
+    Object.defineProperty(o, k2, desc);
+} : function(o, m, k, k2) {
+    if (k2 === undefined) k2 = k;
+    o[k2] = m[k];
+});
+var __exportStar = this && this.__exportStar || function(m, exports1) {
+    for(var p in m)if (p !== "default" && !Object.prototype.hasOwnProperty.call(exports1, p)) __createBinding(exports1, m, p);
+};
+Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+__exportStar(require("2d326c3aebae901e"), exports);
+__exportStar(require("5e40f15ff507d4fe"), exports);
+
+},{"2d326c3aebae901e":"kby1V","5e40f15ff507d4fe":"5q2jL"}],"29OcZ":[function(require,module,exports,__globalThis) {
+"use strict";
+/*
+ * Copyright 2025 SpinalCom - www.spinalcom.com
+ *
+ * This file is part of SpinalCore.
+ *
+ * Please read all of the following terms and conditions
+ * of the Software license Agreement ("Agreement")
+ * carefully.
+ *
+ * This Agreement is a legally binding contract between
+ * the Licensee (as defined below) and SpinalCom that
+ * sets forth the terms and conditions that govern your
+ * use of the Program. By installing and/or using the
+ * Program, you agree to abide by all the terms and
+ * conditions stated or referenced herein.
+ *
+ * If you do not agree to abide by these terms and
+ * conditions, do not demonstrate your acceptance and do
+ * not install or use the Program.
+ * You should have received a copy of the license along
+ * with this file. If not, see
+ * <http://resources.spinalcom.com/licenses.pdf>.
+ */ var __createBinding = this && this.__createBinding || (Object.create ? function(o, m, k, k2) {
+    if (k2 === undefined) k2 = k;
+    var desc = Object.getOwnPropertyDescriptor(m, k);
+    if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) desc = {
+        enumerable: true,
+        get: function() {
+            return m[k];
+        }
+    };
+    Object.defineProperty(o, k2, desc);
+} : function(o, m, k, k2) {
+    if (k2 === undefined) k2 = k;
+    o[k2] = m[k];
+});
+var __exportStar = this && this.__exportStar || function(m, exports1) {
+    for(var p in m)if (p !== "default" && !Object.prototype.hasOwnProperty.call(exports1, p)) __createBinding(exports1, m, p);
+};
+Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+__exportStar(require("4ae0e50f70cc13fe"), exports);
+__exportStar(require("46d48974417c07f4"), exports);
+__exportStar(require("fee38c6f3e9a87da"), exports);
+__exportStar(require("68a9c0abbdbb52c6"), exports);
+__exportStar(require("2b2a97a9a28dd44d"), exports);
+__exportStar(require("59e5e94c002aaaac"), exports);
+
+},{"4ae0e50f70cc13fe":"2uh2o","46d48974417c07f4":"dD5Nh","fee38c6f3e9a87da":"3oknr","68a9c0abbdbb52c6":"fdsO0","2b2a97a9a28dd44d":"4vstU","59e5e94c002aaaac":"9Y1fi"}],"fdsO0":[function(require,module,exports,__globalThis) {
+"use strict";
+/*
+ * Copyright 2025 SpinalCom - www.spinalcom.com
+ *
+ * This file is part of SpinalCore.
+ *
+ * Please read all of the following terms and conditions
+ * of the Software license Agreement ("Agreement")
+ * carefully.
+ *
+ * This Agreement is a legally binding contract between
+ * the Licensee (as defined below) and SpinalCom that
+ * sets forth the terms and conditions that govern your
+ * use of the Program. By installing and/or using the
+ * Program, you agree to abide by all the terms and
+ * conditions stated or referenced herein.
+ *
+ * If you do not agree to abide by these terms and
+ * conditions, do not demonstrate your acceptance and do
+ * not install or use the Program.
+ * You should have received a copy of the license along
+ * with this file. If not, see
+ * <http://resources.spinalcom.com/licenses.pdf>.
+ */ var __awaiter = this && this.__awaiter || function(thisArg, _arguments, P, generator) {
+    function adopt(value) {
+        return value instanceof P ? value : new P(function(resolve) {
+            resolve(value);
+        });
+    }
+    return new (P || (P = Promise))(function(resolve, reject) {
+        function fulfilled(value) {
+            try {
+                step(generator.next(value));
+            } catch (e) {
+                reject(e);
+            }
+        }
+        function rejected(value) {
+            try {
+                step(generator["throw"](value));
+            } catch (e) {
+                reject(e);
+            }
+        }
+        function step(result) {
+            result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected);
+        }
+        step((generator = generator.apply(thisArg, _arguments || [])).next());
+    });
+};
+var __asyncValues = this && this.__asyncValues || function(o) {
+    if (!Symbol.asyncIterator) throw new TypeError("Symbol.asyncIterator is not defined.");
+    var m = o[Symbol.asyncIterator], i;
+    return m ? m.call(o) : (o = typeof __values === "function" ? __values(o) : o[Symbol.iterator](), i = {}, verb("next"), verb("throw"), verb("return"), i[Symbol.asyncIterator] = function() {
+        return this;
+    }, i);
+    function verb(n) {
+        i[n] = o[n] && function(v) {
+            return new Promise(function(resolve, reject) {
+                v = o[n](v), settle(resolve, reject, v.done, v.value);
             });
-            yield archive.addChild(archivePart, parentRelationName, Constants_1.ARCHIVE_TICKET_RELATION_TYPE);
-            return archivePart;
-        });
+        };
     }
-    getArchive(node, parentRelationNames, childNodeType) {
-        return __awaiter(this, void 0, void 0, function*() {
-            const children = yield node.getChildren(parentRelationNames);
-            for (const child of children){
-                if (child.info.type.get() === childNodeType) return child;
+    function settle(resolve, reject, d, v) {
+        Promise.resolve(v).then(function(v) {
+            resolve({
+                value: v,
+                done: d
+            });
+        }, reject);
+    }
+};
+Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+exports.getContextFromProcess = void 0;
+const Constants_1 = require("3c42b4e2d2f892e0");
+function getContextFromProcess(processNode) {
+    var _a, e_1, _b, _c;
+    return __awaiter(this, void 0, void 0, function*() {
+        try {
+            for(var _d = true, _e = __asyncValues(processNode.visitParents([
+                Constants_1.SPINAL_TICKET_SERVICE_PROCESS_RELATION_NAME
+            ])), _f; _f = yield _e.next(), _a = _f.done, !_a;){
+                _c = _f.value;
+                _d = false;
+                try {
+                    const item = _c;
+                    if (Constants_1.TICKET_CONTEXT_TYPE === item.info.type.get()) return item;
+                } finally{
+                    _d = true;
+                }
             }
-        });
-    }
-    getOrCreateArchive(node, parentRelationName, childNodeType) {
-        return __awaiter(this, void 0, void 0, function*() {
-            const children = yield node.getChildren(parentRelationName);
-            for (const child of children){
-                if (child.info.type.get() === childNodeType) return child;
+        } catch (e_1_1) {
+            e_1 = {
+                error: e_1_1
+            };
+        } finally{
+            try {
+                if (!_d && !_a && (_b = _e.return)) yield _b.call(_e);
+            } finally{
+                if (e_1) throw e_1.error;
             }
-            const archive = new spinal_env_viewer_graph_service_1.SpinalNode(childNodeType, childNodeType);
-            yield node.addChild(archive, parentRelationName, Constants_1.ARCHIVE_TICKET_RELATION_TYPE);
-            return archive;
+        }
+    });
+}
+exports.getContextFromProcess = getContextFromProcess;
+
+},{"3c42b4e2d2f892e0":"i0rBD"}],"4vstU":[function(require,module,exports,__globalThis) {
+"use strict";
+/*
+ * Copyright 2025 SpinalCom - www.spinalcom.com
+ *
+ * This file is part of SpinalCore.
+ *
+ * Please read all of the following terms and conditions
+ * of the Software license Agreement ("Agreement")
+ * carefully.
+ *
+ * This Agreement is a legally binding contract between
+ * the Licensee (as defined below) and SpinalCom that
+ * sets forth the terms and conditions that govern your
+ * use of the Program. By installing and/or using the
+ * Program, you agree to abide by all the terms and
+ * conditions stated or referenced herein.
+ *
+ * If you do not agree to abide by these terms and
+ * conditions, do not demonstrate your acceptance and do
+ * not install or use the Program.
+ * You should have received a copy of the license along
+ * with this file. If not, see
+ * <http://resources.spinalcom.com/licenses.pdf>.
+ */ var __awaiter = this && this.__awaiter || function(thisArg, _arguments, P, generator) {
+    function adopt(value) {
+        return value instanceof P ? value : new P(function(resolve) {
+            resolve(value);
         });
     }
-    getArchivePartNameDate(start, end) {
-        const s = moment(start).format();
-        const e = moment(end).format();
-        return `${s} - ${e}`;
-    }
-}
-exports.ServiceTicket = ServiceTicket;
-
-},{"eada8b92ac65cdb":"i0rBD","92a36f049738893d":"2TWu9","a7a446fc22c950a1":"9n7zp","6db78b4b5f498d1":"6zdQ1","b3e576311065f5e9":"bBjK0","d9c46edbdd9f4307":"fRH70","391da2fc601416ca":"5rYVR","db108f09e02cf75d":"jwcsj"}],"2TWu9":[function(require,module,exports,__globalThis) {
-"use strict";
-/*
- * Copyright 2019 SpinalCom - www.spinalcom.com
- *
- *  This file is part of SpinalCore.
- *
- *  Please read all of the following terms and conditions
- *  of the Free Software license Agreement ("Agreement")
- *  carefully.
- *
- *  This Agreement is a legally binding contract between
- *  the Licensee (as defined below) and SpinalCom that
- *  sets forth the terms and conditions that govern your
- *  use of the Program. By installing and/or using the
- *  Program, you agree to abide by all the terms and
- *  conditions stated or referenced herein.
- *
- *  If you do not agree to abide by these terms and
- *  conditions, do not demonstrate your acceptance and do
- *  not install or use the Program.
- *  You should have received a copy of the license along
- *  with this file. If not, see
- *  <http://resources.spinalcom.com/licenses.pdf>.
- */ Object.defineProperty(exports, "__esModule", {
-    value: true
-});
-exports.STEP_ORDER_NOT_VALID = exports.TICKET_SECTION_ALREADY_EXIST = exports.DEFAULT_SENTENCE_SECTION_ALREADY_EXIST = exports.TICKET_ID_DOES_NOT_EXIST = exports.STEP_ID_DOES_NOT_EXIST = exports.PROCESS_ID_DOES_NOT_EXIST = exports.CANNOT_ADD_STEP_TO_PROCESS = exports.CANNOT_CREATE_CONTEXT_INTERNAL_ERROR = exports.CANNOT_CREATE_PROCESS_INTERNAL_ERROR = exports.PROCESS_NAME_ALREADY_USED = void 0;
-const ERROR_PREFIX = 'Spinal Service Ticket Error: ';
-exports.PROCESS_NAME_ALREADY_USED = ERROR_PREFIX + 'Process name already used';
-exports.CANNOT_CREATE_PROCESS_INTERNAL_ERROR = ERROR_PREFIX + 'Internal error: cannot create process';
-exports.CANNOT_CREATE_CONTEXT_INTERNAL_ERROR = ERROR_PREFIX + 'Internal error: cannot create context';
-exports.CANNOT_ADD_STEP_TO_PROCESS = ERROR_PREFIX + 'Internal error: cannot create context';
-exports.PROCESS_ID_DOES_NOT_EXIST = ERROR_PREFIX + "Process id doesn't exist";
-exports.STEP_ID_DOES_NOT_EXIST = ERROR_PREFIX + "Step id doesn't exist";
-exports.TICKET_ID_DOES_NOT_EXIST = ERROR_PREFIX + "Ticket id doesn't exist";
-exports.DEFAULT_SENTENCE_SECTION_ALREADY_EXIST = ERROR_PREFIX + 'Default sentence section already exits';
-exports.TICKET_SECTION_ALREADY_EXIST = ERROR_PREFIX + 'Ticket' + ' already exits';
-exports.STEP_ORDER_NOT_VALID = ERROR_PREFIX + ' step order not valid';
-
-},{}],"6zdQ1":[function(require,module,exports,__globalThis) {
-"use strict";
-/*
- * Copyright 2019 SpinalCom - www.spinalcom.com
- *
- *  This file is part of SpinalCore.
- *
- *  Please read all of the following terms and conditions
- *  of the Free Software license Agreement ("Agreement")
- *  carefully.
- *
- *  This Agreement is a legally binding contract between
- *  the Licensee (as defined below) and SpinalCom that
- *  sets forth the terms and conditions that govern your
- *  use of the Program. By installing and/or using the
- *  Program, you agree to abide by all the terms and
- *  conditions stated or referenced herein.
- *
- *  If you do not agree to abide by these terms and
- *  conditions, do not demonstrate your acceptance and do
- *  not install or use the Program.
- *  You should have received a copy of the license along
- *  with this file. If not, see
- *  <http://resources.spinalcom.com/licenses.pdf>.
- */ Object.defineProperty(exports, "__esModule", {
-    value: true
-});
-const spinal_core_connectorjs_type_1 = require("46bd56849e66f76c");
-const spinalCore = require("ab4acafee3a1701");
-class SpinalLogTicket extends spinal_core_connectorjs_type_1.Model {
-    constructor(log){
-        super();
-        if (!!log) {
-            log['creationDate'] = Date.now();
-            this.add_attr(log);
+    return new (P || (P = Promise))(function(resolve, reject) {
+        function fulfilled(value) {
+            try {
+                step(generator.next(value));
+            } catch (e) {
+                reject(e);
+            }
         }
+        function rejected(value) {
+            try {
+                step(generator["throw"](value));
+            } catch (e) {
+                reject(e);
+            }
+        }
+        function step(result) {
+            result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected);
+        }
+        step((generator = generator.apply(thisArg, _arguments || [])).next());
+    });
+};
+var __asyncValues = this && this.__asyncValues || function(o) {
+    if (!Symbol.asyncIterator) throw new TypeError("Symbol.asyncIterator is not defined.");
+    var m = o[Symbol.asyncIterator], i;
+    return m ? m.call(o) : (o = typeof __values === "function" ? __values(o) : o[Symbol.iterator](), i = {}, verb("next"), verb("throw"), verb("return"), i[Symbol.asyncIterator] = function() {
+        return this;
+    }, i);
+    function verb(n) {
+        i[n] = o[n] && function(v) {
+            return new Promise(function(resolve, reject) {
+                v = o[n](v), settle(resolve, reject, v.done, v.value);
+            });
+        };
     }
+    function settle(resolve, reject, d, v) {
+        Promise.resolve(v).then(function(v) {
+            resolve({
+                value: v,
+                done: d
+            });
+        }, reject);
+    }
+};
+Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+exports.getContextFromStep = void 0;
+const Constants_1 = require("542b43d760324222");
+function getContextFromStep(stepNode) {
+    var _a, e_1, _b, _c;
+    return __awaiter(this, void 0, void 0, function*() {
+        try {
+            // try with to find via the relations
+            for(var _d = true, _e = __asyncValues(stepNode.visitParents([
+                Constants_1.SPINAL_TICKET_SERVICE_TICKET_RELATION_NAME,
+                Constants_1.SPINAL_TICKET_SERVICE_PROCESS_RELATION_NAME
+            ])), _f; _f = yield _e.next(), _a = _f.done, !_a;){
+                _c = _f.value;
+                _d = false;
+                try {
+                    const item = _c;
+                    if (Constants_1.TICKET_CONTEXT_TYPE === item.info.type.get()) return item;
+                } finally{
+                    _d = true;
+                }
+            }
+        } catch (e_1_1) {
+            e_1 = {
+                error: e_1_1
+            };
+        } finally{
+            try {
+                if (!_d && !_a && (_b = _e.return)) yield _b.call(_e);
+            } finally{
+                if (e_1) throw e_1.error;
+            }
+        }
+    });
 }
-exports.SpinalLogTicket = SpinalLogTicket;
-spinalCore.register_models(SpinalLogTicket);
+exports.getContextFromStep = getContextFromStep;
 
-},{"46bd56849e66f76c":"fRH70","ab4acafee3a1701":"2uyD7"}],"bBjK0":[function(require,module,exports,__globalThis) {
+},{"542b43d760324222":"i0rBD"}],"9Y1fi":[function(require,module,exports,__globalThis) {
 "use strict";
 /*
- * Copyright 2019 SpinalCom - www.spinalcom.com
+ * Copyright 2025 SpinalCom - www.spinalcom.com
  *
- *  This file is part of SpinalCore.
+ * This file is part of SpinalCore.
  *
- *  Please read all of the following terms and conditions
- *  of the Free Software license Agreement ("Agreement")
- *  carefully.
+ * Please read all of the following terms and conditions
+ * of the Software license Agreement ("Agreement")
+ * carefully.
  *
- *  This Agreement is a legally binding contract between
- *  the Licensee (as defined below) and SpinalCom that
- *  sets forth the terms and conditions that govern your
- *  use of the Program. By installing and/or using the
- *  Program, you agree to abide by all the terms and
- *  conditions stated or referenced herein.
+ * This Agreement is a legally binding contract between
+ * the Licensee (as defined below) and SpinalCom that
+ * sets forth the terms and conditions that govern your
+ * use of the Program. By installing and/or using the
+ * Program, you agree to abide by all the terms and
+ * conditions stated or referenced herein.
  *
- *  If you do not agree to abide by these terms and
- *  conditions, do not demonstrate your acceptance and do
- *  not install or use the Program.
- *  You should have received a copy of the license along
- *  with this file. If not, see
- *  <http://resources.spinalcom.com/licenses.pdf>.
+ * If you do not agree to abide by these terms and
+ * conditions, do not demonstrate your acceptance and do
+ * not install or use the Program.
+ * You should have received a copy of the license along
+ * with this file. If not, see
+ * <http://resources.spinalcom.com/licenses.pdf>.
+ */ var __awaiter = this && this.__awaiter || function(thisArg, _arguments, P, generator) {
+    function adopt(value) {
+        return value instanceof P ? value : new P(function(resolve) {
+            resolve(value);
+        });
+    }
+    return new (P || (P = Promise))(function(resolve, reject) {
+        function fulfilled(value) {
+            try {
+                step(generator.next(value));
+            } catch (e) {
+                reject(e);
+            }
+        }
+        function rejected(value) {
+            try {
+                step(generator["throw"](value));
+            } catch (e) {
+                reject(e);
+            }
+        }
+        function step(result) {
+            result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected);
+        }
+        step((generator = generator.apply(thisArg, _arguments || [])).next());
+    });
+};
+var __asyncValues = this && this.__asyncValues || function(o) {
+    if (!Symbol.asyncIterator) throw new TypeError("Symbol.asyncIterator is not defined.");
+    var m = o[Symbol.asyncIterator], i;
+    return m ? m.call(o) : (o = typeof __values === "function" ? __values(o) : o[Symbol.iterator](), i = {}, verb("next"), verb("throw"), verb("return"), i[Symbol.asyncIterator] = function() {
+        return this;
+    }, i);
+    function verb(n) {
+        i[n] = o[n] && function(v) {
+            return new Promise(function(resolve, reject) {
+                v = o[n](v), settle(resolve, reject, v.done, v.value);
+            });
+        };
+    }
+    function settle(resolve, reject, d, v) {
+        Promise.resolve(v).then(function(v) {
+            resolve({
+                value: v,
+                done: d
+            });
+        }, reject);
+    }
+};
+Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+exports.getContextFromTicket = void 0;
+const Constants_1 = require("52a23f444ff1979d");
+function getContextFromTicket(ticketNode) {
+    var _a, e_1, _b, _c;
+    return __awaiter(this, void 0, void 0, function*() {
+        try {
+            // try with to find via the relations
+            for(var _d = true, _e = __asyncValues(ticketNode.visitParents([
+                Constants_1.SPINAL_TICKET_SERVICE_STEP_RELATION_NAME,
+                Constants_1.SPINAL_TICKET_SERVICE_TICKET_RELATION_NAME,
+                Constants_1.SPINAL_TICKET_SERVICE_PROCESS_RELATION_NAME
+            ])), _f; _f = yield _e.next(), _a = _f.done, !_a;){
+                _c = _f.value;
+                _d = false;
+                try {
+                    const item = _c;
+                    if (Constants_1.TICKET_CONTEXT_TYPE === item.info.type.get()) return item;
+                } finally{
+                    _d = true;
+                }
+            }
+        } catch (e_1_1) {
+            e_1 = {
+                error: e_1_1
+            };
+        } finally{
+            try {
+                if (!_d && !_a && (_b = _e.return)) yield _b.call(_e);
+            } finally{
+                if (e_1) throw e_1.error;
+            }
+        }
+    });
+}
+exports.getContextFromTicket = getContextFromTicket;
+
+},{"52a23f444ff1979d":"i0rBD"}],"ecucm":[function(require,module,exports,__globalThis) {
+"use strict";
+/*
+ * Copyright 2025 SpinalCom - www.spinalcom.com
+ *
+ * This file is part of SpinalCore.
+ *
+ * Please read all of the following terms and conditions
+ * of the Software license Agreement ("Agreement")
+ * carefully.
+ *
+ * This Agreement is a legally binding contract between
+ * the Licensee (as defined below) and SpinalCom that
+ * sets forth the terms and conditions that govern your
+ * use of the Program. By installing and/or using the
+ * Program, you agree to abide by all the terms and
+ * conditions stated or referenced herein.
+ *
+ * If you do not agree to abide by these terms and
+ * conditions, do not demonstrate your acceptance and do
+ * not install or use the Program.
+ * You should have received a copy of the license along
+ * with this file. If not, see
+ * <http://resources.spinalcom.com/licenses.pdf>.
+ */ var __createBinding = this && this.__createBinding || (Object.create ? function(o, m, k, k2) {
+    if (k2 === undefined) k2 = k;
+    var desc = Object.getOwnPropertyDescriptor(m, k);
+    if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) desc = {
+        enumerable: true,
+        get: function() {
+            return m[k];
+        }
+    };
+    Object.defineProperty(o, k2, desc);
+} : function(o, m, k, k2) {
+    if (k2 === undefined) k2 = k;
+    o[k2] = m[k];
+});
+var __exportStar = this && this.__exportStar || function(m, exports1) {
+    for(var p in m)if (p !== "default" && !Object.prototype.hasOwnProperty.call(exports1, p)) __createBinding(exports1, m, p);
+};
+Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+__exportStar(require("5bdc61356417caaa"), exports);
+__exportStar(require("5ab6ab4c60d2b884"), exports);
+__exportStar(require("7abd301eea77370b"), exports);
+__exportStar(require("45e300fd929f54e0"), exports);
+__exportStar(require("d3fe475999fed417"), exports);
+__exportStar(require("3222a90c84fcaea5"), exports);
+
+},{"5bdc61356417caaa":"5TUIe","5ab6ab4c60d2b884":"ijbKg","7abd301eea77370b":"8uuYT","45e300fd929f54e0":"ajVJ4","d3fe475999fed417":"3oLns","3222a90c84fcaea5":"8YkNf"}],"5TUIe":[function(require,module,exports,__globalThis) {
+"use strict";
+/*
+ * Copyright 2021 SpinalCom - www.spinalcom.com
+ *
+ * This file is part of SpinalCore.
+ *
+ * Please read all of the following terms and conditions
+ * of the Free Software license Agreement ("Agreement")
+ * carefully.
+ *
+ * This Agreement is a legally binding contract between
+ * the Licensee (as defined below) and SpinalCom that
+ * sets forth the terms and conditions that govern your
+ * use of the Program. By installing and/or using the
+ * Program, you agree to abide by all the terms and
+ * conditions stated or referenced herein.
+ *
+ * If you do not agree to abide by these terms and
+ * conditions, do not demonstrate your acceptance and do
+ * not install or use the Program.
+ * You should have received a copy of the license along
+ * with this file. If not, see
+ * <http://resources.spinalcom.com/licenses.pdf>.
  */ Object.defineProperty(exports, "__esModule", {
     value: true
 });
-const spinal_core_connectorjs_type_1 = require("b1c28214dcb89796");
-const spinalCore = require("a7e731aef75ec11a");
-class SpinalTicket extends spinal_core_connectorjs_type_1.Model {
-    constructor(ticket){
-        super();
-        if (!!ticket) {
-            ticket['creationDate'] = Date.now();
-            this.add_attr(ticket);
-        }
-    }
-}
-exports.SpinalTicket = SpinalTicket;
-spinalCore.register_models(SpinalTicket);
 
-},{"b1c28214dcb89796":"fRH70","a7e731aef75ec11a":"2uyD7"}],"1J17x":[function(require,module,exports,__globalThis) {
+},{}],"ijbKg":[function(require,module,exports,__globalThis) {
+"use strict";
+/*
+ * Copyright 2023 SpinalCom - www.spinalcom.com
+ *
+ * This file is part of SpinalCore.
+ *
+ * Please read all of the following terms and conditions
+ * of the Free Software license Agreement ("Agreement")
+ * carefully.
+ *
+ * This Agreement is a legally binding contract between
+ * the Licensee (as defined below) and SpinalCom that
+ * sets forth the terms and conditions that govern your
+ * use of the Program. By installing and/or using the
+ * Program, you agree to abide by all the terms and
+ * conditions stated or referenced herein.
+ *
+ * If you do not agree to abide by these terms and
+ * conditions, do not demonstrate your acceptance and do
+ * not install or use the Program.
+ * You should have received a copy of the license along
+ * with this file. If not, see
+ * <http://resources.spinalcom.com/licenses.pdf>.
+ */ Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+
+},{}],"8uuYT":[function(require,module,exports,__globalThis) {
+"use strict";
+Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+
+},{}],"ajVJ4":[function(require,module,exports,__globalThis) {
+"use strict";
+/*
+ * Copyright 2025 SpinalCom - www.spinalcom.com
+ *
+ * This file is part of SpinalCore.
+ *
+ * Please read all of the following terms and conditions
+ * of the Software license Agreement ("Agreement")
+ * carefully.
+ *
+ * This Agreement is a legally binding contract between
+ * the Licensee (as defined below) and SpinalCom that
+ * sets forth the terms and conditions that govern your
+ * use of the Program. By installing and/or using the
+ * Program, you agree to abide by all the terms and
+ * conditions stated or referenced herein.
+ *
+ * If you do not agree to abide by these terms and
+ * conditions, do not demonstrate your acceptance and do
+ * not install or use the Program.
+ * You should have received a copy of the license along
+ * with this file. If not, see
+ * <http://resources.spinalcom.com/licenses.pdf>.
+ */ Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+
+},{}],"3oLns":[function(require,module,exports,__globalThis) {
+"use strict";
+/*
+ * Copyright 2025 SpinalCom - www.spinalcom.com
+ *
+ * This file is part of SpinalCore.
+ *
+ * Please read all of the following terms and conditions
+ * of the Software license Agreement ("Agreement")
+ * carefully.
+ *
+ * This Agreement is a legally binding contract between
+ * the Licensee (as defined below) and SpinalCom that
+ * sets forth the terms and conditions that govern your
+ * use of the Program. By installing and/or using the
+ * Program, you agree to abide by all the terms and
+ * conditions stated or referenced herein.
+ *
+ * If you do not agree to abide by these terms and
+ * conditions, do not demonstrate your acceptance and do
+ * not install or use the Program.
+ * You should have received a copy of the license along
+ * with this file. If not, see
+ * <http://resources.spinalcom.com/licenses.pdf>.
+ */ Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+
+},{}],"8YkNf":[function(require,module,exports,__globalThis) {
+"use strict";
+/*
+ * Copyright 2022 SpinalCom - www.spinalcom.com
+ *
+ * This file is part of SpinalCore.
+ *
+ * Please read all of the following terms and conditions
+ * of the Free Software license Agreement ("Agreement")
+ * carefully.
+ *
+ * This Agreement is a legally binding contract between
+ * the Licensee (as defined below) and SpinalCom that
+ * sets forth the terms and conditions that govern your
+ * use of the Program. By installing and/or using the
+ * Program, you agree to abide by all the terms and
+ * conditions stated or referenced herein.
+ *
+ * If you do not agree to abide by these terms and
+ * conditions, do not demonstrate your acceptance and do
+ * not install or use the Program.
+ * You should have received a copy of the license along
+ * with this file. If not, see
+ * <http://resources.spinalcom.com/licenses.pdf>.
+ */ Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+
+},{}],"iYXAw":[function(require,module,exports,__globalThis) {
+"use strict";
+/*
+ * Copyright 2025 SpinalCom - www.spinalcom.com
+ *
+ * This file is part of SpinalCore.
+ *
+ * Please read all of the following terms and conditions
+ * of the Software license Agreement ("Agreement")
+ * carefully.
+ *
+ * This Agreement is a legally binding contract between
+ * the Licensee (as defined below) and SpinalCom that
+ * sets forth the terms and conditions that govern your
+ * use of the Program. By installing and/or using the
+ * Program, you agree to abide by all the terms and
+ * conditions stated or referenced herein.
+ *
+ * If you do not agree to abide by these terms and
+ * conditions, do not demonstrate your acceptance and do
+ * not install or use the Program.
+ * You should have received a copy of the license along
+ * with this file. If not, see
+ * <http://resources.spinalcom.com/licenses.pdf>.
+ */ var __createBinding = this && this.__createBinding || (Object.create ? function(o, m, k, k2) {
+    if (k2 === undefined) k2 = k;
+    var desc = Object.getOwnPropertyDescriptor(m, k);
+    if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) desc = {
+        enumerable: true,
+        get: function() {
+            return m[k];
+        }
+    };
+    Object.defineProperty(o, k2, desc);
+} : function(o, m, k, k2) {
+    if (k2 === undefined) k2 = k;
+    o[k2] = m[k];
+});
+var __exportStar = this && this.__exportStar || function(m, exports1) {
+    for(var p in m)if (p !== "default" && !Object.prototype.hasOwnProperty.call(exports1, p)) __createBinding(exports1, m, p);
+};
+Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+__exportStar(require("db42388fa12c7bdd"), exports);
+__exportStar(require("af76fbd0c3112da0"), exports);
+__exportStar(require("952579e5086174e0"), exports);
+
+},{"db42388fa12c7bdd":"lms7T","af76fbd0c3112da0":"29And","952579e5086174e0":"k72qJ"}],"gaRXd":[function(require,module,exports,__globalThis) {
+"use strict";
+/*
+ * Copyright 2025 SpinalCom - www.spinalcom.com
+ *
+ * This file is part of SpinalCore.
+ *
+ * Please read all of the following terms and conditions
+ * of the Software license Agreement ("Agreement")
+ * carefully.
+ *
+ * This Agreement is a legally binding contract between
+ * the Licensee (as defined below) and SpinalCom that
+ * sets forth the terms and conditions that govern your
+ * use of the Program. By installing and/or using the
+ * Program, you agree to abide by all the terms and
+ * conditions stated or referenced herein.
+ *
+ * If you do not agree to abide by these terms and
+ * conditions, do not demonstrate your acceptance and do
+ * not install or use the Program.
+ * You should have received a copy of the license along
+ * with this file. If not, see
+ * <http://resources.spinalcom.com/licenses.pdf>.
+ */ var __createBinding = this && this.__createBinding || (Object.create ? function(o, m, k, k2) {
+    if (k2 === undefined) k2 = k;
+    var desc = Object.getOwnPropertyDescriptor(m, k);
+    if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) desc = {
+        enumerable: true,
+        get: function() {
+            return m[k];
+        }
+    };
+    Object.defineProperty(o, k2, desc);
+} : function(o, m, k, k2) {
+    if (k2 === undefined) k2 = k;
+    o[k2] = m[k];
+});
+var __exportStar = this && this.__exportStar || function(m, exports1) {
+    for(var p in m)if (p !== "default" && !Object.prototype.hasOwnProperty.call(exports1, p)) __createBinding(exports1, m, p);
+};
+Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+__exportStar(require("46c45003a44cd8c1"), exports);
+__exportStar(require("9d486e8a84a1db34"), exports);
+__exportStar(require("3024649277c17317"), exports);
+__exportStar(require("d4adc12422f1514b"), exports);
+
+},{"46c45003a44cd8c1":"j1qPt","9d486e8a84a1db34":"aUsVb","3024649277c17317":"5fmWz","d4adc12422f1514b":"6fqh3"}],"5fmWz":[function(require,module,exports,__globalThis) {
+"use strict";
+/*
+ * Copyright 2025 SpinalCom - www.spinalcom.com
+ *
+ * This file is part of SpinalCore.
+ *
+ * Please read all of the following terms and conditions
+ * of the Software license Agreement ("Agreement")
+ * carefully.
+ *
+ * This Agreement is a legally binding contract between
+ * the Licensee (as defined below) and SpinalCom that
+ * sets forth the terms and conditions that govern your
+ * use of the Program. By installing and/or using the
+ * Program, you agree to abide by all the terms and
+ * conditions stated or referenced herein.
+ *
+ * If you do not agree to abide by these terms and
+ * conditions, do not demonstrate your acceptance and do
+ * not install or use the Program.
+ * You should have received a copy of the license along
+ * with this file. If not, see
+ * <http://resources.spinalcom.com/licenses.pdf>.
+ */ var __awaiter = this && this.__awaiter || function(thisArg, _arguments, P, generator) {
+    function adopt(value) {
+        return value instanceof P ? value : new P(function(resolve) {
+            resolve(value);
+        });
+    }
+    return new (P || (P = Promise))(function(resolve, reject) {
+        function fulfilled(value) {
+            try {
+                step(generator.next(value));
+            } catch (e) {
+                reject(e);
+            }
+        }
+        function rejected(value) {
+            try {
+                step(generator["throw"](value));
+            } catch (e) {
+                reject(e);
+            }
+        }
+        function step(result) {
+            result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected);
+        }
+        step((generator = generator.apply(thisArg, _arguments || [])).next());
+    });
+};
+var __asyncValues = this && this.__asyncValues || function(o) {
+    if (!Symbol.asyncIterator) throw new TypeError("Symbol.asyncIterator is not defined.");
+    var m = o[Symbol.asyncIterator], i;
+    return m ? m.call(o) : (o = typeof __values === "function" ? __values(o) : o[Symbol.iterator](), i = {}, verb("next"), verb("throw"), verb("return"), i[Symbol.asyncIterator] = function() {
+        return this;
+    }, i);
+    function verb(n) {
+        i[n] = o[n] && function(v) {
+            return new Promise(function(resolve, reject) {
+                v = o[n](v), settle(resolve, reject, v.done, v.value);
+            });
+        };
+    }
+    function settle(resolve, reject, d, v) {
+        Promise.resolve(v).then(function(v) {
+            resolve({
+                value: v,
+                done: d
+            });
+        }, reject);
+    }
+};
+Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+exports.getProcessFromStep = void 0;
+const Constants_1 = require("b96e4a7fd0be7db9");
+function getProcessFromStep(stepNode, contextNodeTicket) {
+    var _a, e_1, _b, _c, _d, e_2, _e, _f;
+    return __awaiter(this, void 0, void 0, function*() {
+        // try with to find via the context
+        if (contextNodeTicket) try {
+            for(var _g = true, _h = __asyncValues(stepNode.visitParentsInContext(contextNodeTicket)), _j; _j = yield _h.next(), _a = _j.done, !_a;){
+                _c = _j.value;
+                _g = false;
+                try {
+                    const item = _c;
+                    if (Constants_1.PROCESS_TYPE === item.info.type.get()) return item;
+                } finally{
+                    _g = true;
+                }
+            }
+        } catch (e_1_1) {
+            e_1 = {
+                error: e_1_1
+            };
+        } finally{
+            try {
+                if (!_g && !_a && (_b = _h.return)) yield _b.call(_h);
+            } finally{
+                if (e_1) throw e_1.error;
+            }
+        }
+        try {
+            // try with to find via the relations
+            for(var _k = true, _l = __asyncValues(stepNode.visitParents([
+                Constants_1.SPINAL_TICKET_SERVICE_STEP_RELATION_NAME
+            ])), _m; _m = yield _l.next(), _d = _m.done, !_d;){
+                _f = _m.value;
+                _k = false;
+                try {
+                    const item = _f;
+                    if (Constants_1.PROCESS_TYPE === item.info.type.get()) return item;
+                } finally{
+                    _k = true;
+                }
+            }
+        } catch (e_2_1) {
+            e_2 = {
+                error: e_2_1
+            };
+        } finally{
+            try {
+                if (!_k && !_d && (_e = _l.return)) yield _e.call(_l);
+            } finally{
+                if (e_2) throw e_2.error;
+            }
+        }
+    });
+}
+exports.getProcessFromStep = getProcessFromStep;
+
+},{"b96e4a7fd0be7db9":"i0rBD"}],"hhomD":[function(require,module,exports,__globalThis) {
+"use strict";
+/*
+ * Copyright 2025 SpinalCom - www.spinalcom.com
+ *
+ * This file is part of SpinalCore.
+ *
+ * Please read all of the following terms and conditions
+ * of the Software license Agreement ("Agreement")
+ * carefully.
+ *
+ * This Agreement is a legally binding contract between
+ * the Licensee (as defined below) and SpinalCom that
+ * sets forth the terms and conditions that govern your
+ * use of the Program. By installing and/or using the
+ * Program, you agree to abide by all the terms and
+ * conditions stated or referenced herein.
+ *
+ * If you do not agree to abide by these terms and
+ * conditions, do not demonstrate your acceptance and do
+ * not install or use the Program.
+ * You should have received a copy of the license along
+ * with this file. If not, see
+ * <http://resources.spinalcom.com/licenses.pdf>.
+ */ var __createBinding = this && this.__createBinding || (Object.create ? function(o, m, k, k2) {
+    if (k2 === undefined) k2 = k;
+    var desc = Object.getOwnPropertyDescriptor(m, k);
+    if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) desc = {
+        enumerable: true,
+        get: function() {
+            return m[k];
+        }
+    };
+    Object.defineProperty(o, k2, desc);
+} : function(o, m, k, k2) {
+    if (k2 === undefined) k2 = k;
+    o[k2] = m[k];
+});
+var __exportStar = this && this.__exportStar || function(m, exports1) {
+    for(var p in m)if (p !== "default" && !Object.prototype.hasOwnProperty.call(exports1, p)) __createBinding(exports1, m, p);
+};
+Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+__exportStar(require("67ca120bf2d1df99"), exports);
+__exportStar(require("68c9efc789de6b50"), exports);
+__exportStar(require("263461a4ff9f8050"), exports);
+__exportStar(require("1e8ca0e168889a57"), exports);
+__exportStar(require("cf8bd107d6cc96ca"), exports);
+__exportStar(require("d71362a4e7319952"), exports);
+__exportStar(require("39a861399b8e93ed"), exports);
+__exportStar(require("afd138599d007ef4"), exports);
+__exportStar(require("10a3a18c860f2443"), exports);
+__exportStar(require("dafbd6638f920324"), exports);
+__exportStar(require("29afd0b394e151bf"), exports);
+__exportStar(require("572e232feeb94dec"), exports);
+__exportStar(require("33633318b6d86edd"), exports);
+__exportStar(require("3129b2ed55b04a28"), exports);
+__exportStar(require("33ad620ce76ce89a"), exports);
+__exportStar(require("776dd826b9e5b97b"), exports);
+
+},{"67ca120bf2d1df99":"A1Yyy","68c9efc789de6b50":"2njoh","263461a4ff9f8050":"lcUPi","1e8ca0e168889a57":"1DQce","cf8bd107d6cc96ca":"dVeUz","d71362a4e7319952":"iP7lO","39a861399b8e93ed":"aiLCT","afd138599d007ef4":"bUTXc","10a3a18c860f2443":"97kcp","dafbd6638f920324":"3B9sD","29afd0b394e151bf":"9AS4s","572e232feeb94dec":"1UuIq","33633318b6d86edd":"3wJCl","3129b2ed55b04a28":"2WWbs","33ad620ce76ce89a":"cPGjm","776dd826b9e5b97b":"1uycM"}],"1UuIq":[function(require,module,exports,__globalThis) {
+"use strict";
+/*
+ * Copyright 2025 SpinalCom - www.spinalcom.com
+ *
+ * This file is part of SpinalCore.
+ *
+ * Please read all of the following terms and conditions
+ * of the Software license Agreement ("Agreement")
+ * carefully.
+ *
+ * This Agreement is a legally binding contract between
+ * the Licensee (as defined below) and SpinalCom that
+ * sets forth the terms and conditions that govern your
+ * use of the Program. By installing and/or using the
+ * Program, you agree to abide by all the terms and
+ * conditions stated or referenced herein.
+ *
+ * If you do not agree to abide by these terms and
+ * conditions, do not demonstrate your acceptance and do
+ * not install or use the Program.
+ * You should have received a copy of the license along
+ * with this file. If not, see
+ * <http://resources.spinalcom.com/licenses.pdf>.
+ */ var __awaiter = this && this.__awaiter || function(thisArg, _arguments, P, generator) {
+    function adopt(value) {
+        return value instanceof P ? value : new P(function(resolve) {
+            resolve(value);
+        });
+    }
+    return new (P || (P = Promise))(function(resolve, reject) {
+        function fulfilled(value) {
+            try {
+                step(generator.next(value));
+            } catch (e) {
+                reject(e);
+            }
+        }
+        function rejected(value) {
+            try {
+                step(generator["throw"](value));
+            } catch (e) {
+                reject(e);
+            }
+        }
+        function step(result) {
+            result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected);
+        }
+        step((generator = generator.apply(thisArg, _arguments || [])).next());
+    });
+};
+var __asyncValues = this && this.__asyncValues || function(o) {
+    if (!Symbol.asyncIterator) throw new TypeError("Symbol.asyncIterator is not defined.");
+    var m = o[Symbol.asyncIterator], i;
+    return m ? m.call(o) : (o = typeof __values === "function" ? __values(o) : o[Symbol.iterator](), i = {}, verb("next"), verb("throw"), verb("return"), i[Symbol.asyncIterator] = function() {
+        return this;
+    }, i);
+    function verb(n) {
+        i[n] = o[n] && function(v) {
+            return new Promise(function(resolve, reject) {
+                v = o[n](v), settle(resolve, reject, v.done, v.value);
+            });
+        };
+    }
+    function settle(resolve, reject, d, v) {
+        Promise.resolve(v).then(function(v) {
+            resolve({
+                value: v,
+                done: d
+            });
+        }, reject);
+    }
+};
+Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+exports.getStepFromTicket = void 0;
+const Constants_1 = require("a8260dfa2ceda3bd");
+function getStepFromTicket(ticketNode, contextNodeTicket) {
+    var _a, e_1, _b, _c, _d, e_2, _e, _f;
+    return __awaiter(this, void 0, void 0, function*() {
+        // try with to find via the context
+        if (contextNodeTicket) try {
+            for(var _g = true, _h = __asyncValues(ticketNode.visitParentsInContext(contextNodeTicket)), _j; _j = yield _h.next(), _a = _j.done, !_a;){
+                _c = _j.value;
+                _g = false;
+                try {
+                    const item = _c;
+                    if (Constants_1.STEP_TYPE === item.info.type.get()) return item;
+                } finally{
+                    _g = true;
+                }
+            }
+        } catch (e_1_1) {
+            e_1 = {
+                error: e_1_1
+            };
+        } finally{
+            try {
+                if (!_g && !_a && (_b = _h.return)) yield _b.call(_h);
+            } finally{
+                if (e_1) throw e_1.error;
+            }
+        }
+        try {
+            // try with to find via the relations
+            for(var _k = true, _l = __asyncValues(ticketNode.visitParents([
+                Constants_1.SPINAL_TICKET_SERVICE_TICKET_RELATION_NAME
+            ])), _m; _m = yield _l.next(), _d = _m.done, !_d;){
+                _f = _m.value;
+                _k = false;
+                try {
+                    const item = _f;
+                    if (Constants_1.STEP_TYPE === item.info.type.get()) return item;
+                } finally{
+                    _k = true;
+                }
+            }
+        } catch (e_2_1) {
+            e_2 = {
+                error: e_2_1
+            };
+        } finally{
+            try {
+                if (!_k && !_d && (_e = _l.return)) yield _e.call(_l);
+            } finally{
+                if (e_2) throw e_2.error;
+            }
+        }
+    });
+}
+exports.getStepFromTicket = getStepFromTicket;
+
+},{"a8260dfa2ceda3bd":"i0rBD"}],"4iGMK":[function(require,module,exports,__globalThis) {
+"use strict";
+/*
+ * Copyright 2025 SpinalCom - www.spinalcom.com
+ *
+ * This file is part of SpinalCore.
+ *
+ * Please read all of the following terms and conditions
+ * of the Software license Agreement ("Agreement")
+ * carefully.
+ *
+ * This Agreement is a legally binding contract between
+ * the Licensee (as defined below) and SpinalCom that
+ * sets forth the terms and conditions that govern your
+ * use of the Program. By installing and/or using the
+ * Program, you agree to abide by all the terms and
+ * conditions stated or referenced herein.
+ *
+ * If you do not agree to abide by these terms and
+ * conditions, do not demonstrate your acceptance and do
+ * not install or use the Program.
+ * You should have received a copy of the license along
+ * with this file. If not, see
+ * <http://resources.spinalcom.com/licenses.pdf>.
+ */ var __createBinding = this && this.__createBinding || (Object.create ? function(o, m, k, k2) {
+    if (k2 === undefined) k2 = k;
+    var desc = Object.getOwnPropertyDescriptor(m, k);
+    if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) desc = {
+        enumerable: true,
+        get: function() {
+            return m[k];
+        }
+    };
+    Object.defineProperty(o, k2, desc);
+} : function(o, m, k, k2) {
+    if (k2 === undefined) k2 = k;
+    o[k2] = m[k];
+});
+var __exportStar = this && this.__exportStar || function(m, exports1) {
+    for(var p in m)if (p !== "default" && !Object.prototype.hasOwnProperty.call(exports1, p)) __createBinding(exports1, m, p);
+};
+Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+__exportStar(require("971df3e30e732018"), exports);
+__exportStar(require("7fae853e7bd3287f"), exports);
+__exportStar(require("7bc8a29967cb1a9d"), exports);
+__exportStar(require("42f2ccbd04cecfd"), exports);
+__exportStar(require("f9e9d22c0a6b5f47"), exports);
+__exportStar(require("fccb69b0316bda64"), exports);
+__exportStar(require("ce978c3b67233598"), exports);
+__exportStar(require("96b489f3968ed2a4"), exports);
+__exportStar(require("dd92e968d6bad69b"), exports);
+__exportStar(require("3e6115cfa8b623da"), exports);
+__exportStar(require("94b9fa142946dc2a"), exports);
+__exportStar(require("d0df1fd116eb632"), exports);
+__exportStar(require("48437cb094039e8d"), exports);
+__exportStar(require("e95de19ea9716f28"), exports);
+__exportStar(require("343d03d701db99d"), exports);
+__exportStar(require("568b430be8980e83"), exports);
+__exportStar(require("4a571d17d45049c1"), exports);
+
+},{"971df3e30e732018":"j5F8q","7fae853e7bd3287f":"3CP9p","7bc8a29967cb1a9d":"hKkHU","42f2ccbd04cecfd":"24IsL","f9e9d22c0a6b5f47":"ezKbb","fccb69b0316bda64":"klWkp","ce978c3b67233598":"475vt","96b489f3968ed2a4":"a4iro","dd92e968d6bad69b":"l8ggK","3e6115cfa8b623da":"gcTdo","94b9fa142946dc2a":"14kg4","d0df1fd116eb632":"3ZPGO","48437cb094039e8d":"smq6J","e95de19ea9716f28":"lVJgy","343d03d701db99d":"1jrdF","568b430be8980e83":"642cw","4a571d17d45049c1":"gUfst"}],"lVJgy":[function(require,module,exports,__globalThis) {
+"use strict";
+/*
+ * Copyright 2025 SpinalCom - www.spinalcom.com
+ *
+ * This file is part of SpinalCore.
+ *
+ * Please read all of the following terms and conditions
+ * of the Software license Agreement ("Agreement")
+ * carefully.
+ *
+ * This Agreement is a legally binding contract between
+ * the Licensee (as defined below) and SpinalCom that
+ * sets forth the terms and conditions that govern your
+ * use of the Program. By installing and/or using the
+ * Program, you agree to abide by all the terms and
+ * conditions stated or referenced herein.
+ *
+ * If you do not agree to abide by these terms and
+ * conditions, do not demonstrate your acceptance and do
+ * not install or use the Program.
+ * You should have received a copy of the license along
+ * with this file. If not, see
+ * <http://resources.spinalcom.com/licenses.pdf>.
+ */ var __awaiter = this && this.__awaiter || function(thisArg, _arguments, P, generator) {
+    function adopt(value) {
+        return value instanceof P ? value : new P(function(resolve) {
+            resolve(value);
+        });
+    }
+    return new (P || (P = Promise))(function(resolve, reject) {
+        function fulfilled(value) {
+            try {
+                step(generator.next(value));
+            } catch (e) {
+                reject(e);
+            }
+        }
+        function rejected(value) {
+            try {
+                step(generator["throw"](value));
+            } catch (e) {
+                reject(e);
+            }
+        }
+        function step(result) {
+            result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected);
+        }
+        step((generator = generator.apply(thisArg, _arguments || [])).next());
+    });
+};
+Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+exports.getNodeFromTicket = void 0;
+const Constants_1 = require("75f5ad21623afd44");
+function getNodeFromTicket(ticketNode) {
+    return __awaiter(this, void 0, void 0, function*() {
+        const parentNodes = yield ticketNode.getParents([
+            Constants_1.ALARM_RELATION_NAME,
+            Constants_1.SPINAL_TICKET_SERVICE_TICKET_RELATION_NAME
+        ]);
+        for (const parent of parentNodes){
+            if (![
+                Constants_1.SPINAL_TICKET_SERVICE_STEP_TYPE,
+                'analyticOutputs'
+            ].includes(parent.info.type.get())) return parent;
+        }
+        return undefined;
+    });
+}
+exports.getNodeFromTicket = getNodeFromTicket;
+
+},{"75f5ad21623afd44":"i0rBD"}],"1J17x":[function(require,module,exports,__globalThis) {
 (function webpackUniversalModuleDefinition(root, factory) {
     module.exports = factory(require("f2b29fe3c2c19cbd"));
 })(typeof self !== 'undefined' ? self : this, function(__WEBPACK_EXTERNAL_MODULE_a352__) {
@@ -5498,4 +9672,4 @@ exports.default = Sortable;
 
 },{"@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}]},[], null, "parcelRequire94c2")
 
-//# sourceMappingURL=spinal-env-viewer-plugin-ticket.ffece6af.js.map
+//# sourceMappingURL=spinal-env-viewer-plugin-ticket.eb65cfd7.js.map

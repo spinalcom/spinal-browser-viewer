@@ -228,7 +228,14 @@ const CONSTANTS = {
 exports.CONSTANTS = CONSTANTS;
 const gRoot = typeof window === 'undefined' ? global : window;
 if (typeof gRoot.spinal === 'undefined') gRoot.spinal = {};
-if (typeof gRoot.spinal.DeviceProfileUtilities === 'undefined') gRoot.spinal.DeviceProfileUtilities = DeviceProfileUtilities_1.DeviceProfileUtilities;
+if (typeof gRoot.spinal.DeviceProfileUtilities === 'undefined') {
+    gRoot.spinal.DeviceProfileUtilities = DeviceProfileUtilities_1.DeviceProfileUtilities;
+    gRoot.spinal.GenerateNetworkTreeService = GenerateNetworkTreeService_1.GenerateNetworkTreeService;
+    gRoot.spinal.LinkBmsDeviceService = LinkBmsDevicesService_1.LinkBmsDeviceService;
+    gRoot.spinal.LinkNetworkTreeService = LinkNetworkTreeService_1.LinkNetworkTreeService;
+    gRoot.spinal.NetworkTreeService = NetworkTreeService_1.NetworkTreeService;
+    gRoot.spinal.AttributesUtilities = AttributesUtilities_1.AttributesUtilities;
+}
 const generateNetworkTreeService = GenerateNetworkTreeService_1.GenerateNetworkTreeService;
 exports.generateNetworkTreeService = generateNetworkTreeService;
 const linkBmsDeviceService = LinkBmsDevicesService_1.LinkBmsDeviceService;
@@ -332,7 +339,9 @@ class GenerateNetworkTreeService {
     }
     static createTree(automates, equipments, attrConfig) {
         return __awaiter(this, void 0, void 0, function*() {
-            return this._getTreeArray(automates, equipments, attrConfig).then(({ tree, valids, invalids })=>__awaiter(this, void 0, void 0, function*() {
+            return this._getTreeArray(automates, equipments, attrConfig).then((_a)=>__awaiter(this, [
+                    _a
+                ], void 0, function*({ tree, valids, invalids }) {
                     const treeL = yield this._TransformArrayToTree(tree);
                     return {
                         tree: treeL,
@@ -469,8 +478,8 @@ class GenerateNetworkTreeService {
             return obj;
         });
     }
-    static _createBimObjectNode({ dbId, model, color, isAutomate }) {
-        return __awaiter(this, void 0, void 0, function*() {
+    static _createBimObjectNode(_a) {
+        return __awaiter(this, arguments, void 0, function*({ dbId, model, color, isAutomate }) {
             const element = yield this._getBimObjectName({
                 dbId,
                 model
@@ -812,29 +821,7 @@ Object.defineProperty(exports, "__esModule", {
     value: true
 });
 exports.LinkBmsDeviceService = void 0;
-/*
- * Copyright 2021 SpinalCom - www.spinalcom.com
- *
- * This file is part of SpinalCore.
- *
- * Please read all of the following terms and conditions
- * of the Free Software license Agreement ("Agreement")
- * carefully.
- *
- * This Agreement is a legally binding contract between
- * the Licensee (as defined below) and SpinalCom that
- * sets forth the terms and conditions that govern your
- * use of the Program. By installing and/or using the
- * Program, you agree to abide by all the terms and
- * conditions stated or referenced herein.
- *
- * If you do not agree to abide by these terms and
- * conditions, do not demonstrate your acceptance and do
- * not install or use the Program.
- * You should have received a copy of the license along
- * with this file. If not, see
- * <http://resources.spinalcom.com/licenses.pdf>.
- */ const LinkNetworkTreeService_1 = require("c49223db7fcf8f6c");
+const LinkNetworkTreeService_1 = require("c49223db7fcf8f6c");
 const spinal_env_viewer_graph_service_1 = require("27d5ae572643552a");
 const spinal_model_bmsnetwork_1 = require("ffbf1d891d79f107");
 const constants_1 = require("1645e6c9fa70261a");
@@ -847,8 +834,6 @@ class LinkBmsDeviceService {
                 this.getBmsEndpointsMap(bmsDeviceOpt.contextId, bmsDeviceOpt.deviceId, bmsDeviceOpt.attribute),
                 this.getBimAutomateMap(bimDeviceOpt.nodeId, bimDeviceOpt.model, bimDeviceOpt.attribute)
             ]);
-            console.log("bimDevicesMap", bimDevicesMap);
-            console.log("bmsDeviceMap", bmsDeviceMap);
             const bimObj = {
                 key: "id",
                 map: bimDevicesMap
@@ -883,8 +868,8 @@ class LinkBmsDeviceService {
                         this.getBmsEndpointsMap(bmsContextId, bmsDeviceId),
                         LinkNetworkTreeService_1.LinkNetworkTreeService._getAutomateItemsMap(bimDeviceId)
                     ]);
-                    console.log("bmsDevicesMap", bmsDevicesMap);
-                    console.log("bimDevicesMap", bimDevicesMap);
+                    // console.log("bmsDevicesMap", bmsDevicesMap);
+                    // console.log("bimDevicesMap", bimDevicesMap);
                     const bimObj = {
                         key: "parentId",
                         map: bimDevicesMap
@@ -915,7 +900,7 @@ class LinkBmsDeviceService {
                     bmsDeviceMapProm,
                     bimDeviceMapProm
                 ]);
-                console.log("unLinkBmsDeviceToBimDevices", bmsDevicesMap, bimDevicesMap);
+                // console.log("unLinkBmsDeviceToBimDevices", bmsDevicesMap, bimDevicesMap);
                 this._unLinkTwoMaps(bimDevicesMap, bmsDevicesMap, spinal_model_bmsnetwork_1.SpinalBmsDevice.relationName, spinal_env_viewer_graph_service_1.SPINAL_RELATION_PTR_LST_TYPE).then(()=>__awaiter(this, void 0, void 0, function*() {
                         // await SpinalGraphService.removeChild(bmsDeviceId, profilId, AUTOMATES_TO_PROFILE_RELATION, SPINAL_RELATION_PTR_LST_TYPE);
                         try {
@@ -1045,7 +1030,6 @@ class LinkBmsDeviceService {
         return spinal_env_viewer_graph_service_1.SpinalGraphService.getChildren(nodeId, [
             constants_1.AUTOMATES_TO_PROFILE_RELATION
         ]).then((children)=>{
-            console.log("children", children);
             if (children.length > 0) return children[0].id.get();
         });
     }
@@ -1256,8 +1240,8 @@ class LinkNetworkTreeService {
     }
     ////
     // supprimer un profil d'un automate
-    static unLinkDeviceToProfil(automateId, argProfilId, removeAlsoBmsDevice = false) {
-        return __awaiter(this, void 0, void 0, function*() {
+    static unLinkDeviceToProfil(automateId_1, argProfilId_1) {
+        return __awaiter(this, arguments, void 0, function*(automateId, argProfilId, removeAlsoBmsDevice = false) {
             let profilId = argProfilId;
             if (typeof profilId === "undefined") profilId = yield this.getProfilLinked(automateId);
             if (!profilId) return;
@@ -1291,8 +1275,8 @@ class LinkNetworkTreeService {
         });
     }
     static getDeviceAndProfilData(automateId, argProfilId) {
-        var _a;
         return __awaiter(this, void 0, void 0, function*() {
+            var _a;
             const automateInfo = ((_a = spinal_env_viewer_graph_service_1.SpinalGraphService.getInfo(automateId)) === null || _a === void 0 ? void 0 : _a.get()) || {};
             const res = {
                 valids: [],
@@ -1313,7 +1297,9 @@ class LinkNetworkTreeService {
     static _getAutomateItemsMap(automateId, profilId) {
         const bimDeviceMap = new Map();
         return this.getDeviceAndProfilData(automateId, profilId).then((result)=>{
-            const promises = result.valids.map(({ automateItem, profileItem })=>__awaiter(this, void 0, void 0, function*() {
+            const promises = result.valids.map((_a)=>__awaiter(this, [
+                    _a
+                ], void 0, function*({ automateItem, profileItem }) {
                     const attrs = yield DeviceProfileUtilities_1.DeviceProfileUtilities.getMeasures(profileItem.id);
                     for (const attr of attrs){
                         attr.parentId = automateItem.id;
@@ -1333,7 +1319,6 @@ class LinkNetworkTreeService {
     //                              private                                           //
     ////////////////////////////////////////////////////////////////////////////////////
     static _getFormatedValues(automateInfo, virtualAutomates) {
-        // const devicesModels = await (SpinalGraphService.getChildren(automateId,[NETWORK_BIMOJECT_RELATION]))
         return Promise.all([
             this._getAutomateItems(automateInfo.id),
             this._formatVirtualAutomates(virtualAutomates)
@@ -1344,27 +1329,24 @@ class LinkNetworkTreeService {
                 invalidProfileItems: [],
                 automate: automateInfo
             };
-            // let remainingItems = JSON.parse(JSON.stringify(items))
             for (const device of devices){
-                // let index;
-                // const found = remainingItems.find((el, i) => {
-                //    if (el.namingConvention && el.namingConvention === device.namingConvention) {
-                //       index = i;
-                //       return true;
-                //    }
-                //    return false;
-                // });
-                let found = profilItemsObj[device.namingConvention];
+                const namingConvention = device.namingConvention;
+                if (!namingConvention) {
+                    res.invalidAutomateItems.push(device);
+                    continue;
+                }
+                let found = profilItemsObj[namingConvention];
                 if (found) {
-                    // remainingItems.splice(index, 1);
-                    delete profilItemsObj[device.namingConvention];
+                    // comment the line bellow to allow multiple automate items to be linked to the same profil item if they have the same naming convention
+                    // delete profilItemsObj[device.namingConvention]; 
                     res.valids.push({
                         automateItem: device,
                         profileItem: found
                     });
+                    console.log("found", device.name, found.name);
                 } else res.invalidAutomateItems.push(device);
             }
-            // res.invalidProfileItems = remainingItems;
+            // 
             res.invalidProfileItems = Object.keys(profilItemsObj).map((key)=>profilItemsObj[key]);
             return res;
         });
@@ -1473,10 +1455,10 @@ class LinkNetworkTreeService {
             const bmsDevices = yield spinal_env_viewer_graph_service_1.SpinalGraphService.getChildren(bimDeviceId, [
                 spinal_model_bmsnetwork_1.SpinalBmsDevice.relationName
             ]);
-            console.log("bmsDevices", bmsDevices);
+            // console.log("bmsDevices", bmsDevices)
             return bmsDevices.filter((device)=>{
                 const ids = spinal_env_viewer_graph_service_1.SpinalGraphService.getChildrenIds(device.id.get());
-                console.log("ids", ids, profilId);
+                // console.log("ids", ids, profilId);
                 return ids.findIndex((id)=>id === profilId) !== -1;
             });
         });
@@ -1659,8 +1641,8 @@ class DeviceProfileUtilities {
         });
     }
     static getMeasures(nodeId) {
-        var _a, _b, _c, _d;
         return __awaiter(this, void 0, void 0, function*() {
+            var _a, _b, _c, _d;
             const supervisions = yield spinal_env_viewer_graph_service_1.SpinalGraphService.getChildren(nodeId, [
                 this.ITEMS_TO_SUPERVISION
             ]);
@@ -1886,7 +1868,6 @@ class DeviceProfileUtilities {
         });
     }
 }
-exports.default = DeviceProfileUtilities;
 exports.DeviceProfileUtilities = DeviceProfileUtilities;
 DeviceProfileUtilities.DEVICE_PROFILE_CONTEXT_NAME = "deviceProfileContext";
 DeviceProfileUtilities.CONTEXT_TO_ITEM_LIST_RELATION = "hasItemList";
@@ -1916,6 +1897,7 @@ DeviceProfileUtilities.BACNET_VALUES_TYPES = [
 ];
 DeviceProfileUtilities.SUPERVISION_INTERVAL_TIME_TYPE = "supervisionIntervalTime";
 DeviceProfileUtilities.profilsMaps = new Map();
+exports.default = DeviceProfileUtilities;
 
 },{"dba72514572786bf":"9n7zp","9b1ce72b9cae0f1b":"5D6sD","a47236d49b9e2276":"5rYVR","cfad510cfc9c0eca":"kDmsf","28dca8e196fabfb8":"38qYF","3cb1190d12e3a4ba":"3qBDj"}],"5D6sD":[function(require,module,exports,__globalThis) {
 "use strict";

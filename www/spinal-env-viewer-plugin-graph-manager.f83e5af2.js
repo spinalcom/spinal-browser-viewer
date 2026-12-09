@@ -231,10 +231,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("4dfceb153078a8c4").render;
     script.staticRenderFns = require("4dfceb153078a8c4").staticRenderFns;
-    script._scopeId = "data-v-89361a";
+    script._scopeId = "data-v-1b3436";
     script.__cssModules = require("9db2f3295f182203").default;
     require("e61c0f410da39791").default(script);
-    script.__scopeId = 'data-v-89361a';
+    script.__scopeId = 'data-v-1b3436';
     script.__file = "SpinalBadgeIconButton.vue";
 };
 initialize();
@@ -314,10 +314,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("5acd1873175b677").render;
     script.staticRenderFns = require("5acd1873175b677").staticRenderFns;
-    script._scopeId = "data-v-beb7ab";
+    script._scopeId = "data-v-37f5af";
     script.__cssModules = require("dbbb351a7e245ba8").default;
     require("70457ab590ad97d8").default(script);
-    script.__scopeId = 'data-v-beb7ab';
+    script.__scopeId = 'data-v-37f5af';
     script.__file = "SpinalIconButton.vue";
 };
 initialize();
@@ -386,10 +386,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("b7696d459dd291f3").render;
     script.staticRenderFns = require("b7696d459dd291f3").staticRenderFns;
-    script._scopeId = "data-v-f9d4b8";
+    script._scopeId = "data-v-40b869";
     script.__cssModules = require("e2bc21425690138f").default;
     require("a67df3487ffee001").default(script);
-    script.__scopeId = 'data-v-f9d4b8';
+    script.__scopeId = 'data-v-40b869';
     script.__file = "BaseIconButtonClass.vue";
 };
 initialize();
@@ -502,10 +502,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("842e7919145314e1").render;
     script.staticRenderFns = require("842e7919145314e1").staticRenderFns;
-    script._scopeId = "data-v-44fe9c";
+    script._scopeId = "data-v-c96662";
     script.__cssModules = require("37ab33b7f3d0a946").default;
     require("215a81191415ef5a").default(script);
-    script.__scopeId = 'data-v-44fe9c';
+    script.__scopeId = 'data-v-c96662';
     script.__file = "BaseIconButtonIn.vue";
 };
 initialize();
@@ -619,10 +619,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("232125a077564c87").render;
     script.staticRenderFns = require("232125a077564c87").staticRenderFns;
-    script._scopeId = "data-v-4e71df";
+    script._scopeId = "data-v-68688e";
     script.__cssModules = require("e86176f6be55aa2").default;
     require("1bbb423677728011").default(script);
-    script.__scopeId = 'data-v-4e71df';
+    script.__scopeId = 'data-v-68688e';
     script.__file = "BaseIconButtonSrc.vue";
 };
 initialize();
@@ -848,10 +848,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("158828aeb4266892").render;
     script.staticRenderFns = require("158828aeb4266892").staticRenderFns;
-    script._scopeId = "data-v-0c0348";
+    script._scopeId = "data-v-71ea31";
     script.__cssModules = require("8cb480cfa633d178").default;
     require("e700d18aa225afe1").default(script);
-    script.__scopeId = 'data-v-0c0348';
+    script.__scopeId = 'data-v-71ea31';
     script.__file = "DropUpDownButton.vue";
 };
 initialize();
@@ -923,10 +923,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("47760cda47636dde").render;
     script.staticRenderFns = require("47760cda47636dde").staticRenderFns;
-    script._scopeId = "data-v-304868";
+    script._scopeId = "data-v-c52ede";
     script.__cssModules = require("38de13584b7f2528").default;
     require("c138b3ed3f4d424e").default(script);
-    script.__scopeId = 'data-v-304868';
+    script.__scopeId = 'data-v-c52ede';
     script.__file = "ColorMaker.vue";
 };
 initialize();
@@ -1032,10 +1032,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("16482abb41e6e20c").render;
     script.staticRenderFns = require("16482abb41e6e20c").staticRenderFns;
-    script._scopeId = "data-v-cd74c5";
+    script._scopeId = "data-v-610ca3";
     script.__cssModules = require("937114d50b59862d").default;
     require("2802bc7441808190").default(script);
-    script.__scopeId = 'data-v-cd74c5';
+    script.__scopeId = 'data-v-610ca3';
     script.__file = "NodeHeader.vue";
 };
 initialize();
@@ -1161,10 +1161,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("af354fc971c8eb41").render;
     script.staticRenderFns = require("af354fc971c8eb41").staticRenderFns;
-    script._scopeId = "data-v-9d2f2d";
+    script._scopeId = "data-v-35752b";
     script.__cssModules = require("49bcf573612288a5").default;
     require("13918af9330a60").default(script);
-    script.__scopeId = 'data-v-9d2f2d';
+    script.__scopeId = 'data-v-35752b';
     script.__file = "NodeItem.vue";
 };
 initialize();
@@ -1178,13 +1178,14 @@ var _nodeHeaderVueDefault = parcelHelpers.interopDefault(_nodeHeaderVue);
 var _genNodeRefJs = require("./genNodeRef.js");
 var _genNodeRefJsDefault = parcelHelpers.interopDefault(_genNodeRefJs);
 var scriptExports = {
-    name: "NodeItem",
+    name: 'NodeItem',
     components: {
         NodeHeader: (0, _nodeHeaderVueDefault.default)
     },
     data: function() {
         return {
-            opened: false
+            opened: false,
+            childrenIds: []
         };
     },
     props: {
@@ -1226,37 +1227,46 @@ var scriptExports = {
             return this.nodeInfo.id === this.contextId;
         },
         name: function() {
-            if (this.nodeInfo.hasOwnProperty('name') && typeof this.nodeInfo.name !== "undefined") return this.nodeInfo.name;
+            if (this.nodeInfo.hasOwnProperty('name') && typeof this.nodeInfo.name !== 'undefined') return this.nodeInfo.name;
             return 'Uknown Name';
         },
         color: function() {
-            if (typeof this.nodeInfo !== "undefined" && this.nodeInfo.hasOwnProperty('color')) return this.nodeInfo.color;
+            if (typeof this.nodeInfo !== 'undefined' && this.nodeInfo.hasOwnProperty('color')) return this.nodeInfo.color;
         },
         isInContext: function() {
-            if (typeof this.nodeInfo !== "undefined" && this.nodeInfo.hasOwnProperty('contextIds')) return this.nodeInfo.contextIds.hasOwnProperty(this.contextId) || this.contextId === this.nodeInfo.id;
+            if (typeof this.nodeInfo !== 'undefined' && this.nodeInfo.hasOwnProperty('contextIds')) return this.nodeInfo.contextIds.hasOwnProperty(this.contextId) || this.contextId === this.nodeInfo.id;
             return false;
         },
-        childrenIds () {
-            return this.nodeInfo.childrenIds.filter(this.onlyUnique);
+        childrenIdsCompu () {
+            return this.childrenIds.filter(this.onlyUnique);
         }
     },
     methods: {
         genNodeRef: (0, _genNodeRefJsDefault.default),
+        isNodeExistInStore: function(nodes, id) {
+            const exists = nodes.hasOwnProperty(id);
+            if (!exists) console.warn(`NodeItem: node id ${id} not found in store`);
+            return exists;
+        },
         onlyUnique: function(value, index, self) {
             return self.indexOf(value) === index;
         },
         onHideBimObject: function(event) {
             if (this.showHideBimObject) {
-                if (typeof event === "undefined") event = this.nodeInfo.id;
+                if (typeof event === 'undefined') event = this.nodeInfo.id;
                 this.emit('hide-bim-object', event);
             }
         },
         onToggleDisplayChildren: function() {
-            // TO DO 
+            // TO DO
             // - peu etre mettre un state "loading" ici ou dans le NodeHeader
             // - test si on a pas deja pull les children ?
-            this.$store.dispatch("pullChildren", this.nodeInfo.id).then(()=>{
+            this.$store.dispatch('pullChildrenInContext', {
+                contextId: this.contextId,
+                id: this.nodeInfo.id
+            }).then((data)=>{
                 this.opened = !this.opened;
+                this.childrenIds = data.map((child)=>child.id.get());
             }).catch((e)=>console.error(e));
         },
         onHeaderClick: function() {
@@ -1277,10 +1287,37 @@ var options = typeof scriptExports === 'function' ? scriptExports.options : scri
 exports.default = options; // parcel transformer vue2 compiler hack
 
 },{"./NodeHeader.vue":"iuSkW","./genNodeRef.js":"iO70g","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"iO70g":[function(require,module,exports,__globalThis) {
-var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
+/*
+ * Copyright 2025 SpinalCom - www.spinalcom.com
+ * 
+ * This file is part of SpinalCore.
+ * 
+ * Please read all of the following terms and conditions
+ * of the Free Software license Agreement ("Agreement")
+ * carefully.
+ * 
+ * This Agreement is a legally binding contract between
+ * the Licensee (as defined below) and SpinalCom that
+ * sets forth the terms and conditions that govern your
+ * use of the Program. By installing and/or using the
+ * Program, you agree to abide by all the terms and
+ * conditions stated or referenced herein.
+ * 
+ * If you do not agree to abide by these terms and
+ * conditions, do not demonstrate your acceptance and do
+ * not install or use the Program.
+ * You should have received a copy of the license along
+ * with this file. If not, see
+ * <http://resources.spinalcom.com/licenses.pdf>.
+ */ var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 parcelHelpers.defineInteropFlag(exports);
 parcelHelpers.export(exports, "default", ()=>genNodeRef);
-function genNodeRef(nodeRef) {
+function genNodeRef(nodes, nodeId) {
+    const nodeRef = nodes[nodeId];
+    if (typeof nodeRef === "undefined") {
+        console.error(`node ${nodeId} not found`);
+        return undefined;
+    }
     const res = nodeRef.get();
     res.childrenIds = nodeRef.childrenIds;
     res.contextIds = nodeRef.contextIds.get();
@@ -1323,31 +1360,34 @@ var render = function() {
             }
         }),
         _vm._v(" "),
-        _vm._l(_vm.childrenIds.filter(_vm.onlyUnique), function(child) {
-            return _vm.opened ? _c('node-item', {
-                key: child,
-                staticClass: "node-item",
-                attrs: {
-                    "active-nodes-id": _vm.activeNodesId,
-                    "context-id": _vm.contextId,
-                    "nodes": _vm.nodes,
-                    "node-info": _vm.genNodeRef(_vm.nodes[child]),
-                    "has-child-in-context": _vm.hasChildInContext,
-                    "show-hide-object": _vm.showHideBimObject
-                },
-                on: {
-                    "click": function($event) {
-                        return _vm.$emit('click', $event);
-                    },
-                    "hide-bim-object": function($event) {
-                        return _vm.$emit('hide-bim-object', $event);
-                    },
-                    "right-click": function($event) {
-                        return _vm.$emit('click-right', $event);
-                    }
-                }
-            }) : _vm._e();
-        })
+        _vm.opened ? [
+            _vm._l(_vm.childrenIdsCompu, function(child) {
+                return [
+                    _vm.isNodeExistInStore(_vm.nodes, child) ? _c('node-item', {
+                        staticClass: "node-item",
+                        attrs: {
+                            "active-nodes-id": _vm.activeNodesId,
+                            "context-id": _vm.contextId,
+                            "nodes": _vm.nodes,
+                            "node-info": _vm.genNodeRef(_vm.nodes, child),
+                            "has-child-in-context": _vm.hasChildInContext,
+                            "show-hide-object": _vm.showHideBimObject
+                        },
+                        on: {
+                            "click": function($event) {
+                                return _vm.$emit('click', $event);
+                            },
+                            "hide-bim-object": function($event) {
+                                return _vm.$emit('hide-bim-object', $event);
+                            },
+                            "right-click": function($event) {
+                                return _vm.$emit('click-right', $event);
+                            }
+                        }
+                    }) : _vm._e()
+                ];
+            })
+        ] : _vm._e()
     ], 2) : _vm._e();
 };
 var staticRenderFns = [];
@@ -1369,10 +1409,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("567fc5fcd068ba2d").render;
     script.staticRenderFns = require("567fc5fcd068ba2d").staticRenderFns;
-    script._scopeId = "data-v-3ff775";
+    script._scopeId = "data-v-cae0ca";
     script.__cssModules = require("de7fb882f5ef3200").default;
     require("6a1cc0f566a3e29d").default(script);
-    script.__scopeId = 'data-v-3ff775';
+    script.__scopeId = 'data-v-cae0ca';
     script.__file = "NodesList.vue";
 };
 initialize();
@@ -1443,7 +1483,7 @@ var render = function() {
                 "active-nodes-id": _vm.activeNodesId,
                 "context-id": id,
                 "nodes": _vm.nodes,
-                "node-info": _vm.genNodeRef(_vm.nodes[id]),
+                "node-info": _vm.genNodeRef(_vm.nodes, id),
                 "show-hide-bim-object": _vm.showHideBimObject,
                 "has-child-in-context": _vm.hasChildInContext
             },
@@ -1480,10 +1520,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("90856a77f9ffd9f").render;
     script.staticRenderFns = require("90856a77f9ffd9f").staticRenderFns;
-    script._scopeId = "data-v-d93eaf";
+    script._scopeId = "data-v-b7b864";
     script.__cssModules = require("fd9c1d7aa9133a0c").default;
     require("d74418747cfea798").default(script);
-    script.__scopeId = 'data-v-d93eaf';
+    script.__scopeId = 'data-v-b7b864';
     script.__file = "NodeInspector.vue";
 };
 initialize();
@@ -1754,10 +1794,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("b53f1cc7495f8b37").render;
     script.staticRenderFns = require("b53f1cc7495f8b37").staticRenderFns;
-    script._scopeId = "data-v-3179be";
+    script._scopeId = "data-v-717e5a";
     script.__cssModules = require("64f2f1ee92b7dd0d").default;
     require("c1a83e4f40d59491").default(script);
-    script.__scopeId = 'data-v-3179be';
+    script.__scopeId = 'data-v-717e5a';
     script.__file = "SideBar.vue";
 };
 initialize();
@@ -1800,10 +1840,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("23cfc8e44f08f844").render;
     script.staticRenderFns = require("23cfc8e44f08f844").staticRenderFns;
-    script._scopeId = "data-v-cec321";
+    script._scopeId = "data-v-f1ab11";
     script.__cssModules = require("b1d883990aab383c").default;
     require("973ea45f4509590e").default(script);
-    script.__scopeId = 'data-v-cec321';
+    script.__scopeId = 'data-v-f1ab11';
     script.__file = "ToolsBar.vue";
 };
 initialize();
@@ -1916,10 +1956,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("819ed7ea60484730").render;
     script.staticRenderFns = require("819ed7ea60484730").staticRenderFns;
-    script._scopeId = "data-v-24bc64";
+    script._scopeId = "data-v-90b2e2";
     script.__cssModules = require("53cfa071b645259e").default;
     require("6fd9efe9542c75a6").default(script);
-    script.__scopeId = 'data-v-24bc64';
+    script.__scopeId = 'data-v-90b2e2';
     script.__file = "TopBar.vue";
 };
 initialize();
@@ -1980,10 +2020,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("17c6f19d7188a20c").render;
     script.staticRenderFns = require("17c6f19d7188a20c").staticRenderFns;
-    script._scopeId = "data-v-65e814";
+    script._scopeId = "data-v-7d7214";
     script.__cssModules = require("769c1c98421810b1").default;
     require("aa0c02cbe69369b2").default(script);
-    script.__scopeId = 'data-v-65e814';
+    script.__scopeId = 'data-v-7d7214';
     script.__file = "IconSelector.vue";
 };
 initialize();
@@ -2129,10 +2169,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("58fbf6f068835e3c").render;
     script.staticRenderFns = require("58fbf6f068835e3c").staticRenderFns;
-    script._scopeId = "data-v-9eeafc";
+    script._scopeId = "data-v-279a98";
     script.__cssModules = require("b285aaa932ee0779").default;
     require("925f25a559ef0d21").default(script);
-    script.__scopeId = 'data-v-9eeafc';
+    script.__scopeId = 'data-v-279a98';
     script.__file = "SpinalList.vue";
 };
 initialize();
@@ -2187,10 +2227,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("33ad50355af0fe1f").render;
     script.staticRenderFns = require("33ad50355af0fe1f").staticRenderFns;
-    script._scopeId = "data-v-6ad66b";
+    script._scopeId = "data-v-c2608b";
     script.__cssModules = require("fc2b9d1bc6b5f391").default;
     require("bcd62259d7732d82").default(script);
-    script.__scopeId = 'data-v-6ad66b';
+    script.__scopeId = 'data-v-c2608b';
     script.__file = "SpinalListItem.vue";
 };
 initialize();

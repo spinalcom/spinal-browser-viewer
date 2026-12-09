@@ -192,6 +192,8 @@ var _globalSupervisionVue = require("./vue/globalSupervision.vue");
 var _globalSupervisionVueDefault = parcelHelpers.interopDefault(_globalSupervisionVue);
 var _showBacnetValueVue = require("./vue/ShowBacnetValue.vue");
 var _showBacnetValueVueDefault = parcelHelpers.interopDefault(_showBacnetValueVue);
+var _updateDeviceProfileVue = require("./vue/updateDeviceProfile.vue");
+var _updateDeviceProfileVueDefault = parcelHelpers.interopDefault(_updateDeviceProfileVue);
 // button files
 var _buttonAddDeviceProfileContext = require("./buttons/ButtonAddDeviceProfileContext");
 var _buttonAddDeviceProfiles = require("./buttons/ButtonAddDeviceProfiles");
@@ -205,6 +207,8 @@ var _buttonMonitoringConfiguration = require("./buttons/ButtonMonitoringConfigur
 var _buttonItemSupervision = require("./buttons/ButtonItemSupervision");
 var _buttonGlobalSupervision = require("./buttons/ButtonGlobalSupervision");
 var _buttonGenerateDeviceGraphFromDiscovery = require("./buttons/ButtonGenerateDeviceGraphFromDiscovery");
+var _buttonUpdateProfileGenerated = require("./buttons/ButtonUpdateProfileGenerated");
+console.log("SpinalForgePluginBacnet loaded");
 (0, _vueDefault.default).use((0, _vuetifyDefault.default));
 /* ******* */ /* BUTTONS */ /* ******* */ (0, _spinalEnvViewerContextMenuService.spinalContextMenuService).registerApp("GraphManagerTopBar", new (0, _buttonAddDeviceProfileContext.ButtonAddDeviceProfileContext)(), [
     7
@@ -240,6 +244,9 @@ var _buttonGenerateDeviceGraphFromDiscovery = require("./buttons/ButtonGenerateD
     7
 ]);
 (0, _spinalEnvViewerContextMenuService.spinalContextMenuService).registerApp("GraphManagerSideBar", new (0, _buttonGenerateDeviceGraphFromDiscovery.ButtonGenerateDeviceGraphFromDiscovery)(), [
+    7
+]);
+(0, _spinalEnvViewerContextMenuService.spinalContextMenuService).registerApp("GraphManagerSideBar", new (0, _buttonUpdateProfileGenerated.ButtonUpdateProfileGenerated)(), [
     7
 ]);
 /* ********** */ /* EXTENSIONS */ /* ********** */ (0, _spinalEnvViewerPanelManagerService.SpinalMountExtention).mount({
@@ -314,8 +321,16 @@ var _buttonGenerateDeviceGraphFromDiscovery = require("./buttons/ButtonGenerateD
     // where to  append the Compoment
     parentContainer: document.body
 });
+(0, _spinalEnvViewerPanelManagerService.SpinalMountExtention).mount({
+    // name registered.
+    name: "DialogUpdateDeviceProfile",
+    // Vue.extend to create a Compoment constructor
+    vueMountComponent: (0, _vueDefault.default).extend((0, _updateDeviceProfileVueDefault.default)),
+    // where to  append the Compoment
+    parentContainer: document.body
+});
 
-},{"vue":"gt5MM","vuetify":"WtHLj","spinal-env-viewer-plugin-forge":"8YZk7","spinal-env-viewer-panel-manager-service":"7Uw4d","spinal-env-viewer-panel-manager-service_spinalforgeextention":"1mGHd","spinal-env-viewer-context-menu-service":"kHlxv","./vue/addDevices.vue":"1jIZA","./vue/addDeviceProfiles.vue":"bLrB0","./vue/itemList.vue":"4Cc9z","./vue/ItemDetail.vue":"aWpgj","./vue/monitoringDetails.vue":"kPFwh","./vue/itemSupervision.vue":"jagd6","./vue/globalSupervision.vue":"3ON8N","./vue/ShowBacnetValue.vue":"e2tMb","./buttons/ButtonAddDeviceProfileContext":"4phzZ","./buttons/ButtonAddDeviceProfiles":"bARBN","./buttons/ButtonAddDevices":"aUHJe","./buttons/ButtonDisplayXMLFile":"lnYO4","./buttons/ButtonGenerateDeviceGraph":"f9Wfx","./buttons/ButtonItemList":"FxmFn","./buttons/ButtonItemDetail":"9D71e","./buttons/ButtonSaveProfileAsJson":"gCjSD","./buttons/ButtonMonitoringConfiguration":"7cKsg","./buttons/ButtonItemSupervision":"lnyzO","./buttons/ButtonGlobalSupervision":"4ahOK","./buttons/ButtonGenerateDeviceGraphFromDiscovery":"jYorH","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"7Uw4d":[function(require,module,exports,__globalThis) {
+},{"vue":"gt5MM","vuetify":"WtHLj","spinal-env-viewer-plugin-forge":"8YZk7","spinal-env-viewer-panel-manager-service":"7Uw4d","spinal-env-viewer-panel-manager-service_spinalforgeextention":"1mGHd","spinal-env-viewer-context-menu-service":"kHlxv","./vue/addDevices.vue":"1jIZA","./vue/addDeviceProfiles.vue":"bLrB0","./vue/itemList.vue":"4Cc9z","./vue/ItemDetail.vue":"aWpgj","./vue/monitoringDetails.vue":"kPFwh","./vue/itemSupervision.vue":"jagd6","./vue/globalSupervision.vue":"3ON8N","./vue/ShowBacnetValue.vue":"e2tMb","./vue/updateDeviceProfile.vue":"UigcY","./buttons/ButtonAddDeviceProfileContext":"4phzZ","./buttons/ButtonAddDeviceProfiles":"bARBN","./buttons/ButtonAddDevices":"aUHJe","./buttons/ButtonDisplayXMLFile":"lnYO4","./buttons/ButtonGenerateDeviceGraph":"f9Wfx","./buttons/ButtonItemList":"FxmFn","./buttons/ButtonItemDetail":"9D71e","./buttons/ButtonSaveProfileAsJson":"gCjSD","./buttons/ButtonMonitoringConfiguration":"7cKsg","./buttons/ButtonItemSupervision":"lnyzO","./buttons/ButtonGlobalSupervision":"4ahOK","./buttons/ButtonGenerateDeviceGraphFromDiscovery":"jYorH","./buttons/ButtonUpdateProfileGenerated":"gwmoB","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"7Uw4d":[function(require,module,exports,__globalThis) {
 /*
  * Copyright 2018 SpinalCom - www.spinalcom.com
  *
@@ -841,10 +856,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("88fd1f67f96321cd").render;
     script.staticRenderFns = require("88fd1f67f96321cd").staticRenderFns;
-    script._scopeId = "data-v-8e8477";
+    script._scopeId = "data-v-e5c136";
     script.__cssModules = require("bb60b98095020f65").default;
     require("e01e91ef773d855").default(script);
-    script.__scopeId = 'data-v-8e8477';
+    script.__scopeId = 'data-v-e5c136';
     script.__file = "addDevices.vue";
 };
 initialize();
@@ -916,20 +931,20 @@ exports.default = options; // parcel transformer vue2 compiler hack
 },{"spinal-model-graph":"fkEXw","spinal-env-viewer-graph-service":"9n7zp","../build/DeviceHelper":"biglE","../FileExplorer":"mhXAV","bfa6e76c77c3189b":"7fkbn","71648ea7bcc10d87":"jhUEF","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"biglE":[function(require,module,exports,__globalThis) {
 /*
  * Copyright 2020 SpinalCom - www.spinalcom.com
- * 
+ *
  * This file is part of SpinalCore.
- * 
+ *
  * Please read all of the following terms and conditions
  * of the Free Software license Agreement ("Agreement")
  * carefully.
- * 
+ *
  * This Agreement is a legally binding contract between
  * the Licensee (as defined below) and SpinalCom that
  * sets forth the terms and conditions that govern your
  * use of the Program. By installing and/or using the
  * Program, you agree to abide by all the terms and
  * conditions stated or referenced herein.
- * 
+ *
  * If you do not agree to abide by these terms and
  * conditions, do not demonstrate your acceptance and do
  * not install or use the Program.
@@ -1213,7 +1228,7 @@ class DeviceHelper {
         } else console.log("Cr\xe9ation des BacnetValues d\xe9j\xe0 effectu\xe9e");
     }
     static async generateBacNetValuesFromDiscovery(parentNodeId, parentContextId, deviceSelectedId, networkSelectedId, contextSelectedId) {
-        // Get node 1 
+        // Get node 1
         const selectedDeviceNode = (0, _spinalEnvViewerGraphService.SpinalGraphService).getRealNode(deviceSelectedId);
         // Get context 1
         const context1 = (0, _spinalEnvViewerGraphService.SpinalGraphService).getRealNode(contextSelectedId);
@@ -1240,7 +1255,7 @@ class DeviceHelper {
         for (const child of childrenToAdd){
             const childNodeConfig = DeviceHelper.setChildNodeConfiguration(child.info.typeNetwork.get(), child.info.type.get());
             const n = new (0, _spinalEnvViewerGraphService.SpinalNode)(childNodeConfig[2], childNodeConfig[1]);
-            prom.push(node2.addChildInContext(n, childNodeConfig[0], 'PtrLst', context2));
+            prom.push(node2.addChildInContext(n, childNodeConfig[0], "PtrLst", context2));
             prom.push(DeviceHelper.linkChildren(n, child, context1, context2, childNodeConfig[3]));
         }
         return Promise.all(prom);
@@ -1253,7 +1268,7 @@ class DeviceHelper {
                 return m[1].toUpperCase();
             });
             const grandChildNode = new (0, _spinalEnvViewerGraphService.SpinalNode)(grandChild.info.name.get(), grandChildType);
-            prom.push(n.addChildInContext(grandChildNode, rel2, 'PtrLst', context2));
+            prom.push(n.addChildInContext(grandChildNode, rel2, "PtrLst", context2));
             //prom.push(DeviceHelper.getAttributeFromNode(grandChild));
             //console.log(DeviceHelper.getAttributeByLabelAndCategory(grandChild));
             let attributeObj = {
@@ -1272,80 +1287,80 @@ class DeviceHelper {
     }
     static setChildNodeConfiguration(bacnetType, nodeType) {
         let combine = bacnetType + "-" + nodeType;
-        let relationName = '';
-        let typeName = '';
-        let name = '';
-        let grandChildRelation = '';
+        let relationName = "";
+        let typeName = "";
+        let name = "";
+        let grandChildRelation = "";
         let resTab = [];
         switch(combine){
             case "analog_value-BmsEndpointGroup":
                 relationName = "hasAnalogValues";
-                typeName = 'analogValues';
-                name = 'Analog Values';
-                grandChildRelation = 'hasAnalogValue';
+                typeName = "analogValues";
+                name = "Analog Values";
+                grandChildRelation = "hasAnalogValue";
                 resTab.push(relationName, typeName, name, grandChildRelation);
                 break;
             case "analog_input-BmsEndpointGroup":
-                relationName = 'hasAnalogInputs';
-                typeName = 'analogInputs';
-                name = 'Analog Input';
-                grandChildRelation = 'hasAnalogInput';
+                relationName = "hasAnalogInputs";
+                typeName = "analogInputs";
+                name = "Analog Input";
+                grandChildRelation = "hasAnalogInput";
                 resTab.push(relationName, typeName, name, grandChildRelation);
                 break;
             case "analog_output-BmsEndpointGroup":
                 relationName = "hasAnalogOutputs";
-                typeName = 'analogOutputs';
-                name = 'Analog Output';
-                grandChildRelation = 'hasAnalogOutput';
+                typeName = "analogOutputs";
+                name = "Analog Output";
+                grandChildRelation = "hasAnalogOutput";
                 resTab.push(relationName, typeName, name, grandChildRelation);
                 break;
             case "multi_state_output-BmsEndpointGroup":
                 relationName = "hasMultiStateOutputs";
-                typeName = 'multiStateOutputs';
-                name = 'Multi State Output';
-                grandChildRelation = 'hasMultiStateOutput';
+                typeName = "multiStateOutputs";
+                name = "Multi State Output";
+                grandChildRelation = "hasMultiStateOutput";
                 resTab.push(relationName, typeName, name, grandChildRelation);
                 break;
             case "multi_state_input-BmsEndpointGroup":
                 relationName = "hasMultiStateInputs";
-                typeName = 'multiStateInputs';
-                name = 'Multi State Input';
-                grandChildRelation = 'hasMultiStateInput';
+                typeName = "multiStateInputs";
+                name = "Multi State Input";
+                grandChildRelation = "hasMultiStateInput";
                 resTab.push(relationName, typeName, name, grandChildRelation);
                 break;
             case "multi_state_value-BmsEndpointGroup":
                 relationName = "hasMultiStateValues";
-                typeName = 'multiStateValues';
-                name = 'Multi-State Value';
-                grandChildRelation = 'hasMultiStateValue';
+                typeName = "multiStateValues";
+                name = "Multi-State Value";
+                grandChildRelation = "hasMultiStateValue";
                 resTab.push(relationName, typeName, name, grandChildRelation);
                 break;
             case "binary_value-BmsEndpointGroup":
                 relationName = "hasBinaryValues";
-                typeName = 'binaryValues';
-                name = 'Binary Values';
-                grandChildRelation = 'hasBinaryValue';
+                typeName = "binaryValues";
+                name = "Binary Values";
+                grandChildRelation = "hasBinaryValue";
                 resTab.push(relationName, typeName, name, grandChildRelation);
                 break;
             case "binary_output-BmsEndpointGroup":
                 relationName = "hasBinaryOutputs";
-                typeName = 'binaryOutputs';
-                name = 'Binary Output';
-                grandChildRelation = 'hasBinaryOutput';
+                typeName = "binaryOutputs";
+                name = "Binary Output";
+                grandChildRelation = "hasBinaryOutput";
                 resTab.push(relationName, typeName, name, grandChildRelation);
                 break;
             case "binary_input-BmsEndpointGroup":
                 relationName = "hasBinaryInputs";
-                typeName = 'binaryInputs';
-                name = 'Binary Input';
-                grandChildRelation = 'hasBinaryInput';
+                typeName = "binaryInputs";
+                name = "Binary Input";
+                grandChildRelation = "hasBinaryInput";
                 resTab.push(relationName, typeName, name, grandChildRelation);
                 break;
             case "network_value-BmsEndpointGroup":
                 relationName = "hasNetworkValues";
-                typeName = 'networkValues';
-                name = 'Network Values';
-                grandChildRelation = 'hasNetworkValue';
+                typeName = "networkValues";
+                name = "Network Values";
+                grandChildRelation = "hasNetworkValue";
                 resTab.push(relationName, typeName, name, grandChildRelation);
                 break;
             default:
@@ -1423,7 +1438,7 @@ class DeviceHelper {
         });
         console.log("blob");
         console.log(blobDataToExport);
-        var link = document.createElement('a');
+        var link = document.createElement("a");
         link.href = window.URL.createObjectURL(blobDataToExport);
         link.download = "item_list.json";
         link.click();
@@ -1471,7 +1486,7 @@ class DeviceHelper {
         ], {
             type: ".json"
         });
-        var link = document.createElement('a');
+        var link = document.createElement("a");
         link.href = window.URL.createObjectURL(blobDataToExport);
         link.download = "item_list.json";
         link.click();
@@ -1719,17 +1734,19 @@ class DeviceHelper {
         };
     }
     static async itemDetailInputOutput(selectedNode) {
-        var tab = new Object();
+        var tab = {
+            NetworkValue: [],
+            AnalogValue: [],
+            BinaryValue: [],
+            MultiStateValue: [],
+            AnalogInput: [],
+            BinaryInput: [],
+            MultiStateInput: [],
+            AnalogOutput: [],
+            BitString: [],
+            others: []
+        };
         var idx = "";
-        tab.NetworkValue = [];
-        tab.AnalogValue = [];
-        tab.BinaryValue = [];
-        tab.MultiStateValue = [];
-        tab.AnalogInput = [];
-        tab.BinaryInput = [];
-        tab.MultiStateInput = [];
-        tab.AnalogOutput = [];
-        tab.others = [];
         var tempTab = tab;
         var parent1 = await (0, _spinalEnvViewerGraphService.SpinalGraphService).getParents(selectedNode.id, "hasItem");
         var nodeParent1 = await (0, _spinalEnvViewerGraphService.SpinalGraphService).getNodeAsync(parent1[0].id._data);
@@ -1743,37 +1760,41 @@ class DeviceHelper {
             console.log(valueNode);
             var title = "undefined";
             switch(valueNode.type._data){
-                case 'networkValues':
+                case "networkValues":
                     tempTab = tab.NetworkValue;
                     title = "NV_";
                     break;
-                case 'analogValues':
+                case "analogValues":
                     tempTab = tab.AnalogValue;
                     title = "AV_";
                     break;
-                case 'binaryValues':
+                case "binaryValues":
                     tempTab = tab.BinaryValue;
                     title = "BV_";
                     break;
-                case 'multiStateValues':
+                case "multiStateValues":
                     tempTab = tab.MultiStateValue;
                     title = "MSV_";
                     break;
-                case 'analogInputs':
+                case "analogInputs":
                     tempTab = tab.AnalogInput;
                     title = "AI_";
                     break;
-                case 'analogOutputs':
+                case "analogOutputs":
                     tempTab = tab.AnalogOutput;
                     title = "AO_";
                     break;
-                case 'binaryInputs':
+                case "binaryInputs":
                     tempTab = tab.BinaryInput;
                     title = "BI_";
                     break;
-                case 'multiStateInputs':
+                case "multiStateInputs":
                     tempTab = tab.MultiStateInput;
                     title = "MSI_";
+                    break;
+                case "bitStringValues":
+                    tempTab = tab.BitString;
+                    title = "BSV_";
                     break;
                 default:
                     console.log("default");
@@ -1868,7 +1889,7 @@ class DeviceHelper {
                 let tabLinks = tab[elt].links;
                 let item_name = tab[elt].name._data;
                 let item_type;
-                let prefix = item_name.split('_')[0];
+                let prefix = item_name.split("_")[0];
                 if (prefix == "FC") item_type = "Fan Coil";
                 else if (prefix == "L") item_type = "Lamp";
                 else if (prefix == "B") item_type = "Blind";
@@ -2013,10 +2034,10 @@ class DeviceHelper {
     ////////////////////////////// ITEM SUPERVISION FUNCTIONS ///////////////////////////
     /////////////////////////////////////////////////////////////////////////////////////
     static getTitle(title) {
-        let titleReturned = '';
+        let titleReturned = "";
         title = title[0].toUpperCase() + title.slice(1);
         for(let i = 0; i < title.length; i++)if (title[i] === title[i].toUpperCase() && title[i] !== title[i].toLowerCase()) titleReturned += title[i];
-        titleReturned += '_';
+        titleReturned += "_";
         return titleReturned;
     }
     static async itemSupervisionInputOutput(parentId) {
@@ -2028,7 +2049,7 @@ class DeviceHelper {
             let childNode = (0, _spinalEnvViewerGraphService.SpinalGraphService).getRealNode(child.id.get());
             let bacnetTypesNode = await childNode.getChildrenInContext(this.context);
             for (let bacnetType of bacnetTypesNode){
-                if (bacnetType.info.type != 'networkValues') {
+                if (bacnetType.info.type != "networkValues") {
                     let bacnetValues = await bacnetType.getChildrenInContext(this.context);
                     if (bacnetValues.length != 0) {
                         let title = DeviceHelper.getTitle(bacnetType.info.type.get());
@@ -2320,7 +2341,7 @@ class DeviceHelper {
     //       if(tab[elt].intervalTime != savedTab[elt].intervalTime){
     //         if(tab[elt].intervalTime == null || tab[elt].intervalTime == "null"){
     //           //clear
-    //           let parent = await SpinalGraphService.getParents(tab[elt].nodeId, "hasIntervalTime");  
+    //           let parent = await SpinalGraphService.getParents(tab[elt].nodeId, "hasIntervalTime");
     //           if(parent.length !=0){
     //             await this.clearLinksOneByOne(parent[0].id.get(), tab[elt].nodeId, "hasIntervalTime", SPINAL_RELATION_PTR_LST_TYPE);
     //             spinalEventEmitter.emit("deviceProfileContext-ChangeMonitoring", {
@@ -2580,6 +2601,8 @@ parcelHelpers.export(exports, "DEVICE_PROFILES_TYPE", ()=>DEVICE_PROFILES_TYPE);
 parcelHelpers.export(exports, "DEVICE_TYPE", ()=>DEVICE_TYPE);
 parcelHelpers.export(exports, "PART_RELATION_NAME", ()=>PART_RELATION_NAME);
 parcelHelpers.export(exports, "PART_RELATION_TYPE", ()=>PART_RELATION_TYPE);
+parcelHelpers.export(exports, "endpointTypes", ()=>endpointTypes);
+parcelHelpers.export(exports, "bacnetGroupInfo", ()=>bacnetGroupInfo);
 var _spinalEnvViewerGraphService = require("spinal-env-viewer-graph-service");
 const DEVICE_RELATION_NAME = 'hasDevice';
 const DEVICE_RELATION_TYPE = (0, _spinalEnvViewerGraphService.SPINAL_RELATION_LST_PTR_TYPE);
@@ -2587,6 +2610,141 @@ const DEVICE_PROFILES_TYPE = "deviceProfile";
 const DEVICE_TYPE = "device";
 const PART_RELATION_NAME = 'hasParts';
 const PART_RELATION_TYPE = (0, _spinalEnvViewerGraphService.SPINAL_RELATION_LST_PTR_TYPE);
+const endpointTypes = Object.freeze({
+    0: "Analog Input",
+    1: "Analog Output",
+    2: "Analog Values",
+    3: "Binary Input",
+    4: "Binary Output",
+    5: "Binary Values",
+    13: "Multi State Input",
+    14: "Multi State Output",
+    19: "Multi-State Value",
+    55: "Binary Lighting output",
+    12: "Loop",
+    39: "Bit_String"
+});
+const bacnetGroupInfo = Object.freeze({
+    "Analog Input": {
+        id: 0,
+        nodeType: "analogInputs",
+        childType: "analogInput",
+        parentRelationName: "hasAnalogInputs",
+        childRelationName: "hasAnalogInput"
+    },
+    "Analog Output": {
+        id: 1,
+        nodeType: "analogOutputs",
+        childType: "analogOutput",
+        parentRelationName: "hasAnalogOutputs",
+        childRelationName: "hasAnalogOutput"
+    },
+    "Analog Values": {
+        id: 2,
+        nodeType: "analogValues",
+        childType: "analogValue",
+        parentRelationName: "hasAnalogValues",
+        childRelationName: "hasAnalogValue"
+    },
+    "Binary Input": {
+        id: 3,
+        nodeType: "binaryInputs",
+        childType: "binaryInput",
+        parentRelationName: "hasBinaryInputs",
+        childRelationName: "hasBinaryInput"
+    },
+    "Binary Output": {
+        id: 4,
+        nodeType: "binaryOutputs",
+        childType: "binaryOutput",
+        parentRelationName: "hasBinaryOutputs",
+        childRelationName: "hasBinaryOutput"
+    },
+    "Binary Values": {
+        id: 5,
+        nodeType: "binaryValues",
+        childType: "binaryValue",
+        parentRelationName: "hasBinaryValues",
+        childRelationName: "hasBinaryValue"
+    },
+    "Multi State Input": {
+        id: 13,
+        nodeType: "multiStateInputs",
+        childType: "multiStateInput",
+        parentRelationName: "hasMultiStateInputs",
+        childRelationName: "hasMultiStateInput"
+    },
+    "Multi State Output": {
+        id: 14,
+        nodeType: "multiStateOutputs",
+        childType: "multiStateOutput",
+        parentRelationName: "hasMultiStateOutputs",
+        childRelationName: "hasMultiStateOutput"
+    },
+    "Multi-State Value": {
+        id: 19,
+        nodeType: "multiStateValues",
+        childType: "multiStateValue",
+        parentRelationName: "hasMultiStateValues",
+        childRelationName: "hasMultiStateValue"
+    },
+    "Binary Lighting output": {
+        id: 55,
+        nodeType: "binaryLightingOutputs",
+        childType: "binaryLightingOutput",
+        parentRelationName: "hasBinaryLightingOutputs",
+        childRelationName: "hasBinaryLightingOutput"
+    },
+    "Loop": {
+        id: 12,
+        nodeType: "loopValues",
+        childType: "loopValue",
+        parentRelationName: "hasLoopValues",
+        childRelationName: "hasLoopValue"
+    },
+    "Bit_String": {
+        id: 39,
+        nodeType: "bitStringValues",
+        childType: "bitStringValue",
+        parentRelationName: "hasBitStringValues",
+        childRelationName: "hasBitStringValue"
+    }
+}); // export const spinalNodeTypes = Object.freeze({
+ //     "Analog Input": "analogInput",
+ //     "Analog Output": "analogOutput",
+ //     "Analog Values": "analogValues",
+ //     "Binary Input": "binaryInput",
+ //     "Binary Output": "binaryOutput",
+ //     "Binary Values": "binaryValues",
+ //     "Multi State Input": "multiStateInput",
+ //     "Multi State Output": "multiStateOutput",
+ //     "Multi-State Value": "multiStateValue",
+ //     "Binary Lighting Output": "binaryLightingOutput",
+ // })
+ // export const relationNames = Object.freeze({
+ //     "Analog Input": "hasAnalogInput",
+ //     "Analog Output": "hasAnalogOutput",
+ //     "Analog Values": "hasAnalogValues",
+ //     "Binary Input": "hasBinaryInput",
+ //     "Binary Output": "hasBinaryOutput",
+ //     "Binary Values": "hasBinaryValues",
+ //     "Multi State Input": "hasMultiStateInput",
+ //     "Multi State Output": "hasMultiStateOutput",
+ //     "Multi-State Value": "hasMultiStateValue",
+ //     "Binary Lighting Output": "hasBinaryLightingOutput",
+ // })
+ // export const groupNamesToIds = Object.freeze({
+ //     "Analog Input": 0,
+ //     "Analog Output": 1,
+ //     "Analog Values": 2,
+ //     "Binary Input": 3,
+ //     "Binary Output": 4,
+ //     "Binary Values": 5,
+ //     "Multi State Input": 13,
+ //     "Multi State Output": 14,
+ //     "Multi-State Value": 19,
+ //     "Binary Lighting Output": 55
+ // });
 
 },{"spinal-env-viewer-graph-service":"9n7zp","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"mhXAV":[function(require,module,exports,__globalThis) {
 /*
@@ -2630,8 +2788,10 @@ var _spinalCoreConnectorjsType = require("spinal-core-connectorjs_type");
 var _deviceHelper = require("./build/DeviceHelper");
 var _spinalModelGraph = require("spinal-model-graph");
 var _fs = require("fs");
-const xml2js = require("72a4c164429e014b");
-const axios = require("10e04e0f3d4fda36");
+var _xml2Js = require("xml2js");
+var _xml2JsDefault = parcelHelpers.interopDefault(_xml2Js);
+var _axios = require("axios");
+var _axiosDefault = parcelHelpers.interopDefault(_axios);
 class FileExplorer {
     static async getDirectory(selectedNode) {
         if (selectedNode != undefined) {
@@ -2711,10 +2871,10 @@ class FileExplorer {
         return new Promise(async (resolve, reject)=>{
             xmlFile._ptr.load((path)=>{
                 const server_id = path._server_id;
-                axios.get(`/sceen/_?u=${server_id}`, {
+                (0, _axiosDefault.default).get(`/sceen/_?u=${server_id}`, {
                     responseEncoding: 'utf8'
                 }).then((data)=>{
-                    xml2js.parseStringPromise(data.data, {
+                    (0, _xml2JsDefault.default).parseStringPromise(data.data, {
                         mergeAttrs: true,
                         explicitArray: false,
                         preserveWhitespace: true
@@ -2746,7 +2906,7 @@ class FileExplorer {
     // analyse du fichier BOG
     static async parseBOGFile(xmlFile) {
         return new Promise((resolve, reject)=>{
-            xml2js.parseStringPromise(xmlFile, {
+            (0, _xml2JsDefault.default).parseStringPromise(xmlFile, {
                 mergeAttrs: true,
                 explicitArray: false
             }).then((result)=>{
@@ -2834,7 +2994,7 @@ class FileExplorer {
     }
 }
 
-},{"spinal-env-viewer-graph-service":"9n7zp","spinal-models-documentation":"dcbQz","spinal-core-connectorjs_type":"fRH70","./build/DeviceHelper":"biglE","spinal-model-graph":"fkEXw","fs":"jhUEF","72a4c164429e014b":"7fkbn","10e04e0f3d4fda36":"jo6P5","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"jhUEF":[function(require,module,exports,__globalThis) {
+},{"spinal-env-viewer-graph-service":"9n7zp","spinal-models-documentation":"dcbQz","spinal-core-connectorjs_type":"fRH70","./build/DeviceHelper":"biglE","spinal-model-graph":"fkEXw","fs":"jhUEF","xml2js":"7fkbn","axios":"jo6P5","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"jhUEF":[function(require,module,exports,__globalThis) {
 "use strict";
 
 },{}],"7fkbn":[function(require,module,exports,__globalThis) {
@@ -6533,6 +6693,7 @@ class FileExplorer {
 },{"13410777db2f54ad":"bY4if","d9a5d36551474a58":"1VQLm","8551b3c8f0063f8b":"9OO6G","7ac38f981f246dd7":"ifmcs","524970f650843682":"l8XYx","657f91eda6e269d2":"lc6iE"}],"bY4if":[function(require,module,exports,__globalThis) {
 var Buffer = require("e8399c94bace2e95").Buffer;
 (function(sax) {
+    // wrapper for non-node envs
     sax.parser = function(strict, opt) {
         return new SAXParser(strict, opt);
     };
@@ -6589,9 +6750,13 @@ var Buffer = require("e8399c94bace2e95").Buffer;
         clearBuffers(parser);
         parser.q = parser.c = '';
         parser.bufferCheckPosition = sax.MAX_BUFFER_LENGTH;
+        parser.encoding = null;
         parser.opt = opt || {};
         parser.opt.lowercase = parser.opt.lowercase || parser.opt.lowercasetags;
         parser.looseCase = parser.opt.lowercase ? 'toLowerCase' : 'toUpperCase';
+        parser.opt.maxEntityCount = parser.opt.maxEntityCount || 512;
+        parser.opt.maxEntityDepth = parser.opt.maxEntityDepth || 4;
+        parser.entityCount = parser.entityDepth = 0;
         parser.tags = [];
         parser.closed = parser.closedRoot = parser.sawRoot = false;
         parser.tag = parser.error = null;
@@ -6697,6 +6862,22 @@ var Buffer = require("e8399c94bace2e95").Buffer;
     function createStream(strict, opt) {
         return new SAXStream(strict, opt);
     }
+    function determineBufferEncoding(data, isEnd) {
+        // BOM-based detection is the most reliable signal when present.
+        if (data.length >= 2) {
+            if (data[0] === 0xff && data[1] === 0xfe) return 'utf-16le';
+            if (data[0] === 0xfe && data[1] === 0xff) return 'utf-16be';
+        }
+        if (data.length >= 3 && data[0] === 0xef && data[1] === 0xbb && data[2] === 0xbf) return 'utf8';
+        if (data.length >= 4) {
+            // XML documents without a BOM still start with "<?xml", which is enough
+            // to distinguish UTF-16LE/BE from UTF-8 by looking at the zero bytes.
+            if (data[0] === 0x3c && data[1] === 0x00 && data[2] === 0x3f && data[3] === 0x00) return 'utf-16le';
+            if (data[0] === 0x00 && data[1] === 0x3c && data[2] === 0x00 && data[3] === 0x3f) return 'utf-16be';
+            return 'utf8';
+        }
+        return isEnd ? 'utf8' : null;
+    }
     function SAXStream(strict, opt) {
         if (!(this instanceof SAXStream)) return new SAXStream(strict, opt);
         Stream.apply(this);
@@ -6714,6 +6895,7 @@ var Buffer = require("e8399c94bace2e95").Buffer;
             me._parser.error = null;
         };
         this._decoder = null;
+        this._decoderBuffer = null;
         streamWraps.forEach(function(ev) {
             Object.defineProperty(me, 'on' + ev, {
                 get: function() {
@@ -6737,13 +6919,43 @@ var Buffer = require("e8399c94bace2e95").Buffer;
             value: SAXStream
         }
     });
-    SAXStream.prototype.write = function(data) {
-        if (typeof Buffer === 'function' && typeof Buffer.isBuffer === 'function' && Buffer.isBuffer(data)) {
-            if (!this._decoder) {
-                var SD = require("f36f08810ace8da5").StringDecoder;
-                this._decoder = new SD('utf8');
+    SAXStream.prototype._decodeBuffer = function(data, isEnd) {
+        if (this._decoderBuffer) {
+            // Keep incomplete leading bytes until we have enough data to infer the
+            // stream encoding, then decode the buffered prefix together with the next chunk.
+            data = Buffer.concat([
+                this._decoderBuffer,
+                data
+            ]);
+            this._decoderBuffer = null;
+        }
+        if (!this._decoder) {
+            var encoding = determineBufferEncoding(data, isEnd);
+            if (!encoding) {
+                // A very short first chunk may not contain enough bytes to detect the
+                // encoding yet, so defer decoding until the next write/end call.
+                this._decoderBuffer = data;
+                return '';
             }
-            data = this._decoder.write(data);
+            // Store the detected transport encoding so strict mode can compare it
+            // with the optional encoding declared in the XML prolog later on.
+            this._parser.encoding = encoding;
+            this._decoder = new TextDecoder(encoding);
+        }
+        return this._decoder.decode(data, {
+            stream: !isEnd
+        });
+    };
+    SAXStream.prototype.write = function(data) {
+        if (typeof Buffer === 'function' && typeof Buffer.isBuffer === 'function' && Buffer.isBuffer(data)) data = this._decodeBuffer(data, false);
+        else if (this._decoderBuffer) {
+            // Flush any buffered binary prefix before handling a string chunk.
+            // This only matters if the caller mixes Buffer and string writes (used in test).
+            var remaining = this._decodeBuffer(Buffer.alloc(0), true);
+            if (remaining) {
+                this._parser.write(remaining);
+                this.emit('data', remaining);
+            }
         }
         this._parser.write(data.toString());
         this.emit('data', data);
@@ -6751,6 +6963,20 @@ var Buffer = require("e8399c94bace2e95").Buffer;
     };
     SAXStream.prototype.end = function(chunk) {
         if (chunk && chunk.length) this.write(chunk);
+        // Flush any remaining decoded data from the TextDecoder
+        if (this._decoderBuffer) {
+            var finalChunk = this._decodeBuffer(Buffer.alloc(0), true);
+            if (finalChunk) {
+                this._parser.write(finalChunk);
+                this.emit('data', finalChunk);
+            }
+        } else if (this._decoder) {
+            var remaining = this._decoder.decode();
+            if (remaining) {
+                this._parser.write(remaining);
+                this.emit('data', remaining);
+            }
+        }
         this._parser.end();
         return true;
     };
@@ -6767,8 +6993,8 @@ var Buffer = require("e8399c94bace2e95").Buffer;
     };
     // this really needs to be replaced with character classes.
     // XML allows all manner of ridiculous numbers and digits.
-    var CDATA = '[CDATA[';
-    var DOCTYPE = 'DOCTYPE';
+    var CDATAre = /^\[CDATA\[$/i;
+    var DOCTYPEre = /^DOCTYPE$/i;
     var XML_NAMESPACE = 'http://www.w3.org/XML/1998/namespace';
     var XMLNS_NAMESPACE = 'http://www.w3.org/2000/xmlns/';
     var rootNS = {
@@ -6789,7 +7015,7 @@ var Buffer = require("e8399c94bace2e95").Buffer;
         return c === ' ' || c === '\n' || c === '\r' || c === '\t';
     }
     function isQuote(c) {
-        return c === '"' || c === '\'';
+        return c === '"' || c === "'";
     }
     function isAttribEnd(c) {
         return c === '>' || isWhitespace(c);
@@ -6837,270 +7063,270 @@ var Buffer = require("e8399c94bace2e95").Buffer;
         CLOSE_TAG: S++,
         CLOSE_TAG_SAW_WHITE: S++,
         SCRIPT: S++,
-        SCRIPT_ENDING: S++ // <script> ... <
+        SCRIPT_ENDING: S++
     };
-    sax.XML_ENTITIES = {
-        'amp': '&',
-        'gt': '>',
-        'lt': '<',
-        'quot': '"',
-        'apos': "'"
-    };
-    sax.ENTITIES = {
-        'amp': '&',
-        'gt': '>',
-        'lt': '<',
-        'quot': '"',
-        'apos': "'",
-        'AElig': 198,
-        'Aacute': 193,
-        'Acirc': 194,
-        'Agrave': 192,
-        'Aring': 197,
-        'Atilde': 195,
-        'Auml': 196,
-        'Ccedil': 199,
-        'ETH': 208,
-        'Eacute': 201,
-        'Ecirc': 202,
-        'Egrave': 200,
-        'Euml': 203,
-        'Iacute': 205,
-        'Icirc': 206,
-        'Igrave': 204,
-        'Iuml': 207,
-        'Ntilde': 209,
-        'Oacute': 211,
-        'Ocirc': 212,
-        'Ograve': 210,
-        'Oslash': 216,
-        'Otilde': 213,
-        'Ouml': 214,
-        'THORN': 222,
-        'Uacute': 218,
-        'Ucirc': 219,
-        'Ugrave': 217,
-        'Uuml': 220,
-        'Yacute': 221,
-        'aacute': 225,
-        'acirc': 226,
-        'aelig': 230,
-        'agrave': 224,
-        'aring': 229,
-        'atilde': 227,
-        'auml': 228,
-        'ccedil': 231,
-        'eacute': 233,
-        'ecirc': 234,
-        'egrave': 232,
-        'eth': 240,
-        'euml': 235,
-        'iacute': 237,
-        'icirc': 238,
-        'igrave': 236,
-        'iuml': 239,
-        'ntilde': 241,
-        'oacute': 243,
-        'ocirc': 244,
-        'ograve': 242,
-        'oslash': 248,
-        'otilde': 245,
-        'ouml': 246,
-        'szlig': 223,
-        'thorn': 254,
-        'uacute': 250,
-        'ucirc': 251,
-        'ugrave': 249,
-        'uuml': 252,
-        'yacute': 253,
-        'yuml': 255,
-        'copy': 169,
-        'reg': 174,
-        'nbsp': 160,
-        'iexcl': 161,
-        'cent': 162,
-        'pound': 163,
-        'curren': 164,
-        'yen': 165,
-        'brvbar': 166,
-        'sect': 167,
-        'uml': 168,
-        'ordf': 170,
-        'laquo': 171,
-        'not': 172,
-        'shy': 173,
-        'macr': 175,
-        'deg': 176,
-        'plusmn': 177,
-        'sup1': 185,
-        'sup2': 178,
-        'sup3': 179,
-        'acute': 180,
-        'micro': 181,
-        'para': 182,
-        'middot': 183,
-        'cedil': 184,
-        'ordm': 186,
-        'raquo': 187,
-        'frac14': 188,
-        'frac12': 189,
-        'frac34': 190,
-        'iquest': 191,
-        'times': 215,
-        'divide': 247,
-        'OElig': 338,
-        'oelig': 339,
-        'Scaron': 352,
-        'scaron': 353,
-        'Yuml': 376,
-        'fnof': 402,
-        'circ': 710,
-        'tilde': 732,
-        'Alpha': 913,
-        'Beta': 914,
-        'Gamma': 915,
-        'Delta': 916,
-        'Epsilon': 917,
-        'Zeta': 918,
-        'Eta': 919,
-        'Theta': 920,
-        'Iota': 921,
-        'Kappa': 922,
-        'Lambda': 923,
-        'Mu': 924,
-        'Nu': 925,
-        'Xi': 926,
-        'Omicron': 927,
-        'Pi': 928,
-        'Rho': 929,
-        'Sigma': 931,
-        'Tau': 932,
-        'Upsilon': 933,
-        'Phi': 934,
-        'Chi': 935,
-        'Psi': 936,
-        'Omega': 937,
-        'alpha': 945,
-        'beta': 946,
-        'gamma': 947,
-        'delta': 948,
-        'epsilon': 949,
-        'zeta': 950,
-        'eta': 951,
-        'theta': 952,
-        'iota': 953,
-        'kappa': 954,
-        'lambda': 955,
-        'mu': 956,
-        'nu': 957,
-        'xi': 958,
-        'omicron': 959,
-        'pi': 960,
-        'rho': 961,
-        'sigmaf': 962,
-        'sigma': 963,
-        'tau': 964,
-        'upsilon': 965,
-        'phi': 966,
-        'chi': 967,
-        'psi': 968,
-        'omega': 969,
-        'thetasym': 977,
-        'upsih': 978,
-        'piv': 982,
-        'ensp': 8194,
-        'emsp': 8195,
-        'thinsp': 8201,
-        'zwnj': 8204,
-        'zwj': 8205,
-        'lrm': 8206,
-        'rlm': 8207,
-        'ndash': 8211,
-        'mdash': 8212,
-        'lsquo': 8216,
-        'rsquo': 8217,
-        'sbquo': 8218,
-        'ldquo': 8220,
-        'rdquo': 8221,
-        'bdquo': 8222,
-        'dagger': 8224,
-        'Dagger': 8225,
-        'bull': 8226,
-        'hellip': 8230,
-        'permil': 8240,
-        'prime': 8242,
-        'Prime': 8243,
-        'lsaquo': 8249,
-        'rsaquo': 8250,
-        'oline': 8254,
-        'frasl': 8260,
-        'euro': 8364,
-        'image': 8465,
-        'weierp': 8472,
-        'real': 8476,
-        'trade': 8482,
-        'alefsym': 8501,
-        'larr': 8592,
-        'uarr': 8593,
-        'rarr': 8594,
-        'darr': 8595,
-        'harr': 8596,
-        'crarr': 8629,
-        'lArr': 8656,
-        'uArr': 8657,
-        'rArr': 8658,
-        'dArr': 8659,
-        'hArr': 8660,
-        'forall': 8704,
-        'part': 8706,
-        'exist': 8707,
-        'empty': 8709,
-        'nabla': 8711,
-        'isin': 8712,
-        'notin': 8713,
-        'ni': 8715,
-        'prod': 8719,
-        'sum': 8721,
-        'minus': 8722,
-        'lowast': 8727,
-        'radic': 8730,
-        'prop': 8733,
-        'infin': 8734,
-        'ang': 8736,
-        'and': 8743,
-        'or': 8744,
-        'cap': 8745,
-        'cup': 8746,
-        'int': 8747,
-        'there4': 8756,
-        'sim': 8764,
-        'cong': 8773,
-        'asymp': 8776,
-        'ne': 8800,
-        'equiv': 8801,
-        'le': 8804,
-        'ge': 8805,
-        'sub': 8834,
-        'sup': 8835,
-        'nsub': 8836,
-        'sube': 8838,
-        'supe': 8839,
-        'oplus': 8853,
-        'otimes': 8855,
-        'perp': 8869,
-        'sdot': 8901,
-        'lceil': 8968,
-        'rceil': 8969,
-        'lfloor': 8970,
-        'rfloor': 8971,
-        'lang': 9001,
-        'rang': 9002,
-        'loz': 9674,
-        'spades': 9824,
-        'clubs': 9827,
-        'hearts': 9829,
-        'diams': 9830
-    };
+    sax.XML_ENTITIES = Object.assign(Object.create(null), {
+        amp: '&',
+        gt: '>',
+        lt: '<',
+        quot: '"',
+        apos: "'"
+    });
+    sax.ENTITIES = Object.assign(Object.create(null), {
+        amp: '&',
+        gt: '>',
+        lt: '<',
+        quot: '"',
+        apos: "'",
+        AElig: 198,
+        Aacute: 193,
+        Acirc: 194,
+        Agrave: 192,
+        Aring: 197,
+        Atilde: 195,
+        Auml: 196,
+        Ccedil: 199,
+        ETH: 208,
+        Eacute: 201,
+        Ecirc: 202,
+        Egrave: 200,
+        Euml: 203,
+        Iacute: 205,
+        Icirc: 206,
+        Igrave: 204,
+        Iuml: 207,
+        Ntilde: 209,
+        Oacute: 211,
+        Ocirc: 212,
+        Ograve: 210,
+        Oslash: 216,
+        Otilde: 213,
+        Ouml: 214,
+        THORN: 222,
+        Uacute: 218,
+        Ucirc: 219,
+        Ugrave: 217,
+        Uuml: 220,
+        Yacute: 221,
+        aacute: 225,
+        acirc: 226,
+        aelig: 230,
+        agrave: 224,
+        aring: 229,
+        atilde: 227,
+        auml: 228,
+        ccedil: 231,
+        eacute: 233,
+        ecirc: 234,
+        egrave: 232,
+        eth: 240,
+        euml: 235,
+        iacute: 237,
+        icirc: 238,
+        igrave: 236,
+        iuml: 239,
+        ntilde: 241,
+        oacute: 243,
+        ocirc: 244,
+        ograve: 242,
+        oslash: 248,
+        otilde: 245,
+        ouml: 246,
+        szlig: 223,
+        thorn: 254,
+        uacute: 250,
+        ucirc: 251,
+        ugrave: 249,
+        uuml: 252,
+        yacute: 253,
+        yuml: 255,
+        copy: 169,
+        reg: 174,
+        nbsp: 160,
+        iexcl: 161,
+        cent: 162,
+        pound: 163,
+        curren: 164,
+        yen: 165,
+        brvbar: 166,
+        sect: 167,
+        uml: 168,
+        ordf: 170,
+        laquo: 171,
+        not: 172,
+        shy: 173,
+        macr: 175,
+        deg: 176,
+        plusmn: 177,
+        sup1: 185,
+        sup2: 178,
+        sup3: 179,
+        acute: 180,
+        micro: 181,
+        para: 182,
+        middot: 183,
+        cedil: 184,
+        ordm: 186,
+        raquo: 187,
+        frac14: 188,
+        frac12: 189,
+        frac34: 190,
+        iquest: 191,
+        times: 215,
+        divide: 247,
+        OElig: 338,
+        oelig: 339,
+        Scaron: 352,
+        scaron: 353,
+        Yuml: 376,
+        fnof: 402,
+        circ: 710,
+        tilde: 732,
+        Alpha: 913,
+        Beta: 914,
+        Gamma: 915,
+        Delta: 916,
+        Epsilon: 917,
+        Zeta: 918,
+        Eta: 919,
+        Theta: 920,
+        Iota: 921,
+        Kappa: 922,
+        Lambda: 923,
+        Mu: 924,
+        Nu: 925,
+        Xi: 926,
+        Omicron: 927,
+        Pi: 928,
+        Rho: 929,
+        Sigma: 931,
+        Tau: 932,
+        Upsilon: 933,
+        Phi: 934,
+        Chi: 935,
+        Psi: 936,
+        Omega: 937,
+        alpha: 945,
+        beta: 946,
+        gamma: 947,
+        delta: 948,
+        epsilon: 949,
+        zeta: 950,
+        eta: 951,
+        theta: 952,
+        iota: 953,
+        kappa: 954,
+        lambda: 955,
+        mu: 956,
+        nu: 957,
+        xi: 958,
+        omicron: 959,
+        pi: 960,
+        rho: 961,
+        sigmaf: 962,
+        sigma: 963,
+        tau: 964,
+        upsilon: 965,
+        phi: 966,
+        chi: 967,
+        psi: 968,
+        omega: 969,
+        thetasym: 977,
+        upsih: 978,
+        piv: 982,
+        ensp: 8194,
+        emsp: 8195,
+        thinsp: 8201,
+        zwnj: 8204,
+        zwj: 8205,
+        lrm: 8206,
+        rlm: 8207,
+        ndash: 8211,
+        mdash: 8212,
+        lsquo: 8216,
+        rsquo: 8217,
+        sbquo: 8218,
+        ldquo: 8220,
+        rdquo: 8221,
+        bdquo: 8222,
+        dagger: 8224,
+        Dagger: 8225,
+        bull: 8226,
+        hellip: 8230,
+        permil: 8240,
+        prime: 8242,
+        Prime: 8243,
+        lsaquo: 8249,
+        rsaquo: 8250,
+        oline: 8254,
+        frasl: 8260,
+        euro: 8364,
+        image: 8465,
+        weierp: 8472,
+        real: 8476,
+        trade: 8482,
+        alefsym: 8501,
+        larr: 8592,
+        uarr: 8593,
+        rarr: 8594,
+        darr: 8595,
+        harr: 8596,
+        crarr: 8629,
+        lArr: 8656,
+        uArr: 8657,
+        rArr: 8658,
+        dArr: 8659,
+        hArr: 8660,
+        forall: 8704,
+        part: 8706,
+        exist: 8707,
+        empty: 8709,
+        nabla: 8711,
+        isin: 8712,
+        notin: 8713,
+        ni: 8715,
+        prod: 8719,
+        sum: 8721,
+        minus: 8722,
+        lowast: 8727,
+        radic: 8730,
+        prop: 8733,
+        infin: 8734,
+        ang: 8736,
+        and: 8743,
+        or: 8744,
+        cap: 8745,
+        cup: 8746,
+        int: 8747,
+        there4: 8756,
+        sim: 8764,
+        cong: 8773,
+        asymp: 8776,
+        ne: 8800,
+        equiv: 8801,
+        le: 8804,
+        ge: 8805,
+        sub: 8834,
+        sup: 8835,
+        nsub: 8836,
+        sube: 8838,
+        supe: 8839,
+        oplus: 8853,
+        otimes: 8855,
+        perp: 8869,
+        sdot: 8901,
+        lceil: 8968,
+        rceil: 8969,
+        lfloor: 8970,
+        rfloor: 8971,
+        lang: 9001,
+        rang: 9002,
+        loz: 9674,
+        spades: 9824,
+        clubs: 9827,
+        hearts: 9829,
+        diams: 9830
+    });
     Object.keys(sax.ENTITIES).forEach(function(key) {
         var e = sax.ENTITIES[key];
         var s = typeof e === 'number' ? String.fromCharCode(e) : e;
@@ -7111,6 +7337,26 @@ var Buffer = require("e8399c94bace2e95").Buffer;
     S = sax.STATE;
     function emit(parser, event, data) {
         parser[event] && parser[event](data);
+    }
+    function getDeclaredEncoding(body) {
+        var match = body && body.match(/(?:^|\s)encoding\s*=\s*(['"])([^'"]+)\1/i);
+        return match ? match[2] : null;
+    }
+    function normalizeEncodingName(encoding) {
+        if (!encoding) return null;
+        return encoding.toLowerCase().replace(/[^a-z0-9]/g, '');
+    }
+    function encodingsMatch(detectedEncoding, declaredEncoding) {
+        const detected = normalizeEncodingName(detectedEncoding);
+        const declared = normalizeEncodingName(declaredEncoding);
+        if (!detected || !declared) return true;
+        if (declared === 'utf16') return detected === 'utf16le' || detected === 'utf16be';
+        return detected === declared;
+    }
+    function validateXmlDeclarationEncoding(parser, data) {
+        if (!parser.strict || !parser.encoding || !data || data.name !== 'xml') return;
+        var declaredEncoding = getDeclaredEncoding(data.body);
+        if (declaredEncoding && !encodingsMatch(parser.encoding, declaredEncoding)) strictFail(parser, 'XML declaration encoding ' + declaredEncoding + ' does not match detected stream encoding ' + parser.encoding.toUpperCase());
     }
     function emitNode(parser, nodeType, data) {
         if (parser.textNode) closeText(parser);
@@ -7359,11 +7605,20 @@ var Buffer = require("e8399c94bace2e95").Buffer;
             }
         }
         entity = entity.replace(/^0+/, '');
-        if (isNaN(num) || numStr.toLowerCase() !== entity) {
+        if (isNaN(num) || numStr.toLowerCase() !== entity || num < 0 || num > 0x10ffff || !isXmlChar(num)) {
             strictFail(parser, 'Invalid character entity');
             return '&' + parser.entity + ';';
         }
         return String.fromCodePoint(num);
+    }
+    // Returns true if `num` is a code point that matches the XML `Char`
+    // production, false otherwise. Character references that resolve to a
+    // character outside this range (e.g. surrogates or restricted control
+    // characters) are not well-formed.
+    // https://www.w3.org/TR/REC-xml/#NT-Char
+    // https://www.w3.org/TR/REC-xml/#wf-Legalchar
+    function isXmlChar(num) {
+        return num === 0x9 || num === 0xa || num === 0xd || num >= 0x20 && num <= 0xd7ff || num >= 0xe000 && num <= 0xfffd || num >= 0x10000 && num <= 0x10ffff;
     }
     function beginWhiteSpace(parser, c) {
         if (c === '<') {
@@ -7483,12 +7738,12 @@ var Buffer = require("e8399c94bace2e95").Buffer;
                         parser.state = S.DOCTYPE_DTD;
                         parser.doctype += '<!' + parser.sgmlDecl + c;
                         parser.sgmlDecl = '';
-                    } else if ((parser.sgmlDecl + c).toUpperCase() === CDATA) {
+                    } else if (CDATAre.test(parser.sgmlDecl + c)) {
                         emitNode(parser, 'onopencdata');
                         parser.state = S.CDATA;
                         parser.sgmlDecl = '';
                         parser.cdata = '';
-                    } else if ((parser.sgmlDecl + c).toUpperCase() === DOCTYPE) {
+                    } else if (DOCTYPEre.test(parser.sgmlDecl + c)) {
                         parser.state = S.DOCTYPE;
                         if (parser.doctype || parser.sawRoot) strictFail(parser, 'Inappropriately located doctype declaration');
                         parser.doctype = '';
@@ -7577,8 +7832,19 @@ var Buffer = require("e8399c94bace2e95").Buffer;
                     else parser.state = S.TEXT;
                     continue;
                 case S.CDATA:
+                    var starti = i - 1;
+                    while(c && c !== ']'){
+                        c = charAt(chunk, i++);
+                        if (c && parser.trackPosition) {
+                            parser.position++;
+                            if (c === '\n') {
+                                parser.line++;
+                                parser.column = 0;
+                            } else parser.column++;
+                        }
+                    }
+                    parser.cdata += chunk.substring(starti, i - 1);
                     if (c === ']') parser.state = S.CDATA_ENDING;
-                    else parser.cdata += c;
                     continue;
                 case S.CDATA_ENDING:
                     if (c === ']') parser.state = S.CDATA_ENDING_2;
@@ -7611,10 +7877,12 @@ var Buffer = require("e8399c94bace2e95").Buffer;
                     continue;
                 case S.PROC_INST_ENDING:
                     if (c === '>') {
-                        emitNode(parser, 'onprocessinginstruction', {
+                        const procInstEndData = {
                             name: parser.procInstName,
                             body: parser.procInstBody
-                        });
+                        };
+                        validateXmlDeclarationEncoding(parser, procInstEndData);
+                        emitNode(parser, 'onprocessinginstruction', procInstEndData);
                         parser.procInstName = parser.procInstBody = '';
                         parser.state = S.TEXT;
                     } else {
@@ -7741,7 +8009,7 @@ var Buffer = require("e8399c94bace2e95").Buffer;
                     } else if (c === '>') closeTag(parser);
                     else if (isMatch(nameBody, c)) parser.tagName += c;
                     else if (parser.script) {
-                        parser.script += '</' + parser.tagName;
+                        parser.script += '</' + parser.tagName + c;
                         parser.tagName = '';
                         parser.state = S.SCRIPT;
                     } else {
@@ -7776,9 +8044,12 @@ var Buffer = require("e8399c94bace2e95").Buffer;
                     if (c === ';') {
                         var parsedEntity = parseEntity(parser);
                         if (parser.opt.unparsedEntities && !Object.values(sax.XML_ENTITIES).includes(parsedEntity)) {
+                            if ((parser.entityCount += 1) > parser.opt.maxEntityCount) error(parser, 'Parsed entity count exceeds max entity count');
+                            if ((parser.entityDepth += 1) > parser.opt.maxEntityDepth) error(parser, 'Parsed entity depth exceeds max entity depth');
                             parser.entity = '';
                             parser.state = returnState;
                             parser.write(parsedEntity);
+                            parser.entityDepth -= 1;
                         } else {
                             parser[buffer] += parsedEntity;
                             parser.entity = '';
@@ -7815,15 +8086,17 @@ var Buffer = require("e8399c94bace2e95").Buffer;
                 var codePoint = Number(arguments[index]);
                 if (!isFinite(codePoint) || // `NaN`, `+Infinity`, or `-Infinity`
                 codePoint < 0 || // not a valid Unicode code point
-                codePoint > 0x10FFFF || // not a valid Unicode code point
+                codePoint > 0x10ffff || // not a valid Unicode code point
                 floor(codePoint) !== codePoint // not an integer
                 ) throw RangeError('Invalid code point: ' + codePoint);
-                if (codePoint <= 0xFFFF) codeUnits.push(codePoint);
+                if (codePoint <= 0xffff) // BMP code point
+                codeUnits.push(codePoint);
                 else {
+                    // Astral code point; split in surrogate halves
                     // http://mathiasbynens.be/notes/javascript-encoding#surrogate-formulae
                     codePoint -= 0x10000;
-                    highSurrogate = (codePoint >> 10) + 0xD800;
-                    lowSurrogate = codePoint % 0x400 + 0xDC00;
+                    highSurrogate = (codePoint >> 10) + 0xd800;
+                    lowSurrogate = codePoint % 0x400 + 0xdc00;
                     codeUnits.push(highSurrogate, lowSurrogate);
                 }
                 if (index + 1 === length || codeUnits.length > MAX_SIZE) {
@@ -7842,330 +8115,7 @@ var Buffer = require("e8399c94bace2e95").Buffer;
     })();
 })(exports);
 
-},{"e8399c94bace2e95":"fCgem","55cad32d9fc3850b":"j77ns","f36f08810ace8da5":"3vmkr"}],"3vmkr":[function(require,module,exports,__globalThis) {
-// Copyright Joyent, Inc. and other Node contributors.
-//
-// Permission is hereby granted, free of charge, to any person obtaining a
-// copy of this software and associated documentation files (the
-// "Software"), to deal in the Software without restriction, including
-// without limitation the rights to use, copy, modify, merge, publish,
-// distribute, sublicense, and/or sell copies of the Software, and to permit
-// persons to whom the Software is furnished to do so, subject to the
-// following conditions:
-//
-// The above copyright notice and this permission notice shall be included
-// in all copies or substantial portions of the Software.
-//
-// THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
-// OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
-// MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN
-// NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM,
-// DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR
-// OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE
-// USE OR OTHER DEALINGS IN THE SOFTWARE.
-'use strict';
-/*<replacement>*/ var Buffer = require("2a29807c689a070a").Buffer;
-/*</replacement>*/ var isEncoding = Buffer.isEncoding || function(encoding) {
-    encoding = '' + encoding;
-    switch(encoding && encoding.toLowerCase()){
-        case 'hex':
-        case 'utf8':
-        case 'utf-8':
-        case 'ascii':
-        case 'binary':
-        case 'base64':
-        case 'ucs2':
-        case 'ucs-2':
-        case 'utf16le':
-        case 'utf-16le':
-        case 'raw':
-            return true;
-        default:
-            return false;
-    }
-};
-function _normalizeEncoding(enc) {
-    if (!enc) return 'utf8';
-    var retried;
-    while(true)switch(enc){
-        case 'utf8':
-        case 'utf-8':
-            return 'utf8';
-        case 'ucs2':
-        case 'ucs-2':
-        case 'utf16le':
-        case 'utf-16le':
-            return 'utf16le';
-        case 'latin1':
-        case 'binary':
-            return 'latin1';
-        case 'base64':
-        case 'ascii':
-        case 'hex':
-            return enc;
-        default:
-            if (retried) return; // undefined
-            enc = ('' + enc).toLowerCase();
-            retried = true;
-    }
-}
-// Do not cache `Buffer.isEncoding` when checking encoding names as some
-// modules monkey-patch it to support additional encodings
-function normalizeEncoding(enc) {
-    var nenc = _normalizeEncoding(enc);
-    if (typeof nenc !== 'string' && (Buffer.isEncoding === isEncoding || !isEncoding(enc))) throw new Error('Unknown encoding: ' + enc);
-    return nenc || enc;
-}
-// StringDecoder provides an interface for efficiently splitting a series of
-// buffers into a series of JS strings without breaking apart multi-byte
-// characters.
-exports.StringDecoder = StringDecoder;
-function StringDecoder(encoding) {
-    this.encoding = normalizeEncoding(encoding);
-    var nb;
-    switch(this.encoding){
-        case 'utf16le':
-            this.text = utf16Text;
-            this.end = utf16End;
-            nb = 4;
-            break;
-        case 'utf8':
-            this.fillLast = utf8FillLast;
-            nb = 4;
-            break;
-        case 'base64':
-            this.text = base64Text;
-            this.end = base64End;
-            nb = 3;
-            break;
-        default:
-            this.write = simpleWrite;
-            this.end = simpleEnd;
-            return;
-    }
-    this.lastNeed = 0;
-    this.lastTotal = 0;
-    this.lastChar = Buffer.allocUnsafe(nb);
-}
-StringDecoder.prototype.write = function(buf) {
-    if (buf.length === 0) return '';
-    var r;
-    var i;
-    if (this.lastNeed) {
-        r = this.fillLast(buf);
-        if (r === undefined) return '';
-        i = this.lastNeed;
-        this.lastNeed = 0;
-    } else i = 0;
-    if (i < buf.length) return r ? r + this.text(buf, i) : this.text(buf, i);
-    return r || '';
-};
-StringDecoder.prototype.end = utf8End;
-// Returns only complete characters in a Buffer
-StringDecoder.prototype.text = utf8Text;
-// Attempts to complete a partial non-UTF-8 character using bytes from a Buffer
-StringDecoder.prototype.fillLast = function(buf) {
-    if (this.lastNeed <= buf.length) {
-        buf.copy(this.lastChar, this.lastTotal - this.lastNeed, 0, this.lastNeed);
-        return this.lastChar.toString(this.encoding, 0, this.lastTotal);
-    }
-    buf.copy(this.lastChar, this.lastTotal - this.lastNeed, 0, buf.length);
-    this.lastNeed -= buf.length;
-};
-// Checks the type of a UTF-8 byte, whether it's ASCII, a leading byte, or a
-// continuation byte. If an invalid byte is detected, -2 is returned.
-function utf8CheckByte(byte) {
-    if (byte <= 0x7F) return 0;
-    else if (byte >> 5 === 0x06) return 2;
-    else if (byte >> 4 === 0x0E) return 3;
-    else if (byte >> 3 === 0x1E) return 4;
-    return byte >> 6 === 0x02 ? -1 : -2;
-}
-// Checks at most 3 bytes at the end of a Buffer in order to detect an
-// incomplete multi-byte UTF-8 character. The total number of bytes (2, 3, or 4)
-// needed to complete the UTF-8 character (if applicable) are returned.
-function utf8CheckIncomplete(self, buf, i) {
-    var j = buf.length - 1;
-    if (j < i) return 0;
-    var nb = utf8CheckByte(buf[j]);
-    if (nb >= 0) {
-        if (nb > 0) self.lastNeed = nb - 1;
-        return nb;
-    }
-    if (--j < i || nb === -2) return 0;
-    nb = utf8CheckByte(buf[j]);
-    if (nb >= 0) {
-        if (nb > 0) self.lastNeed = nb - 2;
-        return nb;
-    }
-    if (--j < i || nb === -2) return 0;
-    nb = utf8CheckByte(buf[j]);
-    if (nb >= 0) {
-        if (nb > 0) {
-            if (nb === 2) nb = 0;
-            else self.lastNeed = nb - 3;
-        }
-        return nb;
-    }
-    return 0;
-}
-// Validates as many continuation bytes for a multi-byte UTF-8 character as
-// needed or are available. If we see a non-continuation byte where we expect
-// one, we "replace" the validated continuation bytes we've seen so far with
-// a single UTF-8 replacement character ('\ufffd'), to match v8's UTF-8 decoding
-// behavior. The continuation byte check is included three times in the case
-// where all of the continuation bytes for a character exist in the same buffer.
-// It is also done this way as a slight performance increase instead of using a
-// loop.
-function utf8CheckExtraBytes(self, buf, p) {
-    if ((buf[0] & 0xC0) !== 0x80) {
-        self.lastNeed = 0;
-        return '\ufffd';
-    }
-    if (self.lastNeed > 1 && buf.length > 1) {
-        if ((buf[1] & 0xC0) !== 0x80) {
-            self.lastNeed = 1;
-            return '\ufffd';
-        }
-        if (self.lastNeed > 2 && buf.length > 2) {
-            if ((buf[2] & 0xC0) !== 0x80) {
-                self.lastNeed = 2;
-                return '\ufffd';
-            }
-        }
-    }
-}
-// Attempts to complete a multi-byte UTF-8 character using bytes from a Buffer.
-function utf8FillLast(buf) {
-    var p = this.lastTotal - this.lastNeed;
-    var r = utf8CheckExtraBytes(this, buf, p);
-    if (r !== undefined) return r;
-    if (this.lastNeed <= buf.length) {
-        buf.copy(this.lastChar, p, 0, this.lastNeed);
-        return this.lastChar.toString(this.encoding, 0, this.lastTotal);
-    }
-    buf.copy(this.lastChar, p, 0, buf.length);
-    this.lastNeed -= buf.length;
-}
-// Returns all complete UTF-8 characters in a Buffer. If the Buffer ended on a
-// partial character, the character's bytes are buffered until the required
-// number of bytes are available.
-function utf8Text(buf, i) {
-    var total = utf8CheckIncomplete(this, buf, i);
-    if (!this.lastNeed) return buf.toString('utf8', i);
-    this.lastTotal = total;
-    var end = buf.length - (total - this.lastNeed);
-    buf.copy(this.lastChar, 0, end);
-    return buf.toString('utf8', i, end);
-}
-// For UTF-8, a replacement character is added when ending on a partial
-// character.
-function utf8End(buf) {
-    var r = buf && buf.length ? this.write(buf) : '';
-    if (this.lastNeed) return r + '\ufffd';
-    return r;
-}
-// UTF-16LE typically needs two bytes per character, but even if we have an even
-// number of bytes available, we need to check if we end on a leading/high
-// surrogate. In that case, we need to wait for the next two bytes in order to
-// decode the last character properly.
-function utf16Text(buf, i) {
-    if ((buf.length - i) % 2 === 0) {
-        var r = buf.toString('utf16le', i);
-        if (r) {
-            var c = r.charCodeAt(r.length - 1);
-            if (c >= 0xD800 && c <= 0xDBFF) {
-                this.lastNeed = 2;
-                this.lastTotal = 4;
-                this.lastChar[0] = buf[buf.length - 2];
-                this.lastChar[1] = buf[buf.length - 1];
-                return r.slice(0, -1);
-            }
-        }
-        return r;
-    }
-    this.lastNeed = 1;
-    this.lastTotal = 2;
-    this.lastChar[0] = buf[buf.length - 1];
-    return buf.toString('utf16le', i, buf.length - 1);
-}
-// For UTF-16LE we do not explicitly append special replacement characters if we
-// end on a partial character, we simply let v8 handle that.
-function utf16End(buf) {
-    var r = buf && buf.length ? this.write(buf) : '';
-    if (this.lastNeed) {
-        var end = this.lastTotal - this.lastNeed;
-        return r + this.lastChar.toString('utf16le', 0, end);
-    }
-    return r;
-}
-function base64Text(buf, i) {
-    var n = (buf.length - i) % 3;
-    if (n === 0) return buf.toString('base64', i);
-    this.lastNeed = 3 - n;
-    this.lastTotal = 3;
-    if (n === 1) this.lastChar[0] = buf[buf.length - 1];
-    else {
-        this.lastChar[0] = buf[buf.length - 2];
-        this.lastChar[1] = buf[buf.length - 1];
-    }
-    return buf.toString('base64', i, buf.length - n);
-}
-function base64End(buf) {
-    var r = buf && buf.length ? this.write(buf) : '';
-    if (this.lastNeed) return r + this.lastChar.toString('base64', 0, 3 - this.lastNeed);
-    return r;
-}
-// Pass bytes on through for single-byte encodings (e.g. ascii, latin1, hex)
-function simpleWrite(buf) {
-    return buf.toString(this.encoding);
-}
-function simpleEnd(buf) {
-    return buf && buf.length ? this.write(buf) : '';
-}
-
-},{"2a29807c689a070a":"eW7r9"}],"eW7r9":[function(require,module,exports,__globalThis) {
-/*! safe-buffer. MIT License. Feross Aboukhadijeh <https://feross.org/opensource> */ /* eslint-disable node/no-deprecated-api */ var buffer = require("7e0d6ecd698c3ca6");
-var Buffer = buffer.Buffer;
-// alternative to using Object.keys for old browsers
-function copyProps(src, dst) {
-    for(var key in src)dst[key] = src[key];
-}
-if (Buffer.from && Buffer.alloc && Buffer.allocUnsafe && Buffer.allocUnsafeSlow) module.exports = buffer;
-else {
-    // Copy properties from require('buffer')
-    copyProps(buffer, exports);
-    exports.Buffer = SafeBuffer;
-}
-function SafeBuffer(arg, encodingOrOffset, length) {
-    return Buffer(arg, encodingOrOffset, length);
-}
-SafeBuffer.prototype = Object.create(Buffer.prototype);
-// Copy static methods from Buffer
-copyProps(Buffer, SafeBuffer);
-SafeBuffer.from = function(arg, encodingOrOffset, length) {
-    if (typeof arg === 'number') throw new TypeError('Argument must not be a number');
-    return Buffer(arg, encodingOrOffset, length);
-};
-SafeBuffer.alloc = function(size, fill, encoding) {
-    if (typeof size !== 'number') throw new TypeError('Argument must be a number');
-    var buf = Buffer(size);
-    if (fill !== undefined) {
-        if (typeof encoding === 'string') buf.fill(fill, encoding);
-        else buf.fill(fill);
-    } else buf.fill(0);
-    return buf;
-};
-SafeBuffer.allocUnsafe = function(size) {
-    if (typeof size !== 'number') throw new TypeError('Argument must be a number');
-    return Buffer(size);
-};
-SafeBuffer.allocUnsafeSlow = function(size) {
-    if (typeof size !== 'number') throw new TypeError('Argument must be a number');
-    return buffer.SlowBuffer(size);
-};
-
-},{"7e0d6ecd698c3ca6":"fCgem"}],"9OO6G":[function(require,module,exports,__globalThis) {
+},{"e8399c94bace2e95":"fCgem","55cad32d9fc3850b":"j77ns"}],"9OO6G":[function(require,module,exports,__globalThis) {
 // Generated by CoffeeScript 1.12.7
 (function() {
     "use strict";
@@ -8510,10 +8460,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("4c8fb8d05c9c9f57").render;
     script.staticRenderFns = require("4c8fb8d05c9c9f57").staticRenderFns;
-    script._scopeId = "data-v-e2d137";
+    script._scopeId = "data-v-fff9f7";
     script.__cssModules = require("234bec5758f896dd").default;
     require("2011a440eee41cc7").default(script);
-    script.__scopeId = 'data-v-e2d137';
+    script.__scopeId = 'data-v-fff9f7';
     script.__file = "addDeviceProfiles.vue";
 };
 initialize();
@@ -8664,10 +8614,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("9bf3bc0da4475b32").render;
     script.staticRenderFns = require("9bf3bc0da4475b32").staticRenderFns;
-    script._scopeId = "data-v-787e84";
+    script._scopeId = "data-v-796880";
     script.__cssModules = require("f268865a932ec739").default;
     require("1bc64a3f4626a812").default(script);
-    script.__scopeId = 'data-v-787e84';
+    script.__scopeId = 'data-v-796880';
     script.__file = "itemList.vue";
 };
 initialize();
@@ -9375,10 +9325,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("ee7747d7af65f7a8").render;
     script.staticRenderFns = require("ee7747d7af65f7a8").staticRenderFns;
-    script._scopeId = "data-v-92b614";
+    script._scopeId = "data-v-07399e";
     script.__cssModules = require("f74438b2ff4a5f66").default;
     require("40ceb47cf7f1dd75").default(script);
-    script.__scopeId = 'data-v-92b614';
+    script.__scopeId = 'data-v-07399e';
     script.__file = "ItemDetail.vue";
 };
 initialize();
@@ -9442,16 +9392,43 @@ var scriptExports = {
         // console.log("end logs");
         },
         arrangeTabs: async function() {
-            // inputs
-            for(var elt in this.ioTab.NetworkValue)this.chooseBetweenTables(this.ioTab.NetworkValue[elt], this.inputsId, this.inputTab, this.selectedInputs, this.backupInput);
-            for(var elt in this.ioTab.AnalogInput)this.chooseBetweenTables(this.ioTab.AnalogInput[elt], this.inputsId, this.inputTab, this.selectedInputs, this.backupInput);
-            for(var elt in this.ioTab.BinaryInput)this.chooseBetweenTables(this.ioTab.BinaryInput[elt], this.inputsId, this.inputTab, this.selectedInputs, this.backupInput);
-            for(var elt in this.ioTab.MultiStateInput)this.chooseBetweenTables(this.ioTab.MultiStateInput[elt], this.inputsId, this.inputTab, this.selectedInputs, this.backupInput);
-            // outputs
-            for(var elt in this.ioTab.BinaryValue)this.chooseBetweenTables(this.ioTab.BinaryValue[elt], this.outputsId, this.outputTab, this.selectedOutputs, this.backupOutput);
-            for(var elt in this.ioTab.AnalogValue)this.chooseBetweenTables(this.ioTab.AnalogValue[elt], this.outputsId, this.outputTab, this.selectedOutputs, this.backupOutput);
-            for(var elt in this.ioTab.MultiStateValue)this.chooseBetweenTables(this.ioTab.MultiStateValue[elt], this.outputsId, this.outputTab, this.selectedOutputs, this.backupOutput);
-            for(var elt in this.ioTab.AnalogOutput)this.chooseBetweenTables(this.ioTab.AnalogOutput[elt], this.outputsId, this.outputTab, this.selectedOutputs, this.backupOutput);
+            for(var key in this.ioTab){
+                if (key === "others") continue;
+                const values = this.ioTab[key];
+                for(var elt in values){
+                    const list = key.toLowerCase().includes("input") ? this.inputTab : this.outputTab;
+                    const id = key.toLowerCase().includes("input") ? this.inputsId : this.outputsId;
+                    const backup = key.toLowerCase().includes("input") ? this.backupInput : this.backupOutput;
+                    const selected = key.toLowerCase().includes("input") ? this.selectedInputs : this.selectedOutputs;
+                    this.chooseBetweenTables(values[elt], id, list, selected, backup);
+                }
+            }
+            // // inputs
+            // for (var elt in this.ioTab.NetworkValue) {
+            //   this.chooseBetweenTables(this.ioTab.NetworkValue[elt], this.inputsId, this.inputTab, this.selectedInputs, this.backupInput);
+            // }
+            // for (var elt in this.ioTab.AnalogInput) {
+            //   this.chooseBetweenTables(this.ioTab.AnalogInput[elt], this.inputsId, this.inputTab, this.selectedInputs, this.backupInput);
+            // }
+            // for (var elt in this.ioTab.BinaryInput) {
+            //   this.chooseBetweenTables(this.ioTab.BinaryInput[elt], this.inputsId, this.inputTab, this.selectedInputs, this.backupInput);
+            // }
+            // for (var elt in this.ioTab.MultiStateInput) {
+            //   this.chooseBetweenTables(this.ioTab.MultiStateInput[elt], this.inputsId, this.inputTab, this.selectedInputs, this.backupInput);
+            // }
+            // // outputs
+            // for (var elt in this.ioTab.BinaryValue) {
+            //   this.chooseBetweenTables(this.ioTab.BinaryValue[elt], this.outputsId, this.outputTab, this.selectedOutputs, this.backupOutput);
+            // }
+            // for (var elt in this.ioTab.AnalogValue) {
+            //   this.chooseBetweenTables(this.ioTab.AnalogValue[elt], this.outputsId, this.outputTab, this.selectedOutputs, this.backupOutput);
+            // }
+            // for (var elt in this.ioTab.MultiStateValue) {
+            //   this.chooseBetweenTables(this.ioTab.MultiStateValue[elt], this.outputsId, this.outputTab, this.selectedOutputs, this.backupOutput);
+            // }
+            // for (var elt in this.ioTab.AnalogOutput) {
+            //   this.chooseBetweenTables(this.ioTab.AnalogOutput[elt], this.outputsId, this.outputTab, this.selectedOutputs, this.backupOutput);
+            // }
             this.saveInputTab = this.inputTab;
             this.saveOutputTab = this.outputTab;
         // this.backupInput = this.inputTab;
@@ -9641,7 +9618,7 @@ var render = function() {
                             staticClass: "infos-details2"
                         }, [
                             _c('md-content', [
-                                _vm._v(" Master  ")
+                                _vm._v(" Master ")
                             ]),
                             _vm._v(" "),
                             _c('md-checkbox', {
@@ -9678,7 +9655,7 @@ var render = function() {
                                         _c('span', {
                                             staticClass: "md-title"
                                         }, [
-                                            _vm._v("\n                      Linked BacnetValues (Input)\n                    ")
+                                            _vm._v("\n                    Linked BacnetValues (Input)\n                  ")
                                         ]),
                                         _vm._v(" "),
                                         _c('v-spacer'),
@@ -9725,7 +9702,7 @@ var render = function() {
                                                                 "md-sort-by": "title"
                                                             }
                                                         }, [
-                                                            _vm._v(_vm._s(item.title) + "\n                      ")
+                                                            _vm._v(_vm._s(item.title) + "\n                    ")
                                                         ]),
                                                         _vm._v(" "),
                                                         _c('md-table-cell', {
@@ -9734,7 +9711,7 @@ var render = function() {
                                                                 "md-sort-by": "name"
                                                             }
                                                         }, [
-                                                            _vm._v(_vm._s(item.name) + "\n                      ")
+                                                            _vm._v(_vm._s(item.name) + "\n                    ")
                                                         ]),
                                                         _vm._v(" "),
                                                         _c('md-table-cell', {
@@ -9743,7 +9720,7 @@ var render = function() {
                                                                 "md-sort-by": "idx"
                                                             }
                                                         }, [
-                                                            _vm._v(_vm._s(item.idx) + "\n                      ")
+                                                            _vm._v(_vm._s(item.idx) + "\n                    ")
                                                         ])
                                                     ], 1);
                                                 }
@@ -9832,7 +9809,7 @@ var render = function() {
                                                                 "md-sort-by": "title"
                                                             }
                                                         }, [
-                                                            _vm._v(_vm._s(item.title) + "\n                      ")
+                                                            _vm._v(_vm._s(item.title) + "\n                    ")
                                                         ]),
                                                         _vm._v(" "),
                                                         _c('md-table-cell', {
@@ -9841,7 +9818,7 @@ var render = function() {
                                                                 "md-sort-by": "name"
                                                             }
                                                         }, [
-                                                            _vm._v(_vm._s(item.name) + "\n                      ")
+                                                            _vm._v(_vm._s(item.name) + "\n                    ")
                                                         ]),
                                                         _vm._v(" "),
                                                         _c('md-table-cell', {
@@ -9850,7 +9827,7 @@ var render = function() {
                                                                 "md-sort-by": "idx"
                                                             }
                                                         }, [
-                                                            _vm._v(_vm._s(item.idx) + "\n                      ")
+                                                            _vm._v(_vm._s(item.idx) + "\n                    ")
                                                         ])
                                                     ], 1);
                                                 }
@@ -9884,7 +9861,7 @@ var render = function() {
                                         _c('span', {
                                             staticClass: "md-title"
                                         }, [
-                                            _vm._v("\n                      Linked BacnetValues (Output)\n                    ")
+                                            _vm._v("\n                    Linked BacnetValues (Output)\n                  ")
                                         ]),
                                         _vm._v(" "),
                                         _c('v-spacer'),
@@ -9931,7 +9908,7 @@ var render = function() {
                                                                 "md-sort-by": "title"
                                                             }
                                                         }, [
-                                                            _vm._v(_vm._s(item.title) + "\n                      ")
+                                                            _vm._v(_vm._s(item.title) + "\n                    ")
                                                         ]),
                                                         _vm._v(" "),
                                                         _c('md-table-cell', {
@@ -9940,7 +9917,7 @@ var render = function() {
                                                                 "md-sort-by": "name"
                                                             }
                                                         }, [
-                                                            _vm._v(_vm._s(item.name) + "\n                      ")
+                                                            _vm._v(_vm._s(item.name) + "\n                    ")
                                                         ]),
                                                         _vm._v(" "),
                                                         _c('md-table-cell', {
@@ -9949,7 +9926,7 @@ var render = function() {
                                                                 "md-sort-by": "idx"
                                                             }
                                                         }, [
-                                                            _vm._v(_vm._s(item.idx) + "\n                      ")
+                                                            _vm._v(_vm._s(item.idx) + "\n                    ")
                                                         ])
                                                     ], 1);
                                                 }
@@ -10029,7 +10006,7 @@ var render = function() {
                                                                 "md-sort-by": "title"
                                                             }
                                                         }, [
-                                                            _vm._v(_vm._s(item.title) + "\n                      ")
+                                                            _vm._v(_vm._s(item.title) + "\n                    ")
                                                         ]),
                                                         _vm._v(" "),
                                                         _c('md-table-cell', {
@@ -10038,7 +10015,7 @@ var render = function() {
                                                                 "md-sort-by": "name"
                                                             }
                                                         }, [
-                                                            _vm._v(_vm._s(item.name) + "\n                      ")
+                                                            _vm._v(_vm._s(item.name) + "\n                    ")
                                                         ]),
                                                         _vm._v(" "),
                                                         _c('md-table-cell', {
@@ -10047,7 +10024,7 @@ var render = function() {
                                                                 "md-sort-by": "idx"
                                                             }
                                                         }, [
-                                                            _vm._v(_vm._s(item.idx) + "\n                      ")
+                                                            _vm._v(_vm._s(item.idx) + "\n                    ")
                                                         ])
                                                     ], 1);
                                                 }
@@ -10078,7 +10055,7 @@ var render = function() {
                                 "click": _vm.onCancel
                             }
                         }, [
-                            _vm._v("Annuler\n            ")
+                            _vm._v("Annuler\n          ")
                         ]),
                         _vm._v(" "),
                         _c('v-btn', {
@@ -10090,7 +10067,7 @@ var render = function() {
                                 "click": _vm.onSave
                             }
                         }, [
-                            _vm._v("Valider\n            ")
+                            _vm._v("Valider\n          ")
                         ])
                     ], 1)
                 ], 1)
@@ -10117,10 +10094,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("37df58208c28b650").render;
     script.staticRenderFns = require("37df58208c28b650").staticRenderFns;
-    script._scopeId = "data-v-0ab1f4";
+    script._scopeId = "data-v-004834";
     script.__cssModules = require("9cd3138b72d16212").default;
     require("da62ef87d9c627cf").default(script);
-    script.__scopeId = 'data-v-0ab1f4';
+    script.__scopeId = 'data-v-004834';
     script.__file = "monitoringDetails.vue";
 };
 initialize();
@@ -10477,10 +10454,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("1ea9d8efdc1ba6da").render;
     script.staticRenderFns = require("1ea9d8efdc1ba6da").staticRenderFns;
-    script._scopeId = "data-v-b2d8ff";
+    script._scopeId = "data-v-f8417f";
     script.__cssModules = require("7b8c4eeb3551659b").default;
     require("ffc63e92c991ad68").default(script);
-    script.__scopeId = 'data-v-b2d8ff';
+    script.__scopeId = 'data-v-f8417f';
     script.__file = "itemSupervision.vue";
 };
 initialize();
@@ -11481,10 +11458,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("1ca31e4d192d6554").render;
     script.staticRenderFns = require("1ca31e4d192d6554").staticRenderFns;
-    script._scopeId = "data-v-782e4d";
+    script._scopeId = "data-v-5b507d";
     script.__cssModules = require("db1f7abccf9fd12d").default;
     require("8207fadf98624cb2").default(script);
-    script.__scopeId = 'data-v-782e4d';
+    script.__scopeId = 'data-v-5b507d';
     script.__file = "globalSupervision.vue";
 };
 initialize();
@@ -12211,10 +12188,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("9a97313b3d3843b").render;
     script.staticRenderFns = require("9a97313b3d3843b").staticRenderFns;
-    script._scopeId = "data-v-11009b";
+    script._scopeId = "data-v-37dcfb";
     script.__cssModules = require("1c71f49a4fc7bfc4").default;
     require("bc75e9340295c677").default(script);
-    script.__scopeId = 'data-v-11009b';
+    script.__scopeId = 'data-v-37dcfb';
     script.__file = "ShowBacnetValue.vue";
 };
 initialize();
@@ -12223,22 +12200,10 @@ exports.default = script;
 },{"1df3fade6761ce9c":"zjn3a","9a97313b3d3843b":"knCAB","1c71f49a4fc7bfc4":"hrzwJ","bc75e9340295c677":"26vww","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"zjn3a":[function(require,module,exports,__globalThis) {
 var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 parcelHelpers.defineInteropFlag(exports);
-var _spinalEnvViewerBimManagerService = require("spinal-env-viewer-bim-manager-service");
-var _spinalEnvViewerGraphService = require("spinal-env-viewer-graph-service");
-// import linkAutomateToBmsDeviceUtilities from "../../../js/link_utilities/linkAutomateToBmsDevice";
-var _spinalEnvViewerPluginNetworkTreeService = require("spinal-env-viewer-plugin-network-tree-service");
 var _networkService = require("spinal-env-viewer-plugin-network-tree/src/js/network/networkService");
 var _networkServiceDefault = parcelHelpers.interopDefault(_networkService);
 var _linkComponentVue = require("./links/LinkComponent.vue");
 var _linkComponentVueDefault = parcelHelpers.interopDefault(_linkComponentVue);
-//import ConfirmLinkToGTB from "./confirmLinkToGTB.vue";
-var _configurationVue = require("../../spinal-env-viewer-plugin-network-tree/src/vue/components/links/configuration.vue");
-var _configurationVueDefault = parcelHelpers.interopDefault(_configurationVue);
-var _replaceByJs = require("../../spinal-env-viewer-plugin-network-tree/src/js/personalized_functions/replace_by.js");
-var _replaceByJsDefault = parcelHelpers.interopDefault(_replaceByJs);
-var _replaceByJs1 = require("../../spinal-env-viewer-plugin-network-tree/src/js/personalized_functions/replace-by.js");
-var _replaceByJsDefault1 = parcelHelpers.interopDefault(_replaceByJs1);
-// import { SpinalForgeViewer } from "spinal-env-viewer-plugin-forge";
 var _deviceHelper = require("../build/DeviceHelper");
 const lodash = require("367a192de1de63e3");
 var scriptExports = {
@@ -12261,6 +12226,7 @@ var scriptExports = {
         };
         this.contextId;
         this.nodeId;
+        this.callback = this.generateProfilesFromDiscovery.bind(this);
         return {
             DialogGetFromDiscovery: true,
             data: [],
@@ -12269,7 +12235,8 @@ var scriptExports = {
             contextSelected: undefined,
             networkSelected: undefined,
             deviceSelected: undefined,
-            pageSelected: this.PAGES.selection
+            pageSelected: this.PAGES.selection,
+            isupdatePage: false
         };
     },
     methods: {
@@ -12277,14 +12244,22 @@ var scriptExports = {
         onCancel: function() {
             this.DialogGetFromDiscovery = false;
         },
-        removed: function(save) {
-            if (save) //DeviceHelper.generateBacNetValuesFromDiscovery(this.deviceSelected, this.nodeId, this.contextId );
-            new Promise(async (resolve)=>{
+        generateProfilesFromDiscovery: async function(nodeId, contextId, deviceSelected, networkSelected, contextSelected) {
+            try {
                 //await DeviceHelper.generateBacNetValues(nodeId, result);
-                await (0, _deviceHelper.DeviceHelper).generateBacNetValuesFromDiscovery(this.nodeId, this.contextId, this.deviceSelected, this.networkSelected, this.contextSelected);
-                await (0, _deviceHelper.DeviceHelper).generateItem_list(this.nodeId);
-                await (0, _deviceHelper.DeviceHelper).generateSupervisionGraph(this.nodeId);
-            }).catch((err)=>console.log(err));
+                await (0, _deviceHelper.DeviceHelper).generateBacNetValuesFromDiscovery(nodeId, contextId, deviceSelected, networkSelected, contextSelected);
+                await (0, _deviceHelper.DeviceHelper).generateItem_list(nodeId);
+                await (0, _deviceHelper.DeviceHelper).generateSupervisionGraph(nodeId);
+            } catch (error) {
+                console.error("Error generating profiles from discovery:", error);
+            }
+        },
+        removed: async function(save) {
+            if (save) //DeviceHelper.generateBacNetValuesFromDiscovery(this.deviceSelected, this.nodeId, this.contextId );
+            // this.generateProfilesFromDiscovery();
+            {
+                if (this.callback) await this.callback(this.nodeId, this.contextId, this.deviceSelected, this.networkSelected, this.contextSelected);
+            }
             //console.log("save : ", save);
             this.DialogGetFromDiscovery = false;
         },
@@ -12293,9 +12268,14 @@ var scriptExports = {
         },
         opened (option) {
             //this.DialogGetFromDiscovery = true;
-            this.pageSelected = this.PAGES.loading, this.contextId = option.contextId;
+            this.pageSelected = this.PAGES.loading;
+            this.contextId = option.contextId;
             this.nodeId = option.nodeId;
             this.isAutomate = option.isAutomate;
+            if (option.callback) {
+                this.callback = option.callback;
+                this.isupdatePage = true;
+            }
             this.getAllData();
         },
         getAllData () {
@@ -12357,190 +12337,61 @@ var scriptExports = {
 var options = typeof scriptExports === 'function' ? scriptExports.options : scriptExports;
 exports.default = options; // parcel transformer vue2 compiler hack
 
-},{"spinal-env-viewer-bim-manager-service":"9Nkbe","spinal-env-viewer-graph-service":"9n7zp","spinal-env-viewer-plugin-network-tree-service":"7oQhf","spinal-env-viewer-plugin-network-tree/src/js/network/networkService":"hs5g2","./links/LinkComponent.vue":"66cmd","../../spinal-env-viewer-plugin-network-tree/src/vue/components/links/configuration.vue":"dyEHh","../../spinal-env-viewer-plugin-network-tree/src/js/personalized_functions/replace_by.js":"dWyo6","../../spinal-env-viewer-plugin-network-tree/src/js/personalized_functions/replace-by.js":"k55R4","../build/DeviceHelper":"biglE","367a192de1de63e3":"3qBDj","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"9Nkbe":[function(require,module,exports,__globalThis) {
-"use strict";
-Object.defineProperty(exports, "__esModule", {
-    value: true
-});
-const bimService_1 = require("edfb101c687f070e");
-exports.bimObjectManagerService = bimService_1.default;
-
-},{"edfb101c687f070e":"cXqcc"}],"cXqcc":[function(require,module,exports,__globalThis) {
-"use strict";
-var __awaiter = this && this.__awaiter || function(thisArg, _arguments, P, generator) {
-    return new (P || (P = Promise))(function(resolve, reject) {
-        function fulfilled(value) {
-            try {
-                step(generator.next(value));
-            } catch (e) {
-                reject(e);
-            }
-        }
-        function rejected(value) {
-            try {
-                step(generator["throw"](value));
-            } catch (e) {
-                reject(e);
-            }
-        }
-        function step(result) {
-            result.done ? resolve(result.value) : new P(function(resolve) {
-                resolve(result.value);
-            }).then(fulfilled, rejected);
-        }
-        step((generator = generator.apply(thisArg, _arguments || [])).next());
-    });
+},{"spinal-env-viewer-plugin-network-tree/src/js/network/networkService":"hs5g2","./links/LinkComponent.vue":"66cmd","../build/DeviceHelper":"biglE","367a192de1de63e3":"3qBDj","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"hs5g2":[function(require,module,exports,__globalThis) {
+var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
+parcelHelpers.defineInteropFlag(exports);
+var _spinalEnvViewerGraphService = require("spinal-env-viewer-graph-service");
+var _spinalModelBmsnetwork = require("spinal-model-bmsnetwork");
+var _spinalModelBacnet = require("spinal-model-bacnet");
+const CONTEXT_TYPE = "Network";
+exports.default = {
+    getDeviceContextTreeStructure () {
+        const contexts = this.getContexts().map((el)=>el.info.get());
+        const promises = contexts.map(async (context)=>{
+            const networks = await this.getNetwork(context.id);
+            const promises2 = networks.map(async (network)=>{
+                const devices = await this.getDevices(network.id);
+                network.devices = devices;
+                return network;
+            });
+            context.networks = await Promise.all(promises2);
+            return context;
+        });
+        return Promise.all(promises);
+    },
+    getContexts () {
+        return (0, _spinalEnvViewerGraphService.SpinalGraphService).getContextWithType(CONTEXT_TYPE);
+    },
+    async getNetwork (contextId) {
+        // return SpinalGraphService.getChildren(contextId, SpinalBmsNetwork.relationName).then((result) => {
+        //    return result.map(el => el.get())
+        // })
+        const networks = await (0, _spinalEnvViewerGraphService.SpinalGraphService).getChildrenInContext(contextId, contextId);
+        const promises = networks.map((el)=>{
+            if (el.type.get() === (0, _spinalModelBacnet.SpinalOrganConfigModel).TYPE) return this.getNetworkFromOrgan(el.id.get());
+            return Promise.resolve(el);
+        });
+        return Promise.all(promises).then((result)=>{
+            return result.flat().map((el)=>el.get());
+        });
+    },
+    getNetworkFromOrgan (organId) {
+        return (0, _spinalEnvViewerGraphService.SpinalGraphService).getChildren(organId, (0, _spinalModelBmsnetwork.SpinalBmsNetwork).relationName);
+    //  const promises = organs.map((el) =>
+    // SpinalGraphService.getChildren(el.id.get(), SpinalBmsNetwork.relationName)
+    //  );
+    //  return Promise.all(promises).then((result) => {
+    //    return result.flat().map((el) => el.get());
+    //  });
+    },
+    getDevices (networkId) {
+        return (0, _spinalEnvViewerGraphService.SpinalGraphService).getChildren(networkId, (0, _spinalModelBmsnetwork.SpinalBmsDevice).relationName).then((result)=>{
+            return result.map((el)=>el.get());
+        });
+    }
 };
-Object.defineProperty(exports, "__esModule", {
-    value: true
-});
-class BimObjectManagerService {
-    constructor(){}
-    getAllBimObjectsProperties(model) {
-        return this.getBimObjectProperties([
-            {
-                model: model,
-                selection: this.getLeafDbIds(model).selection
-            }
-        ]);
-    }
-    getBimObjectProperties(argBimObjects) {
-        // let properties = [];
-        let bimOjects = Array.isArray(argBimObjects) ? argBimObjects : [
-            argBimObjects
-        ];
-        let promises = bimOjects.map((el)=>{
-            return this._getProperties(el.model, el.selection);
-        });
-        return Promise.all(promises).then((res)=>{
-            return res;
-        });
-    }
-    getLeafDbIds(model, rootId) {
-        const tree = model.getInstanceTree();
-        const dbIds = [];
-        if (typeof rootId === "undefined") rootId = [
-            tree.nodeAccess.rootId
-        ];
-        else rootId = Array.isArray(rootId) ? rootId : [
-            rootId
-        ];
-        rootId.forEach((el)=>{
-            const queue = [
-                el
-            ];
-            let hasChildren;
-            while(queue.length){
-                let id = queue.pop();
-                hasChildren = false;
-                tree.enumNodeChildren(id, (childId)=>{
-                    hasChildren = true;
-                    queue.push(childId);
-                });
-                if (!hasChildren) dbIds.push(id);
-            }
-        });
-        return {
-            model: model,
-            selection: dbIds
-        };
-    }
-    getBimObjectsByPropertiesName(model, properties) {
-        return this.getAllBimObjectsProperties(model).then((res)=>{
-            let result = [];
-            for(let i = 0; i < res.length; i++){
-                const element = res[i];
-                for(let j = 0; j < element.properties.length; j++){
-                    const property = element.properties[j];
-                    if (typeof this._getLabel(property, properties) !== "undefined") result.push(property);
-                // }
-                }
-                return result;
-            }
-        });
-    }
-    getBimObjectsValidated(referential, regEx) {
-        return this.getBimObjectProperties(referential).then((res)=>{
-            return res.map((element)=>{
-                return {
-                    model: element.model,
-                    properties: element.properties.filter((el)=>{
-                        return this._isValid(el, regEx);
-                    })
-                };
-            });
-        });
-    }
-    getBimObjectsByName(model, bimObjectName, labelName) {
-        return new Promise((resolve)=>{
-            model.search(bimObjectName.trim(), (res)=>__awaiter(this, void 0, void 0, function*() {
-                    let properties = yield this.getBimObjectProperties([
-                        {
-                            model: model,
-                            selection: res
-                        }
-                    ]);
-                    resolve(properties);
-                }), ()=>{
-                resolve([]);
-            }, labelName);
-        });
-    }
-    ////////////////////////////////////////////////////////////////////////
-    //                             PRIVATES                               //
-    ////////////////////////////////////////////////////////////////////////
-    _getProperties(model, selection) {
-        return __awaiter(this, void 0, void 0, function*() {
-            let properties = selection.map((el)=>{
-                return new Promise((resolve)=>{
-                    model.getProperties(el, (res)=>{
-                        // properties.push(res);
-                        resolve(res);
-                    }, (err)=>{
-                        resolve(undefined);
-                    });
-                });
-            });
-            return {
-                model: model,
-                properties: yield Promise.all(properties)
-            };
-        });
-    }
-    _getAllDbIds(model) {
-        var instanceTree = model.getData().instanceTree;
-        var allDbIdsStr = Object.keys(instanceTree.nodeAccess.dbIdToIndex);
-        return allDbIdsStr.map(function(id) {
-            return parseInt(id);
-        });
-    }
-    _getLabel(bim, properties) {
-        for(let i = 0; i < properties.length; i++){
-            const propertieValue = properties[i].value;
-            const propertyName = properties[i].name;
-            const found = bim.properties.find((el)=>{
-                return typeof propertieValue === "undefined" || propertieValue.length === 0 ? el.displayName.toLowerCase() === propertyName.trim().toLocaleLowerCase() : el.displayName.toLowerCase() === propertyName.trim().toLocaleLowerCase() && propertieValue == el.displayValue;
-            });
-            if (typeof found === "undefined") return undefined;
-        }
-        return true;
-    }
-    _isValid(el, regEx) {
-        for(let i = 0; i < regEx.length; i++){
-            let nameRegex = regEx[i].nameRegex;
-            let valueRegex = regEx[i].valueRegex;
-            let found = el.properties.find((res)=>{
-                if (typeof valueRegex === "undefined") return nameRegex.test(res.displayName);
-                return nameRegex.test(res.displayName) && valueRegex.test(res.displayValue);
-            });
-            if (typeof found === "undefined") return false;
-        }
-        return true;
-    }
-}
-exports.default = new BimObjectManagerService();
 
-},{}],"66cmd":[function(require,module,exports,__globalThis) {
+},{"spinal-env-viewer-graph-service":"9n7zp","spinal-model-bmsnetwork":"gzkbg","spinal-model-bacnet":"fxyeC","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"66cmd":[function(require,module,exports,__globalThis) {
 var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 parcelHelpers.defineInteropFlag(exports);
 let script;
@@ -12549,10 +12400,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("82e784f8b4a3d93a").render;
     script.staticRenderFns = require("82e784f8b4a3d93a").staticRenderFns;
-    script._scopeId = "data-v-abb49f";
+    script._scopeId = "data-v-0f2693";
     script.__cssModules = require("f8f23141d193d9e5").default;
     require("e6a757ef2435c199").default(script);
-    script.__scopeId = 'data-v-abb49f';
+    script.__scopeId = 'data-v-0f2693';
     script.__file = "LinkComponent.vue";
 };
 initialize();
@@ -12607,10 +12458,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("a2a8744b69190f7d").render;
     script.staticRenderFns = require("a2a8744b69190f7d").staticRenderFns;
-    script._scopeId = "data-v-583248";
+    script._scopeId = "data-v-e87651";
     script.__cssModules = require("7022ba685a82b2a1").default;
     require("c940503956cc622d").default(script);
-    script.__scopeId = 'data-v-583248';
+    script.__scopeId = 'data-v-e87651';
     script.__file = "linkToGroupTemplate.vue";
 };
 initialize();
@@ -12859,7 +12710,7 @@ var render = function() {
                     }
                 }
             }, [
-                _vm._v("Discover")
+                _vm._v(_vm._s(_vm.isupdatePage ? 'Update' : 'Discover'))
             ])
         ], 1)
     ], 1);
@@ -12869,6 +12720,584 @@ exports.render = render;
 exports.staticRenderFns = staticRenderFns;
 
 },{}],"hrzwJ":[function() {},{}],"26vww":[function(require,module,exports,__globalThis) {
+var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
+parcelHelpers.defineInteropFlag(exports);
+let NOOP = ()=>{};
+exports.default = (script)=>{};
+
+},{"@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"UigcY":[function(require,module,exports,__globalThis) {
+var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
+parcelHelpers.defineInteropFlag(exports);
+let script;
+let initialize = ()=>{
+    script = require("5907cb16917523a7");
+    if (script.__esModule) script = script.default;
+    script.render = require("9676fccf61ee5e64").render;
+    script.staticRenderFns = require("9676fccf61ee5e64").staticRenderFns;
+    script._scopeId = "data-v-876241";
+    script.__cssModules = require("fe1bba2623e362fa").default;
+    require("f4b0df95f01c4ce5").default(script);
+    script.__scopeId = 'data-v-876241';
+    script.__file = "updateDeviceProfile.vue";
+};
+initialize();
+exports.default = script;
+
+},{"5907cb16917523a7":"krHhO","9676fccf61ee5e64":"5dG3u","fe1bba2623e362fa":"5di5P","f4b0df95f01c4ce5":"eH70t","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"krHhO":[function(require,module,exports,__globalThis) {
+var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
+parcelHelpers.defineInteropFlag(exports);
+var _spinalEnvViewerGraphService = require("spinal-env-viewer-graph-service");
+var _spinalEnvViewerPluginDocumentationService = require("spinal-env-viewer-plugin-documentation-service");
+var _spinalEnvViewerPluginDocumentationServiceDefault = parcelHelpers.interopDefault(_spinalEnvViewerPluginDocumentationService);
+var _spinalModelBmsnetwork = require("spinal-model-bmsnetwork");
+// import { endpointTypes } from '../constants';
+var _selectItemsComponentVue = require("./selectItemsComponent.vue");
+var _selectItemsComponentVueDefault = parcelHelpers.interopDefault(_selectItemsComponentVue);
+var _lodash = require("lodash");
+var _constants = require("../constants");
+var scriptExports = {
+    name: "UpdateDeviceProfile",
+    props: [
+        "onFinised"
+    ],
+    components: {
+        selectItemsComponent: (0, _selectItemsComponentVueDefault.default)
+    },
+    data () {
+        this.STATES = {
+            selection: "selection",
+            loading: "loading",
+            error: "error",
+            success: "success"
+        };
+        return {
+            showDialog: true,
+            nodeId: null,
+            contextId: null,
+            deviceSelected: null,
+            networkSelected: null,
+            contextSelected: null,
+            state: this.STATES.selection,
+            endpointsToCreate: [],
+            endpointsToRemove: [],
+            count: {
+                toCreate: 0,
+                toRemove: 0
+            },
+            bacnetValueNode: null,
+            nodeTypesNodes: []
+        };
+    },
+    methods: {
+        async opened (option) {
+            this.state = this.STATES.loading;
+            this.nodeId = option.nodeId;
+            this.contextId = option.contextId;
+            this.deviceSelected = option.deviceSelected;
+            this.networkSelected = option.networkSelected;
+            this.contextSelected = option.contextSelected;
+            const actualEndpoints = await this._getAllEndpointInBmsDevice(this.deviceSelected, this.contextSelected);
+            const actualsProfileItems = await this._getAllItemsInDeviceProfile(this.nodeId, this.contextId);
+            const { endpointsToCreate, endpointsToRemove } = await this._getDifferences(actualEndpoints, actualsProfileItems);
+            this.endpointsToCreate = endpointsToCreate;
+            this.endpointsToRemove = endpointsToRemove;
+            this.state = this.STATES.selection;
+        },
+        removed: async function(save) {
+            save;
+            this.showDialog = false;
+        },
+        closeDialog (closeResult) {
+            if (typeof this.onFinised === "function") this.onFinised(closeResult);
+        },
+        UpdateProfile: function() {
+            this.state = this.STATES.loading;
+            const toCreate = this.endpointsToCreate.filter((endpoint)=>endpoint.checked);
+            const toRemove = this.endpointsToRemove.filter((endpoint)=>endpoint.checked);
+            this.count.toCreate = toCreate.length || 0;
+            this.count.toRemove = toRemove.length || 0;
+            const promises = [
+                this.createItemsInProfile(this.nodeId, this.contextId, toCreate),
+                this.removeItemsFromProfile(this.nodeId, this.contextId, toRemove)
+            ];
+            return Promise.all(promises).then((result)=>{
+                this.state = this.STATES.success;
+            }).catch((err)=>{
+                console.error(err);
+                this.state = this.STATES.error;
+            });
+        },
+        // getEndpointType: function (typeId) {
+        //     const type = endpointTypes[typeId];
+        //     return type || "Unknown";
+        // },
+        createItemsInProfile: async function(nodeId, contextId, toCreate) {
+            if (!this.bacnetValueNode) this.bacnetValueNode = await this._createBacnetValuesNode(nodeId, contextId);
+            const obj = _lodash.groupBy(toCreate, "typeId");
+            const promises = [];
+            for(const key in obj){
+                const typeName = (0, _constants.endpointTypes)[key];
+                promises.push(this._createItemInProfileTypeNode(typeName, obj[key], contextId));
+            }
+            return Promise.all(promises);
+        },
+        selectAllToCreate: function() {
+            this.endpointsToCreate.forEach((endpoint)=>this.$set(endpoint, "checked", true));
+        },
+        deselectAllToCreate: function() {
+            this.endpointsToCreate.forEach((endpoint)=>this.$set(endpoint, "checked", false));
+        },
+        selectAllToRemove: function() {
+            this.endpointsToRemove.forEach((endpoint)=>this.$set(endpoint, "checked", true));
+        },
+        deselectAllToRemove: function() {
+            this.endpointsToRemove.forEach((endpoint)=>this.$set(endpoint, "checked", false));
+        },
+        removeItemsFromProfile: function(nodeId, contextId, toRemove) {
+            if (!this.bacnetValueNode) return Promise.resolve([]);
+            const obj = _lodash.groupBy(toRemove, "typeId");
+            const promises = [];
+            for(const key in obj){
+                const typeName = (0, _constants.endpointTypes)[key];
+                const typeNode = this.nodeTypesNodes.find((node)=>node.name.get() === typeName);
+                if (typeNode) promises.push(this._removeItemsFromTypeNode(typeNode, obj[key]));
+            }
+            return Promise.all(promises);
+        },
+        _createItemInProfileTypeNode: async function(typeName, endpoints, contextId) {
+            let typeNode = this.nodeTypesNodes.find((node)=>node.name.get() === typeName);
+            if (!typeNode) typeNode = await this._createTypeNodeInBacnetValuesNode(typeName, contextId);
+            const promises = endpoints.map((endpoint)=>this._createEndpointItem(endpoint, typeNode, contextId));
+            return Promise.all(promises);
+        },
+        _createEndpointItem: function(endpoint, typeNode, contextId) {
+            const groupInfo = (0, _constants.bacnetGroupInfo)[typeNode.name.get()];
+            const endpointId = (0, _spinalEnvViewerGraphService.SpinalGraphService).createNode({
+                name: endpoint.name,
+                type: groupInfo.childType
+            });
+            return (0, _spinalEnvViewerGraphService.SpinalGraphService).addChildInContext(typeNode.id.get(), endpointId, contextId, groupInfo.childRelationName, (0, _spinalEnvViewerGraphService.SPINAL_RELATION_PTR_LST_TYPE)).then((result)=>{
+                return this._addAttributesToNode(endpointId, endpoint, groupInfo.childType);
+            });
+        },
+        _removeItemsFromTypeNode: function(typeNode, items) {
+            const promises = items.map((item)=>(0, _spinalEnvViewerGraphService.SpinalGraphService).removeFromGraph(item.id));
+            return Promise.all(promises);
+        },
+        _createTypeNodeInBacnetValuesNode: async function(typeName, contextId) {
+            if (!this.bacnetValueNode) this.bacnetValueNode = await this._createBacnetValuesNode(this.nodeId, contextId);
+            const groupInfo = (0, _constants.bacnetGroupInfo)[typeName];
+            if (!groupInfo) throw new Error(`Cannot create type node for type name : ${typeName}`);
+            const typeNodeId = (0, _spinalEnvViewerGraphService.SpinalGraphService).createNode({
+                name: typeName,
+                type: groupInfo.nodeType
+            });
+            return (0, _spinalEnvViewerGraphService.SpinalGraphService).addChildInContext(this.bacnetValueNode.id.get(), typeNodeId, contextId, groupInfo.parentRelationName, (0, _spinalEnvViewerGraphService.SPINAL_RELATION_PTR_LST_TYPE)).then(()=>{
+                const typeNode = (0, _spinalEnvViewerGraphService.SpinalGraphService).getInfo(typeNodeId);
+                this.nodeTypesNodes.push(typeNode);
+                return typeNode;
+            });
+        },
+        _createBacnetValuesNode: function(parentId, contextId) {
+            const bacnetNodeId = (0, _spinalEnvViewerGraphService.SpinalGraphService).createNode({
+                name: "BacnetValues",
+                type: "bacnetValues"
+            });
+            return (0, _spinalEnvViewerGraphService.SpinalGraphService).addChildInContext(parentId, bacnetNodeId, contextId, "hasBacnetValues", (0, _spinalEnvViewerGraphService.SPINAL_RELATION_PTR_LST_TYPE)).then(()=>{
+                return (0, _spinalEnvViewerGraphService.SpinalGraphService).getInfo(bacnetNodeId);
+            });
+        },
+        _getDifferences: async function(actualEndpoints, actualsProfileItems) {
+            const endpointsToCreate = {};
+            const endpointsToRemove = Object.assign({}, actualsProfileItems);
+            for(const key in actualEndpoints)if (!actualsProfileItems[key]) endpointsToCreate[key] = actualEndpoints[key];
+            else delete endpointsToRemove[key];
+            return {
+                endpointsToCreate: Object.values(endpointsToCreate),
+                endpointsToRemove: Object.values(endpointsToRemove)
+            };
+        },
+        _getAllItemsInDeviceProfile: async function(profileId, contextId) {
+            const profileItems = await this._getProfileItems(profileId, contextId);
+            return this._convertProfileItemsToObj(profileItems);
+        },
+        _getAllEndpointInBmsDevice: async function(deviceId, contextId) {
+            const endpoints = {};
+            return (0, _spinalEnvViewerGraphService.SpinalGraphService).findInContext(deviceId, contextId, (node)=>{
+                if (node.getType().get() === (0, _spinalModelBmsnetwork.SpinalBmsEndpoint).nodeTypeName) {
+                    (0, _spinalEnvViewerGraphService.SpinalGraphService)._addNode(node);
+                    const typeId = node.info.typeId.get();
+                    const networkId = node.info.idNetwork.get();
+                    const key = `${typeId}_${networkId}`;
+                    endpoints[key] = node.info.get();
+                    return true;
+                }
+                return false;
+            }).then(()=>{
+                return endpoints;
+            });
+        },
+        _getBacnetValuesNode: async function(profileId) {
+            const bacnetValuesNodes = await (0, _spinalEnvViewerGraphService.SpinalGraphService).getChildren(profileId, [
+                "hasBacnetValues"
+            ]);
+            return bacnetValuesNodes[0];
+        },
+        _getBacnetValuesTypesNode: function(bacnetValuesNodeId, contextId) {
+            return (0, _spinalEnvViewerGraphService.SpinalGraphService).getChildrenInContext(bacnetValuesNodeId, contextId);
+        },
+        _getProfileItems: async function(profileId, contextId) {
+            let bacnetValueNode = await this._getBacnetValuesNode(profileId);
+            if (!bacnetValueNode) return [];
+            this.bacnetValueNode = bacnetValueNode; // store bacnet value node for later use
+            const typesNodes = await this._getBacnetValuesTypesNode(bacnetValueNode.id.get(), contextId);
+            this.nodeTypesNodes = typesNodes; // store bacnet value type nodes for later use
+            const promises = typesNodes.map((typeNode)=>(0, _spinalEnvViewerGraphService.SpinalGraphService).getChildrenInContext(typeNode.id.get(), contextId));
+            return Promise.allSettled(promises).then((result)=>{
+                const items = [];
+                for (const res of result)if (res.status === "fulfilled") items.push(...res.value.map((node)=>node.get()));
+                return items;
+            });
+        },
+        _convertProfileItemsToObj: async function(profileItems) {
+            const profileItemsObj = {};
+            const promises = profileItems.map((item)=>this._getItemAttributes(item));
+            return Promise.allSettled(promises).then((results)=>{
+                for(let i = 0; i < results.length; i++){
+                    const res = results[i];
+                    const profileItem = profileItems[i];
+                    if (res.status === "fulfilled") {
+                        const typeId = res.value["typeId"];
+                        const idNetwork = parseInt(res.value["IDX"]) + 1; // IDX is 0 based in profile do we need +1
+                        const key = `${typeId}_${idNetwork}`;
+                        profileItemsObj[key] = {
+                            ...profileItem,
+                            typeId,
+                            idNetwork
+                        };
+                    }
+                }
+                return profileItemsObj;
+            });
+        },
+        _getItemAttributes: async function(item) {
+            const node = (0, _spinalEnvViewerGraphService.SpinalGraphService).getRealNode(item.id);
+            const attributes = await (0, _spinalEnvViewerPluginDocumentationServiceDefault.default).getAttributesByCategory(node, "default");
+            return attributes.reduce((obj, attr)=>{
+                obj[attr.label.get()] = attr.value.get();
+                return obj;
+            }, {});
+        },
+        _addAttributesToNode: function(endpointId, endpoint, childtype) {
+            const node = (0, _spinalEnvViewerGraphService.SpinalGraphService).getRealNode(endpointId);
+            // create name attribute first, to do not duplicate category
+            return (0, _spinalEnvViewerPluginDocumentationServiceDefault.default).addAttributeByCategoryName(node, "default", "NAME", endpoint.name).then((result)=>{
+                const attributes = [
+                    {
+                        label: "type",
+                        value: childtype
+                    },
+                    {
+                        label: "typeId",
+                        value: endpoint.typeId
+                    },
+                    {
+                        label: "IDX",
+                        value: endpoint.idNetwork - 1
+                    },
+                    {
+                        label: "unit",
+                        value: endpoint.unit || ""
+                    }
+                ];
+                const promises = attributes.map((attr)=>{
+                    return (0, _spinalEnvViewerPluginDocumentationServiceDefault.default).addAttributeByCategoryName(node, "default", attr.label, attr.value);
+                });
+                return Promise.all(promises);
+            });
+        },
+        getSuccessDescription () {
+            return `${this.count.toCreate} endpoint(s) created, ${this.count.toRemove} endpoint(s) removed.`;
+        }
+    },
+    computed: {
+        disableUpdateBtn () {
+            if (this.state !== this.STATES.selection) return true;
+            const toCreateChecked = this.endpointsToCreate.some((endpoint)=>endpoint.checked);
+            const toRemoveChecked = this.endpointsToRemove.some((endpoint)=>endpoint.checked);
+            return !(toCreateChecked || toRemoveChecked);
+        }
+    }
+};
+var options = typeof scriptExports === 'function' ? scriptExports.options : scriptExports;
+exports.default = options; // parcel transformer vue2 compiler hack
+
+},{"spinal-env-viewer-graph-service":"9n7zp","spinal-env-viewer-plugin-documentation-service":"5rYVR","spinal-model-bmsnetwork":"gzkbg","./selectItemsComponent.vue":"7xidd","lodash":"3qBDj","../constants":"g3608","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"7xidd":[function(require,module,exports,__globalThis) {
+var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
+parcelHelpers.defineInteropFlag(exports);
+let script;
+let initialize = ()=>{
+    script = require("625c29d5fe0ec95");
+    if (script.__esModule) script = script.default;
+    script.render = require("64fb54adf010bf85").render;
+    script.staticRenderFns = require("64fb54adf010bf85").staticRenderFns;
+    script._scopeId = "data-v-927530";
+    script.__cssModules = require("a8018f52f799be35").default;
+    require("5693cad0be57e6fa").default(script);
+    script.__scopeId = 'data-v-927530';
+    script.__file = "selectItemsComponent.vue";
+};
+initialize();
+exports.default = script;
+
+},{"625c29d5fe0ec95":"7L2xD","64fb54adf010bf85":"7ARKY","a8018f52f799be35":"chGNL","5693cad0be57e6fa":"6o2Jl","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"7L2xD":[function(require,module,exports,__globalThis) {
+var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
+parcelHelpers.defineInteropFlag(exports);
+var _constants = require("../constants");
+var scriptExports = {
+    name: "selectItemsComponent",
+    props: {
+        title: {
+            type: String,
+            required: true
+        },
+        endpoints: {
+            type: Array,
+            required: true
+        }
+    },
+    methods: {
+        getEndpointType: function(typeId) {
+            const type = (0, _constants.endpointTypes)[typeId];
+            return type || "Unknown";
+        },
+        selectAll: function() {
+            this.$emit('selectAll');
+        },
+        deselectAll: function() {
+            this.$emit('deselectAll');
+        }
+    }
+};
+var options = typeof scriptExports === 'function' ? scriptExports.options : scriptExports;
+exports.default = options; // parcel transformer vue2 compiler hack
+
+},{"../constants":"g3608","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"7ARKY":[function(require,module,exports,__globalThis) {
+var render = function() {
+    var _vm = this;
+    var _h = _vm.$createElement;
+    var _c = _vm._self._c || _h;
+    return _c('div', {
+        staticClass: "section"
+    }, [
+        _c('div', {
+            staticClass: "header",
+            attrs: {
+                "title": "Endpoint to create in profile"
+            }
+        }, [
+            _c('div', {
+                staticClass: "title"
+            }, [
+                _vm._v("\n            " + _vm._s(_vm.title) + "\n        ")
+            ]),
+            _vm._v(" "),
+            _c('div', {
+                staticClass: "actions"
+            }, [
+                _c('md-button', {
+                    staticClass: "md-icon-button md-primary",
+                    attrs: {
+                        "title": "select all"
+                    },
+                    on: {
+                        "click": _vm.selectAll
+                    }
+                }, [
+                    _c('md-icon', [
+                        _vm._v("toggle_on")
+                    ])
+                ], 1),
+                _vm._v(" "),
+                _c('md-button', {
+                    staticClass: "md-icon-button",
+                    attrs: {
+                        "title": "deselect all"
+                    },
+                    on: {
+                        "click": _vm.deselectAll
+                    }
+                }, [
+                    _c('md-icon', [
+                        _vm._v("toggle_off")
+                    ])
+                ], 1)
+            ], 1)
+        ]),
+        _vm._v(" "),
+        _c('div', {
+            staticClass: "listContent"
+        }, [
+            _c('md-list', {
+                staticClass: "md-double-line"
+            }, _vm._l(_vm.endpoints, function(endpoint, index) {
+                return _c('md-list-item', {
+                    key: index
+                }, [
+                    _c('md-checkbox', {
+                        staticClass: "md-primary",
+                        model: {
+                            value: endpoint.checked,
+                            callback: function($$v) {
+                                _vm.$set(endpoint, "checked", $$v);
+                            },
+                            expression: "endpoint.checked"
+                        }
+                    }),
+                    _vm._v(" "),
+                    _c('div', {
+                        staticClass: "md-list-item-text"
+                    }, [
+                        _c('span', [
+                            _vm._v(_vm._s(endpoint.name))
+                        ]),
+                        _vm._v(" "),
+                        _c('span', [
+                            _vm._v("\n                        type : " + _vm._s(_vm.getEndpointType(endpoint.typeId)) + " - id : " + _vm._s(endpoint.idNetwork) + "\n                    ")
+                        ])
+                    ])
+                ], 1);
+            }), 1)
+        ], 1)
+    ]);
+};
+var staticRenderFns = [];
+exports.render = render;
+exports.staticRenderFns = staticRenderFns;
+
+},{}],"chGNL":[function() {},{}],"6o2Jl":[function(require,module,exports,__globalThis) {
+var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
+parcelHelpers.defineInteropFlag(exports);
+let NOOP = ()=>{};
+exports.default = (script)=>{};
+
+},{"@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"5dG3u":[function(require,module,exports,__globalThis) {
+var render = function() {
+    var _vm = this;
+    var _h = _vm.$createElement;
+    var _c = _vm._self._c || _h;
+    return _c('md-dialog', {
+        staticClass: "dialogContainer",
+        attrs: {
+            "md-active": _vm.showDialog
+        },
+        on: {
+            "update:mdActive": function($event) {
+                _vm.showDialog = $event;
+            },
+            "update:md-active": function($event) {
+                _vm.showDialog = $event;
+            },
+            "md-closed": function($event) {
+                return _vm.closeDialog(false);
+            }
+        }
+    }, [
+        _c('md-dialog-title', {
+            staticClass: "dialogTitle"
+        }, [
+            _vm._v("Update bacnetValues from discovery")
+        ]),
+        _vm._v(" "),
+        _c('md-dialog-content', {
+            staticClass: "mdDialogContent"
+        }, [
+            _vm.state === _vm.STATES.selection ? _c('div', {
+                staticClass: "content"
+            }, [
+                _c('selectItemsComponent', {
+                    attrs: {
+                        "title": "select endpoint to create in profile",
+                        "endpoints": _vm.endpointsToCreate
+                    },
+                    on: {
+                        "selectAll": _vm.selectAllToCreate,
+                        "deselectAll": _vm.deselectAllToCreate
+                    }
+                }),
+                _vm._v(" "),
+                _c('selectItemsComponent', {
+                    attrs: {
+                        "title": "select endpoint to remove from profile",
+                        "endpoints": _vm.endpointsToRemove
+                    },
+                    on: {
+                        "selectAll": _vm.selectAllToRemove,
+                        "deselectAll": _vm.deselectAllToRemove
+                    }
+                })
+            ], 1) : _vm.state === _vm.STATES.loading ? _c('md-progress-spinner', {
+                attrs: {
+                    "md-mode": "indeterminate"
+                }
+            }) : _vm.state === _vm.STATES.success ? _c('md-empty-state', {
+                staticClass: "md-success",
+                attrs: {
+                    "md-icon": "done",
+                    "md-label": "All done!",
+                    "md-description": _vm.getSuccessDescription()
+                }
+            }) : _vm.state === _vm.STATES.error ? _c('md-empty-state', {
+                staticClass: "md-accent",
+                attrs: {
+                    "md-rounded": "",
+                    "md-icon": "error_outline",
+                    "md-label": "Nothing in Reminders",
+                    "md-description": "Something went wrong!"
+                }
+            }, [
+                _c('md-button', {
+                    staticClass: "md-primary md-raised",
+                    on: {
+                        "click": _vm.UpdateProfile
+                    }
+                }, [
+                    _vm._v("Try again")
+                ])
+            ], 1) : _vm._e()
+        ], 1),
+        _vm._v(" "),
+        _c('md-dialog-actions', [
+            _c('md-button', {
+                staticClass: "md-primary",
+                on: {
+                    "click": function($event) {
+                        return _vm.closeDialog(false);
+                    }
+                }
+            }, [
+                _vm._v("Close")
+            ]),
+            _vm._v(" "),
+            _c('md-button', {
+                staticClass: "md-primary",
+                attrs: {
+                    "disabled": _vm.disableUpdateBtn
+                },
+                on: {
+                    "click": _vm.UpdateProfile
+                }
+            }, [
+                _vm._v("\n            Update profile\n        ")
+            ])
+        ], 1)
+    ], 1);
+};
+var staticRenderFns = [];
+exports.render = render;
+exports.staticRenderFns = staticRenderFns;
+
+},{}],"5di5P":[function() {},{}],"eH70t":[function(require,module,exports,__globalThis) {
 var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 parcelHelpers.defineInteropFlag(exports);
 let NOOP = ()=>{};
@@ -13506,6 +13935,370 @@ class ButtonGenerateDeviceGraphFromDiscovery extends (0, _spinalEnvViewerContext
     }
 }
 
-},{"spinal-env-viewer-context-menu-service":"kHlxv","spinal-env-viewer-graph-service":"9n7zp","../build/DeviceHelper":"biglE","../FileExplorer":"mhXAV","ff4a495c16a8129b":"7Uw4d","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}]},[], null, "parcelRequire94c2")
+},{"spinal-env-viewer-context-menu-service":"kHlxv","spinal-env-viewer-graph-service":"9n7zp","../build/DeviceHelper":"biglE","../FileExplorer":"mhXAV","ff4a495c16a8129b":"7Uw4d","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"gwmoB":[function(require,module,exports,__globalThis) {
+var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
+parcelHelpers.defineInteropFlag(exports);
+parcelHelpers.export(exports, "ButtonUpdateProfileGenerated", ()=>ButtonUpdateProfileGenerated);
+var _spinalEnvViewerContextMenuService = require("spinal-env-viewer-context-menu-service");
+var _spinalEnvViewerGraphService = require("spinal-env-viewer-graph-service");
+const { spinalPanelManagerService } = require("eb3ea823b2cc1242");
+class ButtonUpdateProfileGenerated extends (0, _spinalEnvViewerContextMenuService.SpinalContextApp) {
+    constructor(){
+        super("Update Profile Generated", "Update Profile Generated description", {
+            icon: "update",
+            icon_type: "in",
+            backgroundColor: "#0000FF",
+            fontColor: "#FFFFFF"
+        });
+    }
+    isShown(option) {
+        let relationName = (0, _spinalEnvViewerGraphService.SpinalGraphService).getRelationNames(option.selectedNode.id.get());
+        if (option.selectedNode.type.get() === 'device' && relationName[0] !== 'hasFiles') return Promise.resolve(true);
+        else return Promise.resolve(-1);
+    }
+    action(option) {
+        let contextId = option.context.id.get();
+        let nodeId = option.selectedNode.id.get();
+        spinalPanelManagerService.openPanel("DialogGetFromDiscovery", {
+            contextId,
+            nodeId,
+            callback: (nodeId, contextId, deviceSelected, networkSelected, contextSelected)=>{
+                spinalPanelManagerService.openPanel("DialogUpdateDeviceProfile", {
+                    contextId,
+                    nodeId,
+                    deviceSelected,
+                    networkSelected,
+                    contextSelected
+                });
+            }
+        });
+    }
+}
+console.log("load ButtonUpdateProfileGenerated");
+
+},{"spinal-env-viewer-context-menu-service":"kHlxv","spinal-env-viewer-graph-service":"9n7zp","eb3ea823b2cc1242":"7Uw4d","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"3vmkr":[function(require,module,exports,__globalThis) {
+// Copyright Joyent, Inc. and other Node contributors.
+//
+// Permission is hereby granted, free of charge, to any person obtaining a
+// copy of this software and associated documentation files (the
+// "Software"), to deal in the Software without restriction, including
+// without limitation the rights to use, copy, modify, merge, publish,
+// distribute, sublicense, and/or sell copies of the Software, and to permit
+// persons to whom the Software is furnished to do so, subject to the
+// following conditions:
+//
+// The above copyright notice and this permission notice shall be included
+// in all copies or substantial portions of the Software.
+//
+// THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
+// OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+// MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN
+// NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM,
+// DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR
+// OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE
+// USE OR OTHER DEALINGS IN THE SOFTWARE.
+'use strict';
+/*<replacement>*/ var Buffer = require("2a29807c689a070a").Buffer;
+/*</replacement>*/ var isEncoding = Buffer.isEncoding || function(encoding) {
+    encoding = '' + encoding;
+    switch(encoding && encoding.toLowerCase()){
+        case 'hex':
+        case 'utf8':
+        case 'utf-8':
+        case 'ascii':
+        case 'binary':
+        case 'base64':
+        case 'ucs2':
+        case 'ucs-2':
+        case 'utf16le':
+        case 'utf-16le':
+        case 'raw':
+            return true;
+        default:
+            return false;
+    }
+};
+function _normalizeEncoding(enc) {
+    if (!enc) return 'utf8';
+    var retried;
+    while(true)switch(enc){
+        case 'utf8':
+        case 'utf-8':
+            return 'utf8';
+        case 'ucs2':
+        case 'ucs-2':
+        case 'utf16le':
+        case 'utf-16le':
+            return 'utf16le';
+        case 'latin1':
+        case 'binary':
+            return 'latin1';
+        case 'base64':
+        case 'ascii':
+        case 'hex':
+            return enc;
+        default:
+            if (retried) return; // undefined
+            enc = ('' + enc).toLowerCase();
+            retried = true;
+    }
+}
+// Do not cache `Buffer.isEncoding` when checking encoding names as some
+// modules monkey-patch it to support additional encodings
+function normalizeEncoding(enc) {
+    var nenc = _normalizeEncoding(enc);
+    if (typeof nenc !== 'string' && (Buffer.isEncoding === isEncoding || !isEncoding(enc))) throw new Error('Unknown encoding: ' + enc);
+    return nenc || enc;
+}
+// StringDecoder provides an interface for efficiently splitting a series of
+// buffers into a series of JS strings without breaking apart multi-byte
+// characters.
+exports.StringDecoder = StringDecoder;
+function StringDecoder(encoding) {
+    this.encoding = normalizeEncoding(encoding);
+    var nb;
+    switch(this.encoding){
+        case 'utf16le':
+            this.text = utf16Text;
+            this.end = utf16End;
+            nb = 4;
+            break;
+        case 'utf8':
+            this.fillLast = utf8FillLast;
+            nb = 4;
+            break;
+        case 'base64':
+            this.text = base64Text;
+            this.end = base64End;
+            nb = 3;
+            break;
+        default:
+            this.write = simpleWrite;
+            this.end = simpleEnd;
+            return;
+    }
+    this.lastNeed = 0;
+    this.lastTotal = 0;
+    this.lastChar = Buffer.allocUnsafe(nb);
+}
+StringDecoder.prototype.write = function(buf) {
+    if (buf.length === 0) return '';
+    var r;
+    var i;
+    if (this.lastNeed) {
+        r = this.fillLast(buf);
+        if (r === undefined) return '';
+        i = this.lastNeed;
+        this.lastNeed = 0;
+    } else i = 0;
+    if (i < buf.length) return r ? r + this.text(buf, i) : this.text(buf, i);
+    return r || '';
+};
+StringDecoder.prototype.end = utf8End;
+// Returns only complete characters in a Buffer
+StringDecoder.prototype.text = utf8Text;
+// Attempts to complete a partial non-UTF-8 character using bytes from a Buffer
+StringDecoder.prototype.fillLast = function(buf) {
+    if (this.lastNeed <= buf.length) {
+        buf.copy(this.lastChar, this.lastTotal - this.lastNeed, 0, this.lastNeed);
+        return this.lastChar.toString(this.encoding, 0, this.lastTotal);
+    }
+    buf.copy(this.lastChar, this.lastTotal - this.lastNeed, 0, buf.length);
+    this.lastNeed -= buf.length;
+};
+// Checks the type of a UTF-8 byte, whether it's ASCII, a leading byte, or a
+// continuation byte. If an invalid byte is detected, -2 is returned.
+function utf8CheckByte(byte) {
+    if (byte <= 0x7F) return 0;
+    else if (byte >> 5 === 0x06) return 2;
+    else if (byte >> 4 === 0x0E) return 3;
+    else if (byte >> 3 === 0x1E) return 4;
+    return byte >> 6 === 0x02 ? -1 : -2;
+}
+// Checks at most 3 bytes at the end of a Buffer in order to detect an
+// incomplete multi-byte UTF-8 character. The total number of bytes (2, 3, or 4)
+// needed to complete the UTF-8 character (if applicable) are returned.
+function utf8CheckIncomplete(self, buf, i) {
+    var j = buf.length - 1;
+    if (j < i) return 0;
+    var nb = utf8CheckByte(buf[j]);
+    if (nb >= 0) {
+        if (nb > 0) self.lastNeed = nb - 1;
+        return nb;
+    }
+    if (--j < i || nb === -2) return 0;
+    nb = utf8CheckByte(buf[j]);
+    if (nb >= 0) {
+        if (nb > 0) self.lastNeed = nb - 2;
+        return nb;
+    }
+    if (--j < i || nb === -2) return 0;
+    nb = utf8CheckByte(buf[j]);
+    if (nb >= 0) {
+        if (nb > 0) {
+            if (nb === 2) nb = 0;
+            else self.lastNeed = nb - 3;
+        }
+        return nb;
+    }
+    return 0;
+}
+// Validates as many continuation bytes for a multi-byte UTF-8 character as
+// needed or are available. If we see a non-continuation byte where we expect
+// one, we "replace" the validated continuation bytes we've seen so far with
+// a single UTF-8 replacement character ('\ufffd'), to match v8's UTF-8 decoding
+// behavior. The continuation byte check is included three times in the case
+// where all of the continuation bytes for a character exist in the same buffer.
+// It is also done this way as a slight performance increase instead of using a
+// loop.
+function utf8CheckExtraBytes(self, buf, p) {
+    if ((buf[0] & 0xC0) !== 0x80) {
+        self.lastNeed = 0;
+        return '\ufffd';
+    }
+    if (self.lastNeed > 1 && buf.length > 1) {
+        if ((buf[1] & 0xC0) !== 0x80) {
+            self.lastNeed = 1;
+            return '\ufffd';
+        }
+        if (self.lastNeed > 2 && buf.length > 2) {
+            if ((buf[2] & 0xC0) !== 0x80) {
+                self.lastNeed = 2;
+                return '\ufffd';
+            }
+        }
+    }
+}
+// Attempts to complete a multi-byte UTF-8 character using bytes from a Buffer.
+function utf8FillLast(buf) {
+    var p = this.lastTotal - this.lastNeed;
+    var r = utf8CheckExtraBytes(this, buf, p);
+    if (r !== undefined) return r;
+    if (this.lastNeed <= buf.length) {
+        buf.copy(this.lastChar, p, 0, this.lastNeed);
+        return this.lastChar.toString(this.encoding, 0, this.lastTotal);
+    }
+    buf.copy(this.lastChar, p, 0, buf.length);
+    this.lastNeed -= buf.length;
+}
+// Returns all complete UTF-8 characters in a Buffer. If the Buffer ended on a
+// partial character, the character's bytes are buffered until the required
+// number of bytes are available.
+function utf8Text(buf, i) {
+    var total = utf8CheckIncomplete(this, buf, i);
+    if (!this.lastNeed) return buf.toString('utf8', i);
+    this.lastTotal = total;
+    var end = buf.length - (total - this.lastNeed);
+    buf.copy(this.lastChar, 0, end);
+    return buf.toString('utf8', i, end);
+}
+// For UTF-8, a replacement character is added when ending on a partial
+// character.
+function utf8End(buf) {
+    var r = buf && buf.length ? this.write(buf) : '';
+    if (this.lastNeed) return r + '\ufffd';
+    return r;
+}
+// UTF-16LE typically needs two bytes per character, but even if we have an even
+// number of bytes available, we need to check if we end on a leading/high
+// surrogate. In that case, we need to wait for the next two bytes in order to
+// decode the last character properly.
+function utf16Text(buf, i) {
+    if ((buf.length - i) % 2 === 0) {
+        var r = buf.toString('utf16le', i);
+        if (r) {
+            var c = r.charCodeAt(r.length - 1);
+            if (c >= 0xD800 && c <= 0xDBFF) {
+                this.lastNeed = 2;
+                this.lastTotal = 4;
+                this.lastChar[0] = buf[buf.length - 2];
+                this.lastChar[1] = buf[buf.length - 1];
+                return r.slice(0, -1);
+            }
+        }
+        return r;
+    }
+    this.lastNeed = 1;
+    this.lastTotal = 2;
+    this.lastChar[0] = buf[buf.length - 1];
+    return buf.toString('utf16le', i, buf.length - 1);
+}
+// For UTF-16LE we do not explicitly append special replacement characters if we
+// end on a partial character, we simply let v8 handle that.
+function utf16End(buf) {
+    var r = buf && buf.length ? this.write(buf) : '';
+    if (this.lastNeed) {
+        var end = this.lastTotal - this.lastNeed;
+        return r + this.lastChar.toString('utf16le', 0, end);
+    }
+    return r;
+}
+function base64Text(buf, i) {
+    var n = (buf.length - i) % 3;
+    if (n === 0) return buf.toString('base64', i);
+    this.lastNeed = 3 - n;
+    this.lastTotal = 3;
+    if (n === 1) this.lastChar[0] = buf[buf.length - 1];
+    else {
+        this.lastChar[0] = buf[buf.length - 2];
+        this.lastChar[1] = buf[buf.length - 1];
+    }
+    return buf.toString('base64', i, buf.length - n);
+}
+function base64End(buf) {
+    var r = buf && buf.length ? this.write(buf) : '';
+    if (this.lastNeed) return r + this.lastChar.toString('base64', 0, 3 - this.lastNeed);
+    return r;
+}
+// Pass bytes on through for single-byte encodings (e.g. ascii, latin1, hex)
+function simpleWrite(buf) {
+    return buf.toString(this.encoding);
+}
+function simpleEnd(buf) {
+    return buf && buf.length ? this.write(buf) : '';
+}
+
+},{"2a29807c689a070a":"eW7r9"}],"eW7r9":[function(require,module,exports,__globalThis) {
+/*! safe-buffer. MIT License. Feross Aboukhadijeh <https://feross.org/opensource> */ /* eslint-disable node/no-deprecated-api */ var buffer = require("7e0d6ecd698c3ca6");
+var Buffer = buffer.Buffer;
+// alternative to using Object.keys for old browsers
+function copyProps(src, dst) {
+    for(var key in src)dst[key] = src[key];
+}
+if (Buffer.from && Buffer.alloc && Buffer.allocUnsafe && Buffer.allocUnsafeSlow) module.exports = buffer;
+else {
+    // Copy properties from require('buffer')
+    copyProps(buffer, exports);
+    exports.Buffer = SafeBuffer;
+}
+function SafeBuffer(arg, encodingOrOffset, length) {
+    return Buffer(arg, encodingOrOffset, length);
+}
+SafeBuffer.prototype = Object.create(Buffer.prototype);
+// Copy static methods from Buffer
+copyProps(Buffer, SafeBuffer);
+SafeBuffer.from = function(arg, encodingOrOffset, length) {
+    if (typeof arg === 'number') throw new TypeError('Argument must not be a number');
+    return Buffer(arg, encodingOrOffset, length);
+};
+SafeBuffer.alloc = function(size, fill, encoding) {
+    if (typeof size !== 'number') throw new TypeError('Argument must be a number');
+    var buf = Buffer(size);
+    if (fill !== undefined) {
+        if (typeof encoding === 'string') buf.fill(fill, encoding);
+        else buf.fill(fill);
+    } else buf.fill(0);
+    return buf;
+};
+SafeBuffer.allocUnsafe = function(size) {
+    if (typeof size !== 'number') throw new TypeError('Argument must be a number');
+    return Buffer(size);
+};
+SafeBuffer.allocUnsafeSlow = function(size) {
+    if (typeof size !== 'number') throw new TypeError('Argument must be a number');
+    return buffer.SlowBuffer(size);
+};
+
+},{"7e0d6ecd698c3ca6":"fCgem"}]},[], null, "parcelRequire94c2")
 
 //# sourceMappingURL=spinal-env-viewer-plugin-device_profile.831cefc7.js.map

@@ -1,168 +1,158 @@
-li[data-v-53383f] {
-  list-style-type: none;
+.plugin-spinal-linker-legend[data-v-46c71f] {
+  cursor: pointer;
+  background-color: #212121;
+  height: 35px;
 }
 
-.plugin-linker-header[data-v-53383f] {
-  display: flex;
+.plugin-spinal-linker-legend[data-v-46c71f]:hover {
+  background-color: #333;
 }
 
 .plugin-spinal-linker * {
   box-sizing: border-box;
 }
 
-.node-header[data-v-cd74c5] {
-  width: 100%;
-  height: 36px;
-  padding: 9px 6px 6px 13px;
-  position: relative;
-}
-
-.node-header[data-v-cd74c5]:hover {
-  cursor: pointer;
-  background-color: #0000004d;
-}
-
-.node-list-icon[data-v-cd74c5] {
-  user-select: none;
-  width: 21px;
-  position: absolute;
-  top: 7px;
-  left: 0;
-}
-
-.node-name[data-v-cd74c5] {
-  white-space: nowrap;
-  text-overflow: ellipsis;
-  width: calc(100% - 77px);
-  position: absolute;
-  left: 26px;
-  overflow: hidden;
-}
-
-.node-color[data-v-cd74c5] {
-  position: absolute;
-  right: 0;
-}
-
-.node-item[data-v-9d2f2d] {
-  width: 100%;
-  padding-left: 18px;
-}
-
-.active[data-v-9d2f2d] {
-  background-color: #365bab !important;
-}
-
-.context[data-v-9d2f2d] {
-  background-color: #2e2e2e80;
-}
-
-.arrow-disable[data-v-d93eaf] {
-  color: #7e7e7e;
-  background: unset !important;
-  cursor: alias !important;
-}
-
-.node-inspector-name[data-v-d93eaf] {
-  text-align: center;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  height: 30px;
-  font-size: 28px;
-  overflow: hidden;
-}
-
-.node-inspector-children[data-v-d93eaf] {
-  max-height: 40vh;
-  overflow-y: auto;
-}
-
-.node-inspector-btn-icon[data-v-d93eaf] {
-  cursor: pointer;
-  user-select: none;
-}
-
-.node-inspector-btn-icon[data-v-d93eaf]:hover {
-  background: #7e7e7e;
-  border-radius: 50%;
-}
-
-.node-inspector-children[data-v-d93eaf]::-webkit-scrollbar {
-  background-color: #121212;
-  width: 4px;
-  -webkit-box-shadow: inset 0 0 6px #0000004d;
-}
-
-.node-inspector-children[data-v-d93eaf]::-webkit-scrollbar-track {
-  -webkit-box-shadow: inset 0 0 6px #0000004d;
-}
-
-.node-inspector-children[data-v-d93eaf]::-webkit-scrollbar-thumb {
-  background-color: #737374;
-  outline: 1px solid #708090;
-}
-
-.node-inspector-child[data-v-d93eaf] {
-  border: 1px solid #979797;
-  width: 100%;
-  height: 30px;
-  padding: 4px;
+.plugin-spinal-linker .plugin-spinal-linker-toolbar .v-toolbar__content {
+  justify-content: space-between;
+  padding: 0 8px 0 12px;
   display: flex;
-  position: relative;
 }
 
-.node-inspector-child-name[data-v-d93eaf] {
+.plugin-spinal-linker .plugin-spinal-linker-toolbar .v-btn.plugin-spinal-linker-search-btn {
+  flex: none;
+  margin: 0 0 0 8px;
+}
+
+.plugin-spinal-linker .plugin-spinal-linker-search .v-input--is-focused .v-input__slot {
+  box-shadow: inset 0 0 0 1px #ffffff4d !important;
+}
+
+.plugin-spinal-linker .plugin-spinal-linker-title {
+  flex: auto;
+  min-width: 0;
+  margin: 0;
+  line-height: 1.2;
+}
+
+.plugin-spinal-linker .plugin-spinal-linker-title-context {
+  opacity: .7;
   white-space: nowrap;
   text-overflow: ellipsis;
-  padding-left: 4%;
+  font-size: 11px;
   overflow: hidden;
 }
 
-.node-inspector-child-delete-buttons[data-v-d93eaf] {
-  display: flex;
-  position: absolute;
-  right: 4%;
+.plugin-spinal-linker .plugin-spinal-linker-title-node {
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 15px;
+  font-weight: 500;
+  overflow: hidden;
 }
 
-.node-inspector[data-v-d93eaf] {
-  max-height: 70vh;
+.plugin-spinal-linker .plugin-spinal-linker-search {
+  flex: auto;
+  margin: 0;
 }
 
-.tool-bar[data-v-cec321] {
-  min-width: 30px;
-  min-height: 30px;
+.plugin-spinal-linker .plugin-spinal-linker-search .v-text-field.v-text-field--solo .v-input__control {
+  min-height: 34px;
 }
 
-.sideBar[data-v-3179be] {
+.plugin-spinal-linker .plugin-spinal-linker-search input {
+  font-size: 13px;
+}
+
+.plugin-spinal-linker .plugin-spinal-linker-layout .plugin-spinal-linker-treeview .v-treeview-node__label {
+  white-space: nowrap;
+  text-overflow: ellipsis;
   width: 50px;
+  display: block;
+  overflow: hidden;
 }
 
-.top-bar[data-v-24bc64] {
-  min-height: 30px;
+.plugin-spinal-linker .plugin-spinal-linker-menu .v-list {
+  background-color: #424242;
 }
 
-.spinal-icon-selector {
-  grid-template-columns: auto auto auto;
-  display: grid;
+.plugin-spinal-linker .plugin-spinal-linker-menu a.v-list__tile, .plugin-spinal-linker .plugin-spinal-linker-menu a.v-list__tile:hover {
+  color: inherit;
+  text-decoration: none;
 }
 
-.spinal-icon-selector-item {
-  text-align: center;
+.plugin-spinal-linker .plugin-spinal-linker-menu .v-list__tile__sub-title {
+  color: #fff9;
 }
 
-.md-menu-content {
-  z-index: 10;
+.plugin-spinal-linker[data-v-ab14d8] {
+  width: 100%;
+  height: calc(100% - 20px);
+  overflow: hidden;
 }
 
-.item-header[data-v-6ad66b] {
+.spinal-linker-label-name[data-v-ab14d8] {
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+
+.plugin-spinal-linker-layout[data-v-ab14d8] {
+  height: calc(100% - 83px);
+  display: block;
+  overflow: auto;
+}
+
+.plugin-spinal-linker-relation-bar[data-v-ab14d8] {
+  align-items: center;
+  margin-bottom: 4px;
   display: flex;
 }
 
-.list-item-child[data-v-6ad66b] {
-  padding-left: 18px;
+.plugin-spinal-linker-relation-name[data-v-ab14d8] {
+  flex: auto;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
 }
 
-.active[data-v-6ad66b] {
-  color: #365bab;
+.plugin-spinal-linker-relation-type[data-v-ab14d8] {
+  flex: 0 0 78px;
+  margin: 0 0 0 8px;
+  padding: 0;
+  font-size: 13px;
+}
+
+.plugin-spinal-linker-context-btn[data-v-ab14d8] {
+  margin-left: 4px !important;
+}
+
+.plugin-spinal-linker-path-match[data-v-ab14d8] {
+  color: #ffb300;
+  font-weight: 500;
+}
+
+.plugin-spinal-linker-path-msg[data-v-ab14d8] {
+  color: #ff8a80;
+  padding: 4px 0;
+  font-size: 12px;
+}
+
+.plugin-spinal-linker-row-actions[data-v-ab14d8] {
+  align-items: center;
+  display: flex;
+}
+
+.v-btn.plugin-spinal-linker-row-btn[data-v-ab14d8] {
+  width: 24px;
+  height: 24px;
+  margin: 0;
+}
+
+.plugin-spinal-linker-legend-item[data-v-ab14d8] {
+  padding: 2px 8px;
+}
+
+.plugin-spinal-linker-legend[data-v-ab14d8] {
+  height: 31px;
 }
 /*# sourceMappingURL=spinal-env-viewer-plugin-spinal-linker.0c497666.css.map */

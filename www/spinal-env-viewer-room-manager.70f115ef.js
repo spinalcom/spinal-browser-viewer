@@ -193,6 +193,8 @@ var _colorDialogVue = require("./color/colorDialog.vue");
 var _colorDialogVueDefault = parcelHelpers.interopDefault(_colorDialogVue);
 var _linkToGroupVue = require("./linkToGroup/linkToGroup.vue");
 var _linkToGroupVueDefault = parcelHelpers.interopDefault(_linkToGroupVue);
+var _linkToGroupSummaryVue = require("./linkToGroup/linkToGroupSummary.vue");
+var _linkToGroupSummaryVueDefault = parcelHelpers.interopDefault(_linkToGroupSummaryVue);
 var _selectTypeDialogVue = require("./selectTypeDialog.vue");
 var _selectTypeDialogVueDefault = parcelHelpers.interopDefault(_selectTypeDialogVue);
 var _linkBimObjectToGroupVue = require("./linkToGroup/linkBimObjectToGroup.vue");
@@ -202,6 +204,11 @@ const dialogs = [
     {
         name: "linkToGroupDialog",
         vueMountComponent: (0, _vueDefault.default).extend((0, _linkToGroupVueDefault.default)),
+        parentContainer: document.body
+    },
+    {
+        name: "linkToGroupSummaryDialog",
+        vueMountComponent: (0, _vueDefault.default).extend((0, _linkToGroupSummaryVueDefault.default)),
         parentContainer: document.body
     },
     {
@@ -237,7 +244,7 @@ const dialogs = [
 ];
 for(let index = 0; index < dialogs.length; index++)SpinalMountExtention.mount(dialogs[index]);
 
-},{"vue":"gt5MM","2aefec3a7efcfe09":"7Uw4d","./create/createContext.vue":"kxIDi","./create/createCategory.vue":"9cPRY","./create/createGroup.vue":"gxEDY","./color/colorDialog.vue":"1tcfQ","./linkToGroup/linkToGroup.vue":"2PgRe","./selectTypeDialog.vue":"3TBbI","./linkToGroup/linkBimObjectToGroup.vue":"3YAIO","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"7Uw4d":[function(require,module,exports,__globalThis) {
+},{"vue":"gt5MM","2aefec3a7efcfe09":"7Uw4d","./create/createContext.vue":"kxIDi","./create/createCategory.vue":"9cPRY","./create/createGroup.vue":"gxEDY","./color/colorDialog.vue":"1tcfQ","./linkToGroup/linkToGroup.vue":"2PgRe","./linkToGroup/linkToGroupSummary.vue":"emNqE","./selectTypeDialog.vue":"3TBbI","./linkToGroup/linkBimObjectToGroup.vue":"3YAIO","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"7Uw4d":[function(require,module,exports,__globalThis) {
 /*
  * Copyright 2018 SpinalCom - www.spinalcom.com
  *
@@ -499,10 +506,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("ec9e9d020d7f4bcb").render;
     script.staticRenderFns = require("ec9e9d020d7f4bcb").staticRenderFns;
-    script._scopeId = "data-v-4c8161";
+    script._scopeId = "data-v-fee30d";
     script.__cssModules = require("10daee165ae01077").default;
     require("af8ebc840a21556").default(script);
-    script.__scopeId = 'data-v-4c8161';
+    script.__scopeId = 'data-v-fee30d';
     script.__file = "createContext.vue";
 };
 initialize();
@@ -891,6 +898,10 @@ exports.default = [
     {
         name: "Analytics group",
         type: "Analytic" // spinalAnalyticService.nodeType
+    },
+    {
+        name: "Documentary Group",
+        type: "Documentary"
     }
 ];
 
@@ -1017,9 +1028,9 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("c24a548c376729f2").render;
     script.staticRenderFns = require("c24a548c376729f2").staticRenderFns;
-    script._scopeId = "data-v-723a9b";
+    script._scopeId = "data-v-abc0f0";
     require("566b53e63bcecc4").default(script);
-    script.__scopeId = 'data-v-723a9b';
+    script.__scopeId = 'data-v-abc0f0';
     script.__file = "createCategory.vue";
 };
 initialize();
@@ -1111,10 +1122,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("2c5c5bcba6efac90").render;
     script.staticRenderFns = require("2c5c5bcba6efac90").staticRenderFns;
-    script._scopeId = "data-v-8bf9bc";
+    script._scopeId = "data-v-586e3a";
     script.__cssModules = require("22ba047d630f6c4c").default;
     require("a39638afa74bb65a").default(script);
-    script.__scopeId = 'data-v-8bf9bc';
+    script.__scopeId = 'data-v-586e3a';
     script.__file = "iconsComponents.vue";
 };
 initialize();
@@ -1126,7 +1137,7 @@ parcelHelpers.defineInteropFlag(exports);
 var _iconsJson = require("../../../js/icons.json");
 var _iconsJsonDefault = parcelHelpers.interopDefault(_iconsJson);
 var scriptExports = {
-    name: "iconComponent",
+    name: 'iconComponent',
     props: {
         selected: {
             type: String
@@ -1138,25 +1149,25 @@ var scriptExports = {
         return {
             iconsDisplayed: Object.values((0, _iconsJsonDefault.default)),
             iconSelected: null,
-            categorySelected: "none",
+            categorySelected: 'none',
             icons: []
         };
     },
     mounted () {
-        if (typeof this.selected !== "undefined") this.iconSelected = this.selected;
+        if (typeof this.selected !== 'undefined') this.iconSelected = this.selected;
     },
     methods: {
         filterIcons () {
-            let category = this.categorySelected !== "none" ? this.categorySelected : undefined;
+            let category = this.categorySelected !== 'none' ? this.categorySelected : undefined;
             this.iconsDisplayed = this.getIconsByCategory(category);
         },
         getAllCategories () {
             return this.allIcons.map((el)=>el.name);
         },
         getIconsByCategory (categoryName) {
-            if (typeof categoryName !== "undefined") {
+            if (typeof categoryName !== 'undefined') {
                 let category = this.allIcons.find((el)=>el.name === categoryName);
-                if (typeof category !== "undefined") return [
+                if (typeof category !== 'undefined') return [
                     category
                 ];
             } else return this.allIcons;
@@ -1164,7 +1175,7 @@ var scriptExports = {
         },
         selectIcon (icon) {
             this.iconSelected = icon;
-            this.$emit("selectIcon", icon);
+            this.$emit('selectIcon', icon);
         },
         isSelected (icon) {
             return this.iconSelected === icon;
@@ -1195,6 +1206,9 @@ var scriptExports = {
         },
         selected () {
             this.iconSelected = this.selected;
+        },
+        iconSelected () {
+            this.$emit('selectIcon', this.iconSelected);
         }
     }
 };
@@ -1361,10 +1375,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("565b25f65fb50be1").render;
     script.staticRenderFns = require("565b25f65fb50be1").staticRenderFns;
-    script._scopeId = "data-v-dbad64";
+    script._scopeId = "data-v-7b7e19";
     script.__cssModules = require("dfec2539a3c6a60d").default;
     require("4fcc7787d455ff8c").default(script);
-    script.__scopeId = 'data-v-dbad64';
+    script.__scopeId = 'data-v-7b7e19';
     script.__file = "createGroup.vue";
 };
 initialize();
@@ -1575,9 +1589,9 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("edb82ec5d75c9aea").render;
     script.staticRenderFns = require("edb82ec5d75c9aea").staticRenderFns;
-    script._scopeId = "data-v-b71f9f";
+    script._scopeId = "data-v-00653d";
     require("18cf439fff259c3d").default(script);
-    script.__scopeId = 'data-v-b71f9f';
+    script.__scopeId = 'data-v-00653d';
     script.__file = "colorDialog.vue";
 };
 initialize();
@@ -1729,10 +1743,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("1ffc53427c81334f").render;
     script.staticRenderFns = require("1ffc53427c81334f").staticRenderFns;
-    script._scopeId = "data-v-1bc108";
+    script._scopeId = "data-v-e347e5";
     script.__cssModules = require("f5d381085ce37970").default;
     require("bb38bc8fb4edb5f1").default(script);
-    script.__scopeId = 'data-v-1bc108';
+    script.__scopeId = 'data-v-e347e5';
     script.__file = "linkToGroup.vue";
 };
 initialize();
@@ -1784,15 +1798,24 @@ var scriptExports = {
         },
         removed (option) {
             if (option) {
-                this.items.forEach((el)=>{
-                    (0, _indexDefault.default).linkItem(this.contextSelected, this.groupSelected, el.id);
+                // { itemId, result: { old_group, newGroup } } or { itemId, error }
+                const linkResults = Promise.all(this.items.map((el)=>(0, _indexDefault.default).linkItem(this.contextSelected, this.groupSelected, el.id).then((result)=>({
+                            itemId: el.id,
+                            result
+                        }), (error)=>({
+                            itemId: el.id,
+                            error
+                        }))));
+                const context = this.data.find((el)=>el.id === this.contextSelected);
+                const category = this.categories.find((el)=>el.id === this.categorySelected);
+                const group = this.groups.find((el)=>el.id === this.groupSelected);
+                if (typeof this.callback !== "undefined") this.callback(context, category, group);
+                if (this.items.length > 0) (0, _spinalEnvViewerPanelManagerService.spinalPanelManagerService).openPanel("linkToGroupSummaryDialog", {
+                    items: this.items,
+                    linkResults,
+                    category,
+                    group
                 });
-                if (typeof this.callback !== "undefined") {
-                    const context = this.data.find((el)=>el.id === this.contextSelected);
-                    const category = this.categories.find((el)=>el.id === this.categorySelected);
-                    const group = this.groups.find((el)=>el.id === this.groupSelected);
-                    this.callback(context, category, group);
-                }
             }
             this.showDialog = false;
         },
@@ -2175,10 +2198,12 @@ exports.default = SpinalAttributeService;
  * You should have received a copy of the license along
  * with this file. If not, see
  * <http://resources.spinalcom.com/licenses.pdf>.
- */ exports.__esModule = true;
+ */ Object.defineProperty(exports, "__esModule", {
+    value: true
+});
 exports.REFERENCE_OBJECT_RELATION_TYPE = exports.BIM_OBJECT_RELATION_TYPE = exports.BIM_NODE_RELATION_TYPE = exports.BIM_OBJECT_VERSION_RELATION_TYPE = exports.REFERENCE_OBJECT_RELATION_NAME = exports.BIM_OBJECT_VERSION_RELATION_NAME = exports.BIM_OBJECT_RELATION_NAME = exports.BIM_NODE_RELATION_NAME = exports.BIM_CONTEXT_RELATION_TYPE = exports.BIM_CONTEXT_RELATION_NAME = exports.BIM_OBJECT_TYPE = exports.PART_RELATION_TYPE = exports.SCENE_RELATION_TYPE = exports.PART_RELATION_NAME = exports.SCENE_TYPE = exports.SCENE_RELATION_NAME = void 0;
-var spinal_env_viewer_graph_service_1 = require("44f946b368e03b14");
-var constants_js_1 = require("3c0117970d993dce");
+const spinal_env_viewer_graph_service_1 = require("44f946b368e03b14");
+const constants_js_1 = require("3c0117970d993dce");
 exports.SCENE_RELATION_NAME = 'hasScene';
 exports.SCENE_TYPE = "scene";
 exports.PART_RELATION_NAME = 'hasParts';
@@ -2520,10 +2545,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("d3e3bb1a42a53864").render;
     script.staticRenderFns = require("d3e3bb1a42a53864").staticRenderFns;
-    script._scopeId = "data-v-41b24f";
+    script._scopeId = "data-v-3c2ae7";
     script.__cssModules = require("bbad7ba8c9eb4c4e").default;
     require("7f9fb0dbfa4624e0").default(script);
-    script.__scopeId = 'data-v-41b24f';
+    script.__scopeId = 'data-v-3c2ae7';
     script.__file = "linkToGroupTemplate.vue";
 };
 initialize();
@@ -2750,6 +2775,220 @@ parcelHelpers.defineInteropFlag(exports);
 let NOOP = ()=>{};
 exports.default = (script)=>{};
 
+},{"@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"emNqE":[function(require,module,exports,__globalThis) {
+var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
+parcelHelpers.defineInteropFlag(exports);
+let script;
+let initialize = ()=>{
+    script = require("aa57d518d446a67c");
+    if (script.__esModule) script = script.default;
+    script.render = require("ab321bec61ac4ce6").render;
+    script.staticRenderFns = require("ab321bec61ac4ce6").staticRenderFns;
+    script._scopeId = "data-v-6902a0";
+    script.__cssModules = require("f1b9a9975abe08f0").default;
+    require("d84c08fff6d6d9b6").default(script);
+    script.__scopeId = 'data-v-6902a0';
+    script.__file = "linkToGroupSummary.vue";
+};
+initialize();
+exports.default = script;
+
+},{"aa57d518d446a67c":"ctCX4","ab321bec61ac4ce6":"cSaHD","f1b9a9975abe08f0":"7gybw","d84c08fff6d6d9b6":"kusu3","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"ctCX4":[function(require,module,exports,__globalThis) {
+var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
+parcelHelpers.defineInteropFlag(exports);
+var _spinalEnvViewerGraphService = require("spinal-env-viewer-graph-service");
+function getNodeName(id) {
+    const info = (0, _spinalEnvViewerGraphService.SpinalGraphService).getInfo(id);
+    return info && info.name ? info.name.get() : id;
+}
+var scriptExports = {
+    name: "linkToGroupSummaryDialog",
+    props: [
+        "onFinised"
+    ],
+    data () {
+        return {
+            showDialog: true,
+            loading: true,
+            categoryName: "",
+            groupName: "",
+            added: [],
+            moved: [],
+            alreadyThere: [],
+            failed: []
+        };
+    },
+    computed: {
+        sections () {
+            return [
+                {
+                    key: "added",
+                    title: "Newly added",
+                    items: this.added
+                },
+                {
+                    key: "moved",
+                    title: "Moved from another group of the category",
+                    items: this.moved
+                },
+                {
+                    key: "alreadyThere",
+                    title: "Already in the group",
+                    items: this.alreadyThere
+                },
+                {
+                    key: "failed",
+                    title: "Failed",
+                    items: this.failed
+                }
+            ].filter((section)=>section.items.length > 0).map((section, index)=>Object.assign(section, {
+                    open: index === 0 || section.key === "failed"
+                }));
+        }
+    },
+    methods: {
+        // linkResults: promise of [{ itemId, result: { old_group, newGroup } } | { itemId, error }]
+        async opened ({ items, linkResults, category, group }) {
+            this.categoryName = category ? category.name : "";
+            this.groupName = group ? group.name : "";
+            const names = new Map(items.map((el)=>[
+                    el.id,
+                    el.name
+                ]));
+            const results = await linkResults;
+            for (const { itemId, result, error } of results){
+                const name = names.get(itemId) || getNodeName(itemId);
+                if (error) {
+                    console.error(error);
+                    this.failed.push({
+                        name,
+                        error: error.message || String(error)
+                    });
+                } else if (!result || !result.old_group) this.added.push({
+                    name
+                });
+                else if (result.old_group === result.newGroup) this.alreadyThere.push({
+                    name
+                });
+                else this.moved.push({
+                    name,
+                    from: getNodeName(result.old_group)
+                });
+            }
+            this.loading = false;
+        },
+        removed () {
+            this.showDialog = false;
+        },
+        closeDialog (closeResult) {
+            if (typeof this.onFinised === "function") this.onFinised(closeResult);
+        }
+    }
+};
+var options = typeof scriptExports === 'function' ? scriptExports.options : scriptExports;
+exports.default = options; // parcel transformer vue2 compiler hack
+
+},{"spinal-env-viewer-graph-service":"9n7zp","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"cSaHD":[function(require,module,exports,__globalThis) {
+var render = function() {
+    var _vm = this;
+    var _h = _vm.$createElement;
+    var _c = _vm._self._c || _h;
+    return _c('md-dialog', {
+        staticClass: "linkSummaryDialog",
+        attrs: {
+            "md-active": _vm.showDialog
+        },
+        on: {
+            "update:mdActive": function($event) {
+                _vm.showDialog = $event;
+            },
+            "update:md-active": function($event) {
+                _vm.showDialog = $event;
+            },
+            "md-closed": function($event) {
+                return _vm.closeDialog(false);
+            }
+        }
+    }, [
+        _c('md-dialog-title', [
+            _vm._v("Link to group summary")
+        ]),
+        _vm._v(" "),
+        _c('md-dialog-content', [
+            _c('div', {
+                staticClass: "target"
+            }, [
+                _vm._v(_vm._s(_vm.categoryName) + " / " + _vm._s(_vm.groupName))
+            ]),
+            _vm._v(" "),
+            _vm.loading ? _c('div', {
+                staticClass: "loading"
+            }, [
+                _c('md-progress-spinner', {
+                    attrs: {
+                        "md-mode": "indeterminate"
+                    }
+                })
+            ], 1) : _vm._l(_vm.sections, function(section) {
+                return _c('details', {
+                    key: section.key,
+                    staticClass: "section",
+                    attrs: {
+                        "open": section.open
+                    }
+                }, [
+                    _c('summary', {
+                        class: section.key
+                    }, [
+                        _vm._v("\n\t\t\t\t\t" + _vm._s(section.title) + " : " + _vm._s(section.items.length) + "\n\t\t\t\t")
+                    ]),
+                    _vm._v(" "),
+                    _c('ul', _vm._l(section.items, function(item, index) {
+                        return _c('li', {
+                            key: index
+                        }, [
+                            _vm._v("\n\t\t\t\t\t\t" + _vm._s(item.name) + "\n\t\t\t\t\t\t"),
+                            item.from ? _c('span', {
+                                staticClass: "detail"
+                            }, [
+                                _vm._v("(from \"" + _vm._s(item.from) + "\")")
+                            ]) : _vm._e(),
+                            _vm._v(" "),
+                            item.error ? _c('span', {
+                                staticClass: "detail"
+                            }, [
+                                _vm._v("(" + _vm._s(item.error) + ")")
+                            ]) : _vm._e()
+                        ]);
+                    }), 0)
+                ]);
+            })
+        ], 2),
+        _vm._v(" "),
+        _c('md-dialog-actions', [
+            _c('md-button', {
+                staticClass: "md-primary",
+                on: {
+                    "click": function($event) {
+                        return _vm.closeDialog(false);
+                    }
+                }
+            }, [
+                _vm._v("Close")
+            ])
+        ], 1)
+    ], 1);
+};
+var staticRenderFns = [];
+exports.render = render;
+exports.staticRenderFns = staticRenderFns;
+
+},{}],"7gybw":[function() {},{}],"kusu3":[function(require,module,exports,__globalThis) {
+var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
+parcelHelpers.defineInteropFlag(exports);
+let NOOP = ()=>{};
+exports.default = (script)=>{};
+
 },{"@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"3TBbI":[function(require,module,exports,__globalThis) {
 var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 parcelHelpers.defineInteropFlag(exports);
@@ -2759,9 +2998,9 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("dc271c33c0bf3514").render;
     script.staticRenderFns = require("dc271c33c0bf3514").staticRenderFns;
-    script._scopeId = "data-v-7ab04c";
+    script._scopeId = "data-v-329b1f";
     require("b7c5eb87c99319e2").default(script);
-    script.__scopeId = 'data-v-7ab04c';
+    script.__scopeId = 'data-v-329b1f';
     script.__file = "selectTypeDialog.vue";
 };
 initialize();
@@ -2916,10 +3155,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("ef1a3b5139486e9f").render;
     script.staticRenderFns = require("ef1a3b5139486e9f").staticRenderFns;
-    script._scopeId = "data-v-f6298b";
+    script._scopeId = "data-v-12c895";
     script.__cssModules = require("70cf4367fed8ec93").default;
     require("614b327400410b36").default(script);
-    script.__scopeId = 'data-v-f6298b';
+    script.__scopeId = 'data-v-12c895';
     script.__file = "linkBimObjectToGroup.vue";
 };
 initialize();
@@ -3532,10 +3771,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("88141901a7166c42").render;
     script.staticRenderFns = require("88141901a7166c42").staticRenderFns;
-    script._scopeId = "data-v-44b74a";
+    script._scopeId = "data-v-a84c46";
     script.__cssModules = require("6bf14fe62dd069af").default;
     require("804cc20effe081a0").default(script);
-    script.__scopeId = 'data-v-44b74a';
+    script.__scopeId = 'data-v-a84c46';
     script.__file = "linkerDialog.vue";
 };
 initialize();
@@ -5464,10 +5703,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("a55057304c009daf").render;
     script.staticRenderFns = require("a55057304c009daf").staticRenderFns;
-    script._scopeId = "data-v-1938f5";
+    script._scopeId = "data-v-b16106";
     script.__cssModules = require("2d5e0ae9625d8820").default;
     require("47789b8c34c4f055").default(script);
-    script.__scopeId = 'data-v-1938f5';
+    script.__scopeId = 'data-v-b16106';
     script.__file = "globalLinkerPanel.vue";
 };
 initialize();
@@ -5678,55 +5917,6 @@ module.exports = {
 };
 
 },{"bae9fe1938ea9bca":"9n7zp","e509c984e0dbbabc":"fRH70","bd6e938e9e366621":"gby48","8ccff7ee81184cc0":"tSLpq","9d5fcd89d492a04c":"cYKMv"}],"gby48":[function(require,module,exports,__globalThis) {
-// ////////////////////////////////////////////////////
-// // ROOMS
-// ////////////////////////////////////////////////////
-// const ROOMS_GROUP_CONTEXT = "RoomsGroupContext";
-// const ROOMS_GROUP = "RoomsGroup";
-// const ROOMS_GROUP_RELATION = "hasRoomsGroup";
-// const ROOMS_TO_ELEMENT_RELATION = "groupHasRooms";
-// const ROOMS_CATEGORY = "Rooms_category";
-// const ROOMS_CATEGORY_RELATION = "hasRoomsCategory";
-// ///////////////////////////////////////////////////////
-// // BimObject
-// ///////////////////////////////////////////////////////
-// const EQUIPMENTS_GROUP_CONTEXT = "EquipmentGroupContext";
-// const EQUIPMENTS_GROUP = "EquipmentGroup";
-// const EQUIPMENTS_GROUP_RELATION = "hasEquipmentsGroup";
-// const EQUIPMENTS_TO_ELEMENT_RELATION = "groupHasEquipments";
-// const EQUIPMENTS_CATEGORY = "Equipment_category";
-// const EQUIPMENTS_CATEGORY_RELATION = "hasEquipmentsCategory";
-// const typeLst = [
-//   ROOMS_GROUP_CONTEXT,
-//   ROOMS_GROUP,
-//   ROOMS_CATEGORY,
-//   EQUIPMENTS_GROUP_CONTEXT,
-//   EQUIPMENTS_GROUP,
-//   EQUIPMENTS_CATEGORY
-// ]
-// const TYPE_AND_RELATION = new Map();
-// TYPE_AND_RELATION.set(ROOMS_GROUP_CONTEXT, ROOMS_CATEGORY_RELATION)
-// TYPE_AND_RELATION.set(ROOMS_GROUP, ROOMS_TO_ELEMENT_RELATION)
-// TYPE_AND_RELATION.set(ROOMS_CATEGORY, ROOMS_GROUP_RELATION)
-// TYPE_AND_RELATION.set(EQUIPMENTS_GROUP_CONTEXT, EQUIPMENTS_CATEGORY_RELATION)
-// TYPE_AND_RELATION.set(EQUIPMENTS_GROUP, EQUIPMENTS_TO_ELEMENT_RELATION)
-// TYPE_AND_RELATION.set(EQUIPMENTS_CATEGORY, EQUIPMENTS_GROUP_RELATION)
-// const CONTEXT_TYPE = "groupingContext";
-// const CATEGORY_TYPE = "groupingCategory";
-// ///////////////////////////////////////////
-// //            Groups Types               //
-// ///////////////////////////////////////////
-// const ROOMS_GROUP = "roomsGroup";
-// const EQUIPMENTS_GROUP = "equipmentGroup";
-// const ENDPOINT_GROUP = "endpointGroup"
-// ///////////////////////////////////////////
-// //            Relations                  //
-// ///////////////////////////////////////////
-// const CONTEXT_TO_CATEGORY_RELATION = "hasCategory";
-// const CATEGORY_TO_GROUP_RELATION = "hasGroup";
-// const GROUP_TO_ROOMS_RELATION = "groupHasRooms";
-// const GROUP_TO_EQUIPMENTS_RELATION = "groupHasEquipments";
-// const GROUP_TO_ENDPOINT_RELATION = "groupHasEndpoints";
 class GroupServiceConstants {
     constructor(){
         ///////////////////////////////////////
@@ -5805,9 +5995,9 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("2ddff52a76ece8f1").render;
     script.staticRenderFns = require("2ddff52a76ece8f1").staticRenderFns;
-    script._scopeId = "data-v-81dc41";
+    script._scopeId = "data-v-e962f8";
     require("211e7debea324207").default(script);
-    script.__scopeId = 'data-v-81dc41';
+    script.__scopeId = 'data-v-e962f8';
     script.__file = "tableComponent.vue";
 };
 initialize();
@@ -5872,9 +6062,9 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("2a29d62e4ae31698").render;
     script.staticRenderFns = require("2a29d62e4ae31698").staticRenderFns;
-    script._scopeId = "data-v-8f7d79";
+    script._scopeId = "data-v-b436d7";
     require("bcc156f3ffc00546").default(script);
-    script.__scopeId = 'data-v-8f7d79';
+    script.__scopeId = 'data-v-b436d7';
     script.__file = "checkBoxComponent.vue";
 };
 initialize();
@@ -6565,15 +6755,13 @@ class Edit extends (0, _spinalEnvViewerContextMenuService.SpinalContextApp) {
             edit: true,
             title: `Edit ${option.selectedNode.name.get()}`,
             contextId: option.context.id.get(),
-            selectedNode: option.selectedNode
+            selectedNode: option.selectedNode,
+            iconSelected: option.selectedNode.icon ? option.selectedNode.icon.get() : undefined
         };
         if ((0, _spinalEnvViewerPluginGroupManagerService.groupManagerService).isGroup(type)) {
             params["color"] = option.selectedNode.color ? option.selectedNode.color.get() : "#000000";
             (0, _spinalEnvViewerPanelManagerService.spinalPanelManagerService).openPanel("createGroupDialog", params);
-        } else if ((0, _spinalEnvViewerPluginGroupManagerService.groupManagerService).isCategory(type)) {
-            params["iconSelected"] = option.selectedNode.icon ? option.selectedNode.icon.get() : undefined;
-            (0, _spinalEnvViewerPanelManagerService.spinalPanelManagerService).openPanel("createCategoryDialog", params);
-        }
+        } else if ((0, _spinalEnvViewerPluginGroupManagerService.groupManagerService).isCategory(type)) (0, _spinalEnvViewerPanelManagerService.spinalPanelManagerService).openPanel("createCategoryDialog", params);
     }
 }
 const edit = new Edit();

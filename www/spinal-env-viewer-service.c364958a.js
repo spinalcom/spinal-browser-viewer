@@ -188,15 +188,25 @@ var __setModuleDefault = this && this.__setModuleDefault || (Object.create ? fun
 } : function(o, v) {
     o["default"] = v;
 });
-var __importStar = this && this.__importStar || function(mod) {
-    if (mod && mod.__esModule) return mod;
-    var result = {};
-    if (mod != null) {
-        for(var k in mod)if (k !== "default" && Object.prototype.hasOwnProperty.call(mod, k)) __createBinding(result, mod, k);
-    }
-    __setModuleDefault(result, mod);
-    return result;
-};
+var __importStar = this && this.__importStar || function() {
+    var ownKeys = function(o) {
+        ownKeys = Object.getOwnPropertyNames || function(o) {
+            var ar = [];
+            for(var k in o)if (Object.prototype.hasOwnProperty.call(o, k)) ar[ar.length] = k;
+            return ar;
+        };
+        return ownKeys(o);
+    };
+    return function(mod) {
+        if (mod && mod.__esModule) return mod;
+        var result = {};
+        if (mod != null) {
+            for(var k = ownKeys(mod), i = 0; i < k.length; i++)if (k[i] !== "default") __createBinding(result, mod, k[i]);
+        }
+        __setModuleDefault(result, mod);
+        return result;
+    };
+}();
 var __exportStar = this && this.__exportStar || function(m, exports1) {
     for(var p in m)if (p !== "default" && !Object.prototype.hasOwnProperty.call(exports1, p)) __createBinding(exports1, m, p);
 };
@@ -874,6 +884,7 @@ function round(x, digits = 2) {
 Object.defineProperty(exports, "__esModule", {
     value: true
 });
+exports.default = createFctGetArchi;
 // export interface ArchiSelectUser {
 //   key: RegExp;
 //   value: RegExp;
@@ -1170,8 +1181,7 @@ function createFctGetArchi(config) {
     return createArchitectureModel(dbIds)
   }`;
     return fct;
-}
-exports.default = createFctGetArchi; // (<any>window).testCreateFctGetArchi = async function () {
+} // (<any>window).testCreateFctGetArchi = async function () {
  //   const cfg = {
  //     "configName": "default",
  //     "basic": { "addLevel": false, "buildingName": "Parallèle", "selectedModel": "enedis.rvt" },
@@ -1661,15 +1671,25 @@ var __setModuleDefault = this && this.__setModuleDefault || (Object.create ? fun
 } : function(o, v) {
     o["default"] = v;
 });
-var __importStar = this && this.__importStar || function(mod) {
-    if (mod && mod.__esModule) return mod;
-    var result = {};
-    if (mod != null) {
-        for(var k in mod)if (k !== "default" && Object.prototype.hasOwnProperty.call(mod, k)) __createBinding(result, mod, k);
-    }
-    __setModuleDefault(result, mod);
-    return result;
-};
+var __importStar = this && this.__importStar || function() {
+    var ownKeys = function(o) {
+        ownKeys = Object.getOwnPropertyNames || function(o) {
+            var ar = [];
+            for(var k in o)if (Object.prototype.hasOwnProperty.call(o, k)) ar[ar.length] = k;
+            return ar;
+        };
+        return ownKeys(o);
+    };
+    return function(mod) {
+        if (mod && mod.__esModule) return mod;
+        var result = {};
+        if (mod != null) {
+            for(var k = ownKeys(mod), i = 0; i < k.length; i++)if (k[i] !== "default") __createBinding(result, mod, k[i]);
+        }
+        __setModuleDefault(result, mod);
+        return result;
+    };
+}();
 Object.defineProperty(exports, "__esModule", {
     value: true
 });
@@ -2390,7 +2410,7 @@ exports.RoomManager = RoomManager;
 Object.defineProperty(exports, "__esModule", {
     value: true
 });
-exports.consumeBatch = void 0;
+exports.consumeBatch = consumeBatch;
 function consumeBatch(promises_1) {
     return __awaiter(this, arguments, void 0, function*(promises, batchSize = 10, callBackProgress) {
         let index = 0;
@@ -2407,7 +2427,6 @@ function consumeBatch(promises_1) {
         return result;
     });
 }
-exports.consumeBatch = consumeBatch;
 
 },{}],"1ialy":[function(require,module,exports,__globalThis) {
 "use strict";
@@ -2489,8 +2508,9 @@ __exportStar(require("96724d8400af0537"), exports);
 __exportStar(require("1eff590be5fe8c03"), exports);
 __exportStar(require("eff1c3ea55b1e13f"), exports);
 __exportStar(require("1c4f1db8390ba000"), exports);
+__exportStar(require("cbb9ea7e107805b9"), exports);
 
-},{"1c58e9eceb887314":"dWQqn","8947ba99a84d17e2":"eQ3Yl","75755ba9de3e2a89":"eEPuU","9e940adf16a5eed3":"2QtL3","96724d8400af0537":"g1Ysh","1eff590be5fe8c03":"fNlxU","eff1c3ea55b1e13f":"44LGg","1c4f1db8390ba000":"3AEx3"}],"dWQqn":[function(require,module,exports,__globalThis) {
+},{"1c58e9eceb887314":"dWQqn","8947ba99a84d17e2":"eQ3Yl","75755ba9de3e2a89":"eEPuU","9e940adf16a5eed3":"2QtL3","96724d8400af0537":"g1Ysh","1eff590be5fe8c03":"fNlxU","eff1c3ea55b1e13f":"44LGg","1c4f1db8390ba000":"3AEx3","cbb9ea7e107805b9":"1vEhr"}],"dWQqn":[function(require,module,exports,__globalThis) {
 "use strict";
 /*
  * Copyright 2023 SpinalCom - www.spinalcom.com
@@ -2535,18 +2555,44 @@ Object.defineProperty(exports, "__esModule", {
     value: true
 });
 __exportStar(require("4e85847368877f75"), exports);
-__exportStar(require("5f0833f6925fc7e4"), exports);
-__exportStar(require("c76f0f4098cb3cb9"), exports);
-__exportStar(require("e148547322424348"), exports);
+__exportStar(require("3100387d1e50f32c"), exports);
+__exportStar(require("ac5b751c6aac26cc"), exports);
 __exportStar(require("f68742657a9c76a"), exports);
+__exportStar(require("eaabdeed72aa1c85"), exports);
 __exportStar(require("4167f566ebb90f13"), exports);
-__exportStar(require("2de64906aeb72b76"), exports);
-__exportStar(require("5d9f934c3f22d639"), exports);
+__exportStar(require("f35787d9864363b6"), exports);
 __exportStar(require("1b13216fea35ca31"), exports);
+__exportStar(require("d6d488b7934b0bcb"), exports);
+__exportStar(require("c76f0f4098cb3cb9"), exports);
+__exportStar(require("49f76c051e012894"), exports);
+__exportStar(require("244235bf88ce372"), exports);
+__exportStar(require("2de64906aeb72b76"), exports);
+__exportStar(require("74c33d813454aa5a"), exports);
 __exportStar(require("6db873f047d2430e"), exports);
+__exportStar(require("726940a2044b2ecc"), exports);
+__exportStar(require("a5b69c68abbfa418"), exports);
+__exportStar(require("e148547322424348"), exports);
+__exportStar(require("505626a7878daa08"), exports);
+__exportStar(require("d5ba052b793dc944"), exports);
+__exportStar(require("668828f6795b7642"), exports);
+__exportStar(require("be1ff0d2d23164bc"), exports);
 __exportStar(require("f37762c09f0696b8"), exports);
+__exportStar(require("5f0833f6925fc7e4"), exports);
+__exportStar(require("b8cb0f43ab64dce4"), exports);
+__exportStar(require("a5061cb5b198b34c"), exports);
+__exportStar(require("d24a1cc2e8280209"), exports);
+__exportStar(require("8090b18236a1647b"), exports);
+__exportStar(require("5d9f934c3f22d639"), exports);
+__exportStar(require("9b79e8838fd21355"), exports);
+__exportStar(require("710a0e6d69904d1e"), exports);
+__exportStar(require("f6feac0c0e39a2c4"), exports);
+__exportStar(require("267c5be5cf6248b"), exports);
+__exportStar(require("c4bf72f98d6040f3"), exports);
+__exportStar(require("4a3cb02fc5cf800d"), exports);
+__exportStar(require("e7b4eeba834b96c5"), exports);
+__exportStar(require("2a53d7cf7acb95a"), exports);
 
-},{"4e85847368877f75":"9Nu8V","5f0833f6925fc7e4":"4sB3k","c76f0f4098cb3cb9":"6kHSp","e148547322424348":"glsqA","f68742657a9c76a":"4W13A","4167f566ebb90f13":"kGLxR","2de64906aeb72b76":"brHEG","5d9f934c3f22d639":"3HK9u","1b13216fea35ca31":"7qdll","6db873f047d2430e":"2Mnvz","f37762c09f0696b8":"i7fsS"}],"9Nu8V":[function(require,module,exports,__globalThis) {
+},{"4e85847368877f75":"9Nu8V","3100387d1e50f32c":"bQ6ve","ac5b751c6aac26cc":"hvTJP","f68742657a9c76a":"4W13A","eaabdeed72aa1c85":"6PpXQ","4167f566ebb90f13":"kGLxR","f35787d9864363b6":"fIo30","1b13216fea35ca31":"7qdll","d6d488b7934b0bcb":"8LnuU","c76f0f4098cb3cb9":"6kHSp","49f76c051e012894":"Izpkj","244235bf88ce372":"2YRH2","2de64906aeb72b76":"brHEG","74c33d813454aa5a":"bVPKJ","6db873f047d2430e":"2Mnvz","726940a2044b2ecc":"bTlta","a5b69c68abbfa418":"18qmw","e148547322424348":"glsqA","505626a7878daa08":"1tpsB","d5ba052b793dc944":"hevoT","668828f6795b7642":"lmXYg","be1ff0d2d23164bc":"lnf1T","f37762c09f0696b8":"i7fsS","5f0833f6925fc7e4":"4sB3k","b8cb0f43ab64dce4":"6XpEB","a5061cb5b198b34c":"cSz8t","d24a1cc2e8280209":"eO2Kb","8090b18236a1647b":"dlahL","5d9f934c3f22d639":"3HK9u","9b79e8838fd21355":"f7TIM","710a0e6d69904d1e":"bHNWA","f6feac0c0e39a2c4":"2n4yf","267c5be5cf6248b":"gA9aT","c4bf72f98d6040f3":"cg0qJ","4a3cb02fc5cf800d":"5IftG","e7b4eeba834b96c5":"hrSsC","2a53d7cf7acb95a":"h51Ej"}],"9Nu8V":[function(require,module,exports,__globalThis) {
 "use strict";
 /*
  * Copyright 2023 SpinalCom - www.spinalcom.com
@@ -2574,7 +2620,7 @@ __exportStar(require("f37762c09f0696b8"), exports);
     value: true
 });
 
-},{}],"4sB3k":[function(require,module,exports,__globalThis) {
+},{}],"bQ6ve":[function(require,module,exports,__globalThis) {
 "use strict";
 /*
  * Copyright 2023 SpinalCom - www.spinalcom.com
@@ -2602,13 +2648,7 @@ __exportStar(require("f37762c09f0696b8"), exports);
     value: true
 });
 
-},{}],"6kHSp":[function(require,module,exports,__globalThis) {
-"use strict";
-Object.defineProperty(exports, "__esModule", {
-    value: true
-});
-
-},{}],"glsqA":[function(require,module,exports,__globalThis) {
+},{}],"hvTJP":[function(require,module,exports,__globalThis) {
 "use strict";
 /*
  * Copyright 2023 SpinalCom - www.spinalcom.com
@@ -2675,6 +2715,12 @@ var EModificationType;
     EModificationType[EModificationType["delete"] = 64] = "delete";
 })(EModificationType || (exports.EModificationType = EModificationType = {}));
 
+},{}],"6PpXQ":[function(require,module,exports,__globalThis) {
+"use strict";
+Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+
 },{}],"kGLxR":[function(require,module,exports,__globalThis) {
 "use strict";
 /*
@@ -2703,35 +2749,7 @@ var EModificationType;
     value: true
 });
 
-},{}],"brHEG":[function(require,module,exports,__globalThis) {
-"use strict";
-/*
- * Copyright 2023 SpinalCom - www.spinalcom.com
- *
- * This file is part of SpinalCore.
- *
- * Please read all of the following terms and conditions
- * of the Free Software license Agreement ("Agreement")
- * carefully.
- *
- * This Agreement is a legally binding contract between
- * the Licensee (as defined below) and SpinalCom that
- * sets forth the terms and conditions that govern your
- * use of the Program. By installing and/or using the
- * Program, you agree to abide by all the terms and
- * conditions stated or referenced herein.
- *
- * If you do not agree to abide by these terms and
- * conditions, do not demonstrate your acceptance and do
- * not install or use the Program.
- * You should have received a copy of the license along
- * with this file. If not, see
- * <http://resources.spinalcom.com/licenses.pdf>.
- */ Object.defineProperty(exports, "__esModule", {
-    value: true
-});
-
-},{}],"3HK9u":[function(require,module,exports,__globalThis) {
+},{}],"fIo30":[function(require,module,exports,__globalThis) {
 "use strict";
 /*
  * Copyright 2023 SpinalCom - www.spinalcom.com
@@ -2787,6 +2805,152 @@ var EModificationType;
     value: true
 });
 
+},{}],"8LnuU":[function(require,module,exports,__globalThis) {
+"use strict";
+/*
+ * Copyright 2023 SpinalCom - www.spinalcom.com
+ *
+ * This file is part of SpinalCore.
+ *
+ * Please read all of the following terms and conditions
+ * of the Free Software license Agreement ("Agreement")
+ * carefully.
+ *
+ * This Agreement is a legally binding contract between
+ * the Licensee (as defined below) and SpinalCom that
+ * sets forth the terms and conditions that govern your
+ * use of the Program. By installing and/or using the
+ * Program, you agree to abide by all the terms and
+ * conditions stated or referenced herein.
+ *
+ * If you do not agree to abide by these terms and
+ * conditions, do not demonstrate your acceptance and do
+ * not install or use the Program.
+ * You should have received a copy of the license along
+ * with this file. If not, see
+ * <http://resources.spinalcom.com/licenses.pdf>.
+ */ Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+
+},{}],"6kHSp":[function(require,module,exports,__globalThis) {
+"use strict";
+Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+
+},{}],"Izpkj":[function(require,module,exports,__globalThis) {
+"use strict";
+/*
+ * Copyright 2023 SpinalCom - www.spinalcom.com
+ *
+ * This file is part of SpinalCore.
+ *
+ * Please read all of the following terms and conditions
+ * of the Free Software license Agreement ("Agreement")
+ * carefully.
+ *
+ * This Agreement is a legally binding contract between
+ * the Licensee (as defined below) and SpinalCom that
+ * sets forth the terms and conditions that govern your
+ * use of the Program. By installing and/or using the
+ * Program, you agree to abide by all the terms and
+ * conditions stated or referenced herein.
+ *
+ * If you do not agree to abide by these terms and
+ * conditions, do not demonstrate your acceptance and do
+ * not install or use the Program.
+ * You should have received a copy of the license along
+ * with this file. If not, see
+ * <http://resources.spinalcom.com/licenses.pdf>.
+ */ Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+
+},{}],"2YRH2":[function(require,module,exports,__globalThis) {
+"use strict";
+/*
+ * Copyright 2023 SpinalCom - www.spinalcom.com
+ *
+ * This file is part of SpinalCore.
+ *
+ * Please read all of the following terms and conditions
+ * of the Free Software license Agreement ("Agreement")
+ * carefully.
+ *
+ * This Agreement is a legally binding contract between
+ * the Licensee (as defined below) and SpinalCom that
+ * sets forth the terms and conditions that govern your
+ * use of the Program. By installing and/or using the
+ * Program, you agree to abide by all the terms and
+ * conditions stated or referenced herein.
+ *
+ * If you do not agree to abide by these terms and
+ * conditions, do not demonstrate your acceptance and do
+ * not install or use the Program.
+ * You should have received a copy of the license along
+ * with this file. If not, see
+ * <http://resources.spinalcom.com/licenses.pdf>.
+ */ Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+
+},{}],"brHEG":[function(require,module,exports,__globalThis) {
+"use strict";
+/*
+ * Copyright 2023 SpinalCom - www.spinalcom.com
+ *
+ * This file is part of SpinalCore.
+ *
+ * Please read all of the following terms and conditions
+ * of the Free Software license Agreement ("Agreement")
+ * carefully.
+ *
+ * This Agreement is a legally binding contract between
+ * the Licensee (as defined below) and SpinalCom that
+ * sets forth the terms and conditions that govern your
+ * use of the Program. By installing and/or using the
+ * Program, you agree to abide by all the terms and
+ * conditions stated or referenced herein.
+ *
+ * If you do not agree to abide by these terms and
+ * conditions, do not demonstrate your acceptance and do
+ * not install or use the Program.
+ * You should have received a copy of the license along
+ * with this file. If not, see
+ * <http://resources.spinalcom.com/licenses.pdf>.
+ */ Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+
+},{}],"bVPKJ":[function(require,module,exports,__globalThis) {
+"use strict";
+/*
+ * Copyright 2026 SpinalCom - www.spinalcom.com
+ *
+ * This file is part of SpinalCore.
+ *
+ * Please read all of the following terms and conditions
+ * of the Software license Agreement ("Agreement")
+ * carefully.
+ *
+ * This Agreement is a legally binding contract between
+ * the Licensee (as defined below) and SpinalCom that
+ * sets forth the terms and conditions that govern your
+ * use of the Program. By installing and/or using the
+ * Program, you agree to abide by all the terms and
+ * conditions stated or referenced herein.
+ *
+ * If you do not agree to abide by these terms and
+ * conditions, do not demonstrate your acceptance and do
+ * not install or use the Program.
+ * You should have received a copy of the license along
+ * with this file. If not, see
+ * <http://resources.spinalcom.com/licenses.pdf>.
+ */ Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+
 },{}],"2Mnvz":[function(require,module,exports,__globalThis) {
 "use strict";
 /*
@@ -2815,6 +2979,202 @@ var EModificationType;
     value: true
 });
 
+},{}],"bTlta":[function(require,module,exports,__globalThis) {
+"use strict";
+/*
+ * Copyright 2023 SpinalCom - www.spinalcom.com
+ *
+ * This file is part of SpinalCore.
+ *
+ * Please read all of the following terms and conditions
+ * of the Free Software license Agreement ("Agreement")
+ * carefully.
+ *
+ * This Agreement is a legally binding contract between
+ * the Licensee (as defined below) and SpinalCom that
+ * sets forth the terms and conditions that govern your
+ * use of the Program. By installing and/or using the
+ * Program, you agree to abide by all the terms and
+ * conditions stated or referenced herein.
+ *
+ * If you do not agree to abide by these terms and
+ * conditions, do not demonstrate your acceptance and do
+ * not install or use the Program.
+ * You should have received a copy of the license along
+ * with this file. If not, see
+ * <http://resources.spinalcom.com/licenses.pdf>.
+ */ Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+
+},{}],"18qmw":[function(require,module,exports,__globalThis) {
+"use strict";
+/*
+ * Copyright 2023 SpinalCom - www.spinalcom.com
+ *
+ * This file is part of SpinalCore.
+ *
+ * Please read all of the following terms and conditions
+ * of the Free Software license Agreement ("Agreement")
+ * carefully.
+ *
+ * This Agreement is a legally binding contract between
+ * the Licensee (as defined below) and SpinalCom that
+ * sets forth the terms and conditions that govern your
+ * use of the Program. By installing and/or using the
+ * Program, you agree to abide by all the terms and
+ * conditions stated or referenced herein.
+ *
+ * If you do not agree to abide by these terms and
+ * conditions, do not demonstrate your acceptance and do
+ * not install or use the Program.
+ * You should have received a copy of the license along
+ * with this file. If not, see
+ * <http://resources.spinalcom.com/licenses.pdf>.
+ */ Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+
+},{}],"glsqA":[function(require,module,exports,__globalThis) {
+"use strict";
+/*
+ * Copyright 2023 SpinalCom - www.spinalcom.com
+ *
+ * This file is part of SpinalCore.
+ *
+ * Please read all of the following terms and conditions
+ * of the Free Software license Agreement ("Agreement")
+ * carefully.
+ *
+ * This Agreement is a legally binding contract between
+ * the Licensee (as defined below) and SpinalCom that
+ * sets forth the terms and conditions that govern your
+ * use of the Program. By installing and/or using the
+ * Program, you agree to abide by all the terms and
+ * conditions stated or referenced herein.
+ *
+ * If you do not agree to abide by these terms and
+ * conditions, do not demonstrate your acceptance and do
+ * not install or use the Program.
+ * You should have received a copy of the license along
+ * with this file. If not, see
+ * <http://resources.spinalcom.com/licenses.pdf>.
+ */ Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+
+},{}],"1tpsB":[function(require,module,exports,__globalThis) {
+"use strict";
+/*
+ * Copyright 2023 SpinalCom - www.spinalcom.com
+ *
+ * This file is part of SpinalCore.
+ *
+ * Please read all of the following terms and conditions
+ * of the Free Software license Agreement ("Agreement")
+ * carefully.
+ *
+ * This Agreement is a legally binding contract between
+ * the Licensee (as defined below) and SpinalCom that
+ * sets forth the terms and conditions that govern your
+ * use of the Program. By installing and/or using the
+ * Program, you agree to abide by all the terms and
+ * conditions stated or referenced herein.
+ *
+ * If you do not agree to abide by these terms and
+ * conditions, do not demonstrate your acceptance and do
+ * not install or use the Program.
+ * You should have received a copy of the license along
+ * with this file. If not, see
+ * <http://resources.spinalcom.com/licenses.pdf>.
+ */ Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+
+},{}],"hevoT":[function(require,module,exports,__globalThis) {
+"use strict";
+/*
+ * Copyright 2023 SpinalCom - www.spinalcom.com
+ *
+ * This file is part of SpinalCore.
+ *
+ * Please read all of the following terms and conditions
+ * of the Free Software license Agreement ("Agreement")
+ * carefully.
+ *
+ * This Agreement is a legally binding contract between
+ * the Licensee (as defined below) and SpinalCom that
+ * sets forth the terms and conditions that govern your
+ * use of the Program. By installing and/or using the
+ * Program, you agree to abide by all the terms and
+ * conditions stated or referenced herein.
+ *
+ * If you do not agree to abide by these terms and
+ * conditions, do not demonstrate your acceptance and do
+ * not install or use the Program.
+ * You should have received a copy of the license along
+ * with this file. If not, see
+ * <http://resources.spinalcom.com/licenses.pdf>.
+ */ Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+
+},{}],"lmXYg":[function(require,module,exports,__globalThis) {
+"use strict";
+/*
+ * Copyright 2023 SpinalCom - www.spinalcom.com
+ *
+ * This file is part of SpinalCore.
+ *
+ * Please read all of the following terms and conditions
+ * of the Free Software license Agreement ("Agreement")
+ * carefully.
+ *
+ * This Agreement is a legally binding contract between
+ * the Licensee (as defined below) and SpinalCom that
+ * sets forth the terms and conditions that govern your
+ * use of the Program. By installing and/or using the
+ * Program, you agree to abide by all the terms and
+ * conditions stated or referenced herein.
+ *
+ * If you do not agree to abide by these terms and
+ * conditions, do not demonstrate your acceptance and do
+ * not install or use the Program.
+ * You should have received a copy of the license along
+ * with this file. If not, see
+ * <http://resources.spinalcom.com/licenses.pdf>.
+ */ Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+
+},{}],"lnf1T":[function(require,module,exports,__globalThis) {
+"use strict";
+/*
+ * Copyright 2026 SpinalCom - www.spinalcom.com
+ *
+ * This file is part of SpinalCore.
+ *
+ * Please read all of the following terms and conditions
+ * of the Software license Agreement ("Agreement")
+ * carefully.
+ *
+ * This Agreement is a legally binding contract between
+ * the Licensee (as defined below) and SpinalCom that
+ * sets forth the terms and conditions that govern your
+ * use of the Program. By installing and/or using the
+ * Program, you agree to abide by all the terms and
+ * conditions stated or referenced herein.
+ *
+ * If you do not agree to abide by these terms and
+ * conditions, do not demonstrate your acceptance and do
+ * not install or use the Program.
+ * You should have received a copy of the license along
+ * with this file. If not, see
+ * <http://resources.spinalcom.com/licenses.pdf>.
+ */ Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+
 },{}],"i7fsS":[function(require,module,exports,__globalThis) {
 "use strict";
 /*
@@ -2824,6 +3184,398 @@ var EModificationType;
  *
  * Please read all of the following terms and conditions
  * of the Free Software license Agreement ("Agreement")
+ * carefully.
+ *
+ * This Agreement is a legally binding contract between
+ * the Licensee (as defined below) and SpinalCom that
+ * sets forth the terms and conditions that govern your
+ * use of the Program. By installing and/or using the
+ * Program, you agree to abide by all the terms and
+ * conditions stated or referenced herein.
+ *
+ * If you do not agree to abide by these terms and
+ * conditions, do not demonstrate your acceptance and do
+ * not install or use the Program.
+ * You should have received a copy of the license along
+ * with this file. If not, see
+ * <http://resources.spinalcom.com/licenses.pdf>.
+ */ Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+
+},{}],"4sB3k":[function(require,module,exports,__globalThis) {
+"use strict";
+/*
+ * Copyright 2023 SpinalCom - www.spinalcom.com
+ *
+ * This file is part of SpinalCore.
+ *
+ * Please read all of the following terms and conditions
+ * of the Free Software license Agreement ("Agreement")
+ * carefully.
+ *
+ * This Agreement is a legally binding contract between
+ * the Licensee (as defined below) and SpinalCom that
+ * sets forth the terms and conditions that govern your
+ * use of the Program. By installing and/or using the
+ * Program, you agree to abide by all the terms and
+ * conditions stated or referenced herein.
+ *
+ * If you do not agree to abide by these terms and
+ * conditions, do not demonstrate your acceptance and do
+ * not install or use the Program.
+ * You should have received a copy of the license along
+ * with this file. If not, see
+ * <http://resources.spinalcom.com/licenses.pdf>.
+ */ Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+
+},{}],"6XpEB":[function(require,module,exports,__globalThis) {
+"use strict";
+/*
+ * Copyright 2023 SpinalCom - www.spinalcom.com
+ *
+ * This file is part of SpinalCore.
+ *
+ * Please read all of the following terms and conditions
+ * of the Free Software license Agreement ("Agreement")
+ * carefully.
+ *
+ * This Agreement is a legally binding contract between
+ * the Licensee (as defined below) and SpinalCom that
+ * sets forth the terms and conditions that govern your
+ * use of the Program. By installing and/or using the
+ * Program, you agree to abide by all the terms and
+ * conditions stated or referenced herein.
+ *
+ * If you do not agree to abide by these terms and
+ * conditions, do not demonstrate your acceptance and do
+ * not install or use the Program.
+ * You should have received a copy of the license along
+ * with this file. If not, see
+ * <http://resources.spinalcom.com/licenses.pdf>.
+ */ Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+
+},{}],"cSz8t":[function(require,module,exports,__globalThis) {
+"use strict";
+/*
+ * Copyright 2023 SpinalCom - www.spinalcom.com
+ *
+ * This file is part of SpinalCore.
+ *
+ * Please read all of the following terms and conditions
+ * of the Free Software license Agreement ("Agreement")
+ * carefully.
+ *
+ * This Agreement is a legally binding contract between
+ * the Licensee (as defined below) and SpinalCom that
+ * sets forth the terms and conditions that govern your
+ * use of the Program. By installing and/or using the
+ * Program, you agree to abide by all the terms and
+ * conditions stated or referenced herein.
+ *
+ * If you do not agree to abide by these terms and
+ * conditions, do not demonstrate your acceptance and do
+ * not install or use the Program.
+ * You should have received a copy of the license along
+ * with this file. If not, see
+ * <http://resources.spinalcom.com/licenses.pdf>.
+ */ Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+
+},{}],"eO2Kb":[function(require,module,exports,__globalThis) {
+"use strict";
+/*
+ * Copyright 2023 SpinalCom - www.spinalcom.com
+ *
+ * This file is part of SpinalCore.
+ *
+ * Please read all of the following terms and conditions
+ * of the Free Software license Agreement ("Agreement")
+ * carefully.
+ *
+ * This Agreement is a legally binding contract between
+ * the Licensee (as defined below) and SpinalCom that
+ * sets forth the terms and conditions that govern your
+ * use of the Program. By installing and/or using the
+ * Program, you agree to abide by all the terms and
+ * conditions stated or referenced herein.
+ *
+ * If you do not agree to abide by these terms and
+ * conditions, do not demonstrate your acceptance and do
+ * not install or use the Program.
+ * You should have received a copy of the license along
+ * with this file. If not, see
+ * <http://resources.spinalcom.com/licenses.pdf>.
+ */ Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+
+},{}],"dlahL":[function(require,module,exports,__globalThis) {
+"use strict";
+/*
+ * Copyright 2023 SpinalCom - www.spinalcom.com
+ *
+ * This file is part of SpinalCore.
+ *
+ * Please read all of the following terms and conditions
+ * of the Free Software license Agreement ("Agreement")
+ * carefully.
+ *
+ * This Agreement is a legally binding contract between
+ * the Licensee (as defined below) and SpinalCom that
+ * sets forth the terms and conditions that govern your
+ * use of the Program. By installing and/or using the
+ * Program, you agree to abide by all the terms and
+ * conditions stated or referenced herein.
+ *
+ * If you do not agree to abide by these terms and
+ * conditions, do not demonstrate your acceptance and do
+ * not install or use the Program.
+ * You should have received a copy of the license along
+ * with this file. If not, see
+ * <http://resources.spinalcom.com/licenses.pdf>.
+ */ Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+
+},{}],"3HK9u":[function(require,module,exports,__globalThis) {
+"use strict";
+/*
+ * Copyright 2023 SpinalCom - www.spinalcom.com
+ *
+ * This file is part of SpinalCore.
+ *
+ * Please read all of the following terms and conditions
+ * of the Free Software license Agreement ("Agreement")
+ * carefully.
+ *
+ * This Agreement is a legally binding contract between
+ * the Licensee (as defined below) and SpinalCom that
+ * sets forth the terms and conditions that govern your
+ * use of the Program. By installing and/or using the
+ * Program, you agree to abide by all the terms and
+ * conditions stated or referenced herein.
+ *
+ * If you do not agree to abide by these terms and
+ * conditions, do not demonstrate your acceptance and do
+ * not install or use the Program.
+ * You should have received a copy of the license along
+ * with this file. If not, see
+ * <http://resources.spinalcom.com/licenses.pdf>.
+ */ Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+
+},{}],"f7TIM":[function(require,module,exports,__globalThis) {
+"use strict";
+/*
+ * Copyright 2026 SpinalCom - www.spinalcom.com
+ *
+ * This file is part of SpinalCore.
+ *
+ * Please read all of the following terms and conditions
+ * of the Software license Agreement ("Agreement")
+ * carefully.
+ *
+ * This Agreement is a legally binding contract between
+ * the Licensee (as defined below) and SpinalCom that
+ * sets forth the terms and conditions that govern your
+ * use of the Program. By installing and/or using the
+ * Program, you agree to abide by all the terms and
+ * conditions stated or referenced herein.
+ *
+ * If you do not agree to abide by these terms and
+ * conditions, do not demonstrate your acceptance and do
+ * not install or use the Program.
+ * You should have received a copy of the license along
+ * with this file. If not, see
+ * <http://resources.spinalcom.com/licenses.pdf>.
+ */ Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+
+},{}],"bHNWA":[function(require,module,exports,__globalThis) {
+"use strict";
+/*
+ * Copyright 2023 SpinalCom - www.spinalcom.com
+ *
+ * This file is part of SpinalCore.
+ *
+ * Please read all of the following terms and conditions
+ * of the Free Software license Agreement ("Agreement")
+ * carefully.
+ *
+ * This Agreement is a legally binding contract between
+ * the Licensee (as defined below) and SpinalCom that
+ * sets forth the terms and conditions that govern your
+ * use of the Program. By installing and/or using the
+ * Program, you agree to abide by all the terms and
+ * conditions stated or referenced herein.
+ *
+ * If you do not agree to abide by these terms and
+ * conditions, do not demonstrate your acceptance and do
+ * not install or use the Program.
+ * You should have received a copy of the license along
+ * with this file. If not, see
+ * <http://resources.spinalcom.com/licenses.pdf>.
+ */ Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+
+},{}],"2n4yf":[function(require,module,exports,__globalThis) {
+"use strict";
+/*
+ * Copyright 2023 SpinalCom - www.spinalcom.com
+ *
+ * This file is part of SpinalCore.
+ *
+ * Please read all of the following terms and conditions
+ * of the Free Software license Agreement ("Agreement")
+ * carefully.
+ *
+ * This Agreement is a legally binding contract between
+ * the Licensee (as defined below) and SpinalCom that
+ * sets forth the terms and conditions that govern your
+ * use of the Program. By installing and/or using the
+ * Program, you agree to abide by all the terms and
+ * conditions stated or referenced herein.
+ *
+ * If you do not agree to abide by these terms and
+ * conditions, do not demonstrate your acceptance and do
+ * not install or use the Program.
+ * You should have received a copy of the license along
+ * with this file. If not, see
+ * <http://resources.spinalcom.com/licenses.pdf>.
+ */ Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+
+},{}],"gA9aT":[function(require,module,exports,__globalThis) {
+"use strict";
+/*
+ * Copyright 2023 SpinalCom - www.spinalcom.com
+ *
+ * This file is part of SpinalCore.
+ *
+ * Please read all of the following terms and conditions
+ * of the Free Software license Agreement ("Agreement")
+ * carefully.
+ *
+ * This Agreement is a legally binding contract between
+ * the Licensee (as defined below) and SpinalCom that
+ * sets forth the terms and conditions that govern your
+ * use of the Program. By installing and/or using the
+ * Program, you agree to abide by all the terms and
+ * conditions stated or referenced herein.
+ *
+ * If you do not agree to abide by these terms and
+ * conditions, do not demonstrate your acceptance and do
+ * not install or use the Program.
+ * You should have received a copy of the license along
+ * with this file. If not, see
+ * <http://resources.spinalcom.com/licenses.pdf>.
+ */ Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+
+},{}],"cg0qJ":[function(require,module,exports,__globalThis) {
+"use strict";
+/*
+ * Copyright 2023 SpinalCom - www.spinalcom.com
+ *
+ * This file is part of SpinalCore.
+ *
+ * Please read all of the following terms and conditions
+ * of the Free Software license Agreement ("Agreement")
+ * carefully.
+ *
+ * This Agreement is a legally binding contract between
+ * the Licensee (as defined below) and SpinalCom that
+ * sets forth the terms and conditions that govern your
+ * use of the Program. By installing and/or using the
+ * Program, you agree to abide by all the terms and
+ * conditions stated or referenced herein.
+ *
+ * If you do not agree to abide by these terms and
+ * conditions, do not demonstrate your acceptance and do
+ * not install or use the Program.
+ * You should have received a copy of the license along
+ * with this file. If not, see
+ * <http://resources.spinalcom.com/licenses.pdf>.
+ */ Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+
+},{}],"5IftG":[function(require,module,exports,__globalThis) {
+"use strict";
+/*
+ * Copyright 2023 SpinalCom - www.spinalcom.com
+ *
+ * This file is part of SpinalCore.
+ *
+ * Please read all of the following terms and conditions
+ * of the Free Software license Agreement ("Agreement")
+ * carefully.
+ *
+ * This Agreement is a legally binding contract between
+ * the Licensee (as defined below) and SpinalCom that
+ * sets forth the terms and conditions that govern your
+ * use of the Program. By installing and/or using the
+ * Program, you agree to abide by all the terms and
+ * conditions stated or referenced herein.
+ *
+ * If you do not agree to abide by these terms and
+ * conditions, do not demonstrate your acceptance and do
+ * not install or use the Program.
+ * You should have received a copy of the license along
+ * with this file. If not, see
+ * <http://resources.spinalcom.com/licenses.pdf>.
+ */ Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+
+},{}],"hrSsC":[function(require,module,exports,__globalThis) {
+"use strict";
+/*
+ * Copyright 2023 SpinalCom - www.spinalcom.com
+ *
+ * This file is part of SpinalCore.
+ *
+ * Please read all of the following terms and conditions
+ * of the Free Software license Agreement ("Agreement")
+ * carefully.
+ *
+ * This Agreement is a legally binding contract between
+ * the Licensee (as defined below) and SpinalCom that
+ * sets forth the terms and conditions that govern your
+ * use of the Program. By installing and/or using the
+ * Program, you agree to abide by all the terms and
+ * conditions stated or referenced herein.
+ *
+ * If you do not agree to abide by these terms and
+ * conditions, do not demonstrate your acceptance and do
+ * not install or use the Program.
+ * You should have received a copy of the license along
+ * with this file. If not, see
+ * <http://resources.spinalcom.com/licenses.pdf>.
+ */ Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+
+},{}],"h51Ej":[function(require,module,exports,__globalThis) {
+"use strict";
+/*
+ * Copyright 2026 SpinalCom - www.spinalcom.com
+ *
+ * This file is part of SpinalCore.
+ *
+ * Please read all of the following terms and conditions
+ * of the Software license Agreement ("Agreement")
  * carefully.
  *
  * This Agreement is a legally binding contract between
@@ -2950,7 +3702,7 @@ __exportStar(require("debf80a6f9d16cad"), exports);
 Object.defineProperty(exports, "__esModule", {
     value: true
 });
-exports.loadBimFile = void 0;
+exports.loadBimFile = loadBimFile;
 function loadModel(viewer, path, option = {}) {
     return new Promise((resolve, reject)=>{
         let m = undefined;
@@ -2980,7 +3732,6 @@ function loadBimFile(bimFile, viewer) {
         return m;
     });
 }
-exports.loadBimFile = loadBimFile;
 
 },{}],"j0Ghu":[function(require,module,exports,__globalThis) {
 "use strict";
@@ -3036,7 +3787,7 @@ exports.loadBimFile = loadBimFile;
 Object.defineProperty(exports, "__esModule", {
     value: true
 });
-exports.loadConfig = void 0;
+exports.loadConfig = loadConfig;
 const spinal_model_graph_1 = require("939ee329da0797f9");
 const SpatialConfig_1 = require("e85968f67a1c4dd5");
 function loadConfig(graph) {
@@ -3062,7 +3813,6 @@ function loadConfig(graph) {
         return config.element.load();
     });
 }
-exports.loadConfig = loadConfig;
 
 },{"939ee329da0797f9":"fkEXw","e85968f67a1c4dd5":"kJVYs"}],"h1jlL":[function(require,module,exports,__globalThis) {
 "use strict";
@@ -3118,7 +3868,7 @@ exports.loadConfig = loadConfig;
 Object.defineProperty(exports, "__esModule", {
     value: true
 });
-exports.setAreaInContextGeo = void 0;
+exports.setAreaInContextGeo = setAreaInContextGeo;
 const getContextSpatial_1 = require("4705615493ba7868");
 const Constant_1 = require("f6c9cb9496e9e3af");
 const spinal_env_viewer_plugin_documentation_service_1 = require("b6aabf13bd0a8872");
@@ -3205,7 +3955,6 @@ function setAreaInContextGeo(graph) {
         }
     });
 }
-exports.setAreaInContextGeo = setAreaInContextGeo;
 
 },{"4705615493ba7868":"7eoNK","f6c9cb9496e9e3af":"b3pAR","b6aabf13bd0a8872":"5rYVR","2b41bab1eb999b32":"2uyD7","f954adfc9f51d79":"7Uou5","3290a7286e7867e7":"gp0sW","ee585c56fb93bfe0":"9XZOf","49aad4a1508e8178":"i4ABs"}],"7eoNK":[function(require,module,exports,__globalThis) {
 "use strict";
@@ -3261,7 +4010,7 @@ exports.setAreaInContextGeo = setAreaInContextGeo;
 Object.defineProperty(exports, "__esModule", {
     value: true
 });
-exports.getContextSpatial = void 0;
+exports.getContextSpatial = getContextSpatial;
 const spinal_model_graph_1 = require("66ca27814a438be2");
 function getContextSpatial(graph) {
     return __awaiter(this, void 0, void 0, function*() {
@@ -3272,7 +4021,6 @@ function getContextSpatial(graph) {
         return context;
     });
 }
-exports.getContextSpatial = getContextSpatial;
 
 },{"66ca27814a438be2":"fkEXw"}],"7Uou5":[function(require,module,exports,__globalThis) {
 "use strict";
@@ -3301,7 +4049,7 @@ exports.getContextSpatial = getContextSpatial;
  */ Object.defineProperty(exports, "__esModule", {
     value: true
 });
-exports.updateLoadedModel = void 0;
+exports.updateLoadedModel = updateLoadedModel;
 const getViewer_1 = require("11ab4aeae64927b2");
 function updateLoadedModel(loadedModel) {
     const viewer = (0, getViewer_1.getViewer)();
@@ -3319,7 +4067,6 @@ function updateLoadedModel(loadedModel) {
         console.log('updateLoadedModel fail load existing model list, ignore it if no model loaded');
     }
 }
-exports.updateLoadedModel = updateLoadedModel;
 
 },{"11ab4aeae64927b2":"7cAlu"}],"7cAlu":[function(require,module,exports,__globalThis) {
 "use strict";
@@ -3348,7 +4095,7 @@ exports.updateLoadedModel = updateLoadedModel;
  */ Object.defineProperty(exports, "__esModule", {
     value: true
 });
-exports.getViewer = void 0;
+exports.getViewer = getViewer;
 function getViewer() {
     try {
         return window.spinal.SpinalForgeViewer.viewerManager.viewer;
@@ -3356,7 +4103,6 @@ function getViewer() {
         return window.spinal.ForgeViewer.viewer;
     }
 }
-exports.getViewer = getViewer;
 
 },{}],"gp0sW":[function(require,module,exports,__globalThis) {
 "use strict";
@@ -3385,7 +4131,7 @@ exports.getViewer = getViewer;
  */ Object.defineProperty(exports, "__esModule", {
     value: true
 });
-exports.getModelByBimFileId = void 0;
+exports.getModelByBimFileId = getModelByBimFileId;
 const loadModelByBimFileId_1 = require("75249869f5756ebb");
 function getModelByBimFileId(bimFileId, loadedModel) {
     if (loadedModel.has(bimFileId)) return loadedModel.get(bimFileId);
@@ -3393,7 +4139,6 @@ function getModelByBimFileId(bimFileId, loadedModel) {
     loadedModel.set(bimFileId, prom);
     return prom;
 }
-exports.getModelByBimFileId = getModelByBimFileId;
 
 },{"75249869f5756ebb":"aiFRo"}],"aiFRo":[function(require,module,exports,__globalThis) {
 "use strict";
@@ -3449,7 +4194,7 @@ exports.getModelByBimFileId = getModelByBimFileId;
 Object.defineProperty(exports, "__esModule", {
     value: true
 });
-exports.loadModelByBimFileId = void 0;
+exports.loadModelByBimFileId = loadModelByBimFileId;
 const getBimFileByBimFileId_1 = require("2ac3ac306933d8ea");
 const loadBimFile_1 = require("65ba1d8ae3c4e8a4");
 const getViewer_1 = require("97f7ffbbf01f7ed8");
@@ -3460,7 +4205,6 @@ function loadModelByBimFileId(bimFileId) {
         return (0, loadBimFile_1.loadBimFile)(bimFile, viewer);
     });
 }
-exports.loadModelByBimFileId = loadModelByBimFileId;
 
 },{"2ac3ac306933d8ea":"bgfSo","65ba1d8ae3c4e8a4":"7CGtg","97f7ffbbf01f7ed8":"7cAlu"}],"bgfSo":[function(require,module,exports,__globalThis) {
 "use strict";
@@ -3519,7 +4263,7 @@ var __await = this && this.__await || function(v) {
 var __asyncGenerator = this && this.__asyncGenerator || function(thisArg, _arguments, generator) {
     if (!Symbol.asyncIterator) throw new TypeError("Symbol.asyncIterator is not defined.");
     var g = generator.apply(thisArg, _arguments || []), i, q = [];
-    return i = {}, verb("next"), verb("throw"), verb("return", awaitReturn), i[Symbol.asyncIterator] = function() {
+    return i = Object.create((typeof AsyncIterator === "function" ? AsyncIterator : Object).prototype), verb("next"), verb("throw"), verb("return", awaitReturn), i[Symbol.asyncIterator] = function() {
         return this;
     }, i;
     function awaitReturn(f) {
@@ -3565,7 +4309,7 @@ var __asyncGenerator = this && this.__asyncGenerator || function(thisArg, _argum
 Object.defineProperty(exports, "__esModule", {
     value: true
 });
-exports.getBimFileByBimFileId = void 0;
+exports.getBimFileByBimFileId = getBimFileByBimFileId;
 const spinal_model_graph_1 = require("ea2b775d06a50c0");
 const graphservice_1 = require("79a84e49be3a4d7d");
 let getBimFileByBimFileIdIt = null;
@@ -3577,7 +4321,6 @@ function getBimFileByBimFileId(bimFileId) {
         return data;
     });
 }
-exports.getBimFileByBimFileId = getBimFileByBimFileId;
 function _getBimFileByBimFileId(bimFileId) {
     return __asyncGenerator(this, arguments, function* _getBimFileByBimFileId_1() {
         let nextBimFileId = bimFileId;
@@ -3605,7 +4348,10 @@ function _getBimFileByBimFileId(bimFileId) {
 Object.defineProperty(exports, "__esModule", {
     value: true
 });
-exports.getInfoGraphService = exports.getRealNode = exports.getGraph = exports.addNodeGraphService = void 0;
+exports.addNodeGraphService = addNodeGraphService;
+exports.getGraph = getGraph;
+exports.getRealNode = getRealNode;
+exports.getInfoGraphService = getInfoGraphService;
 /*
  * Copyright 2023 SpinalCom - www.spinalcom.com
  *
@@ -3634,19 +4380,15 @@ function addNodeGraphService(node) {
     // @ts-ignore
     spinal_env_viewer_graph_service_1.SpinalGraphService._addNode(node);
 }
-exports.addNodeGraphService = addNodeGraphService;
 function getGraph() {
     return spinal_env_viewer_graph_service_1.SpinalGraphService.getGraph();
 }
-exports.getGraph = getGraph;
 function getRealNode(nodeId) {
     return spinal_env_viewer_graph_service_1.SpinalGraphService.getRealNode(nodeId);
 }
-exports.getRealNode = getRealNode;
 function getInfoGraphService(nodeId) {
     return spinal_env_viewer_graph_service_1.SpinalGraphService.getInfo(nodeId);
 }
-exports.getInfoGraphService = getInfoGraphService;
 
 },{"d6e8b04bf3b4a61a":"9n7zp"}],"9XZOf":[function(require,module,exports,__globalThis) {
 "use strict";
@@ -3675,7 +4417,7 @@ exports.getInfoGraphService = getInfoGraphService;
  */ Object.defineProperty(exports, "__esModule", {
     value: true
 });
-exports.getADModelProps = void 0;
+exports.getADModelProps = getADModelProps;
 function getADModelProps(model, dbid) {
     return new Promise((resolve, reject)=>{
         model.getProperties(dbid, (res)=>{
@@ -3683,7 +4425,6 @@ function getADModelProps(model, dbid) {
         }, reject);
     });
 }
-exports.getADModelProps = getADModelProps;
 
 },{}],"i4ABs":[function(require,module,exports,__globalThis) {
 "use strict";
@@ -3712,13 +4453,12 @@ exports.getADModelProps = getADModelProps;
  */ Object.defineProperty(exports, "__esModule", {
     value: true
 });
-exports.getADPropBylabel = void 0;
+exports.getADPropBylabel = getADPropBylabel;
 function getADPropBylabel(props, label) {
     for (const prop of props.properties){
         if (prop.attributeName === label) return prop;
     }
 }
-exports.getADPropBylabel = getADPropBylabel;
 
 },{}],"hS6eW":[function(require,module,exports,__globalThis) {
 "use strict";
@@ -3774,7 +4514,8 @@ exports.getADPropBylabel = getADPropBylabel;
 Object.defineProperty(exports, "__esModule", {
     value: true
 });
-exports.setCenterPosInContextGeo = void 0;
+exports.setCenterPosInContextGeoByFloors = setCenterPosInContextGeoByFloors;
+exports.setCenterPosInContextGeo = setCenterPosInContextGeo;
 const getContextSpatial_1 = require("2a46b31a8a69c110");
 const Constant_1 = require("b0260ed4135cf5f9");
 const spinal_env_viewer_plugin_documentation_service_1 = require("22fe0d0c4ec58f3b");
@@ -3783,6 +4524,17 @@ const consumeBatch_1 = require("44a04927483814cb");
 const getFragIds_1 = require("aba0512fa85bb61e");
 const getWorldBoundingBox_1 = require("4b8731f0b7c2574");
 const utils_1 = require("35acc1ad55318e4f");
+function setCenterPosInContextGeoByFloors(contextGeo, floorNodes, cb) {
+    return __awaiter(this, void 0, void 0, function*() {
+        const roomNodes = [];
+        cb(`0/3 room progress: loading rooms from floors`);
+        for (const floorNode of floorNodes){
+            const rooms = yield floorNode.getChildrenInContext(contextGeo);
+            roomNodes.push(...rooms);
+        }
+        yield processRoomNodesCenterPos(roomNodes, contextGeo, cb);
+    });
+}
 function setCenterPosInContextGeo(graph, cb) {
     return __awaiter(this, void 0, void 0, function*() {
         const context = yield (0, getContextSpatial_1.getContextSpatial)(graph);
@@ -3796,6 +4548,11 @@ function setCenterPosInContextGeo(graph, cb) {
         const roomNodes = yield context.find(relationNames, (node)=>{
             return node.info.type.get() === Constant_1.GEO_ROOM_TYPE;
         });
+        yield processRoomNodesCenterPos(roomNodes, context, cb);
+    });
+}
+function processRoomNodesCenterPos(roomNodes, context, cb) {
+    return __awaiter(this, void 0, void 0, function*() {
         const roomArrProm = [];
         roomNodes.forEach((roomNode)=>{
             roomArrProm.push(()=>updateRoomPos(roomNode));
@@ -3808,7 +4565,6 @@ function setCenterPosInContextGeo(graph, cb) {
         cb(`done`);
     });
 }
-exports.setCenterPosInContextGeo = setCenterPosInContextGeo;
 function updateRoomPos(roomNode) {
     return __awaiter(this, void 0, void 0, function*() {
         const roomRefs = yield roomNode.getChildren(Constant_1.GEO_REFERENCE_ROOM_RELATION);
@@ -3902,7 +4658,7 @@ function updateBimObj(roomNode, context, res) {
  */ Object.defineProperty(exports, "__esModule", {
     value: true
 });
-exports.getFragIds = void 0;
+exports.getFragIds = getFragIds;
 function getFragIds(dbId, model) {
     return new Promise((resolve, reject)=>{
         const it = model.getInstanceTree();
@@ -3910,20 +4666,10 @@ function getFragIds(dbId, model) {
         it.enumNodeFragments(dbId, (res)=>{
             ids.push(res);
         }, false);
-        // wait 1s or 2 if not yet done
-        setTimeout(()=>{
-            if (ids.length === 0) {
-                setTimeout(()=>{
-                    if (ids.length === 0) return reject(`no fragIds found for dbId ${dbId}`);
-                    resolve(ids);
-                }, 1000);
-                return;
-            }
-            resolve(ids);
-        }, 500);
+        if (ids.length === 0) return reject(`no fragIds found for dbId ${dbId}`);
+        resolve(ids);
     });
 }
-exports.getFragIds = getFragIds;
 
 },{}],"hGoCs":[function(require,module,exports,__globalThis) {
 "use strict";
@@ -3952,7 +4698,7 @@ exports.getFragIds = getFragIds;
  */ Object.defineProperty(exports, "__esModule", {
     value: true
 });
-exports.getWorldBoundingBox = void 0;
+exports.getWorldBoundingBox = getWorldBoundingBox;
 function getWorldBoundingBox(fragIds, model) {
     const fragList = model.getFragmentList();
     const fragbBox = new THREE.Box3();
@@ -3963,7 +4709,6 @@ function getWorldBoundingBox(fragIds, model) {
     });
     return nodebBox;
 }
-exports.getWorldBoundingBox = getWorldBoundingBox;
 
 },{}],"2QtL3":[function(require,module,exports,__globalThis) {
 "use strict";
@@ -4145,7 +4890,7 @@ var __importDefault = this && this.__importDefault || function(mod) {
 Object.defineProperty(exports, "__esModule", {
     value: true
 });
-exports.getArchi = void 0;
+exports.getArchi = getArchi;
 const loadConfig_1 = require("47b380d5a14fe710");
 const loadBimFile_1 = require("abc375da3a7531aa");
 const createFctGetArchi_1 = __importDefault(require("ae9e2f5ceb3d1040"));
@@ -4164,7 +4909,6 @@ function getArchi(graph, configName, bimFile, viewer) {
         return modelArchi;
     });
 }
-exports.getArchi = getArchi;
 
 },{"47b380d5a14fe710":"j0Ghu","abc375da3a7531aa":"7CGtg","ae9e2f5ceb3d1040":"aI5bI"}],"1Vsqm":[function(require,module,exports,__globalThis) {
 "use strict";
@@ -4193,7 +4937,7 @@ exports.getArchi = getArchi;
  */ Object.defineProperty(exports, "__esModule", {
     value: true
 });
-exports.getModType = void 0;
+exports.getModType = getModType;
 const IGetArchi_1 = require("1d11a5628faef57e");
 function getModType(modificationType) {
     if (modificationType & IGetArchi_1.EModificationType.update) return IGetArchi_1.EModificationType.update;
@@ -4201,7 +4945,6 @@ function getModType(modificationType) {
     if (modificationType & IGetArchi_1.EModificationType.delete) return IGetArchi_1.EModificationType.delete;
     return IGetArchi_1.EModificationType.none;
 }
-exports.getModType = getModType;
 
 },{"1d11a5628faef57e":"4W13A"}],"4Tsm1":[function(require,module,exports,__globalThis) {
 "use strict";
@@ -4230,13 +4973,12 @@ exports.getModType = getModType;
  */ Object.defineProperty(exports, "__esModule", {
     value: true
 });
-exports.getNodeInfoArchiAttr = void 0;
+exports.getNodeInfoArchiAttr = getNodeInfoArchiAttr;
 function getNodeInfoArchiAttr(nodeInfo, propName) {
     for (const prop of nodeInfo.properties){
         if (prop.name === propName) return prop.value;
     }
 }
-exports.getNodeInfoArchiAttr = getNodeInfoArchiAttr;
 
 },{}],"fClU2":[function(require,module,exports,__globalThis) {
 "use strict";
@@ -4265,12 +5007,11 @@ exports.getNodeInfoArchiAttr = getNodeInfoArchiAttr;
  */ Object.defineProperty(exports, "__esModule", {
     value: true
 });
-exports.isInSkipList = void 0;
+exports.isInSkipList = isInSkipList;
 function isInSkipList(skipList, id, parentId) {
     if (parentId) return skipList.some((itm)=>itm.id === parentId || itm.id === id);
     return skipList.some((itm)=>itm.id === id);
 }
-exports.isInSkipList = isInSkipList;
 
 },{}],"kN6dl":[function(require,module,exports,__globalThis) {
 "use strict";
@@ -4299,7 +5040,7 @@ exports.isInSkipList = isInSkipList;
  */ Object.defineProperty(exports, "__esModule", {
     value: true
 });
-exports.serverIdArrToNodeIdArr = void 0;
+exports.serverIdArrToNodeIdArr = serverIdArrToNodeIdArr;
 const spinal_core_connectorjs_1 = require("bdd88383220ede72");
 function serverIdArrToNodeIdArr(serverIds) {
     return serverIds.map((servId)=>{
@@ -4307,7 +5048,6 @@ function serverIdArrToNodeIdArr(serverIds) {
         return (_b = (_a = spinal_core_connectorjs_1.FileSystem._objects[servId]) === null || _a === void 0 ? void 0 : _a.info) === null || _b === void 0 ? void 0 : _b.id.get();
     });
 }
-exports.serverIdArrToNodeIdArr = serverIdArrToNodeIdArr;
 
 },{"bdd88383220ede72":"2uyD7"}],"eN1Tf":[function(require,module,exports,__globalThis) {
 "use strict";
@@ -4363,7 +5103,7 @@ exports.serverIdArrToNodeIdArr = serverIdArrToNodeIdArr;
 Object.defineProperty(exports, "__esModule", {
     value: true
 });
-exports.updateAttr = void 0;
+exports.updateAttr = updateAttr;
 const spinal_env_viewer_plugin_documentation_service_1 = require("cb01d4fedad8ca83");
 const spinal_core_connectorjs_1 = require("aec26c31f650ee27");
 function updateAttr(node, attrs) {
@@ -4390,7 +5130,6 @@ function updateAttr(node, attrs) {
         }
     });
 }
-exports.updateAttr = updateAttr;
 
 },{"cb01d4fedad8ca83":"5rYVR","aec26c31f650ee27":"2uyD7"}],"aRVIK":[function(require,module,exports,__globalThis) {
 "use strict";
@@ -4419,7 +5158,7 @@ exports.updateAttr = updateAttr;
  */ Object.defineProperty(exports, "__esModule", {
     value: true
 });
-exports.updateInfoByKey = void 0;
+exports.updateInfoByKey = updateInfoByKey;
 function updateInfoByKey(node, key, value) {
     try {
         if (typeof node.info[key] === 'undefined') node.info.add_attr(key, value);
@@ -4432,7 +5171,6 @@ function updateInfoByKey(node, key, value) {
         });
     }
 }
-exports.updateInfoByKey = updateInfoByKey;
 
 },{}],"gwMxK":[function(require,module,exports,__globalThis) {
 "use strict";
@@ -4461,7 +5199,7 @@ exports.updateInfoByKey = updateInfoByKey;
  */ Object.defineProperty(exports, "__esModule", {
     value: true
 });
-exports.updateInfo = void 0;
+exports.updateInfo = updateInfo;
 const updateInfoByKey_1 = require("c392dc4c5735e1ef");
 function updateInfo(node, info) {
     for(const key in info)if (Object.prototype.hasOwnProperty.call(info, key)) {
@@ -4469,7 +5207,6 @@ function updateInfo(node, info) {
         (0, updateInfoByKey_1.updateInfoByKey)(node, key, value);
     }
 }
-exports.updateInfo = updateInfo;
 
 },{"c392dc4c5735e1ef":"aRVIK"}],"d4dr2":[function(require,module,exports,__globalThis) {
 "use strict";
@@ -4525,7 +5262,7 @@ exports.updateInfo = updateInfo;
 Object.defineProperty(exports, "__esModule", {
     value: true
 });
-exports.getFloorNodesFromBIMGeo = void 0;
+exports.getFloorNodesFromBIMGeo = getFloorNodesFromBIMGeo;
 const getOrLoadModel_1 = require("5ebb4592c6ee1c82");
 const Constant_1 = require("888fd25c36f30ed6");
 function getFloorNodesFromBIMGeo(bimGeoServerId) {
@@ -4539,7 +5276,6 @@ function getFloorNodesFromBIMGeo(bimGeoServerId) {
         ], (node)=>Constant_1.GEO_FLOOR_TYPE === node.info.type.get());
     });
 }
-exports.getFloorNodesFromBIMGeo = getFloorNodesFromBIMGeo;
 
 },{"5ebb4592c6ee1c82":"jSyCS","888fd25c36f30ed6":"b3pAR"}],"jSyCS":[function(require,module,exports,__globalThis) {
 "use strict";
@@ -4595,7 +5331,7 @@ exports.getFloorNodesFromBIMGeo = getFloorNodesFromBIMGeo;
 Object.defineProperty(exports, "__esModule", {
     value: true
 });
-exports.getOrLoadModel = void 0;
+exports.getOrLoadModel = getOrLoadModel;
 const spinal_core_connectorjs_1 = require("bc05880776e6098b");
 function getOrLoadModel(serverId) {
     return __awaiter(this, void 0, void 0, function*() {
@@ -4606,7 +5342,6 @@ function getOrLoadModel(serverId) {
         return spinal_core_connectorjs_1.spinalCore.load_ptr(spinal_core_connectorjs_1.FileSystem.get_inst(), serverId);
     });
 }
-exports.getOrLoadModel = getOrLoadModel;
 
 },{"bc05880776e6098b":"2uyD7"}],"5g0mR":[function(require,module,exports,__globalThis) {
 "use strict";
@@ -4662,7 +5397,7 @@ exports.getOrLoadModel = getOrLoadModel;
 Object.defineProperty(exports, "__esModule", {
     value: true
 });
-exports.getFloorNodesFromGeo = void 0;
+exports.getFloorNodesFromGeo = getFloorNodesFromGeo;
 const graphservice_1 = require("4ed26dca6c994d70");
 const getOrLoadModel_1 = require("c0f981f91d9b74fa");
 const getContextSpatial_1 = require("5c421af84d2917f2");
@@ -4674,7 +5409,6 @@ function getFloorNodesFromGeo(buildingServerId) {
         return buildingNode.getChildrenInContext(contextGeo);
     });
 }
-exports.getFloorNodesFromGeo = getFloorNodesFromGeo;
 
 },{"4ed26dca6c994d70":"MYBU6","c0f981f91d9b74fa":"jSyCS","5c421af84d2917f2":"7eoNK"}],"62VjY":[function(require,module,exports,__globalThis) {
 "use strict";
@@ -4730,7 +5464,7 @@ exports.getFloorNodesFromGeo = getFloorNodesFromGeo;
 Object.defineProperty(exports, "__esModule", {
     value: true
 });
-exports.getRoomNodesFromBIMGeo = void 0;
+exports.getRoomNodesFromBIMGeo = getRoomNodesFromBIMGeo;
 const getOrLoadModel_1 = require("19f3a3fd11c14fb7");
 const Constant_1 = require("a3bc924acde3f930");
 function getRoomNodesFromBIMGeo(bimGeoServerId) {
@@ -4745,7 +5479,6 @@ function getRoomNodesFromBIMGeo(bimGeoServerId) {
         ], (node)=>Constant_1.GEO_ROOM_TYPE === node.info.type.get());
     });
 }
-exports.getRoomNodesFromBIMGeo = getRoomNodesFromBIMGeo;
 
 },{"19f3a3fd11c14fb7":"jSyCS","a3bc924acde3f930":"b3pAR"}],"etBRA":[function(require,module,exports,__globalThis) {
 "use strict";
@@ -4801,7 +5534,7 @@ exports.getRoomNodesFromBIMGeo = getRoomNodesFromBIMGeo;
 Object.defineProperty(exports, "__esModule", {
     value: true
 });
-exports.getRoomNodesFromFloor = void 0;
+exports.getRoomNodesFromFloor = getRoomNodesFromFloor;
 const getOrLoadModel_1 = require("7803a6eddab9a74b");
 const Constant_1 = require("60458b299790f7be");
 function getRoomNodesFromFloor(floorServerId) {
@@ -4813,7 +5546,6 @@ function getRoomNodesFromFloor(floorServerId) {
         ], (node)=>Constant_1.GEO_ROOM_TYPE === node.info.type.get());
     });
 }
-exports.getRoomNodesFromFloor = getRoomNodesFromFloor;
 
 },{"7803a6eddab9a74b":"jSyCS","60458b299790f7be":"b3pAR"}],"6301Z":[function(require,module,exports,__globalThis) {
 "use strict";
@@ -4872,7 +5604,7 @@ var __await = this && this.__await || function(v) {
 var __asyncGenerator = this && this.__asyncGenerator || function(thisArg, _arguments, generator) {
     if (!Symbol.asyncIterator) throw new TypeError("Symbol.asyncIterator is not defined.");
     var g = generator.apply(thisArg, _arguments || []), i, q = [];
-    return i = {}, verb("next"), verb("throw"), verb("return", awaitReturn), i[Symbol.asyncIterator] = function() {
+    return i = Object.create((typeof AsyncIterator === "function" ? AsyncIterator : Object).prototype), verb("next"), verb("throw"), verb("return", awaitReturn), i[Symbol.asyncIterator] = function() {
         return this;
     }, i;
     function awaitReturn(f) {
@@ -4918,7 +5650,7 @@ var __asyncGenerator = this && this.__asyncGenerator || function(thisArg, _argum
 Object.defineProperty(exports, "__esModule", {
     value: true
 });
-exports.getBimContextByBimFileId = void 0;
+exports.getBimContextByBimFileId = getBimContextByBimFileId;
 const spinal_model_graph_1 = require("24b566d9cdb638f5");
 const spinal_model_graph_2 = require("24b566d9cdb638f5");
 const getBimFileByBimFileId_1 = require("1bf795f60c12a7ae");
@@ -4939,7 +5671,6 @@ function getBimContextByBimFileId(bimFileId_1) {
         }
     });
 }
-exports.getBimContextByBimFileId = getBimContextByBimFileId;
 function _createBimContext(bimFile) {
     return __asyncGenerator(this, arguments, function* _createBimContext_1() {
         const bimContext = new spinal_model_graph_1.SpinalNode('BIMContext', 'SpinalNode');
@@ -5029,11 +5760,10 @@ exports.BIM_GEO_FLOOR_PART_TYPE = 'floorBimGeo';
  */ Object.defineProperty(exports, "__esModule", {
     value: true
 });
-exports.guid = void 0;
+exports.guid = guid;
 function guid() {
     return `${s4()}-${s4()}-${s4()}-${Date.now().toString(16)}`;
 }
-exports.guid = guid;
 function s4() {
     return Math.floor((1 + Math.random()) * 0x10000).toString(16).substring(1);
 }
@@ -5082,6 +5812,8 @@ var __exportStar = this && this.__exportStar || function(m, exports1) {
 Object.defineProperty(exports, "__esModule", {
     value: true
 });
+__exportStar(require("41201763118f3bb7"), exports);
+__exportStar(require("78da03b3286208ae"), exports);
 __exportStar(require("5feccecae34c5c55"), exports);
 __exportStar(require("d32eb42ffcd3d0fb"), exports);
 __exportStar(require("36bd221a325be69b"), exports);
@@ -5094,12 +5826,13 @@ __exportStar(require("df54455620ff66dd"), exports);
 __exportStar(require("df549e3bb80e7019"), exports);
 __exportStar(require("f58424c0cef1ccdd"), exports);
 __exportStar(require("e5044822a9838c4b"), exports);
+__exportStar(require("4f1aa023f4021e3"), exports);
 __exportStar(require("1b5fdc30b2322ac4"), exports);
 __exportStar(require("e6946d7bd0a870d6"), exports);
 __exportStar(require("ca1d1cda668ca79"), exports);
 __exportStar(require("f4f2f2ab22cc1d09"), exports);
 
-},{"5feccecae34c5c55":"cK2zJ","d32eb42ffcd3d0fb":"eOonW","36bd221a325be69b":"5QVLC","a8636f3faf810e71":"kRW4n","9a76657bcf53f81b":"jxYBg","e88a6b3f00cd6d0d":"ev9bs","1b53aa26a6292f33":"aLTS1","2f4f5ca521ebec12":"5dP2s","df54455620ff66dd":"lUmuX","df549e3bb80e7019":"9RDu2","f58424c0cef1ccdd":"jo8bm","e5044822a9838c4b":"2nCOY","1b5fdc30b2322ac4":"gBCuR","e6946d7bd0a870d6":"33BKm","ca1d1cda668ca79":"cCyX2","f4f2f2ab22cc1d09":"26kqv"}],"cK2zJ":[function(require,module,exports,__globalThis) {
+},{"41201763118f3bb7":"8SWbb","78da03b3286208ae":"2YAgU","5feccecae34c5c55":"cK2zJ","d32eb42ffcd3d0fb":"eOonW","36bd221a325be69b":"5QVLC","a8636f3faf810e71":"kRW4n","9a76657bcf53f81b":"jxYBg","e88a6b3f00cd6d0d":"ev9bs","1b53aa26a6292f33":"aLTS1","2f4f5ca521ebec12":"5dP2s","df54455620ff66dd":"lUmuX","df549e3bb80e7019":"9RDu2","f58424c0cef1ccdd":"jo8bm","e5044822a9838c4b":"2nCOY","4f1aa023f4021e3":"aiYfE","1b5fdc30b2322ac4":"gBCuR","e6946d7bd0a870d6":"33BKm","ca1d1cda668ca79":"cCyX2","f4f2f2ab22cc1d09":"26kqv"}],"8SWbb":[function(require,module,exports,__globalThis) {
 "use strict";
 /*
  * Copyright 2023 SpinalCom - www.spinalcom.com
@@ -5153,7 +5886,170 @@ __exportStar(require("f4f2f2ab22cc1d09"), exports);
 Object.defineProperty(exports, "__esModule", {
     value: true
 });
-exports.getBBoxAndMatrixs = void 0;
+exports.getAll3dbIdsByModel = getAll3dbIdsByModel;
+const getFragIds_1 = require("be46dc1af62fdbfc");
+const getDbIdChildren_1 = require("19e659103ac915fa");
+function getAll3dbIdsByModel(model, dbIds) {
+    return __awaiter(this, void 0, void 0, function*() {
+        const tree = model.getInstanceTree();
+        const resDbid = [];
+        if (typeof dbIds === 'undefined') dbIds = [
+            tree.nodeAccess.rootId
+        ];
+        else dbIds = Array.isArray(dbIds) ? dbIds : [
+            dbIds
+        ];
+        const CHUNK_SIZE = 100;
+        for (const el of dbIds){
+            const queue = [
+                el
+            ];
+            while(queue.length){
+                const chunk = queue.splice(0, CHUNK_SIZE);
+                const promises = chunk.map((id)=>__awaiter(this, void 0, void 0, function*() {
+                        try {
+                            yield (0, getFragIds_1.getFragIds)(id, model);
+                            resDbid.push(id);
+                        } catch (err) {
+                            const children = (0, getDbIdChildren_1.getDbIdChildren)(tree, id);
+                            if (children.length > 0) queue.push(...children);
+                        }
+                    }));
+                yield Promise.all(promises);
+            }
+        }
+        return resDbid;
+    });
+}
+
+},{"be46dc1af62fdbfc":"9OSUv","19e659103ac915fa":"jxYBg"}],"jxYBg":[function(require,module,exports,__globalThis) {
+"use strict";
+/*
+ * Copyright 2023 SpinalCom - www.spinalcom.com
+ *
+ * This file is part of SpinalCore.
+ *
+ * Please read all of the following terms and conditions
+ * of the Free Software license Agreement ("Agreement")
+ * carefully.
+ *
+ * This Agreement is a legally binding contract between
+ * the Licensee (as defined below) and SpinalCom that
+ * sets forth the terms and conditions that govern your
+ * use of the Program. By installing and/or using the
+ * Program, you agree to abide by all the terms and
+ * conditions stated or referenced herein.
+ *
+ * If you do not agree to abide by these terms and
+ * conditions, do not demonstrate your acceptance and do
+ * not install or use the Program.
+ * You should have received a copy of the license along
+ * with this file. If not, see
+ * <http://resources.spinalcom.com/licenses.pdf>.
+ */ Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+exports.getDbIdChildren = getDbIdChildren;
+function getDbIdChildren(tree, id) {
+    const res = [];
+    tree.enumNodeChildren(id, (childId)=>{
+        res.push(childId);
+    });
+    return res;
+}
+
+},{}],"2YAgU":[function(require,module,exports,__globalThis) {
+"use strict";
+/*
+ * Copyright 2023 SpinalCom - www.spinalcom.com
+ *
+ * This file is part of SpinalCore.
+ *
+ * Please read all of the following terms and conditions
+ * of the Free Software license Agreement ("Agreement")
+ * carefully.
+ *
+ * This Agreement is a legally binding contract between
+ * the Licensee (as defined below) and SpinalCom that
+ * sets forth the terms and conditions that govern your
+ * use of the Program. By installing and/or using the
+ * Program, you agree to abide by all the terms and
+ * conditions stated or referenced herein.
+ *
+ * If you do not agree to abide by these terms and
+ * conditions, do not demonstrate your acceptance and do
+ * not install or use the Program.
+ * You should have received a copy of the license along
+ * with this file. If not, see
+ * <http://resources.spinalcom.com/licenses.pdf>.
+ */ Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+exports.getAllModelLoaded = getAllModelLoaded;
+function getAllModelLoaded() {
+    const mappingBimFileIdModelId = window.spinal.BimObjectService.mappingBimFileIdModelId;
+    const models = new Set();
+    for(const bimFileId in mappingBimFileIdModelId){
+        if (Object.prototype.hasOwnProperty.call(mappingBimFileIdModelId, bimFileId)) for (const { model } of mappingBimFileIdModelId[bimFileId].modelScene)models.add(model);
+    }
+    return Array.from(models);
+}
+
+},{}],"cK2zJ":[function(require,module,exports,__globalThis) {
+"use strict";
+/*
+ * Copyright 2023 SpinalCom - www.spinalcom.com
+ *
+ * This file is part of SpinalCore.
+ *
+ * Please read all of the following terms and conditions
+ * of the Free Software license Agreement ("Agreement")
+ * carefully.
+ *
+ * This Agreement is a legally binding contract between
+ * the Licensee (as defined below) and SpinalCom that
+ * sets forth the terms and conditions that govern your
+ * use of the Program. By installing and/or using the
+ * Program, you agree to abide by all the terms and
+ * conditions stated or referenced herein.
+ *
+ * If you do not agree to abide by these terms and
+ * conditions, do not demonstrate your acceptance and do
+ * not install or use the Program.
+ * You should have received a copy of the license along
+ * with this file. If not, see
+ * <http://resources.spinalcom.com/licenses.pdf>.
+ */ var __awaiter = this && this.__awaiter || function(thisArg, _arguments, P, generator) {
+    function adopt(value) {
+        return value instanceof P ? value : new P(function(resolve) {
+            resolve(value);
+        });
+    }
+    return new (P || (P = Promise))(function(resolve, reject) {
+        function fulfilled(value) {
+            try {
+                step(generator.next(value));
+            } catch (e) {
+                reject(e);
+            }
+        }
+        function rejected(value) {
+            try {
+                step(generator["throw"](value));
+            } catch (e) {
+                reject(e);
+            }
+        }
+        function step(result) {
+            result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected);
+        }
+        step((generator = generator.apply(thisArg, _arguments || [])).next());
+    });
+};
+Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+exports.getBBoxAndMatrixs = getBBoxAndMatrixs;
 const getModelByModelId_1 = require("39f3c50a6d3c59ee");
 const getBBoxAndMatrix_1 = require("ed510a738603a1ef");
 function getBBoxAndMatrixs(current, viewer) {
@@ -5169,7 +6065,6 @@ function getBBoxAndMatrixs(current, viewer) {
         yield Promise.all(prom);
     });
 }
-exports.getBBoxAndMatrixs = getBBoxAndMatrixs;
 
 },{"39f3c50a6d3c59ee":"9RDu2","ed510a738603a1ef":"eOonW"}],"9RDu2":[function(require,module,exports,__globalThis) {
 "use strict";
@@ -5198,7 +6093,7 @@ exports.getBBoxAndMatrixs = getBBoxAndMatrixs;
  */ Object.defineProperty(exports, "__esModule", {
     value: true
 });
-exports.getModelByModelId = void 0;
+exports.getModelByModelId = getModelByModelId;
 function getModelByModelId(modelId) {
     const mappingBimFileIdModelId = window.spinal.BimObjectService.mappingBimFileIdModelId;
     for(const bimFileId in mappingBimFileIdModelId)if (Object.prototype.hasOwnProperty.call(mappingBimFileIdModelId, bimFileId)) {
@@ -5208,7 +6103,6 @@ function getModelByModelId(modelId) {
         }
     }
 }
-exports.getModelByModelId = getModelByModelId;
 
 },{}],"eOonW":[function(require,module,exports,__globalThis) {
 "use strict";
@@ -5264,7 +6158,7 @@ exports.getModelByModelId = getModelByModelId;
 Object.defineProperty(exports, "__esModule", {
     value: true
 });
-exports.getBBoxAndMatrix = void 0;
+exports.getBBoxAndMatrix = getBBoxAndMatrix;
 const getFragIds_1 = require("5ff2dfb74de9a83e");
 const getModifiedWorldBoundingBox_1 = require("2e415fe83484366a");
 function getBBoxAndMatrix(dbId, model, viewer) {
@@ -5278,7 +6172,6 @@ function getBBoxAndMatrix(dbId, model, viewer) {
         };
     });
 }
-exports.getBBoxAndMatrix = getBBoxAndMatrix;
 
 },{"5ff2dfb74de9a83e":"9OSUv","2e415fe83484366a":"jo8bm"}],"jo8bm":[function(require,module,exports,__globalThis) {
 "use strict";
@@ -5307,7 +6200,7 @@ exports.getBBoxAndMatrix = getBBoxAndMatrix;
  */ Object.defineProperty(exports, "__esModule", {
     value: true
 });
-exports.getModifiedWorldBoundingBox = void 0;
+exports.getModifiedWorldBoundingBox = getModifiedWorldBoundingBox;
 function getModifiedWorldBoundingBox(fragIds, model) {
     //fragments list array
     const fragList = model.getFragmentList();
@@ -5319,7 +6212,6 @@ function getModifiedWorldBoundingBox(fragIds, model) {
     });
     return nodebBox;
 }
-exports.getModifiedWorldBoundingBox = getModifiedWorldBoundingBox;
 
 },{}],"5QVLC":[function(require,module,exports,__globalThis) {
 "use strict";
@@ -5348,7 +6240,7 @@ exports.getModifiedWorldBoundingBox = getModifiedWorldBoundingBox;
  */ Object.defineProperty(exports, "__esModule", {
     value: true
 });
-exports.getBimFileIdByModelId = void 0;
+exports.getBimFileIdByModelId = getBimFileIdByModelId;
 function getBimFileIdByModelId(modelId) {
     const mappingBimFileIdModelId = window.spinal.BimObjectService.mappingBimFileIdModelId;
     for(const bimFileId in mappingBimFileIdModelId)if (Object.prototype.hasOwnProperty.call(mappingBimFileIdModelId, bimFileId)) {
@@ -5358,7 +6250,6 @@ function getBimFileIdByModelId(modelId) {
         }
     }
 }
-exports.getBimFileIdByModelId = getBimFileIdByModelId;
 
 },{}],"kRW4n":[function(require,module,exports,__globalThis) {
 "use strict";
@@ -5387,7 +6278,7 @@ exports.getBimFileIdByModelId = getBimFileIdByModelId;
  */ Object.defineProperty(exports, "__esModule", {
     value: true
 });
-exports.getBulkProperties = void 0;
+exports.getBulkProperties = getBulkProperties;
 const getModelByModelId_1 = require("ecc02594e3010bd7");
 function getBulkProperties(model, dbIds, props = {
     propFilter: [
@@ -5410,9 +6301,8 @@ function getBulkProperties(model, dbIds, props = {
         }, (err)=>reject(err));
     });
 }
-exports.getBulkProperties = getBulkProperties;
 
-},{"ecc02594e3010bd7":"9RDu2"}],"jxYBg":[function(require,module,exports,__globalThis) {
+},{"ecc02594e3010bd7":"9RDu2"}],"ev9bs":[function(require,module,exports,__globalThis) {
 "use strict";
 /*
  * Copyright 2023 SpinalCom - www.spinalcom.com
@@ -5439,51 +6329,13 @@ exports.getBulkProperties = getBulkProperties;
  */ Object.defineProperty(exports, "__esModule", {
     value: true
 });
-exports.getDbIdChildren = void 0;
-function getDbIdChildren(tree, id) {
-    const res = [];
-    tree.enumNodeChildren(id, (childId)=>{
-        res.push(childId);
-    });
-    return res;
-}
-exports.getDbIdChildren = getDbIdChildren;
-
-},{}],"ev9bs":[function(require,module,exports,__globalThis) {
-"use strict";
-/*
- * Copyright 2023 SpinalCom - www.spinalcom.com
- *
- * This file is part of SpinalCore.
- *
- * Please read all of the following terms and conditions
- * of the Free Software license Agreement ("Agreement")
- * carefully.
- *
- * This Agreement is a legally binding contract between
- * the Licensee (as defined below) and SpinalCom that
- * sets forth the terms and conditions that govern your
- * use of the Program. By installing and/or using the
- * Program, you agree to abide by all the terms and
- * conditions stated or referenced herein.
- *
- * If you do not agree to abide by these terms and
- * conditions, do not demonstrate your acceptance and do
- * not install or use the Program.
- * You should have received a copy of the license along
- * with this file. If not, see
- * <http://resources.spinalcom.com/licenses.pdf>.
- */ Object.defineProperty(exports, "__esModule", {
-    value: true
-});
-exports.getLeafDbIdsByModelId = void 0;
+exports.getLeafDbIdsByModelId = getLeafDbIdsByModelId;
 const getModelByModelId_1 = require("3d20a7fe9c9e3a4d");
 const getLeafDbIds_1 = require("a13d0fe7a7196a5c");
 function getLeafDbIdsByModelId(modelId, dbIds) {
     const model = (0, getModelByModelId_1.getModelByModelId)(modelId);
     return (0, getLeafDbIds_1.getLeafDbIds)(model, dbIds).selection;
 }
-exports.getLeafDbIdsByModelId = getLeafDbIdsByModelId;
 
 },{"3d20a7fe9c9e3a4d":"9RDu2","a13d0fe7a7196a5c":"5dP2s"}],"5dP2s":[function(require,module,exports,__globalThis) {
 "use strict";
@@ -5512,7 +6364,7 @@ exports.getLeafDbIdsByModelId = getLeafDbIdsByModelId;
  */ Object.defineProperty(exports, "__esModule", {
     value: true
 });
-exports.getLeafDbIds = void 0;
+exports.getLeafDbIds = getLeafDbIds;
 const getDbIdChildren_1 = require("c31dc4925cd08d92");
 function getLeafDbIds(model, rootId) {
     const tree = model.getInstanceTree();
@@ -5539,7 +6391,6 @@ function getLeafDbIds(model, rootId) {
         selection: dbIds
     };
 }
-exports.getLeafDbIds = getLeafDbIds;
 
 },{"c31dc4925cd08d92":"jxYBg"}],"aLTS1":[function(require,module,exports,__globalThis) {
 "use strict";
@@ -5568,12 +6419,11 @@ exports.getLeafDbIds = getLeafDbIds;
  */ Object.defineProperty(exports, "__esModule", {
     value: true
 });
-exports.getLeafDbIdsByModel = void 0;
+exports.getLeafDbIdsByModel = getLeafDbIdsByModel;
 const getLeafDbIds_1 = require("4dadd572331b5a5c");
 function getLeafDbIdsByModel(model, dbIds) {
     return (0, getLeafDbIds_1.getLeafDbIds)(model, dbIds).selection;
 }
-exports.getLeafDbIdsByModel = getLeafDbIdsByModel;
 
 },{"4dadd572331b5a5c":"5dP2s"}],"lUmuX":[function(require,module,exports,__globalThis) {
 "use strict";
@@ -5602,7 +6452,7 @@ exports.getLeafDbIdsByModel = getLeafDbIdsByModel;
  */ Object.defineProperty(exports, "__esModule", {
     value: true
 });
-exports.getModelByBimFileIdLoaded = void 0;
+exports.getModelByBimFileIdLoaded = getModelByBimFileIdLoaded;
 function getModelByBimFileIdLoaded(bimFileId) {
     const mappingBimFileIdModelId = window.spinal.BimObjectService.mappingBimFileIdModelId;
     if (Object.prototype.hasOwnProperty.call(mappingBimFileIdModelId, bimFileId)) {
@@ -5610,7 +6460,6 @@ function getModelByBimFileIdLoaded(bimFileId) {
         for (const { model } of obj.modelScene)return model;
     }
 }
-exports.getModelByBimFileIdLoaded = getModelByBimFileIdLoaded;
 
 },{}],"2nCOY":[function(require,module,exports,__globalThis) {
 "use strict";
@@ -5639,7 +6488,7 @@ exports.getModelByBimFileIdLoaded = getModelByBimFileIdLoaded;
  */ Object.defineProperty(exports, "__esModule", {
     value: true
 });
-exports.getPointOffset = void 0;
+exports.getPointOffset = getPointOffset;
 function getPointOffset(orig, offset, matrixWorld) {
     const inverseMatrix = new THREE.Matrix4();
     const point = new THREE.Vector3(orig.x, orig.y, orig.z);
@@ -5650,9 +6499,52 @@ function getPointOffset(orig, offset, matrixWorld) {
     point.applyMatrix4(matrixWorld);
     return point;
 }
-exports.getPointOffset = getPointOffset;
 
-},{}],"gBCuR":[function(require,module,exports,__globalThis) {
+},{}],"aiYfE":[function(require,module,exports,__globalThis) {
+"use strict";
+/*
+ * Copyright 2023 SpinalCom - www.spinalcom.com
+ *
+ * This file is part of SpinalCore.
+ *
+ * Please read all of the following terms and conditions
+ * of the Free Software license Agreement ("Agreement")
+ * carefully.
+ *
+ * This Agreement is a legally binding contract between
+ * the Licensee (as defined below) and SpinalCom that
+ * sets forth the terms and conditions that govern your
+ * use of the Program. By installing and/or using the
+ * Program, you agree to abide by all the terms and
+ * conditions stated or referenced herein.
+ *
+ * If you do not agree to abide by these terms and
+ * conditions, do not demonstrate your acceptance and do
+ * not install or use the Program.
+ * You should have received a copy of the license along
+ * with this file. If not, see
+ * <http://resources.spinalcom.com/licenses.pdf>.
+ */ Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+exports.getProperties = getProperties;
+const getModelByModelId_1 = require("d004ebb83c44ae");
+function getProperties(model, dbId) {
+    let m;
+    if (typeof model === 'number') m = (0, getModelByModelId_1.getModelByModelId)(model);
+    else m = model;
+    return new Promise((resolve, reject)=>{
+        m.getProperties(dbId, (result)=>{
+            const data = Object.assign(result, {
+                id: `${m.id}-${result.dbId}`,
+                modelId: m.id
+            });
+            resolve(data);
+        }, (err)=>reject(err));
+    });
+}
+
+},{"d004ebb83c44ae":"9RDu2"}],"gBCuR":[function(require,module,exports,__globalThis) {
 "use strict";
 /*
  * Copyright 2023 SpinalCom - www.spinalcom.com
@@ -5706,7 +6598,7 @@ exports.getPointOffset = getPointOffset;
 Object.defineProperty(exports, "__esModule", {
     value: true
 });
-exports.getPropItemFromPropPath = void 0;
+exports.getPropItemFromPropPath = getPropItemFromPropPath;
 const getBulkProperties_1 = require("3a43e907dde37ccb");
 const getDbIdChildren_1 = require("91d2f4175782781");
 function getPropItemFromPropPath(propPath, model) {
@@ -5724,7 +6616,6 @@ function getPropItemFromPropPath(propPath, model) {
         return lastFound ? lastFound : undefined;
     });
 }
-exports.getPropItemFromPropPath = getPropItemFromPropPath;
 
 },{"3a43e907dde37ccb":"kRW4n","91d2f4175782781":"jxYBg"}],"33BKm":[function(require,module,exports,__globalThis) {
 "use strict";
@@ -5780,7 +6671,7 @@ exports.getPropItemFromPropPath = getPropItemFromPropPath;
 Object.defineProperty(exports, "__esModule", {
     value: true
 });
-exports.getPropPath = void 0;
+exports.getPropPath = getPropPath;
 const getBulkProperties_1 = require("d2489edc7a0c8d64");
 function getPropPath(dbId, model) {
     return __awaiter(this, void 0, void 0, function*() {
@@ -5808,7 +6699,6 @@ function getPropPath(dbId, model) {
         return res.reverse();
     });
 }
-exports.getPropPath = getPropPath;
 
 },{"d2489edc7a0c8d64":"kRW4n"}],"cCyX2":[function(require,module,exports,__globalThis) {
 "use strict";
@@ -5837,12 +6727,11 @@ exports.getPropPath = getPropPath;
  */ Object.defineProperty(exports, "__esModule", {
     value: true
 });
-exports.isProjectionGroup = void 0;
+exports.isProjectionGroup = isProjectionGroup;
 const ProjectionGroup_1 = require("dd184b35e940ab4a");
 function isProjectionGroup(item) {
     return item instanceof ProjectionGroup_1.ProjectionGroup;
 }
-exports.isProjectionGroup = isProjectionGroup;
 
 },{"dd184b35e940ab4a":"4PJt3"}],"4PJt3":[function(require,module,exports,__globalThis) {
 "use strict";
@@ -5902,7 +6791,7 @@ exports.ProjectionGroup = void 0;
 const getBulkProperties_1 = require("239532c44d03eb25");
 const getModelByModelId_1 = require("ebe98178bf2eedd3");
 class ProjectionGroup {
-    constructor(name){
+    constructor(name, stopAtLeaf = false, aproximateByLevel = false){
         this.offset = {
             r: 0,
             t: 0,
@@ -5911,7 +6800,11 @@ class ProjectionGroup {
         this.uid = `${Date.now()}-${Math.round(Math.random() * 10000)}-${Math.round(Math.random() * 10000)}`;
         this.data = [];
         this.computedData = [];
+        this.stopAtLeaf = false;
+        this.aproximateByLevel = false;
         this.name = name;
+        this.stopAtLeaf = stopAtLeaf;
+        this.aproximateByLevel = aproximateByLevel;
     }
     getAndMergeSelection(viewer) {
         return __awaiter(this, void 0, void 0, function*() {
@@ -6008,7 +6901,7 @@ exports.ProjectionGroup = ProjectionGroup;
  */ Object.defineProperty(exports, "__esModule", {
     value: true
 });
-exports.transformRtzToXyz = void 0;
+exports.transformRtzToXyz = transformRtzToXyz;
 function transformRtzToXyz(obj) {
     const angle = obj.t * Math.PI / 180;
     const x = obj.r * Math.cos(angle);
@@ -6019,7 +6912,6 @@ function transformRtzToXyz(obj) {
         z: obj.z
     };
 }
-exports.transformRtzToXyz = transformRtzToXyz;
 
 },{}],"c7mSl":[function(require,module,exports,__globalThis) {
 "use strict";
@@ -6048,7 +6940,7 @@ exports.transformRtzToXyz = transformRtzToXyz;
  */ Object.defineProperty(exports, "__esModule", {
     value: true
 });
-exports.waitGetServerId = void 0;
+exports.waitGetServerId = waitGetServerId;
 const spinal_core_connectorjs_1 = require("b953520b1a845295");
 function waitGetServerId(model) {
     if (typeof spinal_core_connectorjs_1.FileSystem._objects[model._server_id] !== 'undefined') return Promise.resolve();
@@ -6061,7 +6953,6 @@ function waitGetServerId(model) {
         }, 100);
     });
 }
-exports.waitGetServerId = waitGetServerId;
 
 },{"b953520b1a845295":"2uyD7"}],"emWhR":[function(require,module,exports,__globalThis) {
 "use strict";
@@ -6090,7 +6981,7 @@ exports.waitGetServerId = waitGetServerId;
  */ Object.defineProperty(exports, "__esModule", {
     value: true
 });
-exports.waitPathSendToHub = void 0;
+exports.waitPathSendToHub = waitPathSendToHub;
 function waitPathSendToHub(path) {
     return new Promise((resolve)=>{
         const inter = setInterval(()=>{
@@ -6101,7 +6992,6 @@ function waitPathSendToHub(path) {
         }, 100);
     });
 }
-exports.waitPathSendToHub = waitPathSendToHub;
 
 },{}],"goGVj":[function(require,module,exports,__globalThis) {
 "use strict";
@@ -6130,7 +7020,7 @@ exports.waitPathSendToHub = waitPathSendToHub;
  */ Object.defineProperty(exports, "__esModule", {
     value: true
 });
-exports.createBIMGeoContext = void 0;
+exports.createBIMGeoContext = createBIMGeoContext;
 const spinal_model_graph_1 = require("c2bffd5192577631");
 const constant_1 = require("4f5128d24ba91146");
 const graphservice_1 = require("d567f029ea33373");
@@ -6139,7 +7029,6 @@ function createBIMGeoContext(contextName) {
     const context = new spinal_model_graph_1.SpinalContext(contextName, constant_1.BIM_GEO_CONTEXT_TYPE);
     return graph.addContext(context);
 }
-exports.createBIMGeoContext = createBIMGeoContext;
 
 },{"c2bffd5192577631":"fkEXw","4f5128d24ba91146":"3AEx3","d567f029ea33373":"MYBU6"}],"9Ux7O":[function(require,module,exports,__globalThis) {
 "use strict";
@@ -6195,7 +7084,7 @@ exports.createBIMGeoContext = createBIMGeoContext;
 Object.defineProperty(exports, "__esModule", {
     value: true
 });
-exports.getBimGeoContexts = void 0;
+exports.getBimGeoContexts = getBimGeoContexts;
 const constant_1 = require("d6edd1544c98e5a3");
 const graphservice_1 = require("126bd02f618f48a5");
 function getBimGeoContexts() {
@@ -6205,7 +7094,6 @@ function getBimGeoContexts() {
         return contexts.filter((context)=>context.info.type.get() === constant_1.BIM_GEO_CONTEXT_TYPE);
     });
 }
-exports.getBimGeoContexts = getBimGeoContexts;
 
 },{"d6edd1544c98e5a3":"3AEx3","126bd02f618f48a5":"MYBU6"}],"4LcRf":[function(require,module,exports,__globalThis) {
 "use strict";
@@ -6261,7 +7149,7 @@ exports.getBimGeoContexts = getBimGeoContexts;
 Object.defineProperty(exports, "__esModule", {
     value: true
 });
-exports.setLevelInContextGeo = void 0;
+exports.setLevelInContextGeo = setLevelInContextGeo;
 const getContextSpatial_1 = require("2c0232512c429b2a");
 // // uncomment to add Attr to refobjs
 // import {
@@ -6304,13 +7192,17 @@ function setLevelInContextGeo(graph) {
                 // for (const floorRefObj of floorRefObjs) {
                 //   proms.push(setLevelAttr(floorRefObj, floorName));
                 // }
-                for (const room of rooms)proms.push(setLevelAttr(room, floorName));
+                for (const room of rooms){
+                    proms.push(setLevelAttr(room, floorName));
+                    // // uncomment to add Attr to bimObjs
+                    const bimObjs = yield room.getChildrenInContext(context);
+                    for (const bimObj of bimObjs)proms.push(setLevelAttr(bimObj, floorName));
+                }
                 yield Promise.all(proms);
             }
         }
     });
 }
-exports.setLevelInContextGeo = setLevelInContextGeo;
 
 },{"2c0232512c429b2a":"7eoNK","b95870a455f387d4":"5rYVR","ffe1b1e29cd67429":"2uyD7"}],"7FDV7":[function(require,module,exports,__globalThis) {
 "use strict";
@@ -6339,13 +7231,13 @@ exports.setLevelInContextGeo = setLevelInContextGeo;
  */ Object.defineProperty(exports, "__esModule", {
     value: true
 });
-exports.transformArchi = exports.parseUnit = void 0;
+exports.parseUnit = parseUnit;
+exports.transformArchi = transformArchi;
 function parseUnit(str) {
     var _a;
     const data = (_a = /autodesk\.unit\.unit:(.+)-\d+\.\d+\.\d+/.exec(str)) === null || _a === void 0 ? void 0 : _a[1];
     return data ? data : str;
 }
-exports.parseUnit = parseUnit;
 function returnNumberStr(value) {
     if (typeof value === 'number') return Number.isInteger(value) ? value.toString() : value.toFixed(2);
     return value.toString();
@@ -6406,7 +7298,6 @@ function updatePropsUnitAndGetArea(props) {
         } else floorProp.value = returnNumberStr(floorArea);
     }
 }
-exports.transformArchi = transformArchi;
 
 },{}],"aG3Zm":[function(require,module,exports,__globalThis) {
 "use strict";
@@ -6462,7 +7353,7 @@ exports.transformArchi = transformArchi;
 Object.defineProperty(exports, "__esModule", {
     value: true
 });
-exports.updateBimObjectFromBimFileId = void 0;
+exports.updateBimObjectFromBimFileId = updateBimObjectFromBimFileId;
 const Constant_1 = require("57142b6ed4b5072f");
 const getBimContextByBimFileId_1 = require("c83f09ce23b3cb78");
 const getExternalIdMapping_1 = require("f6f7bd1f806b5dda");
@@ -6476,10 +7367,10 @@ function updateBimObjectFromBimFileId(bimFileId, model, updateBimobjectsName, up
         const promises = [];
         for (const bimobj of bimobjs)if (bimobj.info.bimFileId.get() === bimFileId) {
             const dbid = map[bimobj.info.externalId.get()];
-            if (updateBimobjectsDbid) {
-                if (dbid) bimobj.info.dbid.set(dbid);
-                else bimobj.info.dbid.set(-1);
-            } else if (updateBimobjectsName && dbid) promises.push(updateName(model, dbid, bimobj));
+            if (dbid) {
+                if (updateBimobjectsDbid) bimobj.info.dbid.set(dbid);
+                if (updateBimobjectsName) updateName(model, dbid, bimobj);
+            } else bimobj.info.dbid.set(-1);
         }
         // 20s timeout
         yield Promise.race([
@@ -6488,7 +7379,6 @@ function updateBimObjectFromBimFileId(bimFileId, model, updateBimobjectsName, up
         ]);
     });
 }
-exports.updateBimObjectFromBimFileId = updateBimObjectFromBimFileId;
 function timeout(ms) {
     return new Promise((resolve, reject)=>{
         setTimeout(()=>{
@@ -6532,13 +7422,12 @@ function updateName(model, dbid, bimobj) {
  */ Object.defineProperty(exports, "__esModule", {
     value: true
 });
-exports.getExternalIdMapping = void 0;
+exports.getExternalIdMapping = getExternalIdMapping;
 function getExternalIdMapping(model) {
     return new Promise((resolve, reject)=>{
         model.getExternalIdMapping(resolve, reject);
     });
 }
-exports.getExternalIdMapping = getExternalIdMapping;
 
 },{}],"flDVf":[function(require,module,exports,__globalThis) {
 "use strict";
@@ -6594,7 +7483,7 @@ exports.getExternalIdMapping = getExternalIdMapping;
 Object.defineProperty(exports, "__esModule", {
     value: true
 });
-exports.updateRoomDbId = void 0;
+exports.updateRoomDbId = updateRoomDbId;
 const getContextSpatial_1 = require("ae541f50717d3191");
 const Constant_1 = require("7d2777a34c806dfe");
 function updateDbId(spinalNode) {
@@ -6627,7 +7516,6 @@ function updateRoomDbId(graph) {
         }
     });
 }
-exports.updateRoomDbId = updateRoomDbId;
 
 },{"ae541f50717d3191":"7eoNK","7d2777a34c806dfe":"b3pAR"}],"eEPuU":[function(require,module,exports,__globalThis) {
 "use strict";
@@ -6739,7 +7627,7 @@ __exportStar(require("32695adb4d6342c8"), exports);
 Object.defineProperty(exports, "__esModule", {
     value: true
 });
-exports.consumeCmdGeo = void 0;
+exports.consumeCmdGeo = consumeCmdGeo;
 const spinal_model_graph_1 = require("e393f284ce7b7021");
 const getContextSpatial_1 = require("e131a2ff9346963c");
 const spinal_env_viewer_context_geographic_service_1 = require("1d201b212ec6dcbd");
@@ -6782,7 +7670,7 @@ function consumeCmdGeo(cmds_1, nodeGenerationId_1, contextGenerationId_1, callba
                     proms.push(safe_call(consumeNewUpdateCmd, dico, cmd, spinal_env_viewer_context_geographic_service_1.addFloor));
                     isFloors = true;
                 } else if (cmd.type === 'floorRef') proms.push(safe_call(consumeNewUpdateRefCmd, dico, cmd, spinal_env_viewer_context_geographic_service_1.REFERENCE_RELATION));
-                else if (cmd.type === 'floorRefDel') proms.push(safe_call(consumeDeleteCmd, dico, cmd, spinal_env_viewer_context_geographic_service_1.REFERENCE_RELATION));
+                else if (cmd.type === 'floorRefDel') proms.push(safe_call(consumeRemoveFromGraphCmd, dico, cmd, spinal_env_viewer_context_geographic_service_1.REFERENCE_RELATION));
                 else if (cmd.type === 'floorRoomDel') proms.push(safe_call(consumeDeleteCmd, dico, cmd, spinal_env_viewer_context_geographic_service_1.ROOM_RELATION, nodeGenerationId, contextGenerationId));
                 else if (cmd.type === 'room') proms.push(safe_call(consumeNewUpdateCmd, dico, cmd, spinal_env_viewer_context_geographic_service_1.addRoom));
                 else if (cmd.type === 'roomRef') proms.push(safe_call(consumeNewUpdateRefCmd, dico, cmd, spinal_env_viewer_context_geographic_service_1.REFERENCE_ROOM_RELATION));
@@ -6799,7 +7687,6 @@ function consumeCmdGeo(cmds_1, nodeGenerationId_1, contextGenerationId_1, callba
         }
     });
 }
-exports.consumeCmdGeo = consumeCmdGeo;
 function getBimContext(dico, bimFileId) {
     return __awaiter(this, void 0, void 0, function*() {
         const bimContext = dico[bimFileId];
@@ -6848,6 +7735,19 @@ function consumeDeleteCmd(dico, cmd, relationName, nodeGenerationId, contextGene
             }
             yield parentNode.removeChildren(nodesToDel, relationName, spinal_model_graph_1.SPINAL_RELATION_PTR_LST_TYPE);
         }
+    });
+}
+function consumeRemoveFromGraphCmd(dico, cmd, relationName) {
+    return __awaiter(this, void 0, void 0, function*() {
+        if (spinal.SHOW_LOG_GENERATION) console.log('consumeRemoveFromGraphCmd', cmd);
+        const parentNode = dico[cmd.pNId];
+        if (!parentNode) {
+            console.error(new Error(`consumeRemoveFromGraphCmd skip, ParentId for ${cmd.pNId} not found.`));
+            return;
+        }
+        const childrenNode = yield parentNode.getChildren(relationName);
+        const nodesToDel = childrenNode.filter((itm)=>cmd.nIdToDel.includes(itm.info.id.get()));
+        yield Promise.all(nodesToDel.map((itm)=>itm.removeFromGraph()));
     });
 }
 function recordDico(dico, node) {
@@ -7099,7 +7999,7 @@ var __await = this && this.__await || function(v) {
 var __asyncGenerator = this && this.__asyncGenerator || function(thisArg, _arguments, generator) {
     if (!Symbol.asyncIterator) throw new TypeError("Symbol.asyncIterator is not defined.");
     var g = generator.apply(thisArg, _arguments || []), i, q = [];
-    return i = {}, verb("next"), verb("throw"), verb("return", awaitReturn), i[Symbol.asyncIterator] = function() {
+    return i = Object.create((typeof AsyncIterator === "function" ? AsyncIterator : Object).prototype), verb("next"), verb("throw"), verb("return", awaitReturn), i[Symbol.asyncIterator] = function() {
         return this;
     }, i;
     function awaitReturn(f) {
@@ -7150,7 +8050,7 @@ var __importDefault = this && this.__importDefault || function(mod) {
 Object.defineProperty(exports, "__esModule", {
     value: true
 });
-exports.consumeCmdProjection = void 0;
+exports.consumeCmdProjection = consumeCmdProjection;
 const spinal_model_graph_1 = require("7f627c5282f899d0");
 const utils_1 = require("5b13e6304d16cbef");
 const Constant_1 = require("4757b649db324b46");
@@ -7202,7 +8102,6 @@ function consumeCmdProjection(cmds_1, nodeId_1, contextId_1, callbackProg_1) {
         yield (0, consumeBatch_1.consumeBatch)(proms, consumeBatchSize);
     });
 }
-exports.consumeCmdProjection = consumeCmdProjection;
 function getOrCreateGenOutNode(contextGeneration, nodeGeneration, type) {
     return __asyncGenerator(this, arguments, function* getOrCreateGenOutNode_1() {
         let resNode;
@@ -7215,11 +8114,13 @@ function getOrCreateGenOutNode(contextGeneration, nodeGeneration, type) {
             resNode = new spinal_model_graph_1.SpinalNode(type, `GenerationContextType`);
             nodeGeneration.addChildInContext(resNode, 'hasGenerationContextType', spinal_model_graph_1.SPINAL_RELATION_PTR_LST_TYPE, contextGeneration);
         }
-        const children = yield __await(resNode.getChildrenInContext(contextGeneration));
-        while(true)yield yield __await({
-            node: resNode,
-            children
-        });
+        while(true){
+            const children = yield __await(resNode.getChildrenInContext(contextGeneration));
+            yield yield __await({
+                node: resNode,
+                children
+            });
+        }
     });
 }
 function consumeCmdMissingProj(errorGen, contextGeo, cmd, bimContext, bimobjs, contextGeneration, callbackProg) {
@@ -7412,7 +8313,8 @@ function updateBimObjInfo(bimObj, name, dbid, bimFileId, externalId) {
 Object.defineProperty(exports, "__esModule", {
     value: true
 });
-exports.generateCmdBIMGeo = exports.generateCmdGeo = void 0;
+exports.generateCmdGeo = generateCmdGeo;
+exports.generateCmdBIMGeo = generateCmdBIMGeo;
 const IGetArchi_1 = require("401279c631c6361c");
 const getModType_1 = require("2668f14e0a93abef");
 const isInSkipList_1 = require("5d32ee360919b081");
@@ -7432,7 +8334,6 @@ function generateCmdGeo(data, skipList, buildingServerId, bimFileId) {
         return dataToDo;
     });
 }
-exports.generateCmdGeo = generateCmdGeo;
 function generateCmdBIMGeo(data, skipList, BIMGeocontextServId, bimFileId) {
     return __awaiter(this, void 0, void 0, function*() {
         const dataToDo = [];
@@ -7443,7 +8344,6 @@ function generateCmdBIMGeo(data, skipList, BIMGeocontextServId, bimFileId) {
         return dataToDo;
     });
 }
-exports.generateCmdBIMGeo = generateCmdBIMGeo;
 function generateCmdGeoLoop(data, skipList, parentNodeId, dataToDo, bimFileId, refContext, contextId) {
     return __awaiter(this, void 0, void 0, function*() {
         const floors = [];
@@ -7528,7 +8428,7 @@ function generateCmdGeoLoop(data, skipList, parentNodeId, dataToDo, bimFileId, r
 Object.defineProperty(exports, "__esModule", {
     value: true
 });
-exports.handleFloorCmdNew = void 0;
+exports.handleFloorCmdNew = handleFloorCmdNew;
 const transformArchi_1 = require("8e46c1545e2256e4");
 const guid_1 = require("bc6ef65707c31fcb");
 const isInSkipList_1 = require("46646eb6a59383ed");
@@ -7544,7 +8444,6 @@ function handleFloorCmdNew(floorData, parentNodeId, bimFileId, skipList, refCont
         floors.push(floorCmd);
     });
 }
-exports.handleFloorCmdNew = handleFloorCmdNew;
 function getFloorRoomsCmdNew(floorData, floorCmd, bimFileId, skipList, refContext, contextId, roomCmds, roomRefCmds) {
     return __awaiter(this, void 0, void 0, function*() {
         for(const floorExtId in floorData.floorArchi.children)if (Object.prototype.hasOwnProperty.call(floorData.floorArchi.children, floorExtId)) {
@@ -7614,7 +8513,7 @@ function getFloorCmdNew(floorData, parentNodeId, bimFileId, contextId) {
  */ Object.defineProperty(exports, "__esModule", {
     value: true
 });
-exports.getRefCmd = void 0;
+exports.getRefCmd = getRefCmd;
 const guid_1 = require("c84931331e0ba6a1");
 function getRefCmd(properties, pNId, type, bimFileId) {
     let name = '';
@@ -7633,7 +8532,6 @@ function getRefCmd(properties, pNId, type, bimFileId) {
         }
     };
 }
-exports.getRefCmd = getRefCmd;
 
 },{"c84931331e0ba6a1":"j7UyN"}],"1RDYz":[function(require,module,exports,__globalThis) {
 "use strict";
@@ -7689,7 +8587,7 @@ exports.getRefCmd = getRefCmd;
 Object.defineProperty(exports, "__esModule", {
     value: true
 });
-exports.getRoomCmd = void 0;
+exports.getRoomCmd = getRoomCmd;
 const transformArchi_1 = require("8d754f7b9dec61f6");
 const guid_1 = require("337aab7b624307ac");
 const getRefCmd_1 = require("77b0db6d1cc6f105");
@@ -7730,7 +8628,6 @@ function getRoomCmd(roomArchi, pNId, bimFileId, roomCmds, roomRefCmds, refContex
         });
     });
 }
-exports.getRoomCmd = getRoomCmd;
 function getRoomFromRefByName(refContext, name) {
     return __awaiter(this, void 0, void 0, function*() {
         const children = yield refContext.getChildren(Constant_1.GEO_ROOM_RELATION);
@@ -7794,7 +8691,7 @@ function getRoomFromRefByName(refContext, name) {
 Object.defineProperty(exports, "__esModule", {
     value: true
 });
-exports.handleFloorUpdate = void 0;
+exports.handleFloorUpdate = handleFloorUpdate;
 const isInSkipList_1 = require("7fad9509a770469d");
 const getRoomCmd_1 = require("e737d99b350ab00c");
 const getRefCmd_1 = require("7ce5df7329080fe7");
@@ -7835,7 +8732,6 @@ function handleFloorUpdate(floorData, parentNodeId, skipList, bimFileId, refCont
         yield getRoomCmdUp(floorData, floorNode, roomCmds, bimFileId, roomRefCmds, skipList, contextId, itemDeletes);
     });
 }
-exports.handleFloorUpdate = handleFloorUpdate;
 function getRoomCmdUp(floorData, floorNode, roomCmds, bimFileId, roomRefCmds, skipList, contextId, itemDeletes) {
     return __awaiter(this, void 0, void 0, function*() {
         var _a;
@@ -8056,7 +8952,7 @@ function getFloorCmdUp(floorData, parentNodeId, floorNode, contextId) {
 Object.defineProperty(exports, "__esModule", {
     value: true
 });
-exports.createCmdNotFound = void 0;
+exports.createCmdNotFound = createCmdNotFound;
 const getBulkProperties_1 = require("8895279892c0ad4");
 const getDiffSelection_1 = require("59b517267426bb90");
 const createCmdNotFoundItm_1 = require("cd154cc9c9d6c9ad");
@@ -8074,7 +8970,6 @@ function createCmdNotFound(intersectRes) {
         return res;
     });
 }
-exports.createCmdNotFound = createCmdNotFound;
 function getItemNames(data) {
     return __awaiter(this, void 0, void 0, function*() {
         const res = [];
@@ -8120,7 +9015,7 @@ function getItemNames(data) {
  */ Object.defineProperty(exports, "__esModule", {
     value: true
 });
-exports.getDiffSelection = void 0;
+exports.getDiffSelection = getDiffSelection;
 function getDiffSelection(intersectRes) {
     const data = [];
     for (const { model, dbId } of intersectRes.selection)for (const id of dbId){
@@ -8133,7 +9028,6 @@ function getDiffSelection(intersectRes) {
     }
     return data;
 }
-exports.getDiffSelection = getDiffSelection;
 function pushToData(data, dbId, model) {
     for (const item of data)if (item.model.id === model.id) {
         item.dbIds.add(dbId);
@@ -8174,7 +9068,7 @@ function pushToData(data, dbId, model) {
  */ Object.defineProperty(exports, "__esModule", {
     value: true
 });
-exports.createCmdNotFoundItm = void 0;
+exports.createCmdNotFoundItm = createCmdNotFoundItm;
 const getBimFileIdByModelId_1 = require("e61c5521a7af3214");
 const getCategory_1 = require("e54a69c21e503db0");
 function createCmdNotFoundItm(target, auProp, centerPos) {
@@ -8205,7 +9099,6 @@ function createCmdNotFoundItm(target, auProp, centerPos) {
         ]
     });
 }
-exports.createCmdNotFoundItm = createCmdNotFoundItm;
 
 },{"e61c5521a7af3214":"5QVLC","e54a69c21e503db0":"1cuiH"}],"1cuiH":[function(require,module,exports,__globalThis) {
 "use strict";
@@ -8234,13 +9127,12 @@ exports.createCmdNotFoundItm = createCmdNotFoundItm;
  */ Object.defineProperty(exports, "__esModule", {
     value: true
 });
-exports.getCategory = void 0;
+exports.getCategory = getCategory;
 function getCategory(props) {
     for (const prop of props.properties){
         if (prop.attributeName === 'Category' && prop.displayCategory === '__category__') return prop;
     }
 }
-exports.getCategory = getCategory;
 
 },{}],"8bb9P":[function(require,module,exports,__globalThis) {
 "use strict";
@@ -8296,7 +9188,7 @@ exports.getCategory = getCategory;
 Object.defineProperty(exports, "__esModule", {
     value: true
 });
-exports.getCenterPos = void 0;
+exports.getCenterPos = getCenterPos;
 const utils_1 = require("6a79580bf5b1134a");
 function getCenterPos(auProp) {
     return __awaiter(this, void 0, void 0, function*() {
@@ -8308,7 +9200,6 @@ function getCenterPos(auProp) {
         return `${center.x};${center.y};${center.z}`;
     });
 }
-exports.getCenterPos = getCenterPos;
 
 },{"6a79580bf5b1134a":"2QtL3"}],"dC0Uy":[function(require,module,exports,__globalThis) {
 "use strict";
@@ -8364,7 +9255,7 @@ exports.getCenterPos = getCenterPos;
 Object.defineProperty(exports, "__esModule", {
     value: true
 });
-exports.createCmdProjection = void 0;
+exports.createCmdProjection = createCmdProjection;
 const graphservice_1 = require("c98866c250ab98ec");
 const getModelByModelId_1 = require("21d3752b3eea3068");
 const getProperties_1 = require("6cd13ba6a4e19a21");
@@ -8382,7 +9273,6 @@ function createCmdProjection(intersects, contextGeoId, floorsData) {
         return res;
     });
 }
-exports.createCmdProjection = createCmdProjection;
 function handleCreateCmd(spinalIntersection, dicoBimObjs, contextGeoId, floorsData, res) {
     return __awaiter(this, void 0, void 0, function*() {
         const bimObjectDbId = spinalIntersection.origin.dbId;
@@ -8410,52 +9300,7 @@ function getFloorFromRoom(room, contextGeoId) {
     });
 }
 
-},{"c98866c250ab98ec":"MYBU6","21d3752b3eea3068":"9RDu2","6cd13ba6a4e19a21":"aiYfE","2b31cc29df551617":"6Yw3u","f7d2fb661b98f434":"jYc0v","66617092c0cca4e5":"8bb9P","7166704a57b2d00b":"2wzJt"}],"aiYfE":[function(require,module,exports,__globalThis) {
-"use strict";
-/*
- * Copyright 2023 SpinalCom - www.spinalcom.com
- *
- * This file is part of SpinalCore.
- *
- * Please read all of the following terms and conditions
- * of the Free Software license Agreement ("Agreement")
- * carefully.
- *
- * This Agreement is a legally binding contract between
- * the Licensee (as defined below) and SpinalCom that
- * sets forth the terms and conditions that govern your
- * use of the Program. By installing and/or using the
- * Program, you agree to abide by all the terms and
- * conditions stated or referenced herein.
- *
- * If you do not agree to abide by these terms and
- * conditions, do not demonstrate your acceptance and do
- * not install or use the Program.
- * You should have received a copy of the license along
- * with this file. If not, see
- * <http://resources.spinalcom.com/licenses.pdf>.
- */ Object.defineProperty(exports, "__esModule", {
-    value: true
-});
-exports.getProperties = void 0;
-const getModelByModelId_1 = require("d004ebb83c44ae");
-function getProperties(model, dbId) {
-    let m;
-    if (typeof model === 'number') m = (0, getModelByModelId_1.getModelByModelId)(model);
-    else m = model;
-    return new Promise((resolve, reject)=>{
-        m.getProperties(dbId, (result)=>{
-            const data = Object.assign(result, {
-                id: `${m.id}-${result.dbId}`,
-                modelId: m.id
-            });
-            resolve(data);
-        }, (err)=>reject(err));
-    });
-}
-exports.getProperties = getProperties;
-
-},{"d004ebb83c44ae":"9RDu2"}],"6Yw3u":[function(require,module,exports,__globalThis) {
+},{"c98866c250ab98ec":"MYBU6","21d3752b3eea3068":"9RDu2","6cd13ba6a4e19a21":"aiYfE","2b31cc29df551617":"6Yw3u","f7d2fb661b98f434":"jYc0v","66617092c0cca4e5":"8bb9P","7166704a57b2d00b":"2wzJt"}],"6Yw3u":[function(require,module,exports,__globalThis) {
 "use strict";
 var __awaiter = this && this.__awaiter || function(thisArg, _arguments, P, generator) {
     function adopt(value) {
@@ -8487,7 +9332,7 @@ var __awaiter = this && this.__awaiter || function(thisArg, _arguments, P, gener
 Object.defineProperty(exports, "__esModule", {
     value: true
 });
-exports.getIntersectionRoom = void 0;
+exports.getIntersectionRoom = getIntersectionRoom;
 const utils_1 = require("e04c4a16c54e2875");
 const getModelByModelId_1 = require("a66fd8d4b0aa13d0");
 const Constant_1 = require("cf39c1811aa99b15");
@@ -8505,7 +9350,6 @@ function getIntersectionRoom(dbId, modelId, dicoBimObjs, contextGeoId) {
         return room;
     });
 }
-exports.getIntersectionRoom = getIntersectionRoom;
 
 },{"e04c4a16c54e2875":"2QtL3","a66fd8d4b0aa13d0":"9RDu2","cf39c1811aa99b15":"b3pAR","b6feb8b4e0145182":"j3lBN"}],"j3lBN":[function(require,module,exports,__globalThis) {
 "use strict";
@@ -8539,7 +9383,7 @@ var __awaiter = this && this.__awaiter || function(thisArg, _arguments, P, gener
 Object.defineProperty(exports, "__esModule", {
     value: true
 });
-exports.getBimObjFromBimFileId = void 0;
+exports.getBimObjFromBimFileId = getBimObjFromBimFileId;
 const getBimObjsOfBimFileId_1 = require("822b8bd53c5fd654");
 function getBimObjFromBimFileId(dico, bimFileId, bimObjectDbId) {
     return __awaiter(this, void 0, void 0, function*() {
@@ -8549,7 +9393,6 @@ function getBimObjFromBimFileId(dico, bimFileId, bimObjectDbId) {
         }
     });
 }
-exports.getBimObjFromBimFileId = getBimObjFromBimFileId;
 
 },{"822b8bd53c5fd654":"gOvHN"}],"gOvHN":[function(require,module,exports,__globalThis) {
 "use strict";
@@ -8583,7 +9426,7 @@ var __awaiter = this && this.__awaiter || function(thisArg, _arguments, P, gener
 Object.defineProperty(exports, "__esModule", {
     value: true
 });
-exports.getBimObjsOfBimFileId = void 0;
+exports.getBimObjsOfBimFileId = getBimObjsOfBimFileId;
 const utils_1 = require("9611bb12b91a6ca0");
 const Constant_1 = require("709e74bdc9d1be1f");
 function getBimObjsOfBimFileId(dico, bimFileId) {
@@ -8596,7 +9439,6 @@ function getBimObjsOfBimFileId(dico, bimFileId) {
         return bimObjs;
     });
 }
-exports.getBimObjsOfBimFileId = getBimObjsOfBimFileId;
 
 },{"9611bb12b91a6ca0":"2QtL3","709e74bdc9d1be1f":"b3pAR"}],"jYc0v":[function(require,module,exports,__globalThis) {
 "use strict";
@@ -8625,7 +9467,7 @@ exports.getBimObjsOfBimFileId = getBimObjsOfBimFileId;
  */ Object.defineProperty(exports, "__esModule", {
     value: true
 });
-exports.createCmdProjItm = void 0;
+exports.createCmdProjItm = createCmdProjItm;
 const getCategory_1 = require("d26a99a04e34c735");
 const getBimFileIdByModelId_1 = require("e1d08933658dec6c");
 function createCmdProjItm(target, auProp, pNId, centerPos, flagWarining) {
@@ -8659,7 +9501,6 @@ function createCmdProjItm(target, auProp, pNId, centerPos, flagWarining) {
         ]
     });
 }
-exports.createCmdProjItm = createCmdProjItm;
 
 },{"d26a99a04e34c735":"1cuiH","e1d08933658dec6c":"5QVLC"}],"j51dB":[function(require,module,exports,__globalThis) {
 "use strict";
@@ -8688,7 +9529,7 @@ exports.createCmdProjItm = createCmdProjItm;
  */ Object.defineProperty(exports, "__esModule", {
     value: true
 });
-exports.decodeCmds = void 0;
+exports.decodeCmds = decodeCmds;
 const compress_json_1 = require("d8eaf6c530d45ee7");
 const pako_1 = require("eee64ade53331889");
 function decodeCmds(compressed) {
@@ -8698,7 +9539,6 @@ function decodeCmds(compressed) {
     const reversed = (0, compress_json_1.decompress)(JSON.parse(ungzip));
     return reversed;
 }
-exports.decodeCmds = decodeCmds;
 
 },{"d8eaf6c530d45ee7":"6XW9k","eee64ade53331889":"6sHn9"}],"6XW9k":[function(require,module,exports,__globalThis) {
 "use strict";
@@ -9173,7 +10013,7 @@ function trimUndefinedRecursivelyLoop(object, tracks) {
 }
 
 },{}],"6sHn9":[function(require,module,exports,__globalThis) {
-/*! pako 2.1.0 https://github.com/nodeca/pako @license (MIT AND Zlib) */ // (C) 1995-2013 Jean-loup Gailly and Mark Adler
+/*! pako 2.2.0 https://github.com/nodeca/pako @license (MIT AND Zlib) */ // (C) 1995-2013 Jean-loup Gailly and Mark Adler
 // (C) 2014-2017 Vitaly Puzrin and Andrey Tupitsin
 //
 // This software is provided 'as-is', without any express or implied
@@ -10255,7 +11095,7 @@ var constants$2 = {
 //   misrepresented as being the original software.
 // 3. This notice may not be removed or altered from any source distribution.
 const { _tr_init, _tr_stored_block, _tr_flush_block, _tr_tally, _tr_align } = trees;
-/* Public constants ==========================================================*/ /* ===========================================================================*/ const { Z_NO_FLUSH: Z_NO_FLUSH$2, Z_PARTIAL_FLUSH, Z_FULL_FLUSH: Z_FULL_FLUSH$1, Z_FINISH: Z_FINISH$3, Z_BLOCK: Z_BLOCK$1, Z_OK: Z_OK$3, Z_STREAM_END: Z_STREAM_END$3, Z_STREAM_ERROR: Z_STREAM_ERROR$2, Z_DATA_ERROR: Z_DATA_ERROR$2, Z_BUF_ERROR: Z_BUF_ERROR$1, Z_DEFAULT_COMPRESSION: Z_DEFAULT_COMPRESSION$1, Z_FILTERED, Z_HUFFMAN_ONLY, Z_RLE, Z_FIXED, Z_DEFAULT_STRATEGY: Z_DEFAULT_STRATEGY$1, Z_UNKNOWN, Z_DEFLATED: Z_DEFLATED$2 } = constants$2;
+/* Public constants ==========================================================*/ /* ===========================================================================*/ const { Z_NO_FLUSH: Z_NO_FLUSH$2, Z_PARTIAL_FLUSH, Z_FULL_FLUSH: Z_FULL_FLUSH$1, Z_FINISH: Z_FINISH$3, Z_BLOCK: Z_BLOCK$1, Z_OK: Z_OK$3, Z_STREAM_END: Z_STREAM_END$3, Z_STREAM_ERROR: Z_STREAM_ERROR$2, Z_DATA_ERROR: Z_DATA_ERROR$2, Z_BUF_ERROR: Z_BUF_ERROR$2, Z_DEFAULT_COMPRESSION: Z_DEFAULT_COMPRESSION$1, Z_FILTERED, Z_HUFFMAN_ONLY, Z_RLE, Z_FIXED, Z_DEFAULT_STRATEGY: Z_DEFAULT_STRATEGY$1, Z_UNKNOWN, Z_DEFLATED: Z_DEFLATED$2 } = constants$2;
 /*============================================================================*/ const MAX_MEM_LEVEL = 9;
 /* Maximum value for memLevel in deflateInit2 */ const MAX_WBITS$1 = 15;
 /* 32K LZ77 window */ const DEF_MEM_LEVEL = 8;
@@ -10321,11 +11161,30 @@ const zero = (buf)=>{
      */ }while (--n);
 //#endif
 };
-/* eslint-disable new-cap */ let HASH_ZLIB = (s, prev, data)=>(prev << s.hash_shift ^ data) & s.hash_mask;
-// This hash causes less collisions, https://github.com/nodeca/pako/issues/135
-// But breaks binary compatibility
-//let HASH_FAST = (s, prev, data) => ((prev << 8) + (prev >> 8) + (data << 4)) & s.hash_mask;
-let HASH = HASH_ZLIB;
+/* eslint-disable new-cap */ let HASH = (s, prev, data)=>(prev << s.hash_shift ^ data) & s.hash_mask;
+/* ===========================================================================
+ * Insert string str in the dictionary and set match_head to the previous head
+ * of the hash chain (the most recent string with same hash key). Return
+ * the previous length of the hash chain.
+ * IN  assertion: all calls to INSERT_STRING are made with consecutive input
+ *    characters and the first MIN_MATCH bytes of str are valid (except for
+ *    the last MIN_MATCH-1 bytes of the input file).
+ */ const INSERT_STRING = (s, str)=>{
+    let h;
+    if (s.legacy_hash) /* UPDATE_HASH(s, s->ins_h, s->window[(str) + (MIN_MATCH-1)]); */ h = s.ins_h = HASH(s, s.ins_h, s.window[str + MIN_MATCH - 1]);
+    else {
+        // ANZAC++ hash: reads 4 bytes, matches node.js zlib output (legacyHash
+        // restores classic zlib hash). Faster, with fewer collisions.
+        const w = s.window;
+        // Read 4 bytes little-endian. Math.imul reproduces C uint32 overflow in
+        // `(value * 66521 + 66521) >> 16` exactly.
+        const value = w[str] | w[str + 1] << 8 | w[str + 2] << 16 | w[str + 3] << 24;
+        h = s.ins_h = Math.imul(value, 66521) + 66521 >>> 16 & s.hash_mask;
+    }
+    const hash_head = s.prev[str & s.w_mask] = s.head[h];
+    s.head[h] = str;
+    return hash_head;
+};
 /* =========================================================================
  * Flush as much pending output as possible. All deflate() output, except for
  * some deflate_stored() output, goes through this function so some
@@ -10503,7 +11362,17 @@ const put_byte = (s, b)=>{
      */ //Assert(more >= 2, "more < 2");
         n = read_buf(s.strm, s.window, s.strstart + s.lookahead, more);
         s.lookahead += n;
-        /* Initialize the hash value now that we have some input: */ if (s.lookahead + s.insert >= MIN_MATCH) {
+        /* Initialize the hash value now that we have some input: */ if (!s.legacy_hash) /* The 4-byte hash reads one extra byte, so it needs one more available. */ {
+            if (s.lookahead + s.insert > MIN_MATCH) {
+                str = s.strstart - s.insert;
+                while(s.insert){
+                    INSERT_STRING(s, str);
+                    str++;
+                    s.insert--;
+                    if (s.lookahead + s.insert <= MIN_MATCH) break;
+                }
+            }
+        } else if (s.lookahead + s.insert >= MIN_MATCH) {
             str = s.strstart - s.insert;
             s.ins_h = s.window[str];
             /* UPDATE_HASH(s, s->ins_h, s->window[str + 1]); */ s.ins_h = HASH(s, s.ins_h, s.window[str + 1]);
@@ -10511,9 +11380,7 @@ const put_byte = (s, b)=>{
             //        Call update_hash() MIN_MATCH-3 more times
             //#endif
             while(s.insert){
-                /* UPDATE_HASH(s, s->ins_h, s->window[str + MIN_MATCH-1]); */ s.ins_h = HASH(s, s.ins_h, s.window[str + MIN_MATCH - 1]);
-                s.prev[str & s.w_mask] = s.head[s.ins_h];
-                s.head[s.ins_h] = str;
+                INSERT_STRING(s, str);
                 str++;
                 s.insert--;
                 if (s.lookahead + s.insert < MIN_MATCH) break;
@@ -10720,11 +11587,7 @@ const put_byte = (s, b)=>{
         /* Insert the string window[strstart .. strstart+2] in the
      * dictionary, and set hash_head to the head of the hash chain:
      */ hash_head = 0 /*NIL*/ ;
-        if (s.lookahead >= MIN_MATCH) {
-            /*** INSERT_STRING(s, s.strstart, hash_head); ***/ s.ins_h = HASH(s, s.ins_h, s.window[s.strstart + MIN_MATCH - 1]);
-            hash_head = s.prev[s.strstart & s.w_mask] = s.head[s.ins_h];
-            s.head[s.ins_h] = s.strstart;
-        /***/ }
+        if (s.lookahead >= MIN_MATCH) hash_head = INSERT_STRING(s, s.strstart);
         /* Find the longest match, discarding those <= prev_length.
      * At this point we have always match_length < MIN_MATCH
      */ if (hash_head !== 0 /*NIL*/  && s.strstart - hash_head <= s.w_size - MIN_LOOKAHEAD) /* To simplify the code, we prevent matches with the string
@@ -10742,24 +11605,24 @@ const put_byte = (s, b)=>{
                 s.match_length--; /* string at strstart already in table */ 
                 do {
                     s.strstart++;
-                    /*** INSERT_STRING(s, s.strstart, hash_head); ***/ s.ins_h = HASH(s, s.ins_h, s.window[s.strstart + MIN_MATCH - 1]);
-                    hash_head = s.prev[s.strstart & s.w_mask] = s.head[s.ins_h];
-                    s.head[s.ins_h] = s.strstart;
-                /***/ /* strstart never exceeds WSIZE-MAX_MATCH, so there are
+                    hash_head = INSERT_STRING(s, s.strstart);
+                /* strstart never exceeds WSIZE-MAX_MATCH, so there are
            * always MIN_MATCH bytes ahead.
            */ }while (--s.match_length !== 0);
                 s.strstart++;
             } else {
                 s.strstart += s.match_length;
                 s.match_length = 0;
-                s.ins_h = s.window[s.strstart];
-                /* UPDATE_HASH(s, s.ins_h, s.window[s.strstart+1]); */ s.ins_h = HASH(s, s.ins_h, s.window[s.strstart + 1]);
-            //#if MIN_MATCH != 3
-            //                Call UPDATE_HASH() MIN_MATCH-3 more times
-            //#endif
-            /* If lookahead < MIN_MATCH, ins_h is garbage, but it does not
-         * matter since it will be recomputed at next deflate call.
-         */ }
+                if (s.legacy_hash) {
+                    s.ins_h = s.window[s.strstart];
+                    /* UPDATE_HASH(s, s.ins_h, s.window[s.strstart+1]); */ s.ins_h = HASH(s, s.ins_h, s.window[s.strstart + 1]);
+                //#if MIN_MATCH != 3
+                //                Call UPDATE_HASH() MIN_MATCH-3 more times
+                //#endif
+                /* If lookahead < MIN_MATCH, ins_h is garbage, but it does not
+           * matter since it will be recomputed at next deflate call.
+           */ }
+            }
         } else {
             /* No match, output a literal byte */ //Tracevv((stderr,"%c", s.window[s.strstart]));
             /*** _tr_tally_lit(s, s.window[s.strstart], bflush); ***/ bflush = _tr_tally(s, 0, s.window[s.strstart]);
@@ -10805,11 +11668,7 @@ const put_byte = (s, b)=>{
         /* Insert the string window[strstart .. strstart+2] in the
      * dictionary, and set hash_head to the head of the hash chain:
      */ hash_head = 0 /*NIL*/ ;
-        if (s.lookahead >= MIN_MATCH) {
-            /*** INSERT_STRING(s, s.strstart, hash_head); ***/ s.ins_h = HASH(s, s.ins_h, s.window[s.strstart + MIN_MATCH - 1]);
-            hash_head = s.prev[s.strstart & s.w_mask] = s.head[s.ins_h];
-            s.head[s.ins_h] = s.strstart;
-        /***/ }
+        if (s.lookahead >= MIN_MATCH) hash_head = INSERT_STRING(s, s.strstart);
         /* Find the longest match, discarding those <= prev_length.
      */ s.prev_length = s.match_length;
         s.prev_match = s.match_start;
@@ -10836,11 +11695,7 @@ const put_byte = (s, b)=>{
        * the hash table.
        */ s.lookahead -= s.prev_length - 1;
             s.prev_length -= 2;
-            do if (++s.strstart <= max_insert) {
-                /*** INSERT_STRING(s, s.strstart, hash_head); ***/ s.ins_h = HASH(s, s.ins_h, s.window[s.strstart + MIN_MATCH - 1]);
-                hash_head = s.prev[s.strstart & s.w_mask] = s.head[s.ins_h];
-                s.head[s.ins_h] = s.strstart;
-            /***/ }
+            do if (++s.strstart <= max_insert) hash_head = INSERT_STRING(s, s.strstart);
             while (--s.prev_length !== 0);
             s.match_available = 0;
             s.match_length = MIN_MATCH - 1;
@@ -11052,6 +11907,7 @@ function DeflateState() {
    * An index in this array is thus a window index modulo 32K.
    */ this.head = null; /* Heads of the hash chains or NIL. */ 
     this.ins_h = 0; /* hash index of string to be inserted */ 
+    this.legacy_hash = 0; /* use classic zlib hash instead of default ANZAC++ */ 
     this.hash_size = 0; /* number of elements in hash table */ 
     this.hash_bits = 0; /* log2(hash_size) */ 
     this.hash_mask = 0; /* hash_size-1 */ 
@@ -11191,7 +12047,7 @@ const deflateSetHeader = (strm, head)=>{
     strm.state.gzhead = head;
     return Z_OK$3;
 };
-const deflateInit2 = (strm, level, method, windowBits, memLevel, strategy)=>{
+const deflateInit2 = (strm, level, method, windowBits, memLevel, strategy, legacyHash)=>{
     if (!strm) return Z_STREAM_ERROR$2;
     let wrap = 1;
     if (level === Z_DEFAULT_COMPRESSION$1) level = 6;
@@ -11213,7 +12069,9 @@ const deflateInit2 = (strm, level, method, windowBits, memLevel, strategy)=>{
     s.w_bits = windowBits;
     s.w_size = 1 << s.w_bits;
     s.w_mask = s.w_size - 1;
+    s.legacy_hash = legacyHash ? 1 : 0;
     s.hash_bits = memLevel + 7;
+    /* ANZAC++ hash needs >= 15 hash bits to span its 4 read bytes. */ if (!s.legacy_hash && s.hash_bits < 15) s.hash_bits = 15;
     s.hash_size = 1 << s.hash_bits;
     s.hash_mask = s.hash_size - 1;
     s.hash_shift = ~~((s.hash_bits + MIN_MATCH - 1) / MIN_MATCH);
@@ -11281,7 +12139,7 @@ const deflateInit = (strm, level)=>{
 /* ========================================================================= */ const deflate$2 = (strm, flush)=>{
     if (deflateStateCheck(strm) || flush > Z_BLOCK$1 || flush < 0) return strm ? err(strm, Z_STREAM_ERROR$2) : Z_STREAM_ERROR$2;
     const s = strm.state;
-    if (!strm.output || strm.avail_in !== 0 && !strm.input || s.status === FINISH_STATE && flush !== Z_FINISH$3) return err(strm, strm.avail_out === 0 ? Z_BUF_ERROR$1 : Z_STREAM_ERROR$2);
+    if (!strm.output || strm.avail_in !== 0 && !strm.input || s.status === FINISH_STATE && flush !== Z_FINISH$3) return err(strm, strm.avail_out === 0 ? Z_BUF_ERROR$2 : Z_STREAM_ERROR$2);
     const old_flush = s.last_flush;
     s.last_flush = flush;
     /* Flush as much pending output as possible */ if (s.pending !== 0) {
@@ -11298,8 +12156,8 @@ const deflateInit = (strm, level)=>{
     /* Make sure there is something to do and avoid duplicate consecutive
      * flushes. For repeated and useless calls with Z_FINISH, we keep
      * returning Z_STREAM_END instead of Z_BUF_ERROR.
-     */ } else if (strm.avail_in === 0 && rank(flush) <= rank(old_flush) && flush !== Z_FINISH$3) return err(strm, Z_BUF_ERROR$1);
-    /* User must not provide more input after the first FINISH: */ if (s.status === FINISH_STATE && strm.avail_in !== 0) return err(strm, Z_BUF_ERROR$1);
+     */ } else if (strm.avail_in === 0 && rank(flush) <= rank(old_flush) && flush !== Z_FINISH$3) return err(strm, Z_BUF_ERROR$2);
+    /* User must not provide more input after the first FINISH: */ if (s.status === FINISH_STATE && strm.avail_in !== 0) return err(strm, Z_BUF_ERROR$2);
     /* Write the header */ if (s.status === INIT_STATE && s.wrap === 0) s.status = BUSY_STATE;
     if (s.status === INIT_STATE) {
         /* zlib header */ let header = Z_DEFLATED$2 + (s.w_bits - 8 << 4) << 8;
@@ -11571,9 +12429,7 @@ const deflateEnd = (strm)=>{
         let str = s.strstart;
         let n = s.lookahead - (MIN_MATCH - 1);
         do {
-            /* UPDATE_HASH(s, s->ins_h, s->window[str + MIN_MATCH-1]); */ s.ins_h = HASH(s, s.ins_h, s.window[str + MIN_MATCH - 1]);
-            s.prev[str & s.w_mask] = s.head[s.ins_h];
-            s.head[s.ins_h] = str;
+            INSERT_STRING(s, str);
             str++;
         }while (--n);
         s.strstart = str;
@@ -11668,7 +12524,7 @@ try {
 // because max possible codepoint is 0x10ffff
 const _utf8len = new Uint8Array(256);
 for(let q = 0; q < 256; q++)_utf8len[q] = q >= 252 ? 6 : q >= 248 ? 5 : q >= 240 ? 4 : q >= 224 ? 3 : q >= 192 ? 2 : 1;
-_utf8len[254] = _utf8len[254] = 1; // Invalid sequence start
+_utf8len[254] = _utf8len[255] = 1; // Invalid sequence start
 // convert string to array (typed, when possible)
 var string2buf = (str)=>{
     if (typeof TextEncoder === 'function' && TextEncoder.prototype.encode) return new TextEncoder().encode(str);
@@ -11830,7 +12686,16 @@ function ZStream() {
 var zstream = ZStream;
 const toString$1 = Object.prototype.toString;
 /* Public constants ==========================================================*/ /* ===========================================================================*/ const { Z_NO_FLUSH: Z_NO_FLUSH$1, Z_SYNC_FLUSH, Z_FULL_FLUSH, Z_FINISH: Z_FINISH$2, Z_OK: Z_OK$2, Z_STREAM_END: Z_STREAM_END$2, Z_DEFAULT_COMPRESSION, Z_DEFAULT_STRATEGY, Z_DEFLATED: Z_DEFLATED$1 } = constants$2;
-/* ===========================================================================*/ /**
+/* ===========================================================================*/ const defaultOptions$1 = {
+    level: Z_DEFAULT_COMPRESSION,
+    method: Z_DEFLATED$1,
+    chunkSize: 16384,
+    windowBits: 15,
+    memLevel: 8,
+    strategy: Z_DEFAULT_STRATEGY,
+    legacyHash: true
+};
+/**
  * class Deflate
  *
  * Generic JS-style wrapper for zlib calls. If you don't need
@@ -11873,6 +12738,10 @@ const toString$1 = Object.prototype.toString;
  * [http://zlib.net/manual.html#Advanced](http://zlib.net/manual.html#Advanced)
  * for more information on these.
  *
+ * - `legacyHash` (Boolean) - use the classic zlib hash (default), which matches
+ *   canonical zlib output byte-for-byte. Set to `false` to use the faster
+ *   ANZAC++ hash, which matches recent (chromium) node.js output instead.
+ *
  * Additional options, for internal needs:
  *
  * - `chunkSize` - size of generated data chunks (16K by default)
@@ -11904,14 +12773,7 @@ const toString$1 = Object.prototype.toString;
  * console.log(deflate.result);
  * ```
  **/ function Deflate$1(options) {
-    this.options = common.assign({
-        level: Z_DEFAULT_COMPRESSION,
-        method: Z_DEFLATED$1,
-        chunkSize: 16384,
-        windowBits: 15,
-        memLevel: 8,
-        strategy: Z_DEFAULT_STRATEGY
-    }, options || {});
+    this.options = common.assign({}, defaultOptions$1, options || {});
     let opt = this.options;
     if (opt.raw && opt.windowBits > 0) opt.windowBits = -opt.windowBits;
     else if (opt.gzip && opt.windowBits > 0 && opt.windowBits < 16) opt.windowBits += 16;
@@ -11921,7 +12783,7 @@ const toString$1 = Object.prototype.toString;
     this.chunks = []; // chunks of compressed data
     this.strm = new zstream();
     this.strm.avail_out = 0;
-    let status = deflate_1$2.deflateInit2(this.strm, opt.level, opt.method, opt.windowBits, opt.memLevel, opt.strategy);
+    let status = deflate_1$2.deflateInit2(this.strm, opt.level, opt.method, opt.windowBits, opt.memLevel, opt.strategy, opt.legacyHash);
     if (status !== Z_OK$2) throw new Error(messages[status]);
     if (opt.header) deflate_1$2.deflateSetHeader(this.strm, opt.header);
     if (opt.dictionary) {
@@ -12470,8 +13332,8 @@ const lext = new Uint8Array([
     21,
     21,
     16,
-    72,
-    78
+    199,
+    75
 ]);
 const dbase = new Uint16Array([
     /* Distance codes 0..29 base */ 1,
@@ -12762,7 +13624,7 @@ var inftrees = inflate_table;
 const CODES = 0;
 const LENS = 1;
 const DISTS = 2;
-/* Public constants ==========================================================*/ /* ===========================================================================*/ const { Z_FINISH: Z_FINISH$1, Z_BLOCK, Z_TREES, Z_OK: Z_OK$1, Z_STREAM_END: Z_STREAM_END$1, Z_NEED_DICT: Z_NEED_DICT$1, Z_STREAM_ERROR: Z_STREAM_ERROR$1, Z_DATA_ERROR: Z_DATA_ERROR$1, Z_MEM_ERROR: Z_MEM_ERROR$1, Z_BUF_ERROR, Z_DEFLATED } = constants$2;
+/* Public constants ==========================================================*/ /* ===========================================================================*/ const { Z_FINISH: Z_FINISH$1, Z_BLOCK, Z_TREES, Z_OK: Z_OK$1, Z_STREAM_END: Z_STREAM_END$1, Z_NEED_DICT: Z_NEED_DICT$1, Z_STREAM_ERROR: Z_STREAM_ERROR$1, Z_DATA_ERROR: Z_DATA_ERROR$1, Z_MEM_ERROR: Z_MEM_ERROR$1, Z_BUF_ERROR: Z_BUF_ERROR$1, Z_DEFLATED } = constants$2;
 /* STATES ====================================================================*/ /* ===========================================================================*/ const HEAD = 16180; /* i: waiting for magic header */ 
 const FLAGS = 16181; /* i: waiting for method and flags (gzip) */ 
 const TIME = 16182; /* i: waiting for modification time (gzip) */ 
@@ -12969,11 +13831,11 @@ const fixedtables = (state)=>{
  */ const updatewindow = (strm, src, end, copy)=>{
     let dist;
     const state = strm.state;
-    /* if it hasn't been done already, allocate space for the window */ if (state.window === null) {
+    /* if it hasn't been done already, allocate space for the window */ if (state.window === null) state.window = new Uint8Array(1 << state.wbits);
+    /* if window not in use yet, initialize */ if (state.wsize === 0) {
         state.wsize = 1 << state.wbits;
         state.wnext = 0;
         state.whave = 0;
-        state.window = new Uint8Array(state.wsize);
     }
     /* copy state->wsize or less output bytes into the circular window */ if (copy >= state.wsize) {
         state.window.set(src.subarray(end - state.wsize, end), 0);
@@ -13957,7 +14819,7 @@ const inflate$2 = (strm, flush)=>{
     state.total += _out;
     if (state.wrap & 4 && _out) strm.adler = state.check = /*UPDATE_CHECK(state.check, strm.next_out - _out, _out);*/ state.flags ? crc32_1(state.check, output, _out, strm.next_out - _out) : adler32_1(state.check, output, _out, strm.next_out - _out);
     strm.data_type = state.bits + (state.last ? 64 : 0) + (state.mode === TYPE ? 128 : 0) + (state.mode === LEN_ || state.mode === COPY_ ? 256 : 0);
-    if ((_in === 0 && _out === 0 || flush === Z_FINISH$1) && ret === Z_OK$1) ret = Z_BUF_ERROR;
+    if ((_in === 0 && _out === 0 || flush === Z_FINISH$1) && ret === Z_OK$1) ret = Z_BUF_ERROR$1;
     return ret;
 };
 const inflateEnd = (strm)=>{
@@ -14070,8 +14932,13 @@ function GZheader() {
 }
 var gzheader = GZheader;
 const toString = Object.prototype.toString;
-/* Public constants ==========================================================*/ /* ===========================================================================*/ const { Z_NO_FLUSH, Z_FINISH, Z_OK, Z_STREAM_END, Z_NEED_DICT, Z_STREAM_ERROR, Z_DATA_ERROR, Z_MEM_ERROR } = constants$2;
-/* ===========================================================================*/ /**
+/* Public constants ==========================================================*/ /* ===========================================================================*/ const { Z_NO_FLUSH, Z_FINISH, Z_OK, Z_STREAM_END, Z_NEED_DICT, Z_STREAM_ERROR, Z_DATA_ERROR, Z_MEM_ERROR, Z_BUF_ERROR } = constants$2;
+/* ===========================================================================*/ const defaultOptions = {
+    chunkSize: 65536,
+    windowBits: 15,
+    to: ''
+};
+/**
  * class Inflate
  *
  * Generic JS-style wrapper for zlib calls. If you don't need
@@ -14137,11 +15004,7 @@ const toString = Object.prototype.toString;
  * console.log(inflate.result);
  * ```
  **/ function Inflate$1(options) {
-    this.options = common.assign({
-        chunkSize: 65536,
-        windowBits: 15,
-        to: ''
-    }, options || {});
+    this.options = common.assign({}, defaultOptions, options || {});
     const opt = this.options;
     // Force window size for `raw` data, if not set directly,
     // because we have no header for autodetect.
@@ -14229,8 +15092,16 @@ const toString = Object.prototype.toString;
             else if (status === Z_DATA_ERROR) // Replace code with more verbose
             status = Z_NEED_DICT;
         }
-        // Skip snyc markers if more data follows and not raw mode
-        while(strm.avail_in > 0 && status === Z_STREAM_END && strm.state.wrap > 0 && data[strm.next_in] !== 0){
+        // Only the gzip format defines concatenated members (RFC 1952: a gzip file
+        // is "a series of members"). A zlib stream (RFC 1950) ends after its
+        // ADLER32, and a raw DEFLATE stream (RFC 1951) ends after its final block -
+        // neither format allows anything to follow, so bytes after the end are not
+        // ours to interpret and must be left in the input. Restart decoding only
+        // for a gzip member: `state.flags` is non-zero only once a gzip header has
+        // actually been decoded (it stays 0 for a zlib member, even when the format
+        // was auto-detected and the gzip bit of `wrap` is set). A trailing zero
+        // byte is padding, not the start of a member (no member can begin with 0).
+        while(strm.avail_in > 0 && status === Z_STREAM_END && strm.state.wrap & 2 && strm.state.flags !== 0 && strm.input[strm.next_in] !== 0){
             inflate_1$2.inflateReset(strm);
             status = inflate_1$2.inflate(strm, _flush_mode);
         }
@@ -14246,8 +15117,10 @@ const toString = Object.prototype.toString;
         // Remember real `avail_out` value, because we may patch out buffer content
         // to align utf8 strings boundaries.
         last_avail_out = strm.avail_out;
-        if (strm.next_out) {
-            if (strm.avail_out === 0 || status === Z_STREAM_END) {
+        if (strm.next_out) // Flush output if buffer is full, stream ended, or an explicit flush was
+        // requested (e.g. Z_SYNC_FLUSH) - to push out the tail, same as node's zlib.
+        {
+            if (strm.avail_out === 0 || status === Z_STREAM_END || _flush_mode > 0) {
                 if (this.options.to === 'string') {
                     let next_out_utf8 = strings.utf8border(strm.output, strm.next_out);
                     let tail = strm.next_out - next_out_utf8;
@@ -14257,11 +15130,22 @@ const toString = Object.prototype.toString;
                     strm.avail_out = chunkSize - tail;
                     if (tail) strm.output.set(strm.output.subarray(next_out_utf8, next_out_utf8 + tail), 0);
                     this.onData(utf8str);
-                } else this.onData(strm.output.length === strm.next_out ? strm.output : strm.output.subarray(0, strm.next_out));
+                } else {
+                    this.onData(strm.output.length === strm.next_out ? strm.output : strm.output.subarray(0, strm.next_out));
+                    // Force a fresh output buffer on next iteration / next push, so the
+                    // already emitted tail is not sent again.
+                    strm.avail_out = 0;
+                    strm.next_out = 0;
+                }
             }
         }
-        // Must repeat iteration if out buffer is full
-        if (status === Z_OK && last_avail_out === 0) continue;
+        // A full output buffer means there may be more to produce - allocate a new
+        // one and call inflate again. The status depends on the flush mode: with
+        // Z_NO_FLUSH a full buffer is reported as Z_OK, but with Z_FINISH the same
+        // situation is reported as Z_BUF_ERROR ("could not make progress now",
+        // non-fatal) even though output is still pending. Both must continue; the
+        // distinction that matters is purely "was the output buffer exhausted".
+        if ((status === Z_OK || status === Z_BUF_ERROR) && last_avail_out === 0) continue;
         // Finalize if end of stream reached.
         if (status === Z_STREAM_END) {
             status = inflate_1$2.inflateEnd(this.strm);
@@ -14269,7 +15153,23 @@ const toString = Object.prototype.toString;
             this.ended = true;
             return true;
         }
-        if (strm.avail_in === 0) break;
+        if (strm.avail_in === 0) {
+            // Input is exhausted. If the caller declared this the end of the stream
+            // (Z_FINISH) but we never saw Z_STREAM_END, the compressed data ended
+            // before its terminating marker - i.e. it is truncated/incomplete. That
+            // is an error: returning the partial output as success would be
+            // indistinguishable from a complete decode, hiding the data loss. Report
+            // it via Z_BUF_ERROR. (Reached only when the output buffer still had room
+            // - a full buffer is handled by the `continue` above - so this genuinely
+            // means "ran out of input", not "ran out of output".)
+            if (_flush_mode === Z_FINISH) {
+                status = inflate_1$2.inflateEnd(this.strm);
+                this.onEnd(status === Z_OK ? Z_BUF_ERROR : status);
+                this.ended = true;
+                return false;
+            }
+            break;
+        }
     }
     return true;
 };
@@ -14341,7 +15241,7 @@ const toString = Object.prototype.toString;
  * ```
  **/ function inflate$1(input, options) {
     const inflator = new Inflate$1(options);
-    inflator.push(input);
+    inflator.push(input, true);
     // That will never happens, if you don't cheat with options :)
     if (inflator.err) throw inflator.msg || messages[inflator.err];
     return inflator.result;
@@ -14427,7 +15327,7 @@ var pako = {
  */ Object.defineProperty(exports, "__esModule", {
     value: true
 });
-exports.getCmdServId = void 0;
+exports.getCmdServId = getCmdServId;
 const constant_1 = require("e9b8d8aa9533c7f6");
 function getCmdServId(node) {
     var _a;
@@ -14435,7 +15335,6 @@ function getCmdServId(node) {
     if (!node.element) throw new Error(`getCmd, spinalnode in agument have no Element`);
     return ((_a = node.element.ptr.data.model) === null || _a === void 0 ? void 0 : _a._server_id) || node.element.ptr.data.value;
 }
-exports.getCmdServId = getCmdServId;
 
 },{"e9b8d8aa9533c7f6":"3AEx3"}],"kaL3f":[function(require,module,exports,__globalThis) {
 "use strict";
@@ -14464,13 +15363,12 @@ exports.getCmdServId = getCmdServId;
  */ Object.defineProperty(exports, "__esModule", {
     value: true
 });
-exports.saveCmdsGenerateGeo = void 0;
+exports.saveCmdsGenerateGeo = saveCmdsGenerateGeo;
 const constant_1 = require("c2636e3de299805a");
 const saveCmds_1 = require("18ddb9807c3cdcaf");
 function saveCmdsGenerateGeo(json, local = true) {
     return (0, saveCmds_1.saveCmds)(json, constant_1.GENERATION_GEO_TYPE, local);
 }
-exports.saveCmdsGenerateGeo = saveCmdsGenerateGeo;
 
 },{"c2636e3de299805a":"3AEx3","18ddb9807c3cdcaf":"2EMtY"}],"2EMtY":[function(require,module,exports,__globalThis) {
 "use strict";
@@ -14526,7 +15424,7 @@ exports.saveCmdsGenerateGeo = saveCmdsGenerateGeo;
 Object.defineProperty(exports, "__esModule", {
     value: true
 });
-exports.saveCmds = void 0;
+exports.saveCmds = saveCmds;
 const spinal_model_graph_1 = require("c5ddb9eb7c39d27d");
 const compress_json_1 = require("2c7d167626df9051");
 const pako_1 = require("e04180f878137d77");
@@ -14556,7 +15454,6 @@ function saveCmds(json, generationType, local) {
         };
     });
 }
-exports.saveCmds = saveCmds;
 
 },{"c5ddb9eb7c39d27d":"fkEXw","2c7d167626df9051":"6XW9k","e04180f878137d77":"6sHn9","bc10b678de464367":"2uyD7","c159a1a85f3d97fb":"3AEx3","46aa2e47e70f456c":"9XiCf","28a3b8bd7d3a07be":"2QtL3"}],"9XiCf":[function(require,module,exports,__globalThis) {
 "use strict";
@@ -14612,7 +15509,7 @@ exports.saveCmds = saveCmds;
 Object.defineProperty(exports, "__esModule", {
     value: true
 });
-exports.getContextGeneration = void 0;
+exports.getContextGeneration = getContextGeneration;
 const spinal_model_graph_1 = require("396c54f3a727ed42");
 const graphservice_1 = require("40c51ca8be0c0bc7");
 const constant_1 = require("1cb8a90990c998a2");
@@ -14627,7 +15524,6 @@ function getContextGeneration() {
         return context;
     });
 }
-exports.getContextGeneration = getContextGeneration;
 
 },{"396c54f3a727ed42":"fkEXw","40c51ca8be0c0bc7":"MYBU6","1cb8a90990c998a2":"3AEx3"}],"fCePx":[function(require,module,exports,__globalThis) {
 "use strict";
@@ -14656,13 +15552,12 @@ exports.getContextGeneration = getContextGeneration;
  */ Object.defineProperty(exports, "__esModule", {
     value: true
 });
-exports.saveCmdsProjectionGeo = void 0;
+exports.saveCmdsProjectionGeo = saveCmdsProjectionGeo;
 const constant_1 = require("209d76f0bc0e330e");
 const saveCmds_1 = require("8170805c14242b7b");
 function saveCmdsProjectionGeo(json, local = true) {
     return (0, saveCmds_1.saveCmds)(json, constant_1.GENERATION_PROJECTION_TYPE, local);
 }
-exports.saveCmdsProjectionGeo = saveCmdsProjectionGeo;
 
 },{"209d76f0bc0e330e":"3AEx3","8170805c14242b7b":"2EMtY"}],"61gSG":[function(require,module,exports,__globalThis) {
 "use strict";
@@ -14718,7 +15613,7 @@ exports.saveCmdsProjectionGeo = saveCmdsProjectionGeo;
 Object.defineProperty(exports, "__esModule", {
     value: true
 });
-exports.createCmdProjectionForManualAssing = void 0;
+exports.createCmdProjectionForManualAssing = createCmdProjectionForManualAssing;
 const consumeBatch_1 = require("a051677058fb5cc1");
 const utils_1 = require("bf33c648dbc8a78c");
 const getProperties_1 = require("ba247255a87aa98f");
@@ -14745,7 +15640,6 @@ function createCmdProjectionForManualAssing(warnArr, errorArr) {
         };
     });
 }
-exports.createCmdProjectionForManualAssing = createCmdProjectionForManualAssing;
 function handleErrCmd(err, bimObjectDbId, res, resMiss) {
     return __awaiter(this, void 0, void 0, function*() {
         const bimObjectModel = (0, utils_1.getModelByBimFileIdLoaded)(err.bimFileId);
@@ -14849,7 +15743,7 @@ __exportStar(require("6394dd712e5010e3"), exports);
  */ Object.defineProperty(exports, "__esModule", {
     value: true
 });
-exports.checkDiffObj = void 0;
+exports.checkDiffObj = checkDiffObj;
 function checkDiffObj(result, label, nodeValue, archiValue, unit) {
     if (nodeValue != archiValue) {
         const p = {
@@ -14863,7 +15757,6 @@ function checkDiffObj(result, label, nodeValue, archiValue, unit) {
         result.push(p);
     }
 }
-exports.checkDiffObj = checkDiffObj;
 
 },{}],"5ms3H":[function(require,module,exports,__globalThis) {
 "use strict";
@@ -14919,7 +15812,7 @@ exports.checkDiffObj = checkDiffObj;
 Object.defineProperty(exports, "__esModule", {
     value: true
 });
-exports.diffBimObjs = void 0;
+exports.diffBimObjs = diffBimObjs;
 const IGetArchi_1 = require("37e23c792ec6e280");
 const getNodeFromGeo_1 = require("eedc363ecf1b6985");
 const findNodeArchiWithSpinalNode_1 = require("35a251d2778e60e5");
@@ -14946,7 +15839,6 @@ function diffBimObjs(bimObjInfos, bimObjNodes, manualAssingment) {
         };
     });
 }
-exports.diffBimObjs = diffBimObjs;
 
 },{"37e23c792ec6e280":"4W13A","eedc363ecf1b6985":"aOVLJ","35a251d2778e60e5":"dpwhV"}],"aOVLJ":[function(require,module,exports,__globalThis) {
 "use strict";
@@ -15002,7 +15894,7 @@ exports.diffBimObjs = diffBimObjs;
 Object.defineProperty(exports, "__esModule", {
     value: true
 });
-exports.getNodeFromGeo = void 0;
+exports.getNodeFromGeo = getNodeFromGeo;
 const getNodeInfoArchiAttr_1 = require("3f55e6261f57c9eb");
 const getOrLoadModel_1 = require("454c0aecf6682101");
 function getNodeFromGeo(geoNodes, nodeInfo, manualAssingment) {
@@ -15023,7 +15915,6 @@ function getNodeFromGeo(geoNodes, nodeInfo, manualAssingment) {
         }
     });
 }
-exports.getNodeFromGeo = getNodeFromGeo;
 
 },{"3f55e6261f57c9eb":"4Tsm1","454c0aecf6682101":"jSyCS"}],"dpwhV":[function(require,module,exports,__globalThis) {
 "use strict";
@@ -15079,7 +15970,7 @@ exports.getNodeFromGeo = getNodeFromGeo;
 Object.defineProperty(exports, "__esModule", {
     value: true
 });
-exports.findNodeArchiWithSpinalNode = void 0;
+exports.findNodeArchiWithSpinalNode = findNodeArchiWithSpinalNode;
 const getNodeInfoArchiAttr_1 = require("51d83cf223e79ef2");
 const getOrLoadModel_1 = require("ab6f7c6097dd9e16");
 function findNodeArchiWithSpinalNode(node, nodeInfosArchi, manualAssingment) {
@@ -15102,7 +15993,6 @@ function findNodeArchiWithSpinalNode(node, nodeInfosArchi, manualAssingment) {
         }
     });
 }
-exports.findNodeArchiWithSpinalNode = findNodeArchiWithSpinalNode;
 
 },{"51d83cf223e79ef2":"4Tsm1","ab6f7c6097dd9e16":"jSyCS"}],"d6sKt":[function(require,module,exports,__globalThis) {
 "use strict";
@@ -15158,7 +16048,7 @@ exports.findNodeArchiWithSpinalNode = findNodeArchiWithSpinalNode;
 Object.defineProperty(exports, "__esModule", {
     value: true
 });
-exports.diffArchiWithContextGeo = void 0;
+exports.diffArchiWithContextGeo = diffArchiWithContextGeo;
 const diffFloorWithContext_1 = require("5d87609425c89ac3");
 const utils_1 = require("54a25394ae917a60");
 const mergeManualAssignArchiFloor_1 = require("bbea5c00c8f94a43");
@@ -15178,7 +16068,6 @@ function diffArchiWithContextGeo(archiData, buildingServerId, manualAssingment) 
         return archiDataRes;
     });
 }
-exports.diffArchiWithContextGeo = diffArchiWithContextGeo;
 
 },{"5d87609425c89ac3":"7ozMI","54a25394ae917a60":"2QtL3","bbea5c00c8f94a43":"7F2D0"}],"7ozMI":[function(require,module,exports,__globalThis) {
 "use strict";
@@ -15234,7 +16123,7 @@ exports.diffArchiWithContextGeo = diffArchiWithContextGeo;
 Object.defineProperty(exports, "__esModule", {
     value: true
 });
-exports.diffFloorWithContext = void 0;
+exports.diffFloorWithContext = diffFloorWithContext;
 const IGetArchi_1 = require("dc0d12b591504fa2");
 const getFloorFromContext_1 = require("163912477b646eb1");
 const getDiffRefFloor_1 = require("3a38fc76fa18661e");
@@ -15264,7 +16153,6 @@ function diffFloorWithContext(floorArchi, context, manualAssingment, buildingSer
         };
     });
 }
-exports.diffFloorWithContext = diffFloorWithContext;
 
 },{"dc0d12b591504fa2":"4W13A","163912477b646eb1":"ixgSJ","3a38fc76fa18661e":"eNKYZ","a120fe480fa1cc22":"gzFME","c4593c8f0713cda3":"KAERI"}],"ixgSJ":[function(require,module,exports,__globalThis) {
 "use strict";
@@ -15320,7 +16208,7 @@ exports.diffFloorWithContext = diffFloorWithContext;
 Object.defineProperty(exports, "__esModule", {
     value: true
 });
-exports.getFloorFromContext = void 0;
+exports.getFloorFromContext = getFloorFromContext;
 const getNodeInfoArchiAttr_1 = require("5ccf7e7d0d60df88");
 const getOrLoadModel_1 = require("bff6a0194d1560e");
 const Constant_1 = require("1aca7c11883c4f16");
@@ -15349,7 +16237,6 @@ function getFloorFromContext(context, floorArchi, manualAssingment, buildingServ
         }
     });
 }
-exports.getFloorFromContext = getFloorFromContext;
 
 },{"5ccf7e7d0d60df88":"4Tsm1","bff6a0194d1560e":"jSyCS","1aca7c11883c4f16":"b3pAR"}],"eNKYZ":[function(require,module,exports,__globalThis) {
 "use strict";
@@ -15405,7 +16292,7 @@ exports.getFloorFromContext = getFloorFromContext;
 Object.defineProperty(exports, "__esModule", {
     value: true
 });
-exports.getDiffRefFloor = void 0;
+exports.getDiffRefFloor = getDiffRefFloor;
 const Constant_1 = require("8c60df9e9075ed77");
 const diffBimObjs_1 = require("2e0e158900f573fb");
 function getDiffRefFloor(floorNode, floorArchi, manualAssingment) {
@@ -15415,7 +16302,6 @@ function getDiffRefFloor(floorNode, floorArchi, manualAssingment) {
         return (0, diffBimObjs_1.diffBimObjs)(structures, floorNodeRefObjs, manualAssingment);
     });
 }
-exports.getDiffRefFloor = getDiffRefFloor;
 
 },{"8c60df9e9075ed77":"b3pAR","2e0e158900f573fb":"5ms3H"}],"gzFME":[function(require,module,exports,__globalThis) {
 "use strict";
@@ -15471,7 +16357,7 @@ exports.getDiffRefFloor = getDiffRefFloor;
 Object.defineProperty(exports, "__esModule", {
     value: true
 });
-exports.diffRoomChildren = void 0;
+exports.diffRoomChildren = diffRoomChildren;
 const IGetArchi_1 = require("3f75b6c46fb0e393");
 const getNodeFromGeo_1 = require("223929b6394ecfc5");
 const findNodeArchiWithSpinalNode_1 = require("b09c4d857b676165");
@@ -15513,7 +16399,6 @@ function diffRoomChildren(floorNode, contextGeo, floorArchi, manualAssingment) {
         };
     });
 }
-exports.diffRoomChildren = diffRoomChildren;
 
 },{"3f75b6c46fb0e393":"4W13A","223929b6394ecfc5":"aOVLJ","b09c4d857b676165":"dpwhV","51b19a16674c6ef9":"KAERI"}],"KAERI":[function(require,module,exports,__globalThis) {
 "use strict";
@@ -15569,7 +16454,7 @@ exports.diffRoomChildren = diffRoomChildren;
 Object.defineProperty(exports, "__esModule", {
     value: true
 });
-exports.diffInfoAttr = void 0;
+exports.diffInfoAttr = diffInfoAttr;
 const spinal_env_viewer_plugin_documentation_service_1 = require("e5e9b6ebcb04d9b8");
 const IGetArchi_1 = require("704b4c5e3128acb0");
 const checkDiffObj_1 = require("42dc442af3802e2e");
@@ -15616,7 +16501,6 @@ function diffInfoAttr(nodeInfo, spinalNode) {
         };
     });
 }
-exports.diffInfoAttr = diffInfoAttr;
 
 },{"e5e9b6ebcb04d9b8":"5rYVR","704b4c5e3128acb0":"4W13A","42dc442af3802e2e":"4NiA0","cdd4539f5d85c7ad":"4Tsm1"}],"7F2D0":[function(require,module,exports,__globalThis) {
 "use strict";
@@ -15672,7 +16556,7 @@ exports.diffInfoAttr = diffInfoAttr;
 Object.defineProperty(exports, "__esModule", {
     value: true
 });
-exports.mergeManualAssignArchiFloor = void 0;
+exports.mergeManualAssignArchiFloor = mergeManualAssignArchiFloor;
 const floorArchiHasChildren_1 = require("c9ced8db982e5ff0");
 const getFloorFromContext_1 = require("f40d7a3a31528f36");
 function mergeManualAssignArchiFloor(archiData, manualAssingment, context, buildingServerId) {
@@ -15702,7 +16586,6 @@ function mergeManualAssignArchiFloor(archiData, manualAssingment, context, build
         return toCreateFromMap.concat(...toCreate);
     });
 }
-exports.mergeManualAssignArchiFloor = mergeManualAssignArchiFloor;
 function pushToMapArray(map, node, floorArchi) {
     let arr = map.get(node);
     if (!arr) {
@@ -15763,14 +16646,13 @@ function mergeFloorArchi(from, to) {
  */ Object.defineProperty(exports, "__esModule", {
     value: true
 });
-exports.floorArchiHasChildren = void 0;
+exports.floorArchiHasChildren = floorArchiHasChildren;
 function floorArchiHasChildren(floorArchi) {
     for(const ext in floorArchi.children){
         if (Object.prototype.hasOwnProperty.call(floorArchi.children, ext)) return true;
     }
     return false;
 }
-exports.floorArchiHasChildren = floorArchiHasChildren;
 
 },{}],"kOBng":[function(require,module,exports,__globalThis) {
 "use strict";
@@ -15826,7 +16708,7 @@ exports.floorArchiHasChildren = floorArchiHasChildren;
 Object.defineProperty(exports, "__esModule", {
     value: true
 });
-exports.diffArchiWithContextBIMGeo = void 0;
+exports.diffArchiWithContextBIMGeo = diffArchiWithContextBIMGeo;
 const diffFloorWithContext_1 = require("e5bf7437ca6c54a9");
 const mergeManualAssignArchiFloor_1 = require("209ed62b875e4789");
 const getOrLoadModel_1 = require("9d7e4983b01c0918");
@@ -15845,7 +16727,6 @@ function diffArchiWithContextBIMGeo(archiData, BIMGeocontextServId, manualAssing
         return archiDataRes;
     });
 }
-exports.diffArchiWithContextBIMGeo = diffArchiWithContextBIMGeo;
 
 },{"e5bf7437ca6c54a9":"7ozMI","209ed62b875e4789":"7F2D0","9d7e4983b01c0918":"jSyCS"}],"fNlxU":[function(require,module,exports,__globalThis) {
 "use strict";
@@ -15909,11 +16790,17 @@ __exportStar(require("d9b5b780780b4d1"), exports);
 __exportStar(require("6a4663c470666d2b"), exports);
 __exportStar(require("290b955ac3d8d28f"), exports);
 __exportStar(require("59db8976814c9bc6"), exports);
-__exportStar(require("5479e7aedfe151e8"), exports);
-__exportStar(require("26f3a80274351b06"), exports);
+__exportStar(require("1fca520f460cae25"), exports);
+__exportStar(require("131c233fc51ae048"), exports);
+__exportStar(require("501f29612b4ac5a7"), exports);
+__exportStar(require("60b79e84c446383b"), exports);
+__exportStar(require("9cc179ea476cb372"), exports);
 __exportStar(require("8a7927f103accf97"), exports);
 __exportStar(require("44f19d76dfc37114"), exports);
-__exportStar(require("60b79e84c446383b"), exports);
+__exportStar(require("d980b2ddf68fbbb4"), exports);
+__exportStar(require("507883713158d0ac"), exports);
+__exportStar(require("26f3a80274351b06"), exports);
+__exportStar(require("c5e1c5adda3f2388"), exports);
 __exportStar(require("5841aaaf9f35b93b"), exports);
 __exportStar(require("26721e59a64d44cc"), exports);
 __exportStar(require("733ed8150dd9cd0c"), exports);
@@ -15923,8 +16810,9 @@ __exportStar(require("c5f4b4bff7f2ee47"), exports);
 __exportStar(require("360b4e2db5f2e2d1"), exports);
 __exportStar(require("848edc917568a12"), exports);
 __exportStar(require("3a0b5bd71abe7098"), exports);
+__exportStar(require("27a948da553702b"), exports);
 
-},{"5a06c03b8c928613":"8yd5K","79428b54087f1697":"fkW9L","42c4ef575bfc7bf1":"gbyev","25029c3570e74560":"jzE3X","e129e97fbc64fd4":"bXpxK","2b3308415ec8c04d":"lynDq","d8c8a701ef8218b6":"jfjEw","a773654ec46106fb":"b7337","9ab9ee6302e405f6":"77akB","26ac4eb4a5041e48":"4PJt3","d5a772c5ad03bdd8":"iOdSD","cd2ec4d6d733ac93":"1xqG0","e09c10e0e3ecea17":"2sNYL","1befa413171ea0":"jTt3S","d9b5b780780b4d1":"i7WvX","6a4663c470666d2b":"4N0yQ","290b955ac3d8d28f":"a4HpH","59db8976814c9bc6":"fhIeg","5479e7aedfe151e8":"a17fo","26f3a80274351b06":"iEPLy","8a7927f103accf97":"2rMBe","44f19d76dfc37114":"fmm7b","60b79e84c446383b":"1osyi","5841aaaf9f35b93b":"i3Czq","26721e59a64d44cc":"7IOVH","733ed8150dd9cd0c":"30xEH","908c25def61e4e3b":"9hE8M","9c171735b8dd2cb":"e7uSI","c5f4b4bff7f2ee47":"5YQdd","360b4e2db5f2e2d1":"bJ91b","848edc917568a12":"cZkMG","3a0b5bd71abe7098":"djnxu"}],"8yd5K":[function(require,module,exports,__globalThis) {
+},{"5a06c03b8c928613":"8yd5K","79428b54087f1697":"fkW9L","42c4ef575bfc7bf1":"gbyev","25029c3570e74560":"jzE3X","e129e97fbc64fd4":"bXpxK","2b3308415ec8c04d":"lynDq","d8c8a701ef8218b6":"jfjEw","a773654ec46106fb":"b7337","9ab9ee6302e405f6":"77akB","26ac4eb4a5041e48":"4PJt3","d5a772c5ad03bdd8":"iOdSD","cd2ec4d6d733ac93":"1xqG0","e09c10e0e3ecea17":"2sNYL","1befa413171ea0":"jTt3S","d9b5b780780b4d1":"i7WvX","6a4663c470666d2b":"4N0yQ","290b955ac3d8d28f":"a4HpH","59db8976814c9bc6":"fhIeg","1fca520f460cae25":"8Vejq","131c233fc51ae048":"91SZW","501f29612b4ac5a7":"8nRFm","60b79e84c446383b":"1osyi","9cc179ea476cb372":"9sJ1V","8a7927f103accf97":"2rMBe","44f19d76dfc37114":"fmm7b","d980b2ddf68fbbb4":"hcHWS","507883713158d0ac":"hFKEQ","26f3a80274351b06":"iEPLy","c5e1c5adda3f2388":"8UNkl","5841aaaf9f35b93b":"i3Czq","26721e59a64d44cc":"7IOVH","733ed8150dd9cd0c":"30xEH","908c25def61e4e3b":"9hE8M","9c171735b8dd2cb":"e7uSI","c5f4b4bff7f2ee47":"5YQdd","360b4e2db5f2e2d1":"bJ91b","848edc917568a12":"cZkMG","3a0b5bd71abe7098":"djnxu","27a948da553702b":"hVgWI"}],"8yd5K":[function(require,module,exports,__globalThis) {
 "use strict";
 /*
  * Copyright 2023 SpinalCom - www.spinalcom.com
@@ -15992,6 +16880,7 @@ class ProjectionItemModel extends spinal_core_connectorjs_1.Model {
         this.add_attr('uid', projectionItem.uid);
         this.add_attr('bimFileId', (0, utils_1.getBimFileIdByModelId)(projectionItem.modelId));
         this.add_attr('offset', new ProjectionOffsetModel_1.ProjectionOffsetModel(projectionItem.offset));
+        this.add_attr('stopAtLeaf', projectionItem.stopAtLeaf || false);
     }
     update(projectionItem) {
         return __awaiter(this, void 0, void 0, function*() {
@@ -16007,11 +16896,16 @@ class ProjectionItemModel extends spinal_core_connectorjs_1.Model {
                 else this.path.set(path);
             } else if (typeof this.externalId === 'undefined') this.add_attr('externalId', projectionItem.externalId);
             else this.externalId.set(projectionItem.externalId);
+            if (typeof this.stopAtLeaf === 'undefined') this.add_attr('stopAtLeaf', projectionItem.stopAtLeaf);
+            else this.stopAtLeaf.set(projectionItem.stopAtLeaf);
+            if (typeof this.aproximateByLevel === 'undefined') this.add_attr('aproximateByLevel', projectionItem.aproximateByLevel);
+            else this.aproximateByLevel.set(projectionItem.aproximateByLevel);
             return this;
         });
     }
     toUxModel() {
         return __awaiter(this, void 0, void 0, function*() {
+            var _a, _b, _c, _d;
             const model = (0, utils_1.getModelByBimFileIdLoaded)(this.bimFileId.get());
             if (!model) try {
                 const bimFile = yield (0, getBimFileByBimFileId_1.getBimFileByBimFileId)(this.bimFileId.get());
@@ -16025,7 +16919,7 @@ class ProjectionItemModel extends spinal_core_connectorjs_1.Model {
                 const path = this.path.get();
                 const props = yield (0, utils_1.getPropItemFromPropPath)(path, model);
                 if (!props) throw new Error(`projectionItemModel [${this.uid.get()}] no item found for path : ${path}`);
-                projectionItem = new ProjectionItem_1.ProjectionItem(props.name, model.id, props.dbId, props.properties, props.externalId);
+                projectionItem = new ProjectionItem_1.ProjectionItem(props.name, model.id, props.dbId, props.properties, props.externalId, ((_a = this.stopAtLeaf) === null || _a === void 0 ? void 0 : _a.get()) || false, ((_b = this.aproximateByLevel) === null || _b === void 0 ? void 0 : _b.get()) || false);
             } else {
                 const extMap = yield (0, getExternalIdMapping_1.getExternalIdMapping)(model);
                 const dbid = extMap[this.externalId.get()];
@@ -16033,7 +16927,7 @@ class ProjectionItemModel extends spinal_core_connectorjs_1.Model {
                 const props = yield (0, utils_1.getBulkProperties)(model, [
                     dbid
                 ]);
-                projectionItem = new ProjectionItem_1.ProjectionItem(props[0].name, model.id, dbid, props[0].properties, props[0].externalId);
+                projectionItem = new ProjectionItem_1.ProjectionItem(props[0].name, model.id, dbid, props[0].properties, props[0].externalId, ((_c = this.stopAtLeaf) === null || _c === void 0 ? void 0 : _c.get()) || false, ((_d = this.aproximateByLevel) === null || _d === void 0 ? void 0 : _d.get()) || false);
             }
             projectionItem.uid = this.uid.get();
             projectionItem.offset = this.offset.get();
@@ -16074,19 +16968,23 @@ spinal_core_connectorjs_1.spinalCore.register_models(ProjectionItemModel);
 exports.ProjectionItem = void 0;
 const getModelByModelId_1 = require("c6a29a0bfbe6bf8c");
 class ProjectionItem {
-    constructor(name, modelId, dbId, properties, externalId){
+    constructor(name, modelId, dbId, properties, externalId, stopAtLeaf = false, aproximateByLevel = false){
         this.offset = {
             r: 0,
             t: 0,
             z: 0
         };
         this.uid = `${Date.now()}-${Math.round(Math.random() * 10000)}-${Math.round(Math.random() * 10000)}`;
+        this.stopAtLeaf = false;
+        this.aproximateByLevel = false;
         this.name = name;
         this.modelId = modelId;
         this.dbId = dbId;
         this.id = `${modelId}-${dbId}`;
         this.properties = properties;
         this.externalId = externalId;
+        this.stopAtLeaf = stopAtLeaf;
+        this.aproximateByLevel = aproximateByLevel;
     }
     selectItem(viewer) {
         const model = (0, getModelByModelId_1.getModelByModelId)(this.modelId);
@@ -16325,6 +17223,8 @@ class ProjectionGroupModel extends spinal_core_connectorjs_1.Model {
         this.add_attr('uid', projectionGroup.uid);
         this.add_attr('offset', new ProjectionOffsetModel_1.ProjectionOffsetModel(projectionGroup.offset));
         this.add_attr('data', []);
+        this.add_attr('stopAtLeaf', projectionGroup.stopAtLeaf || false);
+        this.add_attr('aproximateByLevel', projectionGroup.aproximateByLevel || false);
     }
     updateData(projectionGroup) {
         return __awaiter(this, void 0, void 0, function*() {
@@ -16358,11 +17258,17 @@ class ProjectionGroupModel extends spinal_core_connectorjs_1.Model {
         this.name.set(projectionGroup.name);
         this.uid.set(projectionGroup.uid);
         this.offset.update(projectionGroup.offset);
+        this.offset.update(projectionGroup.offset);
+        if (typeof this.stopAtLeaf === 'undefined') this.add_attr('stopAtLeaf', projectionGroup.stopAtLeaf);
+        else this.stopAtLeaf.set(projectionGroup.stopAtLeaf);
+        if (typeof this.aproximateByLevel === 'undefined') this.add_attr('aproximateByLevel', projectionGroup.aproximateByLevel);
+        else this.aproximateByLevel.set(projectionGroup.aproximateByLevel);
         return this.updateData(projectionGroup);
     }
     toUxModel() {
         return __awaiter(this, void 0, void 0, function*() {
-            const projectionGroup = new ProjectionGroup_1.ProjectionGroup(this.name.get());
+            var _a, _b;
+            const projectionGroup = new ProjectionGroup_1.ProjectionGroup(this.name.get(), ((_a = this.stopAtLeaf) === null || _a === void 0 ? void 0 : _a.get()) || false, ((_b = this.aproximateByLevel) === null || _b === void 0 ? void 0 : _b.get()) || false);
             projectionGroup.offset = this.offset.get();
             projectionGroup.uid = this.uid.get();
             const promises = [];
@@ -16440,21 +17346,20 @@ spinal_core_connectorjs_1.spinalCore.register_models(ProjectionGroupModel);
 Object.defineProperty(exports, "__esModule", {
     value: true
 });
-exports.addSelectionToList = void 0;
+exports.addSelectionToList = addSelectionToList;
 const getBulkProperties_1 = require("77168fd90ba055e0");
 const addProjectItem_1 = require("9047da35d389e94f");
-function addSelectionToList(list, viewer) {
+function addSelectionToList(list, stopAtLeaf, aproximateByLevel, viewer) {
     return __awaiter(this, void 0, void 0, function*() {
         const aggregateSelection = viewer.getAggregateSelection();
         for (const select of aggregateSelection){
             const props = yield (0, getBulkProperties_1.getBulkProperties)(select.model, select.selection);
             const prom = [];
-            for (const prop of props)prom.push((0, addProjectItem_1.addProjectItem)(list, prop));
+            for (const prop of props)prom.push((0, addProjectItem_1.addProjectItem)(list, prop, stopAtLeaf, aproximateByLevel));
             yield Promise.all(prom);
         }
     });
 }
-exports.addSelectionToList = addSelectionToList;
 
 },{"77168fd90ba055e0":"kRW4n","9047da35d389e94f":"77akB"}],"77akB":[function(require,module,exports,__globalThis) {
 "use strict";
@@ -16510,10 +17415,10 @@ exports.addSelectionToList = addSelectionToList;
 Object.defineProperty(exports, "__esModule", {
     value: true
 });
-exports.addProjectItem = void 0;
+exports.addProjectItem = addProjectItem;
 const ProjectionGroup_1 = require("827f6d58bbcff713");
 const ProjectionItem_1 = require("1103e5e1b8bdb5fd");
-function addProjectItem(list, prop) {
+function addProjectItem(list, prop, stopAtLeaf, aproximateByLevel) {
     return __awaiter(this, void 0, void 0, function*() {
         let found = false;
         const promRemove = [];
@@ -16523,11 +17428,10 @@ function addProjectItem(list, prop) {
                 continue;
             } else if (item instanceof ProjectionGroup_1.ProjectionGroup) promRemove.push(item.deleteItem(prop));
         }
-        if (!found) list.push(new ProjectionItem_1.ProjectionItem(prop.name, prop.modelId, prop.dbId, prop.properties, prop.externalId));
+        if (!found) list.push(new ProjectionItem_1.ProjectionItem(prop.name, prop.modelId, prop.dbId, prop.properties, prop.externalId, stopAtLeaf, aproximateByLevel));
         yield Promise.all(promRemove);
     });
 }
-exports.addProjectItem = addProjectItem;
 
 },{"827f6d58bbcff713":"4PJt3","1103e5e1b8bdb5fd":"1xqG0"}],"lynDq":[function(require,module,exports,__globalThis) {
 "use strict";
@@ -16588,7 +17492,10 @@ var __importDefault = this && this.__importDefault || function(mod) {
 Object.defineProperty(exports, "__esModule", {
     value: true
 });
-exports.getColorPreview = exports.setColorPreview = exports.stopPreview = exports.previewItem = void 0;
+exports.previewItem = void 0;
+exports.stopPreview = stopPreview;
+exports.setColorPreview = setColorPreview;
+exports.getColorPreview = getColorPreview;
 const getBBoxAndMatrixs_1 = require("f40f3d3f83b2b7a5");
 const getLeafDbIdsByModelId_1 = require("15e4fd72152b91e3");
 const getPointOffset_1 = require("b265ecec4dca013d");
@@ -16627,17 +17534,14 @@ function stopPreview(viewer) {
     current = null;
     viewer.impl.invalidate(true, true, true);
 }
-exports.stopPreview = stopPreview;
 function setColorPreview(colorStr) {
     color = colorStr;
     if (sphereMat) sphereMat.color.set(color);
     if (lineMat) lineMat.color.set(color);
 }
-exports.setColorPreview = setColorPreview;
 function getColorPreview() {
     return color;
 }
-exports.getColorPreview = getColorPreview;
 function createNew(item, offset) {
     current = {
         item,
@@ -16822,7 +17726,7 @@ function getOrCreateLine(item, bBoxCenter, viewer) {
 Object.defineProperty(exports, "__esModule", {
     value: true
 });
-exports.addViewerSelection = void 0;
+exports.addViewerSelection = addViewerSelection;
 const getBulkProperties_1 = require("2f25dc6224e115d5");
 const isProjectionGroup_1 = require("2732bd511781e824");
 function addViewerSelection(index, list, viewer) {
@@ -16851,7 +17755,6 @@ function addViewerSelection(index, list, viewer) {
         yield Promise.all(prom);
     });
 }
-exports.addViewerSelection = addViewerSelection;
 
 },{"2f25dc6224e115d5":"kRW4n","2732bd511781e824":"cCyX2"}],"b7337":[function(require,module,exports,__globalThis) {
 "use strict";
@@ -16880,12 +17783,11 @@ exports.addViewerSelection = addViewerSelection;
  */ Object.defineProperty(exports, "__esModule", {
     value: true
 });
-exports.addToProjectionGroup = void 0;
-const ProjectionGroup_1 = require("b91614babbf09075");
-function addToProjectionGroup(list, name) {
-    list.push(new ProjectionGroup_1.ProjectionGroup(name));
-}
 exports.addToProjectionGroup = addToProjectionGroup;
+const ProjectionGroup_1 = require("b91614babbf09075");
+function addToProjectionGroup(list, name, stopAtLeaf, aproximateByLevel = true) {
+    list.push(new ProjectionGroup_1.ProjectionGroup(name, stopAtLeaf, aproximateByLevel));
+}
 
 },{"b91614babbf09075":"4PJt3"}],"iOdSD":[function(require,module,exports,__globalThis) {
 "use strict";
@@ -17068,7 +17970,7 @@ exports.ProjectionGroupConfig = ProjectionGroupConfig;
 Object.defineProperty(exports, "__esModule", {
     value: true
 });
-exports.getConfigFromContext = void 0;
+exports.getConfigFromContext = getConfigFromContext;
 const constant_1 = require("4322c2981cdcc690");
 function getConfigFromContext(context_1, item_1) {
     return __awaiter(this, arguments, void 0, function*(context, item, updateName = false) {
@@ -17079,7 +17981,6 @@ function getConfigFromContext(context_1, item_1) {
         }
     });
 }
-exports.getConfigFromContext = getConfigFromContext;
 
 },{"4322c2981cdcc690":"3AEx3"}],"i7WvX":[function(require,module,exports,__globalThis) {
 "use strict";
@@ -17135,7 +18036,7 @@ exports.getConfigFromContext = getConfigFromContext;
 Object.defineProperty(exports, "__esModule", {
     value: true
 });
-exports.createConfigNode = void 0;
+exports.createConfigNode = createConfigNode;
 const spinal_model_graph_1 = require("64994859a0f168ba");
 const spinal_core_connectorjs_1 = require("ddac7da2836893f6");
 const constant_1 = require("2e47b9a2418aabd9");
@@ -17148,7 +18049,6 @@ function createConfigNode(context, item) {
         return config;
     });
 }
-exports.createConfigNode = createConfigNode;
 
 },{"64994859a0f168ba":"fkEXw","ddac7da2836893f6":"2uyD7","2e47b9a2418aabd9":"3AEx3"}],"a4HpH":[function(require,module,exports,__globalThis) {
 "use strict";
@@ -17204,7 +18104,7 @@ exports.createConfigNode = createConfigNode;
 Object.defineProperty(exports, "__esModule", {
     value: true
 });
-exports.removeConfigFromContext = void 0;
+exports.removeConfigFromContext = removeConfigFromContext;
 const constant_1 = require("4f2b189d0fa03593");
 function removeConfigFromContext(context, uid) {
     return __awaiter(this, void 0, void 0, function*() {
@@ -17214,7 +18114,6 @@ function removeConfigFromContext(context, uid) {
         }
     });
 }
-exports.removeConfigFromContext = removeConfigFromContext;
 
 },{"4f2b189d0fa03593":"3AEx3"}],"2sNYL":[function(require,module,exports,__globalThis) {
 "use strict";
@@ -17270,7 +18169,7 @@ exports.removeConfigFromContext = removeConfigFromContext;
 Object.defineProperty(exports, "__esModule", {
     value: true
 });
-exports.getProjectionConfig = void 0;
+exports.getProjectionConfig = getProjectionConfig;
 const constant_1 = require("97b894397038ce7c");
 const ProjectionGroupConfig_1 = require("9d457cfa281b5c62");
 const utils_1 = require("4376056e37738ba2");
@@ -17289,7 +18188,6 @@ function getProjectionConfig(context) {
         return res;
     });
 }
-exports.getProjectionConfig = getProjectionConfig;
 
 },{"97b894397038ce7c":"3AEx3","9d457cfa281b5c62":"iOdSD","4376056e37738ba2":"2QtL3"}],"4N0yQ":[function(require,module,exports,__globalThis) {
 "use strict";
@@ -17345,7 +18243,7 @@ exports.getProjectionConfig = getProjectionConfig;
 Object.defineProperty(exports, "__esModule", {
     value: true
 });
-exports.createConfigNodeAndProjGroup = void 0;
+exports.createConfigNodeAndProjGroup = createConfigNodeAndProjGroup;
 const ProjectionGroupConfig_1 = require("c4a87e675f97bab3");
 const spinal_model_graph_1 = require("964aab0ae93f3da1");
 const spinal_core_connectorjs_1 = require("3e89c290aa8c9ab6");
@@ -17362,7 +18260,6 @@ function createConfigNodeAndProjGroup(context, name) {
         return cfgGroup;
     });
 }
-exports.createConfigNodeAndProjGroup = createConfigNodeAndProjGroup;
 
 },{"c4a87e675f97bab3":"iOdSD","964aab0ae93f3da1":"fkEXw","3e89c290aa8c9ab6":"2uyD7","43afdee41a3f5c82":"3AEx3","44990c43bd6ed82":"2QtL3"}],"fhIeg":[function(require,module,exports,__globalThis) {
 "use strict";
@@ -17410,19 +18307,29 @@ var __setModuleDefault = this && this.__setModuleDefault || (Object.create ? fun
 } : function(o, v) {
     o["default"] = v;
 });
-var __importStar = this && this.__importStar || function(mod) {
-    if (mod && mod.__esModule) return mod;
-    var result = {};
-    if (mod != null) {
-        for(var k in mod)if (k !== "default" && Object.prototype.hasOwnProperty.call(mod, k)) __createBinding(result, mod, k);
-    }
-    __setModuleDefault(result, mod);
-    return result;
-};
+var __importStar = this && this.__importStar || function() {
+    var ownKeys = function(o) {
+        ownKeys = Object.getOwnPropertyNames || function(o) {
+            var ar = [];
+            for(var k in o)if (Object.prototype.hasOwnProperty.call(o, k)) ar[ar.length] = k;
+            return ar;
+        };
+        return ownKeys(o);
+    };
+    return function(mod) {
+        if (mod && mod.__esModule) return mod;
+        var result = {};
+        if (mod != null) {
+            for(var k = ownKeys(mod), i = 0; i < k.length; i++)if (k[i] !== "default") __createBinding(result, mod, k[i]);
+        }
+        __setModuleDefault(result, mod);
+        return result;
+    };
+}();
 Object.defineProperty(exports, "__esModule", {
     value: true
 });
-exports.enumMeshTriangles = void 0;
+exports.enumMeshTriangles = enumMeshTriangles;
 const THREE = __importStar(require("5a1875c93dc3f742")); // uncomment for worker usage
 let vA, vB, vC, nA, nB, nC;
 function enumMeshTriangles(geometry, callback) {
@@ -17538,17 +18445,16 @@ function enumMeshTriangles(geometry, callback) {
         }
     }
 }
-exports.enumMeshTriangles = enumMeshTriangles;
 
-},{"5a1875c93dc3f742":"ktPTu"}],"a17fo":[function(require,module,exports,__globalThis) {
+},{"5a1875c93dc3f742":"ktPTu"}],"8Vejq":[function(require,module,exports,__globalThis) {
 "use strict";
 /*
- * Copyright 2023 SpinalCom - www.spinalcom.com
+ * Copyright 2026 SpinalCom - www.spinalcom.com
  *
  * This file is part of SpinalCore.
  *
  * Please read all of the following terms and conditions
- * of the Free Software license Agreement ("Agreement")
+ * of the Software license Agreement ("Agreement")
  * carefully.
  *
  * This Agreement is a legally binding contract between
@@ -17564,7 +18470,48 @@ exports.enumMeshTriangles = enumMeshTriangles;
  * You should have received a copy of the license along
  * with this file. If not, see
  * <http://resources.spinalcom.com/licenses.pdf>.
- */ var __awaiter = this && this.__awaiter || function(thisArg, _arguments, P, generator) {
+ */ var __createBinding = this && this.__createBinding || (Object.create ? function(o, m, k, k2) {
+    if (k2 === undefined) k2 = k;
+    var desc = Object.getOwnPropertyDescriptor(m, k);
+    if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) desc = {
+        enumerable: true,
+        get: function() {
+            return m[k];
+        }
+    };
+    Object.defineProperty(o, k2, desc);
+} : function(o, m, k, k2) {
+    if (k2 === undefined) k2 = k;
+    o[k2] = m[k];
+});
+var __setModuleDefault = this && this.__setModuleDefault || (Object.create ? function(o, v) {
+    Object.defineProperty(o, "default", {
+        enumerable: true,
+        value: v
+    });
+} : function(o, v) {
+    o["default"] = v;
+});
+var __importStar = this && this.__importStar || function() {
+    var ownKeys = function(o) {
+        ownKeys = Object.getOwnPropertyNames || function(o) {
+            var ar = [];
+            for(var k in o)if (Object.prototype.hasOwnProperty.call(o, k)) ar[ar.length] = k;
+            return ar;
+        };
+        return ownKeys(o);
+    };
+    return function(mod) {
+        if (mod && mod.__esModule) return mod;
+        var result = {};
+        if (mod != null) {
+            for(var k = ownKeys(mod), i = 0; i < k.length; i++)if (k[i] !== "default") __createBinding(result, mod, k[i]);
+        }
+        __setModuleDefault(result, mod);
+        return result;
+    };
+}();
+var __awaiter = this && this.__awaiter || function(thisArg, _arguments, P, generator) {
     function adopt(value) {
         return value instanceof P ? value : new P(function(resolve) {
             resolve(value);
@@ -17594,81 +18541,73 @@ exports.enumMeshTriangles = enumMeshTriangles;
 Object.defineProperty(exports, "__esModule", {
     value: true
 });
-exports.pushToAggregateDbidByModel = exports.getIntersects = void 0;
-const raycastItemToMesh_1 = require("1913d268c9f20e66");
-const getLeafDbIdsByModel_1 = require("61d83f03389005dd");
-const transformRtzToXyz_1 = require("970f7a421b483413");
-const isProjectionGroup_1 = require("edf014ed06b8cfa4");
-const getModelByModelId_1 = require("f4b425cbf866afab");
-const getViewer_1 = require("48994d81f62559fe");
-function getIntersects(projectionGroupConfig, mergedRoomRef) {
+exports.aproximateItemsToFloors = aproximateItemsToFloors;
+const spinal_core_connectorjs_1 = require("706e18619aed7d8");
+const utils_1 = require("9d155e694afeb055");
+const raycastItemToMesh_1 = require("e14cbab4ece6ca2");
+const enumMeshTriangles_1 = require("6fce9c6cd56270c6");
+const THREE = __importStar(require("a788a527d8fc6737")); // uncomment for worker usage
+function aproximateItemsToFloors(itemsToAproximate, roomRefsByFloor, configFloorProjections) {
     return __awaiter(this, void 0, void 0, function*() {
-        const selection = [];
-        projectionGroupConfig.progress = 0;
-        try {
-            for(let idx = 0; idx < projectionGroupConfig.data.length; idx++){
-                const itemToProj = projectionGroupConfig.data[idx];
-                const _offset = (0, transformRtzToXyz_1.transformRtzToXyz)(itemToProj.offset);
-                if ((0, isProjectionGroup_1.isProjectionGroup)(itemToProj)) for (const itm of itemToProj.computedData){
-                    const model = (0, getModelByModelId_1.getModelByModelId)(itm.modelId);
-                    const ids = (0, getLeafDbIdsByModel_1.getLeafDbIdsByModel)(model, itm.dbId);
-                    if (ids.length === 0) continue;
-                    pushToAggregateDbidByModel(selection, ids, model, _offset, itm.dbId);
-                }
-                else {
-                    const model = (0, getModelByModelId_1.getModelByModelId)(itemToProj.modelId);
-                    const ids = (0, getLeafDbIdsByModel_1.getLeafDbIdsByModel)(model, itemToProj.dbId);
-                    pushToAggregateDbidByModel(selection, ids, model, _offset, itemToProj.dbId);
-                }
-                projectionGroupConfig.progress = projectionGroupConfig.data.length / (idx + 1) * 66;
-            }
-            const intersects = yield (0, raycastItemToMesh_1.raycastItemToMesh)(selection, mergedRoomRef, (0, getViewer_1.getViewer)());
-            projectionGroupConfig.progress = 100;
-            return {
-                selection,
-                intersects
-            };
-        } catch (error) {
-            projectionGroupConfig.progress = 100;
-            console.error(error);
-        }
+        const meshesByFloorNodeId = {};
+        const promises = Object.entries(roomRefsByFloor).map((_a)=>__awaiter(this, [
+                _a
+            ], void 0, function*([floorNodeId, aggre]) {
+                meshesByFloorNodeId[floorNodeId] = yield (0, raycastItemToMesh_1.getMeshsData)(aggre, (0, utils_1.getViewer)());
+            }));
+        const centerObjects = yield (0, raycastItemToMesh_1.getCenterObjects)(itemsToAproximate, (0, utils_1.getViewer)());
+        yield Promise.all(promises);
+        return yield aproximateItemsToFloorsJob(centerObjects, meshesByFloorNodeId, configFloorProjections);
     });
 }
-exports.getIntersects = getIntersects;
-function pushToAggregateDbidByModel(targetArray, ids, model, offset, rootDbId) {
-    for (const obj of targetArray)if (obj.model === model) {
-        for (const id of ids){
-            const findItem = obj.dbId.find((a)=>a.dbId === id);
-            const isFocus = rootDbId === id;
-            if (findItem === undefined) obj.dbId.push({
-                dbId: id,
-                offset,
-                isFocus
+function aproximateItemsToFloorsJob(centerObjects, meshesByFloorNodeId, configFloorProjections) {
+    return __awaiter(this, void 0, void 0, function*() {
+        const res = [];
+        const triangle = new THREE.Triangle();
+        for (const centerPoint of centerObjects){
+            const floorNodeId = yield getFloorNodeIdByLevelDbIdAndModel(centerPoint.levelDbId, centerPoint.modelId, configFloorProjections);
+            const intersectionsObjs = meshesByFloorNodeId[floorNodeId];
+            if (!intersectionsObjs) continue;
+            let dbObjIntersection = null;
+            const closestPoint = new THREE.Vector3();
+            for (const intersectionObjs of intersectionsObjs)for (const mesh of intersectionObjs.dataMesh)(0, enumMeshTriangles_1.enumMeshTriangles)(mesh.geometry, (vA, vB, vC)=>{
+                // @ts-ignore
+                triangle.set(vA, vB, vC);
+                // @ts-ignore
+                triangle.closestPointToPoint(centerPoint.center, closestPoint);
+                // if closestPoint is above centerPoint z, skip
+                // allow to filter objects with wrong elevation
+                if (closestPoint.z > centerPoint.center.z) return;
+                const distance = centerPoint.center.distanceTo(closestPoint);
+                // if dbObjIntersection don't exist or distance > to old distance
+                if (!dbObjIntersection || dbObjIntersection && dbObjIntersection.intersections.distance > distance) dbObjIntersection = {
+                    origin: centerPoint,
+                    intersections: {
+                        distance,
+                        modelId: intersectionObjs.modelId,
+                        dbId: intersectionObjs.dbId
+                    }
+                };
             });
-            else if (isFocus === true && findItem.isFocus === false) {
-                findItem.isFocus = true;
-                findItem.offset = offset;
-            }
+            if (dbObjIntersection) res.push(dbObjIntersection);
         }
-        return;
-    }
-    const dbId = [];
-    for (const id of ids){
-        const isFocus = rootDbId === id;
-        dbId.push({
-            dbId: id,
-            offset,
-            isFocus
-        });
-    }
-    targetArray.push({
-        model,
-        dbId
+        return res;
     });
 }
-exports.pushToAggregateDbidByModel = pushToAggregateDbidByModel;
+function getFloorNodeIdByLevelDbIdAndModel(levelDbId, modelId, configFloorProjections) {
+    return __awaiter(this, void 0, void 0, function*() {
+        const bimFileId = (0, utils_1.getBimFileIdByModelId)(modelId);
+        for (const configFloorProjection of configFloorProjections){
+            for (const floorData of configFloorProjection.floorData)if (floorData.bimFileId === bimFileId && floorData.floorDbId === levelDbId) {
+                const floorServerId = configFloorProjection.floorId;
+                const item = spinal_core_connectorjs_1.FileSystem._objects[floorServerId];
+                return item.info.id.get();
+            }
+        }
+    });
+}
 
-},{"1913d268c9f20e66":"iEPLy","61d83f03389005dd":"aLTS1","970f7a421b483413":"26kqv","edf014ed06b8cfa4":"cCyX2","f4b425cbf866afab":"9RDu2","48994d81f62559fe":"7cAlu"}],"iEPLy":[function(require,module,exports,__globalThis) {
+},{"706e18619aed7d8":"2uyD7","9d155e694afeb055":"2QtL3","e14cbab4ece6ca2":"iEPLy","6fce9c6cd56270c6":"fhIeg","a788a527d8fc6737":"ktPTu"}],"iEPLy":[function(require,module,exports,__globalThis) {
 "use strict";
 /*
  * Copyright 2023 SpinalCom - www.spinalcom.com
@@ -17722,7 +18661,9 @@ exports.pushToAggregateDbidByModel = pushToAggregateDbidByModel;
 Object.defineProperty(exports, "__esModule", {
     value: true
 });
-exports.raycastItemToMesh = void 0;
+exports.raycastItemToMesh = raycastItemToMesh;
+exports.getCenterObjects = getCenterObjects;
+exports.getMeshsData = getMeshsData;
 const utils_1 = require("b0617c49847b6861");
 const getModifiedWorldBoundingBox_1 = require("2613016b2902a66a");
 const getPointOffset_1 = require("f7829c7cb0e471d");
@@ -17730,14 +18671,13 @@ const getFragIds_1 = require("f5115cede6912dc0");
 // raycast job don't use webworker
 const raycastJob_1 = require("877f75ed0b67c22");
 // also raycast job but use webworker
-function raycastItemToMesh(from, to, viewer) {
-    return __awaiter(this, void 0, void 0, function*() {
+function raycastItemToMesh(from_1, to_1) {
+    return __awaiter(this, arguments, void 0, function*(from, to, viewer = (0, utils_1.getViewer)()) {
         try {
             const [centerPoints, geometries] = yield Promise.all([
                 getCenterObjects(from, viewer),
                 getMeshsData(to, viewer)
             ]);
-            console.log('raycastItemToMesh', centerPoints, geometries);
             return (0, raycastJob_1.raycastJob)({
                 centerPoints,
                 geometries
@@ -17748,17 +18688,16 @@ function raycastItemToMesh(from, to, viewer) {
         }
     });
 }
-exports.raycastItemToMesh = raycastItemToMesh;
 function getCenterObjects(array, viewer) {
     const res = [];
-    for (const obj of array)for (const { dbId, offset } of obj.dbId){
+    for (const obj of array)for (const item of obj.dbId){
         // add offset here
-        const center = getCenter(dbId, offset, obj.model, viewer);
+        const center = getCenter(item.dbId, item.offset, obj.model, viewer, item.levelDbId);
         res.push(center);
     }
     return Promise.all(res);
 }
-function getCenter(dbId, offset, model, viewer) {
+function getCenter(dbId, offset, model, viewer, levelDbId) {
     return __awaiter(this, void 0, void 0, function*() {
         const { matrixWorld, bbox } = yield (0, utils_1.getBBoxAndMatrix)(dbId, model, viewer);
         const center = new THREE.Vector3();
@@ -17766,7 +18705,8 @@ function getCenter(dbId, offset, model, viewer) {
         return {
             dbId,
             modelId: model.id,
-            center: (0, getPointOffset_1.getPointOffset)(center, offset, matrixWorld)
+            center: (0, getPointOffset_1.getPointOffset)(center, offset, matrixWorld),
+            levelDbId
         };
     });
 }
@@ -17863,19 +18803,29 @@ var __setModuleDefault = this && this.__setModuleDefault || (Object.create ? fun
 } : function(o, v) {
     o["default"] = v;
 });
-var __importStar = this && this.__importStar || function(mod) {
-    if (mod && mod.__esModule) return mod;
-    var result = {};
-    if (mod != null) {
-        for(var k in mod)if (k !== "default" && Object.prototype.hasOwnProperty.call(mod, k)) __createBinding(result, mod, k);
-    }
-    __setModuleDefault(result, mod);
-    return result;
-};
+var __importStar = this && this.__importStar || function() {
+    var ownKeys = function(o) {
+        ownKeys = Object.getOwnPropertyNames || function(o) {
+            var ar = [];
+            for(var k in o)if (Object.prototype.hasOwnProperty.call(o, k)) ar[ar.length] = k;
+            return ar;
+        };
+        return ownKeys(o);
+    };
+    return function(mod) {
+        if (mod && mod.__esModule) return mod;
+        var result = {};
+        if (mod != null) {
+            for(var k = ownKeys(mod), i = 0; i < k.length; i++)if (k[i] !== "default") __createBinding(result, mod, k[i]);
+        }
+        __setModuleDefault(result, mod);
+        return result;
+    };
+}();
 Object.defineProperty(exports, "__esModule", {
     value: true
 });
-exports.raycastJob = void 0;
+exports.raycastJob = raycastJob;
 const enumMeshTriangles_1 = require("9b17b9cfc45502e3");
 const THREE = __importStar(require("851136264cee14eb")); // uncomment for worker usage
 function raycastJob(data) {
@@ -17916,22 +18866,21 @@ function raycastJob(data) {
     }
     return res;
 }
-exports.raycastJob = raycastJob;
 function isPointOnTopOfBBox(bBox, point) {
     // test if point on top of bbox
     if (bBox.min.x <= point.x && point.x <= bBox.max.x && bBox.min.y <= point.y && point.y <= bBox.max.y && point.z >= bBox.min.z) return true;
     return false;
 }
 
-},{"9b17b9cfc45502e3":"fhIeg","851136264cee14eb":"ktPTu"}],"2rMBe":[function(require,module,exports,__globalThis) {
+},{"9b17b9cfc45502e3":"fhIeg","851136264cee14eb":"ktPTu"}],"91SZW":[function(require,module,exports,__globalThis) {
 "use strict";
 /*
- * Copyright 2023 SpinalCom - www.spinalcom.com
+ * Copyright 2026 SpinalCom - www.spinalcom.com
  *
  * This file is part of SpinalCore.
  *
  * Please read all of the following terms and conditions
- * of the Free Software license Agreement ("Agreement")
+ * of the Software license Agreement ("Agreement")
  * carefully.
  *
  * This Agreement is a legally binding contract between
@@ -17950,40 +18899,26 @@ function isPointOnTopOfBBox(bBox, point) {
  */ Object.defineProperty(exports, "__esModule", {
     value: true
 });
-exports.mergeIntersectRes = void 0;
-function mergeIntersectRes(target, item) {
-    for (const itemInter of item.intersects){
-        const targetInter = target.intersects.find((t)=>{
-            return t.origin.modelId === itemInter.origin.modelId && t.origin.dbId === itemInter.origin.dbId;
+exports.getBulkProperties_withOptions = getBulkProperties_withOptions;
+function getBulkProperties_withOptions(model, dbIds, options) {
+    return new Promise((resolve, reject)=>{
+        model.getBulkProperties2(dbIds, options, (results)=>{
+            resolve(results);
+        }, (error)=>{
+            reject(error);
         });
-        if (!targetInter) target.intersects.push(itemInter);
-        else if (itemInter.intersections.distance > targetInter.intersections.distance) {
-            targetInter.intersections.dbId = itemInter.intersections.dbId;
-            targetInter.intersections.distance = itemInter.intersections.distance;
-            targetInter.intersections.modelId = itemInter.intersections.modelId;
-        }
-    }
-    for (const itemSelect of item.selection){
-        const targetSelect = target.selection.find((t)=>{
-            return t.model === itemSelect.model;
-        });
-        if (!targetSelect) target.selection.push(itemSelect);
-        else {
-            for (const objDbId of itemSelect.dbId)if (!targetSelect.dbId.find((tDbId)=>tDbId.dbId === objDbId.dbId)) targetSelect.dbId.push(objDbId);
-        }
-    }
+    });
 }
-exports.mergeIntersectRes = mergeIntersectRes;
 
-},{}],"fmm7b":[function(require,module,exports,__globalThis) {
+},{}],"8nRFm":[function(require,module,exports,__globalThis) {
 "use strict";
 /*
- * Copyright 2023 SpinalCom - www.spinalcom.com
+ * Copyright 2026 SpinalCom - www.spinalcom.com
  *
  * This file is part of SpinalCore.
  *
  * Please read all of the following terms and conditions
- * of the Free Software license Agreement ("Agreement")
+ * of the Software license Agreement ("Agreement")
  * carefully.
  *
  * This Agreement is a legally binding contract between
@@ -17999,26 +18934,50 @@ exports.mergeIntersectRes = mergeIntersectRes;
  * You should have received a copy of the license along
  * with this file. If not, see
  * <http://resources.spinalcom.com/licenses.pdf>.
- */ Object.defineProperty(exports, "__esModule", {
-    value: true
-});
-exports.mergeRoomRef = void 0;
-const getRoomRef_1 = require("c98d7ebb628fe491");
-function mergeRoomRef(data) {
-    const result = [];
-    for(const floorName in data)if (Object.prototype.hasOwnProperty.call(data, floorName)) {
-        const arrAgre = data[floorName];
-        arrAgre.forEach((agre)=>{
-            agre.dbId.forEach((dbid)=>{
-                (0, getRoomRef_1.pushToAggregateSetDbidByModel)(result, dbid, agre.model);
-            });
+ */ var __awaiter = this && this.__awaiter || function(thisArg, _arguments, P, generator) {
+    function adopt(value) {
+        return value instanceof P ? value : new P(function(resolve) {
+            resolve(value);
         });
     }
-    return result;
+    return new (P || (P = Promise))(function(resolve, reject) {
+        function fulfilled(value) {
+            try {
+                step(generator.next(value));
+            } catch (e) {
+                reject(e);
+            }
+        }
+        function rejected(value) {
+            try {
+                step(generator["throw"](value));
+            } catch (e) {
+                reject(e);
+            }
+        }
+        function step(result) {
+            result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected);
+        }
+        step((generator = generator.apply(thisArg, _arguments || [])).next());
+    });
+};
+Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+exports.getOrCreateProjectionFloorConfig = getOrCreateProjectionFloorConfig;
+const spinal_core_connectorjs_type_1 = require("251b5e3db60a726d");
+function getOrCreateProjectionFloorConfig(context) {
+    return __awaiter(this, void 0, void 0, function*() {
+        let config;
+        if (typeof context.info.projectionFloorConfig === 'undefined') {
+            config = new spinal_core_connectorjs_type_1.Lst();
+            context.info.add_attr('projectionFloorConfig', new spinal_core_connectorjs_type_1.Ptr(config));
+        } else config = yield context.info.projectionFloorConfig.load();
+        return config.get();
+    });
 }
-exports.mergeRoomRef = mergeRoomRef;
 
-},{"c98d7ebb628fe491":"1osyi"}],"1osyi":[function(require,module,exports,__globalThis) {
+},{"251b5e3db60a726d":"fRH70"}],"1osyi":[function(require,module,exports,__globalThis) {
 "use strict";
 /*
  * Copyright 2023 SpinalCom - www.spinalcom.com
@@ -18072,7 +19031,8 @@ exports.mergeRoomRef = mergeRoomRef;
 Object.defineProperty(exports, "__esModule", {
     value: true
 });
-exports.pushToAggregateSetDbidByModel = exports.getRoomRef = void 0;
+exports.getRoomRef = getRoomRef;
+exports.pushToAggregateSetDbidByModel = pushToAggregateSetDbidByModel;
 const Constant_1 = require("8b2c694c00b7b6b3");
 const getModelByBimFileIdLoaded_1 = require("2cdd0b64d42c2281");
 function getRoomRef(context) {
@@ -18110,7 +19070,6 @@ function getRoomRef(context) {
         return result;
     });
 }
-exports.getRoomRef = getRoomRef;
 function pushToAggregateSetDbidByModel(targetArray, id, model) {
     if (id === -1) return;
     for (const obj of targetArray)if (obj.model === model) {
@@ -18124,9 +19083,475 @@ function pushToAggregateSetDbidByModel(targetArray, id, model) {
         dbId: idSet
     });
 }
-exports.pushToAggregateSetDbidByModel = pushToAggregateSetDbidByModel;
 
-},{"8b2c694c00b7b6b3":"b3pAR","2cdd0b64d42c2281":"lUmuX"}],"i3Czq":[function(require,module,exports,__globalThis) {
+},{"8b2c694c00b7b6b3":"b3pAR","2cdd0b64d42c2281":"lUmuX"}],"9sJ1V":[function(require,module,exports,__globalThis) {
+"use strict";
+/*
+ * Copyright 2026 SpinalCom - www.spinalcom.com
+ *
+ * This file is part of SpinalCore.
+ *
+ * Please read all of the following terms and conditions
+ * of the Software license Agreement ("Agreement")
+ * carefully.
+ *
+ * This Agreement is a legally binding contract between
+ * the Licensee (as defined below) and SpinalCom that
+ * sets forth the terms and conditions that govern your
+ * use of the Program. By installing and/or using the
+ * Program, you agree to abide by all the terms and
+ * conditions stated or referenced herein.
+ *
+ * If you do not agree to abide by these terms and
+ * conditions, do not demonstrate your acceptance and do
+ * not install or use the Program.
+ * You should have received a copy of the license along
+ * with this file. If not, see
+ * <http://resources.spinalcom.com/licenses.pdf>.
+ */ var __awaiter = this && this.__awaiter || function(thisArg, _arguments, P, generator) {
+    function adopt(value) {
+        return value instanceof P ? value : new P(function(resolve) {
+            resolve(value);
+        });
+    }
+    return new (P || (P = Promise))(function(resolve, reject) {
+        function fulfilled(value) {
+            try {
+                step(generator.next(value));
+            } catch (e) {
+                reject(e);
+            }
+        }
+        function rejected(value) {
+            try {
+                step(generator["throw"](value));
+            } catch (e) {
+                reject(e);
+            }
+        }
+        function step(result) {
+            result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected);
+        }
+        step((generator = generator.apply(thisArg, _arguments || [])).next());
+    });
+};
+Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+exports.initFloorAssign = initFloorAssign;
+const getBimFileIdByModelId_1 = require("b15b0ed10c95ff5c");
+const getOrCreateProjectionFloorConfig_1 = require("cd894104d7dd9843");
+const getBulkProperties_withOptions_1 = require("f729aeb3da519cba");
+const getProperties_1 = require("76ba26e4152f8acb");
+function initFloorAssign(lstItemsToAproximate, context) {
+    return __awaiter(this, void 0, void 0, function*() {
+        const levelsFound = yield fetchUsedFloors(lstItemsToAproximate);
+        // load floor form Spatial
+        const floorNodes = yield getFloorNodesFromContext(context);
+        const configFloorProjection = yield (0, getOrCreateProjectionFloorConfig_1.getOrCreateProjectionFloorConfig)(context);
+        for (const floorNode of floorNodes){
+            let floorConfig = configFloorProjection.find((a)=>a.floorId === floorNode._server_id);
+            if (!floorConfig) {
+                floorConfig = {
+                    floorId: floorNode._server_id,
+                    floorData: []
+                };
+                configFloorProjection.push(floorConfig);
+            } else // remove the levelsFound that are already in config
+            for (const item of floorConfig.floorData){
+                const index = levelsFound.findIndex((f)=>f.bimFileId === item.bimFileId && f.floorDbId === item.floorDbId);
+                if (index !== -1) levelsFound.splice(index, 1);
+            }
+        }
+        return {
+            levelsFound,
+            configFloorProjection
+        };
+    });
+}
+function getFloorNodesFromContext(context) {
+    return __awaiter(this, void 0, void 0, function*() {
+        const floorNodes = [];
+        const buildingNodes = yield context.getChildrenInContext(context);
+        for (const buildingNode of buildingNodes){
+            const floorNodesInContext = yield buildingNode.getChildrenInContext(context);
+            floorNodes.push(...floorNodesInContext);
+        }
+        return floorNodes;
+    });
+}
+function fetchUsedFloors(lstItemsToAproximate) {
+    return __awaiter(this, void 0, void 0, function*() {
+        const levelsFounds = [];
+        for (const items of lstItemsToAproximate)for (const item of items){
+            const dbIds = item.dbId.map((d)=>d.dbId);
+            const bulkLevelData = yield (0, getBulkProperties_withOptions_1.getBulkProperties_withOptions)(item.model, dbIds, {
+                propFilter: [
+                    'Level'
+                ],
+                ignoreHidden: false
+            });
+            for (const r of bulkLevelData){
+                const levelProp = r.properties.find((p)=>p.displayCategory === '__internalref__' && p.attributeName === 'Level');
+                if (levelProp) {
+                    const data = item.dbId.find((d)=>d.dbId === r.dbId);
+                    if (data) data.levelDbId = levelProp.displayValue;
+                    if (item.floors === undefined) item.floors = [];
+                    if (!item.floors.find((f)=>f.dbId === levelProp.displayValue)) {
+                        const floorData = yield (0, getProperties_1.getProperties)(item.model, levelProp.displayValue);
+                        item.floors.push({
+                            name: floorData.name,
+                            dbId: levelProp.displayValue
+                        });
+                        // test if exist in levelsFounds
+                        const bimFileId = (0, getBimFileIdByModelId_1.getBimFileIdByModelId)(item.model.id);
+                        if (!levelsFounds.find((f)=>f.bimFileId === bimFileId && f.floorDbId === levelProp.displayValue)) levelsFounds.push({
+                            bimFileId: bimFileId,
+                            floorDbId: levelProp.displayValue,
+                            name: floorData.name
+                        });
+                    }
+                }
+            }
+        }
+        return levelsFounds;
+    });
+}
+
+},{"b15b0ed10c95ff5c":"5QVLC","cd894104d7dd9843":"8nRFm","f729aeb3da519cba":"91SZW","76ba26e4152f8acb":"aiYfE"}],"2rMBe":[function(require,module,exports,__globalThis) {
+"use strict";
+/*
+ * Copyright 2023 SpinalCom - www.spinalcom.com
+ *
+ * This file is part of SpinalCore.
+ *
+ * Please read all of the following terms and conditions
+ * of the Free Software license Agreement ("Agreement")
+ * carefully.
+ *
+ * This Agreement is a legally binding contract between
+ * the Licensee (as defined below) and SpinalCom that
+ * sets forth the terms and conditions that govern your
+ * use of the Program. By installing and/or using the
+ * Program, you agree to abide by all the terms and
+ * conditions stated or referenced herein.
+ *
+ * If you do not agree to abide by these terms and
+ * conditions, do not demonstrate your acceptance and do
+ * not install or use the Program.
+ * You should have received a copy of the license along
+ * with this file. If not, see
+ * <http://resources.spinalcom.com/licenses.pdf>.
+ */ Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+exports.mergeIntersectRes = mergeIntersectRes;
+function mergeIntersectRes(target, item) {
+    for (const itemInter of item.intersects){
+        const targetInter = target.intersects.find((t)=>{
+            return t.origin.modelId === itemInter.origin.modelId && t.origin.dbId === itemInter.origin.dbId;
+        });
+        if (!targetInter) target.intersects.push(itemInter);
+        else if (itemInter.intersections.distance > targetInter.intersections.distance) {
+            targetInter.intersections.dbId = itemInter.intersections.dbId;
+            targetInter.intersections.distance = itemInter.intersections.distance;
+            targetInter.intersections.modelId = itemInter.intersections.modelId;
+        }
+    }
+    for (const itemSelect of item.selection){
+        const targetSelect = target.selection.find((t)=>{
+            return t.model === itemSelect.model;
+        });
+        if (!targetSelect) target.selection.push(itemSelect);
+        else {
+            for (const objDbId of itemSelect.dbId)if (!targetSelect.dbId.find((tDbId)=>tDbId.dbId === objDbId.dbId)) targetSelect.dbId.push(objDbId);
+        }
+    }
+}
+
+},{}],"fmm7b":[function(require,module,exports,__globalThis) {
+"use strict";
+/*
+ * Copyright 2023 SpinalCom - www.spinalcom.com
+ *
+ * This file is part of SpinalCore.
+ *
+ * Please read all of the following terms and conditions
+ * of the Free Software license Agreement ("Agreement")
+ * carefully.
+ *
+ * This Agreement is a legally binding contract between
+ * the Licensee (as defined below) and SpinalCom that
+ * sets forth the terms and conditions that govern your
+ * use of the Program. By installing and/or using the
+ * Program, you agree to abide by all the terms and
+ * conditions stated or referenced herein.
+ *
+ * If you do not agree to abide by these terms and
+ * conditions, do not demonstrate your acceptance and do
+ * not install or use the Program.
+ * You should have received a copy of the license along
+ * with this file. If not, see
+ * <http://resources.spinalcom.com/licenses.pdf>.
+ */ Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+exports.mergeRoomRef = mergeRoomRef;
+const getRoomRef_1 = require("c98d7ebb628fe491");
+function mergeRoomRef(data) {
+    const result = [];
+    for(const floorName in data)if (Object.prototype.hasOwnProperty.call(data, floorName)) {
+        const arrAgre = data[floorName];
+        arrAgre.forEach((agre)=>{
+            agre.dbId.forEach((dbid)=>{
+                (0, getRoomRef_1.pushToAggregateSetDbidByModel)(result, dbid, agre.model);
+            });
+        });
+    }
+    return result;
+}
+
+},{"c98d7ebb628fe491":"1osyi"}],"hcHWS":[function(require,module,exports,__globalThis) {
+"use strict";
+/*
+ * Copyright 2026 SpinalCom - www.spinalcom.com
+ *
+ * This file is part of SpinalCore.
+ *
+ * Please read all of the following terms and conditions
+ * of the Software license Agreement ("Agreement")
+ * carefully.
+ *
+ * This Agreement is a legally binding contract between
+ * the Licensee (as defined below) and SpinalCom that
+ * sets forth the terms and conditions that govern your
+ * use of the Program. By installing and/or using the
+ * Program, you agree to abide by all the terms and
+ * conditions stated or referenced herein.
+ *
+ * If you do not agree to abide by these terms and
+ * conditions, do not demonstrate your acceptance and do
+ * not install or use the Program.
+ * You should have received a copy of the license along
+ * with this file. If not, see
+ * <http://resources.spinalcom.com/licenses.pdf>.
+ */ var __awaiter = this && this.__awaiter || function(thisArg, _arguments, P, generator) {
+    function adopt(value) {
+        return value instanceof P ? value : new P(function(resolve) {
+            resolve(value);
+        });
+    }
+    return new (P || (P = Promise))(function(resolve, reject) {
+        function fulfilled(value) {
+            try {
+                step(generator.next(value));
+            } catch (e) {
+                reject(e);
+            }
+        }
+        function rejected(value) {
+            try {
+                step(generator["throw"](value));
+            } catch (e) {
+                reject(e);
+            }
+        }
+        function step(result) {
+            result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected);
+        }
+        step((generator = generator.apply(thisArg, _arguments || [])).next());
+    });
+};
+Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+exports.prepareIntersects = prepareIntersects;
+const getLeafDbIdsByModel_1 = require("8282359d846d5fc5");
+const transformRtzToXyz_1 = require("cc000892aac3c936");
+const isProjectionGroup_1 = require("5fef2fc2dc14664b");
+const getModelByModelId_1 = require("ad06298a7ff25330");
+const getAll3dbIdsByModel_1 = require("b86e3fe2b8e588a6");
+const pushToAggregateDbidByModel_1 = require("6fb2437574fed469");
+function prepareIntersects(projectionGroupConfig) {
+    return __awaiter(this, void 0, void 0, function*() {
+        const itemsToIntersect = [];
+        const itemsToAproximate = [];
+        projectionGroupConfig.progress = 0;
+        try {
+            let proms = [];
+            for(let idx = 0; idx < projectionGroupConfig.data.length; idx++){
+                const itemToProj = projectionGroupConfig.data[idx];
+                const _offset = (0, transformRtzToXyz_1.transformRtzToXyz)(itemToProj.offset);
+                if ((0, isProjectionGroup_1.isProjectionGroup)(itemToProj)) for (const itm of itemToProj.computedData)proms.push(processProjectionData(itm.modelId, itm.dbId, itemsToAproximate, _offset, itemsToIntersect, itemToProj.stopAtLeaf, itemToProj.aproximateByLevel));
+                else proms.push(processProjectionData(itemToProj.modelId, itemToProj.dbId, itemsToAproximate, _offset, itemsToIntersect, itemToProj.stopAtLeaf, itemToProj.aproximateByLevel));
+                if (proms.length >= 200) {
+                    projectionGroupConfig.progress = (idx + 1) / projectionGroupConfig.data.length * 100;
+                    yield Promise.all(proms);
+                    proms = [];
+                }
+            }
+            yield Promise.all(proms);
+            projectionGroupConfig.progress = 100;
+            return {
+                itemsToAproximate,
+                itemsToIntersect
+            };
+        } catch (error) {
+            projectionGroupConfig.progress = 100;
+            console.error(error);
+        }
+    });
+}
+function processProjectionData(modelId, dbId, itemsToAproximate, _offset, itemsToIntersect, stopAtLeaf, aproximateByLevel) {
+    return __awaiter(this, void 0, void 0, function*() {
+        const model = (0, getModelByModelId_1.getModelByModelId)(modelId);
+        let ids = [];
+        if (stopAtLeaf === true) ids = (0, getLeafDbIdsByModel_1.getLeafDbIdsByModel)(model, dbId);
+        else ids = yield (0, getAll3dbIdsByModel_1.getAll3dbIdsByModel)(model, dbId);
+        if (ids.length === 0) return;
+        if (aproximateByLevel === true) (0, pushToAggregateDbidByModel_1.pushToAggregateDbidByModel)(itemsToAproximate, ids, model, _offset, dbId);
+        else (0, pushToAggregateDbidByModel_1.pushToAggregateDbidByModel)(itemsToIntersect, ids, model, _offset, dbId);
+    });
+}
+
+},{"8282359d846d5fc5":"aLTS1","cc000892aac3c936":"26kqv","5fef2fc2dc14664b":"cCyX2","ad06298a7ff25330":"9RDu2","b86e3fe2b8e588a6":"8SWbb","6fb2437574fed469":"hFKEQ"}],"hFKEQ":[function(require,module,exports,__globalThis) {
+"use strict";
+Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+exports.pushToAggregateDbidByModel = pushToAggregateDbidByModel;
+function pushToAggregateDbidByModel(targetArray, ids, model, offset, rootDbId) {
+    for (const obj of targetArray)if (obj.model === model) {
+        for (const id of ids){
+            const findItem = obj.dbId.find((a)=>a.dbId === id);
+            const isFocus = rootDbId === id;
+            if (findItem === undefined) obj.dbId.push({
+                dbId: id,
+                offset,
+                isFocus
+            });
+            else if (isFocus === true && findItem.isFocus === false) {
+                findItem.isFocus = true;
+                findItem.offset = offset;
+            }
+        }
+        return;
+    }
+    const dbId = [];
+    for (const id of ids){
+        const isFocus = rootDbId === id;
+        dbId.push({
+            dbId: id,
+            offset,
+            isFocus
+        });
+    }
+    targetArray.push({
+        model,
+        dbId
+    });
+}
+
+},{}],"8UNkl":[function(require,module,exports,__globalThis) {
+"use strict";
+/*
+ * Copyright 2026 SpinalCom - www.spinalcom.com
+ *
+ * This file is part of SpinalCore.
+ *
+ * Please read all of the following terms and conditions
+ * of the Software license Agreement ("Agreement")
+ * carefully.
+ *
+ * This Agreement is a legally binding contract between
+ * the Licensee (as defined below) and SpinalCom that
+ * sets forth the terms and conditions that govern your
+ * use of the Program. By installing and/or using the
+ * Program, you agree to abide by all the terms and
+ * conditions stated or referenced herein.
+ *
+ * If you do not agree to abide by these terms and
+ * conditions, do not demonstrate your acceptance and do
+ * not install or use the Program.
+ * You should have received a copy of the license along
+ * with this file. If not, see
+ * <http://resources.spinalcom.com/licenses.pdf>.
+ */ var __awaiter = this && this.__awaiter || function(thisArg, _arguments, P, generator) {
+    function adopt(value) {
+        return value instanceof P ? value : new P(function(resolve) {
+            resolve(value);
+        });
+    }
+    return new (P || (P = Promise))(function(resolve, reject) {
+        function fulfilled(value) {
+            try {
+                step(generator.next(value));
+            } catch (e) {
+                reject(e);
+            }
+        }
+        function rejected(value) {
+            try {
+                step(generator["throw"](value));
+            } catch (e) {
+                reject(e);
+            }
+        }
+        function step(result) {
+            result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected);
+        }
+        step((generator = generator.apply(thisArg, _arguments || [])).next());
+    });
+};
+Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+exports.updateProjectionFloorConfig = updateProjectionFloorConfig;
+const spinal_core_connectorjs_1 = require("45ff0cd1daa9e202");
+function updateProjectionFloorConfig(context, levelsFoundAssigned, spatialLevels) {
+    return __awaiter(this, void 0, void 0, function*() {
+        let config;
+        if (typeof context.info.projectionFloorConfig === 'undefined') {
+            config = new spinal_core_connectorjs_1.Lst();
+            context.info.add_attr('projectionFloorConfig', new spinal_core_connectorjs_1.Ptr(config));
+        } else config = yield context.info.projectionFloorConfig.load();
+        for (const spatialLevel of spatialLevels){
+            let levelConfig = config.detect((item)=>item.floorId.get() === spatialLevel.floorId);
+            if (!levelConfig) {
+                levelConfig = new spinal_core_connectorjs_1.Model({
+                    floorId: spatialLevel.floorId,
+                    floorData: new spinal_core_connectorjs_1.Lst()
+                });
+                config.push(levelConfig);
+            }
+            const itemsInFloor = levelsFoundAssigned.filter((a)=>a.targetFloorId === spatialLevel.floorId);
+            for (const itemInFloor of itemsInFloor){
+                const levelItemCfg = levelConfig.floorData.detect((f)=>{
+                    return f.bimFileId.get() === itemInFloor.bimFileId && f.floorDbId.get() === itemInFloor.floorDbId;
+                });
+                if (!levelItemCfg) {
+                    // create new
+                    const newLevelItem = new spinal_core_connectorjs_1.Model({
+                        bimFileId: itemInFloor.bimFileId,
+                        floorDbId: itemInFloor.floorDbId
+                    });
+                    levelConfig.floorData.push(newLevelItem);
+                }
+            }
+            // clean floorData that are not in levelsFoundAssigned
+            const toRemove = [];
+            for(let index = 0; index < levelConfig.floorData.length; index++){
+                const f = levelConfig.floorData[index];
+                const found = itemsInFloor.find((a)=>a.bimFileId === f.bimFileId.get() && a.floorDbId === f.floorDbId.get());
+                if (!found) toRemove.push(f);
+            }
+            for (const item of toRemove)levelConfig.floorData.remove(item);
+        }
+        return config.get();
+    });
+}
+
+},{"45ff0cd1daa9e202":"2uyD7"}],"i3Czq":[function(require,module,exports,__globalThis) {
 "use strict";
 /*
  * Copyright 2023 SpinalCom - www.spinalcom.com
@@ -18180,7 +19605,7 @@ exports.pushToAggregateSetDbidByModel = pushToAggregateSetDbidByModel;
 Object.defineProperty(exports, "__esModule", {
     value: true
 });
-exports.getRefFloorZMinMax = void 0;
+exports.getRefFloorZMinMax = getRefFloorZMinMax;
 const getFragIds_1 = require("62143a88f1ede919");
 const getWorldBoundingBox_1 = require("35ea8087ce3fefd7");
 function getRefFloorZMinMax(data) {
@@ -18216,7 +19641,6 @@ function getRefFloorZMinMax(data) {
         return result;
     });
 }
-exports.getRefFloorZMinMax = getRefFloorZMinMax;
 function getMinZ(dbid, model) {
     return __awaiter(this, void 0, void 0, function*() {
         try {
@@ -18257,7 +19681,7 @@ function getMinZ(dbid, model) {
  */ Object.defineProperty(exports, "__esModule", {
     value: true
 });
-exports.getFloorChildrenDbIdOfModel = void 0;
+exports.getFloorChildrenDbIdOfModel = getFloorChildrenDbIdOfModel;
 function getFloorChildrenDbIdOfModel(model, floorNbr) {
     const userFct = `function userFunction(pdb) {
     const result = new Set();
@@ -18290,7 +19714,6 @@ function getFloorChildrenDbIdOfModel(model, floorNbr) {
     // @ts-ignore
     return model.getPropertyDb().executeUserFunction(userFct);
 }
-exports.getFloorChildrenDbIdOfModel = getFloorChildrenDbIdOfModel;
 
 },{}],"30xEH":[function(require,module,exports,__globalThis) {
 "use strict";
@@ -18346,7 +19769,7 @@ exports.getFloorChildrenDbIdOfModel = getFloorChildrenDbIdOfModel;
 Object.defineProperty(exports, "__esModule", {
     value: true
 });
-exports.getFloorPropForModel = void 0;
+exports.getFloorPropForModel = getFloorPropForModel;
 const getBulkProperties_1 = require("da7fbb14be9adfbd");
 const getAllModelLoaded_1 = require("cc01201d94c970bf");
 const getFloorsDbIdOfModel_1 = require("6da6a48f416e41bd");
@@ -18375,9 +19798,8 @@ function getFloorPropForModel() {
         return res;
     });
 }
-exports.getFloorPropForModel = getFloorPropForModel;
 
-},{"da7fbb14be9adfbd":"kRW4n","cc01201d94c970bf":"2YAgU","6da6a48f416e41bd":"9hE8M"}],"2YAgU":[function(require,module,exports,__globalThis) {
+},{"da7fbb14be9adfbd":"kRW4n","cc01201d94c970bf":"2YAgU","6da6a48f416e41bd":"9hE8M"}],"9hE8M":[function(require,module,exports,__globalThis) {
 "use strict";
 /*
  * Copyright 2023 SpinalCom - www.spinalcom.com
@@ -18404,45 +19826,7 @@ exports.getFloorPropForModel = getFloorPropForModel;
  */ Object.defineProperty(exports, "__esModule", {
     value: true
 });
-exports.getAllModelLoaded = void 0;
-function getAllModelLoaded() {
-    const mappingBimFileIdModelId = window.spinal.BimObjectService.mappingBimFileIdModelId;
-    const models = new Set();
-    for(const bimFileId in mappingBimFileIdModelId){
-        if (Object.prototype.hasOwnProperty.call(mappingBimFileIdModelId, bimFileId)) for (const { model } of mappingBimFileIdModelId[bimFileId].modelScene)models.add(model);
-    }
-    return Array.from(models);
-}
-exports.getAllModelLoaded = getAllModelLoaded;
-
-},{}],"9hE8M":[function(require,module,exports,__globalThis) {
-"use strict";
-/*
- * Copyright 2023 SpinalCom - www.spinalcom.com
- *
- * This file is part of SpinalCore.
- *
- * Please read all of the following terms and conditions
- * of the Free Software license Agreement ("Agreement")
- * carefully.
- *
- * This Agreement is a legally binding contract between
- * the Licensee (as defined below) and SpinalCom that
- * sets forth the terms and conditions that govern your
- * use of the Program. By installing and/or using the
- * Program, you agree to abide by all the terms and
- * conditions stated or referenced herein.
- *
- * If you do not agree to abide by these terms and
- * conditions, do not demonstrate your acceptance and do
- * not install or use the Program.
- * You should have received a copy of the license along
- * with this file. If not, see
- * <http://resources.spinalcom.com/licenses.pdf>.
- */ Object.defineProperty(exports, "__esModule", {
-    value: true
-});
-exports.getFloorsDbIdOfModel = void 0;
+exports.getFloorsDbIdOfModel = getFloorsDbIdOfModel;
 function getFloorsDbIdOfModel(model) {
     const userFct = `function userFunction(pdb) {
     const result = new Set();
@@ -18471,7 +19855,6 @@ function getFloorsDbIdOfModel(model) {
     // @ts-ignore
     return model.getPropertyDb().executeUserFunction(userFct);
 }
-exports.getFloorsDbIdOfModel = getFloorsDbIdOfModel;
 
 },{}],"e7uSI":[function(require,module,exports,__globalThis) {
 "use strict";
@@ -18527,7 +19910,7 @@ exports.getFloorsDbIdOfModel = getFloorsDbIdOfModel;
 Object.defineProperty(exports, "__esModule", {
     value: true
 });
-exports.getRoomRefByFloor = void 0;
+exports.getRoomRefByFloor = getRoomRefByFloor;
 const Constant_1 = require("56571cc91acf5796");
 const getModelByBimFileIdLoaded_1 = require("efe3553023309dfa");
 const getRoomRef_1 = require("af21f6e2d1376137");
@@ -18580,7 +19963,6 @@ function getRoomRefByFloor() {
         return result;
     });
 }
-exports.getRoomRefByFloor = getRoomRefByFloor;
 
 },{"56571cc91acf5796":"b3pAR","efe3553023309dfa":"lUmuX","af21f6e2d1376137":"1osyi","95b32225585ac656":"2QtL3"}],"5YQdd":[function(require,module,exports,__globalThis) {
 "use strict";
@@ -18636,7 +20018,8 @@ exports.getRoomRefByFloor = getRoomRefByFloor;
 Object.defineProperty(exports, "__esModule", {
     value: true
 });
-exports.pushToAggregateSetDbidByBimFileId = exports.getSpatialTree = void 0;
+exports.getSpatialTree = getSpatialTree;
+exports.pushToAggregateSetDbidByBimFileId = pushToAggregateSetDbidByBimFileId;
 const Constant_1 = require("9caa433c477cea9");
 const utils_1 = require("96ebd1bbf6cb8e5e");
 function getSpatialTree() {
@@ -18688,7 +20071,6 @@ function getSpatialTree() {
         return Promise.all(proms);
     });
 }
-exports.getSpatialTree = getSpatialTree;
 function pushToAggregateSetDbidByBimFileId(targetArray, id, bimFileId) {
     if (id === -1) return;
     for (const obj of targetArray)if (obj.bimFileId === bimFileId) {
@@ -18702,7 +20084,6 @@ function pushToAggregateSetDbidByBimFileId(targetArray, id, bimFileId) {
         dbId: idSet
     });
 }
-exports.pushToAggregateSetDbidByBimFileId = pushToAggregateSetDbidByBimFileId;
 
 },{"9caa433c477cea9":"b3pAR","96ebd1bbf6cb8e5e":"2QtL3"}],"bJ91b":[function(require,module,exports,__globalThis) {
 "use strict";
@@ -18758,7 +20139,7 @@ exports.pushToAggregateSetDbidByBimFileId = pushToAggregateSetDbidByBimFileId;
 Object.defineProperty(exports, "__esModule", {
     value: true
 });
-exports.getDataAssing = void 0;
+exports.getDataAssing = getDataAssing;
 const utils_1 = require("6f4cf66249c3d437");
 function getParentRoom(node, contextGeo) {
     return __awaiter(this, void 0, void 0, function*() {
@@ -18804,7 +20185,6 @@ function getDataAssing(_a) {
         };
     });
 }
-exports.getDataAssing = getDataAssing;
 
 },{"6f4cf66249c3d437":"2QtL3"}],"cZkMG":[function(require,module,exports,__globalThis) {
 "use strict";
@@ -18860,7 +20240,8 @@ exports.getDataAssing = getDataAssing;
 Object.defineProperty(exports, "__esModule", {
     value: true
 });
-exports.clearThemingColors = exports.viewDataAssignInViewer = void 0;
+exports.viewDataAssignInViewer = viewDataAssignInViewer;
+exports.clearThemingColors = clearThemingColors;
 const Constant_1 = require("ed0ac4935b69ac60");
 const utils_1 = require("5f740b71c95a5d7d");
 const getAllModelLoaded_1 = require("72fec649b3b8e0d");
@@ -18929,7 +20310,6 @@ const getRoomRef_1 = require("7f21c25f8c46b807");
         viewer.impl.visibilityManager.aggregateIsolate(data);
     });
 }
-exports.viewDataAssignInViewer = viewDataAssignInViewer;
 function getRoomRefsInfo(roomNode, aggrData, color) {
     return __awaiter(this, void 0, void 0, function*() {
         const viewer = (0, utils_1.getViewer)();
@@ -18951,7 +20331,6 @@ function clearThemingColors() {
     const viewer = (0, utils_1.getViewer)();
     for (const model of models)viewer.clearThemingColors(model);
 }
-exports.clearThemingColors = clearThemingColors;
 
 },{"ed0ac4935b69ac60":"b3pAR","5f740b71c95a5d7d":"2QtL3","72fec649b3b8e0d":"2YAgU","7f21c25f8c46b807":"1osyi"}],"djnxu":[function(require,module,exports,__globalThis) {
 "use strict";
@@ -19007,7 +20386,7 @@ exports.clearThemingColors = clearThemingColors;
 Object.defineProperty(exports, "__esModule", {
     value: true
 });
-exports.getRoomNodeFromSelectFloor = void 0;
+exports.getRoomNodeFromSelectFloor = getRoomNodeFromSelectFloor;
 const utils_1 = require("359faa06123be6f2");
 const Constant_1 = require("b0cdb09dbf2fdb97");
 function getRoomNodeFromSelectFloor() {
@@ -19019,7 +20398,6 @@ function getRoomNodeFromSelectFloor() {
         }
     });
 }
-exports.getRoomNodeFromSelectFloor = getRoomNodeFromSelectFloor;
 function getFloorSelectedBimObj() {
     return __awaiter(this, void 0, void 0, function*() {
         const aggregateSelection = (0, utils_1.getViewer)().getAggregateSelection();
@@ -19049,7 +20427,220 @@ function getBimFileIdByModelId(modelId) {
     }
 }
 
-},{"359faa06123be6f2":"2QtL3","b0cdb09dbf2fdb97":"b3pAR"}],"44LGg":[function(require,module,exports,__globalThis) {
+},{"359faa06123be6f2":"2QtL3","b0cdb09dbf2fdb97":"b3pAR"}],"hVgWI":[function(require,module,exports,__globalThis) {
+"use strict";
+/*
+ * Copyright 2026 SpinalCom - www.spinalcom.com
+ *
+ * This file is part of SpinalCore.
+ *
+ * Please read all of the following terms and conditions
+ * of the Software license Agreement ("Agreement")
+ * carefully.
+ *
+ * This Agreement is a legally binding contract between
+ * the Licensee (as defined below) and SpinalCom that
+ * sets forth the terms and conditions that govern your
+ * use of the Program. By installing and/or using the
+ * Program, you agree to abide by all the terms and
+ * conditions stated or referenced herein.
+ *
+ * If you do not agree to abide by these terms and
+ * conditions, do not demonstrate your acceptance and do
+ * not install or use the Program.
+ * You should have received a copy of the license along
+ * with this file. If not, see
+ * <http://resources.spinalcom.com/licenses.pdf>.
+ */ var __importDefault = this && this.__importDefault || function(mod) {
+    return mod && mod.__esModule ? mod : {
+        "default": mod
+    };
+};
+Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+exports.ProjectionTester = void 0;
+const utils_1 = require("ad1022ef3c8b0760");
+const colors_json_1 = __importDefault(require("beda99e6bc8f60b0"));
+class ProjectionTester {
+    constructor(intersectRes, roomRefsByFloor){
+        this.pageSize = colors_json_1.default.length;
+        this.viewer = (0, utils_1.getViewer)();
+        this.floorsData = [];
+        this.colors = colors_json_1.default.map((c)=>new THREE.Vector4(c[0] / 255, c[1] / 255, c[2] / 255, 1));
+        this.assignItemByRooms(intersectRes, roomRefsByFloor);
+    }
+    getFloorsDataUx() {
+        return this.floorsData.map((item)=>{
+            return {
+                id: item.nodeId,
+                name: item.name,
+                size: item.rooms.length,
+                index: 0
+            };
+        });
+    }
+    /**
+     * @param {number} pageIndex start at 0
+     * @memberof ProjectionTester
+     */ colorRooms(floorNodeId, pageIndex) {
+        const floorData = this.floorsData.find((f)=>f.nodeId === floorNodeId);
+        if (!floorData) return;
+        const nbPages = Math.ceil(floorData.rooms.length / this.pageSize);
+        if (pageIndex >= nbPages) pageIndex = nbPages - 1;
+        const models = (0, utils_1.getAllModelLoaded)();
+        for (const model of models)model.clearThemingColors();
+        const start = pageIndex * this.pageSize;
+        const end = start + this.pageSize;
+        const roomSlice = floorData.rooms.slice(start, end);
+        const aggrData = [];
+        for(let i = 0; i < roomSlice.length; i++){
+            const roomData = roomSlice[i];
+            for (const data of roomData.data){
+                for (const dbid of data.dbId)data.model.setThemingColor(dbid, roomData.color);
+                pushToAggregateDbidByModel(aggrData, data.dbId, data.model);
+            }
+        }
+        const dataview = aggrData.map((view)=>{
+            return {
+                model: view.model,
+                selection: view.dbId,
+                ids: view.dbId
+            };
+        });
+        // @ts-ignore
+        this.viewer.fitToView(dataview);
+        // @ts-ignore
+        this.viewer.impl.visibilityManager.aggregateIsolate(dataview);
+        this.viewer.impl.invalidate(true);
+    // if (pageIndex > this.nbPages) pageIndex = this.nbPages;
+    // const models = getAllModelLoaded();
+    // for (const model of models) {
+    //   this.viewer.clearThemingColors(model);
+    // }
+    // const start = pageIndex * this.pageSize;
+    // const end = start + this.pageSize;
+    // const roomSlice = this.roomData.slice(start, end);
+    // const aggrData: IAggregateDbidByModelItem[] = [];
+    // for (let i = 0; i < roomSlice.length; i++) {
+    //   const roomData = roomSlice[i];
+    //   for (const data of roomData.data) {
+    //     for (const dbid of data.dbId) {
+    //       data.model.setThemingColor(dbid, roomData.color);
+    //     }
+    //     pushToAggregateDbidByModel(aggrData, data.dbId, data.model);
+    //   }
+    // }
+    // const dataview = aggrData.map((view) => {
+    //   return { model: view.model, selection: view.dbId, ids: view.dbId };
+    // });
+    // // @ts-ignore
+    // this.viewer.fitToView(dataview);
+    // // @ts-ignore
+    // this.viewer.impl.visibilityManager.aggregateIsolate(dataview);
+    // this.viewer.impl.invalidate(true);
+    }
+    clearColors() {
+        const models = (0, utils_1.getAllModelLoaded)();
+        for (const model of models)this.viewer.clearThemingColors(model);
+        this.viewer.impl.invalidate(true);
+    }
+    assignItemByRooms(intersectRes, roomRefsByFloor) {
+        this.floorsData = [];
+        for (const inter of intersectRes){
+            const floorData = this.getFloorData(inter.intersections.modelId, inter.intersections.dbId, roomRefsByFloor);
+            // get room data
+            let roomData = floorData.rooms.find((r)=>r.dbid === inter.intersections.dbId && r.modelId === inter.intersections.modelId);
+            if (!roomData) {
+                roomData = {
+                    dbid: inter.intersections.dbId,
+                    modelId: inter.intersections.modelId,
+                    color: this.colors[(floorData.rooms.length + 1) % this.colors.length],
+                    data: []
+                };
+                floorData.rooms.push(roomData);
+            }
+            const model = (0, utils_1.getModelByModelId)(inter.intersections.modelId);
+            pushToAggregateDbidByModel(roomData.data, [
+                inter.intersections.dbId
+            ], model);
+            const modelObj = (0, utils_1.getModelByModelId)(inter.origin.modelId);
+            pushToAggregateDbidByModel(roomData.data, [
+                inter.origin.dbId
+            ], modelObj);
+        }
+    //   const rooms: Map<number, IAggregateDbidByModelItem[]> = new Map();
+    //   for (const inter of intersectRes) {
+    //     let room = rooms.get(inter.intersections.dbId);
+    //     if (!room) {
+    //       room = [];
+    //       rooms.set(inter.intersections.dbId, room);
+    //     }
+    //     const model = getModelByModelId(inter.intersections.modelId);
+    //     pushToAggregateDbidByModel(room, [inter.intersections.dbId], model);
+    //     const modelObj = getModelByModelId(inter.origin.modelId);
+    //     pushToAggregateDbidByModel(room, [inter.origin.dbId], modelObj);
+    //   }
+    //   this.roomData = [];
+    //   let index = 0;
+    //   for (const [roomId, data] of rooms) {
+    //     this.roomData.push({
+    //       color: this.colors[index % this.colors.length],
+    //       data,
+    //     });
+    //     index++;
+    //   }
+    }
+    getFloorData(modelId, roomDbId, roomRefsByFloor) {
+        const roomModel = (0, utils_1.getModelByModelId)(modelId);
+        const FloorNodeId = this.getFloorIdByModelAndDbid(roomRefsByFloor, roomModel, roomDbId);
+        const floorName = this.getFloorNameById(FloorNodeId);
+        let floorData = this.floorsData.find((f)=>f.nodeId === FloorNodeId);
+        if (!floorData) {
+            floorData = {
+                nodeId: FloorNodeId,
+                name: floorName,
+                rooms: []
+            };
+            this.floorsData.push(floorData);
+        }
+        return floorData;
+    }
+    getFloorIdByModelAndDbid(roomRefsByFloor, model, dbId) {
+        for(const floorNodeId in roomRefsByFloor){
+            const refs = roomRefsByFloor[floorNodeId];
+            for (const ref of refs){
+                if (ref.model === model && ref.dbId.has(dbId)) return floorNodeId;
+            }
+        }
+        return undefined;
+    }
+    getFloorNameById(floorId) {
+        const floorNode = (0, utils_1.getRealNode)(floorId);
+        return floorNode ? floorNode.info.name.get() : 'undefined';
+    }
+}
+exports.ProjectionTester = ProjectionTester;
+function pushToAggregateDbidByModel(targetArray, ids, model) {
+    for (const obj of targetArray)if (obj.model === model) {
+        for (const id of ids){
+            const findItem = obj.dbId.find((a)=>a === id);
+            if (findItem === undefined) obj.dbId.push(id);
+        }
+        return;
+    }
+    const dbId = [];
+    for (const id of ids)dbId.push(id);
+    targetArray.push({
+        model,
+        dbId
+    });
+}
+
+},{"ad1022ef3c8b0760":"2QtL3","beda99e6bc8f60b0":"dYXdj"}],"dYXdj":[function(require,module,exports,__globalThis) {
+module.exports = JSON.parse("[[166,90,121],[98,190,74],[161,102,218],[166,180,63],[92,111,218],[217,154,54],[189,77,184],[88,195,129],[225,80,150],[75,138,54],[170,62,123],[91,176,139],[220,70,95],[67,196,196],[209,81,43],[107,166,224],[164,102,48],[72,114,180],[113,115,42],[132,98,170],[187,168,102],[214,144,204],[49,123,84],[167,70,72],[229,137,119]]");
+
+},{}],"44LGg":[function(require,module,exports,__globalThis) {
 "use strict";
 /*
  * Copyright 2023 SpinalCom - www.spinalcom.com
@@ -19130,7 +20721,7 @@ __exportStar(require("c6dc85b99fdebe16"), exports);
  */ Object.defineProperty(exports, "__esModule", {
     value: true
 });
-exports.addBimFloorToFloor = void 0;
+exports.addBimFloorToFloor = addBimFloorToFloor;
 const ITreeItem_1 = require("157197239188333f");
 const Constant_1 = require("f910c960000b0157");
 const constant_1 = require("f81e02bfb796b6c8");
@@ -19144,7 +20735,6 @@ function addBimFloorToFloor(selectedItem, bimFloorItem) {
         }
     }
 }
-exports.addBimFloorToFloor = addBimFloorToFloor;
 
 },{"157197239188333f":"wRZKN","f910c960000b0157":"b3pAR","f81e02bfb796b6c8":"3AEx3"}],"wRZKN":[function(require,module,exports,__globalThis) {
 "use strict";
@@ -19236,7 +20826,7 @@ var ETreeItemStatus;
 Object.defineProperty(exports, "__esModule", {
     value: true
 });
-exports.getMergeBimGeoTrees = void 0;
+exports.getMergeBimGeoTrees = getMergeBimGeoTrees;
 const constant_1 = require("60eb37d2074e34a5");
 const utils_1 = require("340a75eb396ee1ae");
 const ITreeItem_1 = require("a6dd3700c7e252be");
@@ -19286,7 +20876,6 @@ function getMergeBimGeoTrees(spatialTree) {
         return res;
     });
 }
-exports.getMergeBimGeoTrees = getMergeBimGeoTrees;
 
 },{"60eb37d2074e34a5":"3AEx3","340a75eb396ee1ae":"2QtL3","a6dd3700c7e252be":"wRZKN"}],"7o8ew":[function(require,module,exports,__globalThis) {
 "use strict";
@@ -19342,7 +20931,7 @@ exports.getMergeBimGeoTrees = getMergeBimGeoTrees;
 Object.defineProperty(exports, "__esModule", {
     value: true
 });
-exports.getMergeSpatialTree = void 0;
+exports.getMergeSpatialTree = getMergeSpatialTree;
 const utils_1 = require("dabc4c7fffedfbb0");
 const Constant_1 = require("d50ddb042b472111");
 const ITreeItem_1 = require("23db1729c6161585");
@@ -19365,7 +20954,6 @@ function getMergeSpatialTree(contextGeoId) {
         return res;
     });
 }
-exports.getMergeSpatialTree = getMergeSpatialTree;
 function handleSpatialCreateTreeRec(targetArr, contextGeo, child) {
     return __awaiter(this, void 0, void 0, function*() {
         if (isSpinalNodeTypeFloor(child)) return getBimContextLinked(targetArr, child);
@@ -19472,7 +21060,7 @@ function getFloorName(contextId, floorId) {
 Object.defineProperty(exports, "__esModule", {
     value: true
 });
-exports.mergeBimGeoCreateCmd = void 0;
+exports.mergeBimGeoCreateCmd = mergeBimGeoCreateCmd;
 const Constant_1 = require("96f547d2c9e4d2e2");
 const ITreeItem_1 = require("c2a57908da5dbbf3");
 function mergeBimGeoCreateCmd(treeItems) {
@@ -19523,7 +21111,6 @@ function mergeBimGeoCreateCmd(treeItems) {
         return cmds;
     });
 }
-exports.mergeBimGeoCreateCmd = mergeBimGeoCreateCmd;
 function mergeBimGeoHandleFloor(item, parentId, contextId, cmdsFloor) {
     return __awaiter(this, void 0, void 0, function*() {
         const floorParts = item.children.filter((i)=>i.status === ITreeItem_1.ETreeItemStatus.normal || i.status === ITreeItem_1.ETreeItemStatus.newItem);
@@ -19571,7 +21158,7 @@ function mergeBimGeoHandleFloor(item, parentId, contextId, cmdsFloor) {
  */ Object.defineProperty(exports, "__esModule", {
     value: true
 });
-exports.spatialTreeCreateBuilding = void 0;
+exports.spatialTreeCreateBuilding = spatialTreeCreateBuilding;
 const Constant_1 = require("f6eb2234d628a6cf");
 const utils_1 = require("d9782c4e2953a22b");
 const ITreeItem_1 = require("cf11f679b3aaee8e");
@@ -19586,7 +21173,6 @@ function spatialTreeCreateBuilding(parent, name, contextId) {
     });
     else throw new Error('Parent Item must be the Geographic Context or a Site');
 }
-exports.spatialTreeCreateBuilding = spatialTreeCreateBuilding;
 
 },{"f6eb2234d628a6cf":"b3pAR","d9782c4e2953a22b":"2QtL3","cf11f679b3aaee8e":"wRZKN"}],"l5G6M":[function(require,module,exports,__globalThis) {
 "use strict";
@@ -19615,7 +21201,7 @@ exports.spatialTreeCreateBuilding = spatialTreeCreateBuilding;
  */ Object.defineProperty(exports, "__esModule", {
     value: true
 });
-exports.spatialTreeCreateFloor = void 0;
+exports.spatialTreeCreateFloor = spatialTreeCreateFloor;
 const Constant_1 = require("a27594026ceef299");
 const utils_1 = require("cde538d4bf302109");
 const ITreeItem_1 = require("5b460923b258a390");
@@ -19630,7 +21216,6 @@ function spatialTreeCreateFloor(parent, name, contextId) {
     });
     else throw new Error('Parent Item must be an Building');
 }
-exports.spatialTreeCreateFloor = spatialTreeCreateFloor;
 
 },{"a27594026ceef299":"b3pAR","cde538d4bf302109":"2QtL3","5b460923b258a390":"wRZKN"}],"8xBmu":[function(require,module,exports,__globalThis) {
 "use strict";
@@ -19687,7 +21272,7 @@ exports.spatialTreeCreateFloor = spatialTreeCreateFloor;
  */ Object.defineProperty(exports, "__esModule", {
     value: true
 });
-exports.removeBimFloor = void 0;
+exports.removeBimFloor = removeBimFloor;
 const ITreeItem_1 = require("1d485a18f6baabd3");
 function removeBimFloor(contextGeoTree, bimFloorItem) {
     if (bimFloorItem.status === ITreeItem_1.ETreeItemStatus.newItem) {
@@ -19716,8 +21301,464 @@ function removeBimFloor(contextGeoTree, bimFloorItem) {
         bimFloorItem.status = ITreeItem_1.ETreeItemStatus.deleteItem;
     }
 }
-exports.removeBimFloor = removeBimFloor;
 
-},{"1d485a18f6baabd3":"wRZKN"}]},[], null, "parcelRequire94c2")
+},{"1d485a18f6baabd3":"wRZKN"}],"1vEhr":[function(require,module,exports,__globalThis) {
+"use strict";
+/*
+ * Copyright 2025 SpinalCom - www.spinalcom.com
+ *
+ * This file is part of SpinalCore.
+ *
+ * Please read all of the following terms and conditions
+ * of the Software license Agreement ("Agreement")
+ * carefully.
+ *
+ * This Agreement is a legally binding contract between
+ * the Licensee (as defined below) and SpinalCom that
+ * sets forth the terms and conditions that govern your
+ * use of the Program. By installing and/or using the
+ * Program, you agree to abide by all the terms and
+ * conditions stated or referenced herein.
+ *
+ * If you do not agree to abide by these terms and
+ * conditions, do not demonstrate your acceptance and do
+ * not install or use the Program.
+ * You should have received a copy of the license along
+ * with this file. If not, see
+ * <http://resources.spinalcom.com/licenses.pdf>.
+ */ var __createBinding = this && this.__createBinding || (Object.create ? function(o, m, k, k2) {
+    if (k2 === undefined) k2 = k;
+    var desc = Object.getOwnPropertyDescriptor(m, k);
+    if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) desc = {
+        enumerable: true,
+        get: function() {
+            return m[k];
+        }
+    };
+    Object.defineProperty(o, k2, desc);
+} : function(o, m, k, k2) {
+    if (k2 === undefined) k2 = k;
+    o[k2] = m[k];
+});
+var __exportStar = this && this.__exportStar || function(m, exports1) {
+    for(var p in m)if (p !== "default" && !Object.prototype.hasOwnProperty.call(exports1, p)) __createBinding(exports1, m, p);
+};
+Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+__exportStar(require("746d42ad8dce4f10"), exports);
+__exportStar(require("66381d82f5d2191b"), exports);
+__exportStar(require("ef4cdaa75759d0ec"), exports);
 
-//# sourceMappingURL=spinal-env-viewer-service.d93d9092.js.map
+},{"746d42ad8dce4f10":"go8pP","66381d82f5d2191b":"7boUA","ef4cdaa75759d0ec":"eAkcR"}],"go8pP":[function(require,module,exports,__globalThis) {
+"use strict";
+/*
+ * Copyright 2025 SpinalCom - www.spinalcom.com
+ *
+ * This file is part of SpinalCore.
+ *
+ * Please read all of the following terms and conditions
+ * of the Software license Agreement ("Agreement")
+ * carefully.
+ *
+ * This Agreement is a legally binding contract between
+ * the Licensee (as defined below) and SpinalCom that
+ * sets forth the terms and conditions that govern your
+ * use of the Program. By installing and/or using the
+ * Program, you agree to abide by all the terms and
+ * conditions stated or referenced herein.
+ *
+ * If you do not agree to abide by these terms and
+ * conditions, do not demonstrate your acceptance and do
+ * not install or use the Program.
+ * You should have received a copy of the license along
+ * with this file. If not, see
+ * <http://resources.spinalcom.com/licenses.pdf>.
+ */ var __awaiter = this && this.__awaiter || function(thisArg, _arguments, P, generator) {
+    function adopt(value) {
+        return value instanceof P ? value : new P(function(resolve) {
+            resolve(value);
+        });
+    }
+    return new (P || (P = Promise))(function(resolve, reject) {
+        function fulfilled(value) {
+            try {
+                step(generator.next(value));
+            } catch (e) {
+                reject(e);
+            }
+        }
+        function rejected(value) {
+            try {
+                step(generator["throw"](value));
+            } catch (e) {
+                reject(e);
+            }
+        }
+        function step(result) {
+            result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected);
+        }
+        step((generator = generator.apply(thisArg, _arguments || [])).next());
+    });
+};
+Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+exports.createCmdFloorOnlyImport = createCmdFloorOnlyImport;
+const spinal_env_viewer_plugin_documentation_service_1 = require("e73b43252bbe1a39");
+const utils_1 = require("b5731c1b4ea06ebe");
+const scripts_1 = require("463aaa713d37b2fe");
+function createCmdFloorOnlyImport(bimGeoContext, floorOnlyItems, bimFileId) {
+    return __awaiter(this, void 0, void 0, function*() {
+        var _a;
+        const floorDataRes = [];
+        const structDataRes = [];
+        const removeStructDataRes = [];
+        const res = [
+            floorDataRes,
+            structDataRes,
+            removeStructDataRes
+        ];
+        const floorsNodeData = yield loadFloorDataWithChildren(bimGeoContext);
+        for (const floorData of floorOnlyItems){
+            const matchingNodeData = floorsNodeData.find((floorNodeData)=>floorNodeData.externalId === floorData.externalId);
+            if (((_a = floorData.children) === null || _a === void 0 ? void 0 : _a.length) > 0) {
+                const floorId = createFloorDataEntry(floorData, floorDataRes, bimGeoContext.info.id.get(), bimFileId, matchingNodeData === null || matchingNodeData === void 0 ? void 0 : matchingNodeData.id);
+                for (const structData of floorData.children){
+                    const matchingStructData = matchingNodeData === null || matchingNodeData === void 0 ? void 0 : matchingNodeData.children.find((child)=>child.externalId === structData.externalId);
+                    createStructDataEntry(structData, structDataRes, bimGeoContext.info.id.get(), floorId, bimFileId, matchingStructData === null || matchingStructData === void 0 ? void 0 : matchingStructData.id);
+                }
+                // set to delete the other structures
+                if (matchingNodeData === null || matchingNodeData === void 0 ? void 0 : matchingNodeData.children) {
+                    const toRm = [];
+                    for (const structData of matchingNodeData.children)if (!floorData.children.find((child)=>child.externalId === structData.externalId)) toRm.push(structData.id);
+                    if (toRm.length > 0) removeStructDataRes.push({
+                        pNId: matchingNodeData.id,
+                        type: 'floorRefDel',
+                        nIdToDel: toRm
+                    });
+                }
+            } else if ((matchingNodeData === null || matchingNodeData === void 0 ? void 0 : matchingNodeData.children.length) > 0) {
+                floorDataRes.push({
+                    type: 'RefNode',
+                    pNId: bimGeoContext.info.id.get(),
+                    id: matchingNodeData.id,
+                    contextId: bimGeoContext.info.id.get()
+                });
+                // no new data found for the level but some data found from the past => remove old structures
+                removeStructDataRes.push({
+                    pNId: matchingNodeData.id,
+                    type: 'floorRefDel',
+                    nIdToDel: matchingNodeData.children.map((child)=>child.id)
+                });
+            }
+        }
+        return res;
+    });
+}
+function createStructDataEntry(structData, structDataRes, contextId, floorId, bimFileId, nodeId) {
+    var _a, _b;
+    const name = (_b = (_a = structData.properties.find((itm)=>itm.name === 'name')) === null || _a === void 0 ? void 0 : _a.value) !== null && _b !== void 0 ? _b : '';
+    structDataRes.push({
+        pNId: floorId,
+        contextId,
+        id: nodeId ? nodeId : (0, utils_1.guid)(),
+        name,
+        type: 'floorRef',
+        info: {
+            dbid: structData.dbId,
+            externalId: structData.externalId,
+            bimFileId
+        }
+    });
+}
+function createFloorDataEntry(floorData, floorDataRes, contextId, bimFileId, nodeId) {
+    let name = '';
+    const attr = floorData.properties.map((itm)=>{
+        if (itm.name === 'name') name = itm.value;
+        return {
+            label: itm.name,
+            value: itm.value,
+            unit: (0, scripts_1.parseUnit)(itm.dataTypeContext)
+        };
+    });
+    const id = nodeId ? nodeId : (0, utils_1.guid)();
+    floorDataRes.push({
+        pNId: contextId,
+        contextId,
+        id,
+        name,
+        type: 'floor',
+        info: {
+            dbid: floorData.dbId,
+            externalId: floorData.externalId,
+            bimFileId
+        },
+        attr
+    });
+    return id;
+}
+function loadFloorDataWithChildren(bimGeoContext) {
+    return __awaiter(this, void 0, void 0, function*() {
+        const floorNodes = yield bimGeoContext.getChildrenInContext(bimGeoContext);
+        const floorsNodeData = [];
+        for (const node of floorNodes){
+            const children = yield node.getChildren('hasReferenceObject');
+            const childrenData = children.map((child)=>{
+                return {
+                    id: child.info.id.get(),
+                    externalId: child.info.externalId.get(),
+                    dbId: child.info.dbid.get(),
+                    name: child.info.name.get()
+                };
+            });
+            const floorData = {
+                id: node.info.id.get(),
+                externalId: node.info.externalId.get(),
+                dbId: node.info.dbid.get(),
+                name: node.info.name.get(),
+                properties: yield spinal_env_viewer_plugin_documentation_service_1.attributeService.getAttrBySchema(node, {
+                    Spatial: [
+                        'name',
+                        'category',
+                        'elevation'
+                    ]
+                }),
+                children: childrenData
+            };
+            floorsNodeData.push(floorData);
+        }
+        return floorsNodeData;
+    });
+}
+
+},{"e73b43252bbe1a39":"5rYVR","b5731c1b4ea06ebe":"2QtL3","463aaa713d37b2fe":"eQ3Yl"}],"7boUA":[function(require,module,exports,__globalThis) {
+"use strict";
+/*
+ * Copyright 2025 SpinalCom - www.spinalcom.com
+ *
+ * This file is part of SpinalCore.
+ *
+ * Please read all of the following terms and conditions
+ * of the Software license Agreement ("Agreement")
+ * carefully.
+ *
+ * This Agreement is a legally binding contract between
+ * the Licensee (as defined below) and SpinalCom that
+ * sets forth the terms and conditions that govern your
+ * use of the Program. By installing and/or using the
+ * Program, you agree to abide by all the terms and
+ * conditions stated or referenced herein.
+ *
+ * If you do not agree to abide by these terms and
+ * conditions, do not demonstrate your acceptance and do
+ * not install or use the Program.
+ * You should have received a copy of the license along
+ * with this file. If not, see
+ * <http://resources.spinalcom.com/licenses.pdf>.
+ */ Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+exports.getArchiFloorOnly = getArchiFloorOnly;
+function getArchiSelectStr(archiSelect) {
+    if (!archiSelect) return '[]';
+    const data = [
+        '['
+    ];
+    for (const d of archiSelect){
+        let isCatStr = '';
+        if (d.isCat === true) isCatStr = `, isCat: true`;
+        const str = `{ key: ${d.key.toString()}, value: ${d.value.toString()}${isCatStr}},`;
+        data.push(str);
+    }
+    data.push(']');
+    return data.join('');
+}
+function getArchiFloorOnly(model, levelSelect, structureSelect) {
+    const levelStr = getArchiSelectStr(levelSelect);
+    const structureStr = getArchiSelectStr(structureSelect);
+    const propsToGet = [
+        'name',
+        'elevation',
+        'area',
+        'volume',
+        'perimeter',
+        'stype'
+    ];
+    const fct = `function userFunction(pdb) {
+    // TEST
+    // const levelSelect = levelStr;
+    // const structureSelect = structureStr;
+    // const propsNames = propsToGet;
+    // END TEST
+
+    const levelSelect = ${levelStr};
+    const structureSelect = ${structureStr};
+    const propsNames = ${JSON.stringify(propsToGet)};
+
+    const attrLevel = [];
+    const attrStructure = [];
+    const props = [];
+
+    function round(x, digits = 2) {
+      return parseFloat(x.toFixed(digits));
+    }
+
+    function pushSelect(data, attrDef, idx, res) {
+      for (const d of data) {
+        if (
+          (attrDef.displayName && d.key.test(attrDef.displayName)) ||
+          (!attrDef.displayName && d.key.test(attrDef.name)) ||
+          (d.isCat === true &&
+            attrDef.category === '__category__' &&
+            d.key.test(attrDef.name))
+        ) {
+          const item = res.find((item) => item.id === idx);
+          if (item) item.d.push(d);
+          else {
+            res.push({
+              id: idx,
+              attrDef,
+              d: [d],
+            });
+          }
+        }
+      }
+    }
+
+    function attrIsValid(attrs, attrId, value) {
+      const attr = attrs.find((item) => item.id === attrId);
+      if (!attr) return null;
+      for (const d of attr.d) {
+        if (d.value.test(value)) {
+          return attr;
+        }
+      }
+    }
+
+    pdb.enumAttributes(function (idx, attrDef) {
+      if (
+        propsNames.includes(attrDef.name.toLowerCase()) ||
+        (attrDef.name.toLowerCase() === 'level' &&
+          attrDef.category === '__internalref__')
+      ) {
+        props.push({ attrId: idx, attrDef });
+      }
+      pushSelect(levelSelect, attrDef, idx, attrLevel);
+      pushSelect(structureSelect, attrDef, idx, attrStructure);
+    });
+    const dbIds = { levels: [], structures: [] };
+    const idExternal = {};
+
+    const externalIdMapping = pdb.getExternalIdMapping();
+    for (const key in externalIdMapping) {
+      if (Object.prototype.hasOwnProperty.call(externalIdMapping, key)) {
+        idExternal[externalIdMapping[key]] = key;
+      }
+    }
+    pdb.enumObjects(function (dbId) {
+      const properties = [];
+      let array = undefined;
+      pdb.enumObjectProperties(dbId, function (attrId, valId) {
+        let value = pdb.getAttrValue(attrId, valId);
+        if (typeof value === 'number') value = round(value);
+        let prop = props.find((prop) => prop.attrId === attrId);
+
+        const levelProps = attrIsValid(attrLevel, attrId, value);
+        const structureProps = attrIsValid(attrStructure, attrId, value);
+        if (levelProps) {
+          prop = levelProps;
+          array = dbIds.levels;
+        }
+        if (structureProps) {
+          prop = structureProps;
+          array = dbIds.structures;
+        }
+
+        if (prop) {
+          const attrNameLowerCase = prop.attrDef.name.toLowerCase();
+          let found = false;
+          for (const propertie of properties) {
+            if (
+              propertie.name.toLowerCase() === attrNameLowerCase &&
+              propertie.category !== '__internalref__'
+            ) {
+              if (value && propertie.value !== value) {
+                propertie.oldValue = propertie.value;
+                propertie.value = value;
+              }
+              found = true;
+              break;
+            }
+          }
+          if (!found) {
+            const res = { name: attrNameLowerCase, value };
+            if (prop.attrDef.dataTypeContext)
+              Object.assign(res, {
+                dataTypeContext: prop.attrDef.dataTypeContext,
+              });
+            if (
+              attrNameLowerCase === 'level' &&
+              prop.attrDef.category === '__internalref__'
+            )
+              Object.assign(res, { category: prop.attrDef.category });
+            properties.push(res);
+          }
+        }
+      });
+      if (Array.isArray(array))
+        array.push({ dbId, properties, externalId: idExternal[dbId] });
+    });
+    console.log('dbIds =>', dbIds);
+    return dbIds;
+  }`;
+    return model.getPropertyDb().executeUserFunction(fct);
+}
+
+},{}],"eAkcR":[function(require,module,exports,__globalThis) {
+"use strict";
+/*
+ * Copyright 2025 SpinalCom - www.spinalcom.com
+ *
+ * This file is part of SpinalCore.
+ *
+ * Please read all of the following terms and conditions
+ * of the Software license Agreement ("Agreement")
+ * carefully.
+ *
+ * This Agreement is a legally binding contract between
+ * the Licensee (as defined below) and SpinalCom that
+ * sets forth the terms and conditions that govern your
+ * use of the Program. By installing and/or using the
+ * Program, you agree to abide by all the terms and
+ * conditions stated or referenced herein.
+ *
+ * If you do not agree to abide by these terms and
+ * conditions, do not demonstrate your acceptance and do
+ * not install or use the Program.
+ * You should have received a copy of the license along
+ * with this file. If not, see
+ * <http://resources.spinalcom.com/licenses.pdf>.
+ */ Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+exports.getLevelsWithAssignedStructures = getLevelsWithAssignedStructures;
+function getPropLevel(item) {
+    const levelProp = item.properties.find((p)=>p.name === 'level');
+    return levelProp ? Number(levelProp.value) : undefined;
+}
+/**
+ * put the structures in each floors
+ * @export
+ * @param {IFloorOnlyData} data
+ */ function getLevelsWithAssignedStructures(data) {
+    const { levels, structures } = data;
+    // Assign structures to their respective levels
+    for (const level of levels)level.children = structures.filter((s)=>getPropLevel(s) === level.dbId);
+    console.log('getLevelsWithAssignedStructures =', levels);
+    return levels;
+}
+
+},{}]},[], null, "parcelRequire94c2")
+
+//# sourceMappingURL=spinal-env-viewer-service.c364958a.js.map

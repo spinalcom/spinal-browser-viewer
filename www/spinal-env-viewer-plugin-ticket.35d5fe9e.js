@@ -144,14 +144,14 @@
   }
 })({"hgMhh":[function(require,module,exports,__globalThis) {
 /*!
- * jQuery JavaScript Library v3.7.1
+ * jQuery JavaScript Library v3.8.0
  * https://jquery.com/
  *
  * Copyright OpenJS Foundation and other contributors
  * Released under the MIT license
- * https://jquery.org/license
+ * https://jquery.com/license/
  *
- * Date: 2023-08-28T13:37Z
+ * Date: 2026-11-17T15:47Z
  */ (function(global, factory) {
     "use strict";
     if (typeof module.exports === "object") // For CommonJS and CommonJS-like environments where a proper `window`
@@ -227,7 +227,7 @@
             val = node[i] || node.getAttribute && node.getAttribute(i);
             if (val) script.setAttribute(i, val);
         }
-        doc.head.appendChild(script).parentNode.removeChild(script);
+        if (doc.head.appendChild(script).parentNode) script.parentNode.removeChild(script);
     }
     function toType(obj) {
         if (obj == null) return obj + "";
@@ -236,7 +236,7 @@
     }
     /* global Symbol */ // Defining this global in .eslintrc.json would create a danger of using the global
     // unguarded in another place, it seems safer to define global only for this module
-    var version = "3.7.1", rhtmlSuffix = /HTML$/i, // Define a local copy of jQuery
+    var version = "3.8.0", rhtmlSuffix = /HTML$/i, // Define a local copy of jQuery
     jQuery = function(selector, context) {
         // The jQuery object is actually just the init constructor 'enhanced'
         // Need init if jQuery is called (just allow error to be thrown if not included)
@@ -305,12 +305,7 @@
         },
         end: function() {
             return this.prevObject || this.constructor();
-        },
-        // For internal use only.
-        // Behaves like an Array's method, not like a jQuery method.
-        push: push,
-        sort: arr.sort,
-        splice: arr.splice
+        }
     };
     jQuery.extend = jQuery.fn.extend = function() {
         var options, name, src, copy, copyIsArray, clone, target = arguments[0] || {}, i = 1, length = arguments.length, deep = false;
@@ -503,7 +498,13 @@
     };
     // CSS string/identifier serialization
     // https://drafts.csswg.org/cssom/#common-serializing-idioms
-    var rcssescape = /([\0-\x1f\x7f]|^-?\d)|^-$|[^\x80-\uFFFF\w-]/g;
+    // Support: Safari 27+
+    // When searching past the initial position, WebKit's regex interpreter can
+    // skip the first outer alternative. Put `^-$` first: it cannot match at
+    // a later position, so skipping it is harmless and control characters still
+    // use the capturing group.
+    // https://bugs.webkit.org/show_bug.cgi?id=321253
+    var rcssescape = /^-$|([\0-\x1f\x7f]|^-?\d)|[^\x80-\uFFFF\w-]/g;
     function fcssescape(ch, asCodePoint) {
         if (asCodePoint) {
             // U+0000 NULL becomes U+FFFD REPLACEMENT CHARACTER
@@ -524,9 +525,14 @@
         expando = jQuery.expando, dirruns = 0, done = 0, classCache = createCache(), tokenCache = createCache(), compilerCache = createCache(), nonnativeSelectorCache = createCache(), sortOrder = function(a, b) {
             if (a === b) hasDuplicate = true;
             return 0;
-        }, booleans = "checked|selected|async|autofocus|autoplay|controls|defer|disabled|hidden|ismap|loop|multiple|open|readonly|required|scoped", // Regular expressions
-        // https://www.w3.org/TR/css-syntax-3/#ident-token-diagram
-        identifier = "(?:\\\\[\\da-fA-F]{1,6}" + whitespace + "?|\\\\[^\\r\\n\\f]|[\\w-]|[^\0-\\x7f])+", // Attribute selectors: https://www.w3.org/TR/selectors/#attribute-selectors
+        }, // Regular expressions
+        booleans = "checked|selected|async|autofocus|autoplay|controls|defer|disabled|hidden|ismap|loop|multiple|open|readonly|required|scoped", // https://www.w3.org/TR/css-syntax-3/#escape-diagram
+        escape = "\\\\[\\da-fA-F]{1,6}" + whitespace + "?|" + "\\\\[^\\da-fA-F\\r\\n\\f]", // https://www.w3.org/TR/css-syntax-3/#ident-token-diagram
+        //
+        // Note: we are not 100% aligned with the spec here; the regex
+        // below e.g. accepts leading digits. We'll consider increasing
+        // the alignment in a future major version bump.
+        identifier = "(?:" + escape + "|[\\w-]|[^\\0-\\x7f])+", // Attribute selectors: https://www.w3.org/TR/selectors/#attribute-selectors
         attributes = "\\[" + whitespace + "*(" + identifier + ")(?:" + whitespace + // Operator (capture 2)
         "*([*^$|!~]?=)" + whitespace + // "Attribute values must be CSS identifiers [capture 5] or strings [capture 3 or capture 4]"
         "*(?:'((?:\\\\.|[^\\\\'])*)'|\"((?:\\\\.|[^\\\\\"])*)\"|(" + identifier + "))|)" + whitespace + "*\\]", pseudos = ":(" + identifier + ")(?:\\((" + // To reduce the number of selectors needing tokenize in the preFilter, prefer arguments:
@@ -548,7 +554,7 @@
         }, rinputs = /^(?:input|select|textarea|button)$/i, rheader = /^h\d$/i, // Easily-parseable/retrievable ID or TAG or CLASS selectors
         rquickExpr = /^(?:#([\w-]+)|(\w+)|\.([\w-]+))$/, rsibling = /[+~]/, // CSS escapes
         // https://www.w3.org/TR/CSS21/syndata.html#escaped-characters
-        runescape = new RegExp("\\\\[\\da-fA-F]{1,6}" + whitespace + "?|\\\\([^\\r\\n\\f])", "g"), funescape = function(escape, nonHex) {
+        runescape = new RegExp("\\\\[\\da-fA-F]{1,6}" + whitespace + "?|\\\\([^\\da-fA-F\\r\\n\\f])", "g"), funescape = function(escape, nonHex) {
             var high = "0x" + escape.slice(1) - 0x10000;
             if (nonHex) // Strip the backslash prefix from a non-hex escape sequence
             return nonHex;
@@ -575,7 +581,7 @@
         function safeActiveElement() {
             try {
                 return document.activeElement;
-            } catch (err) {}
+            } catch (_) {}
         }
         // Optimize for push.apply( _, NodeList )
         try {
@@ -584,7 +590,7 @@
             // Detect silently failing push.apply
             // eslint-disable-next-line no-unused-expressions
             arr[preferredDoc.childNodes.length].nodeType;
-        } catch (e) {
+        } catch (_) {
             push = {
                 apply: function(target, els) {
                     pushNative.apply(target, slice.call(els));
@@ -671,7 +677,7 @@
                         try {
                             push.apply(results, newContext.querySelectorAll(newSelector));
                             return results;
-                        } catch (qsaError) {
+                        } catch (_) {
                             nonnativeSelectorCache(selector, true);
                         } finally{
                             if (nid === expando) context.removeAttribute("id");
@@ -712,7 +718,7 @@
             var el = document.createElement("fieldset");
             try {
                 return !!fn(el);
-            } catch (e) {
+            } catch (_) {
                 return false;
             } finally{
                 // Remove from its parent by default
@@ -856,7 +862,7 @@
                 try {
                     document.querySelector(":has(*,:jqfake)");
                     return false;
-                } catch (e) {
+                } catch (_) {
                     return true;
                 }
             });
@@ -975,7 +981,11 @@
 	---------------------------------------------------------------------- */ // Document order sorting
             sortOrder = function(a, b) {
                 // Flag for duplicate removal
-                if (a === b) {
+                // Support: IE 11+, Edge 17 - 18+
+                // IE/Edge sometimes throw a "Permission denied" error when strict-comparing
+                // two documents; shallow comparisons work.
+                // eslint-disable-next-line eqeqeq
+                if (a == b) {
                     hasDuplicate = true;
                     return 0;
                 }
@@ -996,12 +1006,12 @@
                     // IE/Edge sometimes throw a "Permission denied" error when strict-comparing
                     // two documents; shallow comparisons work.
                     // eslint-disable-next-line eqeqeq
-                    if (a === document || a.ownerDocument == preferredDoc && find.contains(preferredDoc, a)) return -1;
+                    if (a == document || a.ownerDocument == preferredDoc && find.contains(preferredDoc, a)) return -1;
                     // Support: IE 11+, Edge 17 - 18+
                     // IE/Edge sometimes throw a "Permission denied" error when strict-comparing
                     // two documents; shallow comparisons work.
                     // eslint-disable-next-line eqeqeq
-                    if (b === document || b.ownerDocument == preferredDoc && find.contains(preferredDoc, b)) return 1;
+                    if (b == document || b.ownerDocument == preferredDoc && find.contains(preferredDoc, b)) return 1;
                     // Maintain original order
                     return sortInput ? indexOf.call(sortInput, a) - indexOf.call(sortInput, b) : 0;
                 }
@@ -1020,7 +1030,7 @@
                 if (ret || support.disconnectedMatch || // As well, disconnected nodes are said to be in a document
                 // fragment in IE 9
                 elem.document && elem.document.nodeType !== 11) return ret;
-            } catch (e) {
+            } catch (_) {
                 nonnativeSelectorCache(expr, true);
             }
             return find(expr, document, null, [
@@ -1446,7 +1456,7 @@
         })Expr.pseudos[i] = createButtonPseudo(i);
         // Easy API for creating new setFilters
         function setFilters() {}
-        setFilters.prototype = Expr.filters = Expr.pseudos;
+        setFilters.prototype = Expr.pseudos;
         Expr.setFilters = new setFilters();
         function tokenize(selector, parseOnly) {
             var matched, match, tokens, type, soFar, groups, preFilters, cached = tokenCache[selector + " "];
@@ -1798,9 +1808,6 @@
             return el.compareDocumentPosition(document.createElement("fieldset")) & 1;
         });
         jQuery.find = find;
-        // Deprecated
-        jQuery.expr[":"] = jQuery.expr.pseudos;
-        jQuery.unique = jQuery.uniqueSort;
         // These have always been private, but they used to be documented as part of
         // Sizzle so let's maintain them for now for backwards compatibility purposes.
         find.compile = compile;
@@ -1813,7 +1820,7 @@
         find.selectors = jQuery.expr;
         find.support = jQuery.support;
         find.uniqueSort = jQuery.uniqueSort;
-    /* eslint-enable */ })();
+    })();
     var dir = function(elem, dir, until) {
         var matched = [], truncate = until !== undefined;
         while((elem = elem[dir]) && elem.nodeType !== 9)if (elem.nodeType === 1) {
@@ -2708,7 +2715,7 @@
             if (typeof data === "string") {
                 try {
                     data = getData(data);
-                } catch (e) {}
+                } catch (_) {}
                 // Make sure we set the data so it isn't changed later
                 dataUser.set(elem, key, data);
             } else data = undefined;
@@ -2762,24 +2769,18 @@
                 dataUser.set(this, key);
             });
             return access(this, function(value) {
-                var data;
                 // The calling jQuery object (element matches) is not empty
                 // (and therefore has an element appears at this[ 0 ]) and the
                 // `value` parameter was not undefined. An empty jQuery object
                 // will result in `undefined` for elem = this[ 0 ] which will
                 // throw an exception if an attempt to read a data cache is made.
-                if (elem && value === undefined) {
-                    // Attempt to get data from the cache
-                    // The key will always be camelCased in Data
-                    data = dataUser.get(elem, key);
-                    if (data !== undefined) return data;
-                    // Attempt to "discover" the data in
-                    // HTML5 custom data-* attrs
-                    data = dataAttr(elem, key);
-                    if (data !== undefined) return data;
-                    // We tried really hard, but the data doesn't exist.
-                    return;
-                }
+                if (elem && value === undefined) // Attempt to get data from the `dataUser` cache.
+                // The key will always be camelCased in Data.
+                // Otherwise, attempt to "discover" the data in
+                // HTML5 custom data-* attrs.
+                // If this fails as well, data doesn't exist, and
+                // we get `undefined`.
+                return dataAttr(elem, key, dataUser.get(elem, key));
                 // Set the data...
                 this.each(function() {
                     // We always store the camelCased key
@@ -3081,7 +3082,8 @@
         // Support: IE <=9 - 11 only
         // Use typeof to avoid zero-argument method invocation on host objects (trac-15151)
         var ret;
-        if (typeof context.getElementsByTagName !== "undefined") ret = context.getElementsByTagName(tag || "*");
+        if (typeof context.getElementsByTagName !== "undefined") // Use slice to snapshot the live collection from gEBTN
+        ret = arr.slice.call(context.getElementsByTagName(tag || "*"));
         else if (typeof context.querySelectorAll !== "undefined") ret = context.querySelectorAll(tag || "*");
         else ret = [];
         if (tag === undefined || tag && nodeName(context, tag)) return jQuery.merge([
@@ -3473,12 +3475,27 @@
             namespace: false,
             handler: function(event) {
                 var result, saved = dataPriv.get(this, type);
+                // This controller function is invoked under multiple circumstances,
+                // differentiated by the stored value in `saved`:
+                // 1. For an outer synthetic `.trigger()`ed event (detected by
+                //    `event.isTrigger & 1` and non-array `saved`), it records arguments
+                //    as an array and fires an [inner] native event to prompt state
+                //    changes that should be observed by registered listeners (such as
+                //    checkbox toggling and focus updating), then clears the stored value.
+                // 2. For an [inner] native event (detected by `saved` being
+                //    an array), it triggers an inner synthetic event, records the
+                //    result, and preempts propagation to further jQuery listeners.
+                // 3. For an inner synthetic event (detected by `event.isTrigger & 1` and
+                //    array `saved`), it prevents double-propagation of surrogate events
+                //    but otherwise allows everything to proceed (particularly including
+                //    further listeners).
+                // Possible `saved` data shapes: `[...], `{ value }`, `false`.
                 if (event.isTrigger & 1 && this[type]) {
                     // Interrupt processing of the outer synthetic .trigger()ed event
-                    if (!saved) {
+                    if (!saved.length) {
                         // Store arguments for use when handling the inner native event
-                        // There will always be at least one argument (an event object), so this array
-                        // will not be confused with a leftover capture object.
+                        // There will always be at least one argument (an event object),
+                        // so this array will not be confused with a leftover capture object.
                         saved = slice.call(arguments);
                         dataPriv.set(this, type, saved);
                         // Trigger the native event and capture its result
@@ -3489,20 +3506,26 @@
                             // Cancel the outer synthetic event
                             event.stopImmediatePropagation();
                             event.preventDefault();
-                            return result;
+                            // Support: Chrome 86+
+                            // In Chrome, if an element having a focusout handler is
+                            // blurred by clicking outside of it, it invokes the handler
+                            // synchronously. If that handler calls `.remove()` on
+                            // the element, the data is cleared, leaving `result`
+                            // undefined. We need to guard against this.
+                            return result && result.value;
                         }
-                    // If this is an inner synthetic event for an event with a bubbling surrogate
-                    // (focus or blur), assume that the surrogate already propagated from triggering
-                    // the native event and prevent that from happening again here.
-                    // This technically gets the ordering wrong w.r.t. to `.trigger()` (in which the
-                    // bubbling surrogate propagates *after* the non-bubbling base), but that seems
-                    // less bad than duplication.
+                    // If this is an inner synthetic event for an event with a bubbling
+                    // surrogate (focus or blur), assume that the surrogate already
+                    // propagated from triggering the native event and prevent that
+                    // from happening again here.
                     } else if ((jQuery.event.special[type] || {}).delegateType) event.stopPropagation();
-                // If this is a native event triggered above, everything is now in order
-                // Fire an inner synthetic event with the original arguments
-                } else if (saved) {
+                // If this is a native event triggered above, everything is now in order.
+                // Fire an inner synthetic event with the original arguments.
+                } else if (saved.length) {
                     // ...and capture the result
-                    dataPriv.set(this, type, jQuery.event.trigger(saved[0], saved.slice(1), this));
+                    dataPriv.set(this, type, {
+                        value: jQuery.event.trigger(saved[0], saved.slice(1), this)
+                    });
                     // Abort handling of the native event by all jQuery handlers while allowing
                     // native handlers on the same element to run. On target, this is achieved
                     // by stopping immediate propagation just on the jQuery event. However,
@@ -4015,7 +4038,7 @@
                         }
                         elem = 0;
                     // If using innerHTML throws an exception, use the fallback method
-                    } catch (e) {}
+                    } catch (_) {}
                 }
                 if (elem) this.empty().append(value);
             }, null, value, arguments.length);
@@ -4076,6 +4099,12 @@
     };
     var rboxStyle = new RegExp(cssExpand.join("|"), "i");
     (function() {
+        var pixelPositionVal, boxSizingReliableVal, scrollboxSizeVal, pixelBoxStylesVal, reliableMarginLeftVal, reliableTrDimensionsVal, reliableColDimensionsVal, container = document.createElement("div"), div = document.createElement("div"), table = document.createElement("table");
+        // Finish early in limited (non-browser) environments
+        if (!div.style) return;
+        function roundPixelMeasures(measure) {
+            return Math.round(parseFloat(measure));
+        }
         // Executing both pixelPosition & boxSizingReliable tests require only one layout
         // so they're executed at the same time to save the second computation.
         function computeStyleTests() {
@@ -4085,7 +4114,14 @@
             div.style.cssText = "position:relative;display:block;box-sizing:border-box;overflow:scroll;margin:auto;border:1px;padding:1px;width:60%;top:1%";
             documentElement.appendChild(container).appendChild(div);
             var divStyle = window1.getComputedStyle(div);
-            pixelPositionVal = divStyle.top !== "1%";
+            // Support: Firefox <=48 - 61 only
+            // Inside hidden iframes computed style is null in old Firefox.
+            pixelPositionVal = divStyle && divStyle.top !== "1%";
+            // Don't run until window is visible (https://github.com/jquery/jquery-ui/issues/2176)
+            if (div.offsetWidth === 0) {
+                documentElement.removeChild(container).textContent = "";
+                return;
+            }
             // Support: Android 4.0 - 4.3 only, Firefox <=3 - 44
             reliableMarginLeftVal = roundPixelMeasures(divStyle.marginLeft) === 12;
             // Support: Android 4.0 - 4.3 only, Safari <=9.1 - 10.1, iOS <=7.0 - 9.3
@@ -4102,16 +4138,55 @@
             div.style.position = "absolute";
             scrollboxSizeVal = roundPixelMeasures(div.offsetWidth / 3) === 12;
             documentElement.removeChild(container);
-            // Nullify the div so it wouldn't be stored in the memory and
-            // it will also be a sign that checks already performed
+            // Nullify the table so it wouldn't be stored in the memory;
+            // it will also be a sign that checks were already performed.
             div = null;
         }
-        function roundPixelMeasures(measure) {
-            return Math.round(parseFloat(measure));
+        // Executing table tests requires only one layout, so they're executed
+        // at the same time to save the second computation.
+        function computeTableStyleTests() {
+            // This is a singleton, we need to execute it only once
+            if (!table) return;
+            var trStyle, col = document.createElement("col"), tr = document.createElement("tr"), td = document.createElement("td");
+            table.style.cssText = "position:absolute;left:-11111px;border-collapse:separate;border-spacing:0";
+            tr.style.cssText = "box-sizing:content-box;border:1px solid;height:1px";
+            td.style.cssText = "height:9px;width:9px;padding:0";
+            col.span = 2;
+            documentElement.appendChild(table).appendChild(col).parentNode.appendChild(tr).appendChild(td).parentNode.appendChild(td.cloneNode(true));
+            // Don't run until window is visible
+            if (table.offsetWidth === 0) {
+                documentElement.removeChild(table);
+                return;
+            }
+            trStyle = window1.getComputedStyle(tr);
+            // Support: Firefox 135+
+            // Firefox always reports computed width as if `span` was 1.
+            // Support: Safari 18.3+
+            // In Safari, computed width for columns is always 0.
+            // In both these browsers, using `offsetWidth` solves the issue.
+            // Support: IE 11+, Edge 15 - 18+
+            // In IE/Edge, `<col>` computed width is `"auto"` unless `width` is set
+            // explicitly via CSS so measurements there remain incorrect. Because of
+            // the lack of a proper workaround, we accept this limitation, treating
+            // IE/Edge as passing the test. Detect them by checking for
+            // `msMatchesSelector`; despite Edge 15+ implementing `matches`, all
+            // IE 9+ and Edge Legacy versions implement `msMatchesSelector` as well.
+            reliableColDimensionsVal = !!documentElement.msMatchesSelector || Math.round(parseFloat(window1.getComputedStyle(col).width)) === 18;
+            // Support: IE 9 - 11+, Edge 15 - 18+
+            // IE/Edge misreport `getComputedStyle` of table rows with width/height
+            // set in CSS while `offset*` properties report correct values.
+            // Behavior in IE 9 is more subtle than in newer versions & it passes
+            // some versions of this test; make sure not to make it pass there!
+            //
+            // Support: Firefox 70+
+            // Only Firefox includes border widths
+            // in computed dimensions for table rows. (gh-4529)
+            reliableTrDimensionsVal = Math.round(parseFloat(trStyle.height) + parseFloat(trStyle.borderTopWidth) + parseFloat(trStyle.borderBottomWidth)) === tr.offsetHeight;
+            documentElement.removeChild(table);
+            // Nullify the table so it wouldn't be stored in the memory;
+            // it will also be a sign that checks were already performed.
+            table = null;
         }
-        var pixelPositionVal, boxSizingReliableVal, scrollboxSizeVal, pixelBoxStylesVal, reliableTrDimensionsVal, reliableMarginLeftVal, container = document.createElement("div"), div = document.createElement("div");
-        // Finish early in limited (non-browser) environments
-        if (!div.style) return;
         // Support: IE <=9 - 11 only
         // Style of cloned element affects source element cloned (trac-8908)
         div.style.backgroundClip = "content-box";
@@ -4138,41 +4213,13 @@
                 computeStyleTests();
                 return scrollboxSizeVal;
             },
-            // Support: IE 9 - 11+, Edge 15 - 18+
-            // IE/Edge misreport `getComputedStyle` of table rows with width/height
-            // set in CSS while `offset*` properties report correct values.
-            // Behavior in IE 9 is more subtle than in newer versions & it passes
-            // some versions of this test; make sure not to make it pass there!
-            //
-            // Support: Firefox 70+
-            // Only Firefox includes border widths
-            // in computed dimensions. (gh-4529)
             reliableTrDimensions: function() {
-                var table, tr, trChild, trStyle;
-                if (reliableTrDimensionsVal == null) {
-                    table = document.createElement("table");
-                    tr = document.createElement("tr");
-                    trChild = document.createElement("div");
-                    table.style.cssText = "position:absolute;left:-11111px;border-collapse:separate";
-                    tr.style.cssText = "box-sizing:content-box;border:1px solid";
-                    // Support: Chrome 86+
-                    // Height set through cssText does not get applied.
-                    // Computed height then comes back as 0.
-                    tr.style.height = "1px";
-                    trChild.style.height = "9px";
-                    // Support: Android 8 Chrome 86+
-                    // In our bodyBackground.html iframe,
-                    // display for all div elements is set to "inline",
-                    // which causes a problem only in Android 8 Chrome 86.
-                    // Ensuring the div is `display: block`
-                    // gets around this issue.
-                    trChild.style.display = "block";
-                    documentElement.appendChild(table).appendChild(tr).appendChild(trChild);
-                    trStyle = window1.getComputedStyle(tr);
-                    reliableTrDimensionsVal = parseInt(trStyle.height, 10) + parseInt(trStyle.borderTopWidth, 10) + parseInt(trStyle.borderBottomWidth, 10) === tr.offsetHeight;
-                    documentElement.removeChild(table);
-                }
+                computeTableStyleTests();
                 return reliableTrDimensionsVal;
+            },
+            reliableColDimensions: function() {
+                computeTableStyleTests();
+                return reliableColDimensionsVal;
             }
         });
     })();
@@ -4187,6 +4234,10 @@
         //   .css('filter') (IE 9 only, trac-12537)
         //   .css('--customProperty) (gh-3144)
         if (computed) {
+            // A fallback to direct property access is needed as `computed`, being
+            // the output of `getComputedStyle`, contains camelCased keys and
+            // `getPropertyValue` requires kebab-case ones.
+            //
             // Support: IE <=9 - 11+
             // IE only supports `"float"` in `getPropertyValue`; in computed styles
             // it's only available as `"cssFloat"`. We no longer modify properties
@@ -4274,10 +4325,7 @@
         if (name in emptyStyle) return name;
         return vendorProps[name] = vendorPropName(name) || name;
     }
-    var // Swappable if display is none or starts with table
-    // except "table", "table-cell", or "table-caption"
-    // See here for display values: https://developer.mozilla.org/en-US/docs/CSS/display
-    rdisplayswap = /^(none|table(?!-c[ea]).+)/, cssShow = {
+    var cssShow = {
         position: "absolute",
         visibility: "hidden",
         display: "block"
@@ -4334,16 +4382,12 @@
             if (!extra) return val;
             val = "auto";
         }
-        // Support: IE 9 - 11 only
+        if (// Fall back to offsetWidth/offsetHeight when value is "auto"
+        // This happens for inline elements with no explicit setting (gh-3571)
+        (val === "auto" || // Support: IE 9 - 11 only
         // Use offsetWidth/offsetHeight for when box sizing is unreliable.
         // In those cases, the computed value can be trusted to be border-box.
-        if ((!support.boxSizingReliable() && isBorderBox || // Support: IE 10 - 11+, Edge 15 - 18+
-        // IE/Edge misreport `getComputedStyle` of table rows with width/height
-        // set in CSS while `offset*` properties report correct values.
-        // Interestingly, in some cases IE 9 doesn't suffer from this issue.
-        !support.reliableTrDimensions() && nodeName(elem, "tr") || // Fall back to offsetWidth/offsetHeight when value is "auto"
-        // This happens for inline elements with no explicit setting (gh-3571)
-        val === "auto" || // Support: Android <=4.1 - 4.3 only
+        !support.boxSizingReliable() && isBorderBox || !support.reliableColDimensions() && nodeName(elem, "col") || !support.reliableTrDimensions() && nodeName(elem, "tr") || // Support: Android <=4.1 - 4.3 only
         // Also use offsetWidth/offsetHeight for misreported inline dimensions (gh-3602)
         !parseFloat(val) && jQuery.css(elem, "display", false, styles) === "inline") && // Make sure the element is visible & connected
         elem.getClientRects().length) {
@@ -4477,15 +4521,9 @@
     ], function(_i, dimension) {
         jQuery.cssHooks[dimension] = {
             get: function(elem, computed, extra) {
-                if (computed) // Certain elements can have dimension info if we invisibly show them
-                // but it must have a current display style that would benefit
-                return rdisplayswap.test(jQuery.css(elem, "display")) && // Support: Safari 8+
-                // Table columns in Safari have non-zero offsetWidth & zero
-                // getBoundingClientRect().width unless display is changed.
-                // Support: IE <=11 only
-                // Running getBoundingClientRect on a disconnected node
-                // in IE throws an error.
-                (!elem.getClientRects().length || !elem.getBoundingClientRect().width) ? swap(elem, cssShow, function() {
+                if (computed) // Elements with `display: none` can have dimension info if
+                // we invisibly show them.
+                return jQuery.css(elem, "display") === "none" ? swap(elem, cssShow, function() {
                     return getWidthOrHeight(elem, dimension, extra);
                 }) : getWidthOrHeight(elem, dimension, extra);
             },
@@ -4937,7 +4975,7 @@
     });
     jQuery.speed = function(speed, easing, fn) {
         var opt = speed && typeof speed === "object" ? jQuery.extend({}, speed) : {
-            complete: fn || !fn && easing || isFunction(speed) && speed,
+            complete: fn || easing || isFunction(speed) && speed,
             duration: speed,
             easing: fn && easing || easing && !isFunction(easing) && easing
         };
@@ -5170,9 +5208,10 @@
     // Hooks for boolean attributes
     boolHook = {
         set: function(elem, value, name) {
+            var strValue = String(value);
             if (value === false) // Remove boolean attributes when set to false
             jQuery.removeAttr(elem, name);
-            else elem.setAttribute(name, name);
+            else elem.setAttribute(name, name.toLowerCase() === "hidden" && strValue.toLowerCase() === "until-found" ? strValue : name);
             return name;
         }
     };
@@ -5184,7 +5223,8 @@
                 // Avoid an infinite loop by temporarily removing this function from the getter
                 handle = attrHandle[lowercaseName];
                 attrHandle[lowercaseName] = ret;
-                ret = getter(elem, name, isXML) != null ? lowercaseName : null;
+                ret = getter(elem, name, isXML);
+                ret = ret == null || lowercaseName === "hidden" && ret.toLowerCase() === "until-found" ? ret : lowercaseName;
                 attrHandle[lowercaseName] = handle;
             }
             return ret;
@@ -5245,21 +5285,21 @@
     // when in an optgroup
     // eslint rule "no-unused-expressions" is disabled for this code
     // since it considers such accessions noop
-    if (!support.optSelected) jQuery.propHooks.selected = {
+    /* eslint-disable no-unused-expressions */ if (!support.optSelected) jQuery.propHooks.selected = {
         get: function(elem) {
-            /* eslint no-unused-expressions: "off" */ var parent = elem.parentNode;
+            var parent = elem.parentNode;
             if (parent && parent.parentNode) parent.parentNode.selectedIndex;
             return null;
         },
         set: function(elem) {
-            /* eslint no-unused-expressions: "off" */ var parent = elem.parentNode;
+            var parent = elem.parentNode;
             if (parent) {
                 parent.selectedIndex;
                 if (parent.parentNode) parent.parentNode.selectedIndex;
             }
         }
     };
-    jQuery.each([
+    /* eslint-enable no-unused-expressions */ jQuery.each([
         "tabIndex",
         "readOnly",
         "maxLength",
@@ -5481,7 +5521,7 @@
         // IE throws on parseFromString with invalid input.
         try {
             xml = new window1.DOMParser().parseFromString(data, "text/xml");
-        } catch (e) {}
+        } catch (_) {}
         parserErrorElem = xml && xml.getElementsByTagName("parsererror")[0];
         if (!xml || parserErrorElem) jQuery.error("Invalid XML: " + (parserErrorElem ? jQuery.map(parserErrorElem.childNodes, function(el) {
             return el.textContent;
@@ -5997,7 +6037,7 @@
                     // Anchor's host property isn't correctly set when s.url is relative
                     urlAnchor.href = urlAnchor.href;
                     s.crossDomain = originAnchor.protocol + "//" + originAnchor.host !== urlAnchor.protocol + "//" + urlAnchor.host;
-                } catch (e) {
+                } catch (_) {
                     // If there is an error parsing the URL, assume it is crossDomain,
                     // it can be rejected by the transport if it is invalid
                     s.crossDomain = true;
@@ -6090,7 +6130,15 @@
             }
             // Callback for when everything is done
             function done(status, nativeStatusText, responses, headers) {
-                var isSuccess, success, error, response, modified, statusText = nativeStatusText;
+                var isSuccess, success, error, response, modified, statusText;
+                if (typeof status === "object") {
+                    // The new, object-based API
+                    nativeStatusText = status.statusText;
+                    responses = status.responses;
+                    headers = status.headers;
+                    status = status.status;
+                }
+                statusText = nativeStatusText;
                 // Ignore repeat invocations
                 if (completed) return;
                 completed = true;
@@ -6275,7 +6323,7 @@
     jQuery.ajaxSettings.xhr = function() {
         try {
             return new window1.XMLHttpRequest();
-        } catch (e) {}
+        } catch (_) {}
     };
     var xhrSuccessStatus = {
         // File protocol always yields status code 0, assume 200
@@ -6316,16 +6364,24 @@
                                 // On a manual native abort, IE9 throws
                                 // errors on any property access that is not readyState
                                 if (typeof xhr.status !== "number") complete(0, "error");
-                                else complete(// File: protocol always yields status 0; see trac-8605, trac-14207
-                                xhr.status, xhr.statusText);
-                            } else complete(xhrSuccessStatus[xhr.status] || xhr.status, xhr.statusText, // Support: IE <=9 only
-                            // IE9 has no XHR2 but throws on binary (trac-11426)
-                            // For XHR2 non-text, let the caller handle it (gh-2498)
-                            (xhr.responseType || "text") !== "text" || typeof xhr.responseText !== "string" ? {
-                                binary: xhr.response
-                            } : {
-                                text: xhr.responseText
-                            }, xhr.getAllResponseHeaders());
+                                else complete({
+                                    // File: protocol always yields status 0; see trac-8605, trac-14207
+                                    status: xhr.status,
+                                    statusText: xhr.statusText
+                                });
+                            } else complete({
+                                status: xhrSuccessStatus[xhr.status] || xhr.status,
+                                statusText: xhr.statusText,
+                                // Support: IE <=9 only
+                                // IE9 has no XHR2 but throws on binary (trac-11426)
+                                // For XHR2 non-text, let the caller handle it (gh-2498)
+                                responses: (xhr.responseType || "text") !== "text" || typeof xhr.responseText !== "string" ? {
+                                    binary: xhr.response
+                                } : {
+                                    text: xhr.responseText
+                                },
+                                headers: xhr.getAllResponseHeaders()
+                            });
                         }
                     };
                 };
@@ -6814,6 +6870,14 @@
     jQuery.trim = function(text) {
         return text == null ? "" : (text + "").replace(rtrim, "$1");
     };
+    jQuery.expr[":"] = jQuery.expr.filters = jQuery.expr.pseudos;
+    jQuery.unique = jQuery.uniqueSort;
+    // Those methods behave like an Array's methods, not like jQuery ones.
+    jQuery.fn.extend({
+        push: push,
+        sort: arr.sort,
+        splice: arr.splice
+    });
     // Register as a named AMD module, since jQuery can be concatenated with other
     // files that may use define, but not via a proper concatenation script that
     // understands anonymous AMD modules. A named AMD is safest and most robust

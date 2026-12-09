@@ -535,7 +535,7 @@ var __exportStar = this && this.__exportStar || function(m, exports1) {
 Object.defineProperty(exports, "__esModule", {
     value: true
 });
-exports.ARCHIVE_TICKET_RELATIONS = exports.ARCHIVE_TICKET_TIMESTAMP_ATTR_SPATIAL = exports.ARCHIVE_TICKET_TIMESTAMP_ATTR_PROCESS = exports.ARCHIVE_TICKET_RELATION_TYPE = exports.ARCHIVE_TICKET_PART_TICKET_RELATION = exports.ARCHIVE_TICKET_PART_TYPE = exports.ARCHIVE_TICKET_PART_RELATION = exports.SPATIAL_ARCHIVE_TICKET_TYPE = exports.SPATIAL_ARCHIVE_TICKET_RELATION = exports.PROCESS_ARCHIVE_TICKET_TYPE = exports.PROCESS_ARCHIVE_TICKET_RELATION = exports._TICKET_PRIORITIES = exports.LOGS_EVENTS_STEPS = exports.LOG_TYPE = exports.LOG_RELATION_NAME = exports.LOG_RELATION_TYPE = exports._DEFAULT_INCIDENTS_NAME = exports.INCIDENT_TYPE = exports.INCIDENT_RELATION_NAME = exports.INCIDENT_RELATION_TYPE = exports.INCIDENT_SECTION_RELATION_NAME = exports.INCIDENT_SECTION_TYPE = exports.INCIDENT_SECTION_RELATION_TYPE = exports._DEFAULT_STEPS = exports._ARCHIVED_STEP = exports.DEFAULT_STEPS = exports.ARCHIVED_STEP = exports.STEP_TYPE = exports.STEP_RELATION_NAME = exports.STEP_RELATION_TYPE = exports._PROCESS_TYPE = exports.PROCESS_RELATION_NAME = exports.PROCESS_RELATION_TYPE = exports.ALARM_RELATION_NAME = exports.TICKET_ATTRIBUTE_OCCURENCE_NAME = exports.TIKET_TYPE = exports.TICKET_RELATION_NAME = exports.TICKET_RELATION_TYPE = exports.TICKET_CONTEXT_SUBTYPE_LIST = exports.TICKET_CONTEXT_TYPE = exports.GEO_TYPES = void 0;
+exports.ARCHIVE_TICKET_RELATIONS = exports.ARCHIVE_TICKET_TIMESTAMP_ATTR_SPATIAL = exports.ARCHIVE_TICKET_TIMESTAMP_ATTR_PROCESS = exports.ARCHIVE_TICKET_RELATION_TYPE = exports.ARCHIVE_TICKET_PART_TICKET_RELATION = exports.ARCHIVE_TICKET_PART_TYPE = exports.ARCHIVE_TICKET_PART_RELATION = exports.SPATIAL_ARCHIVE_TICKET_TYPE = exports.SPATIAL_ARCHIVE_TICKET_RELATION = exports.PROCESS_ARCHIVE_TICKET_TYPE = exports.PROCESS_ARCHIVE_TICKET_RELATION = exports._TICKET_PRIORITIES = exports.LOGS_EVENTS_STEPS = exports.LOG_TYPE = exports.LOG_RELATION_NAME = exports.LOG_RELATION_TYPE = exports._DEFAULT_INCIDENTS_NAME = exports.INCIDENT_TYPE = exports.INCIDENT_RELATION_NAME = exports.INCIDENT_RELATION_TYPE = exports.INCIDENT_SECTION_RELATION_NAME = exports.INCIDENT_SECTION_TYPE = exports.INCIDENT_SECTION_RELATION_TYPE = exports._DEFAULT_STEPS = exports._ARCHIVED_STEP = exports.DEFAULT_STEPS = exports.ARCHIVED_STEP = exports.STEP_TYPE = exports.STEP_RELATION_NAME = exports.STEP_RELATION_TYPE = exports._PROCESS_TYPE = exports.PROCESS_RELATION_NAME = exports.PROCESS_RELATION_TYPE = exports.TICKET_ATTRIBUTE_CATEGORY_NAME = exports.ALARM_RELATION_NAME = exports.TICKET_ATTRIBUTE_OCCURENCE_NAME = exports.TIKET_TYPE = exports.TICKET_RELATION_NAME = exports.TICKET_RELATION_TYPE = exports.TICKET_CONTEXT_SUBTYPE_LIST = exports.TICKET_CONTEXT_TYPE = exports.GEO_TYPES = void 0;
 /*
  * Copyright 2019 SpinalCom - www.spinalcom.com
  *
@@ -580,6 +580,7 @@ exports.TICKET_RELATION_NAME = OLD_CONSTANTS.SPINAL_TICKET_SERVICE_TICKET_RELATI
 exports.TIKET_TYPE = OLD_CONSTANTS.SPINAL_TICKET_SERVICE_TICKET_TYPE;
 exports.TICKET_ATTRIBUTE_OCCURENCE_NAME = 'Occurrence number';
 exports.ALARM_RELATION_NAME = 'hasAlarm';
+exports.TICKET_ATTRIBUTE_CATEGORY_NAME = 'default';
 /////////////////////////////////////////
 /////////////// PROCESS /////////////////
 exports.PROCESS_RELATION_TYPE = OLD_CONSTANTS.SPINAL_TICKET_SERVICE_PROCESS_RELATION_TYPE; // CONTEXT_TO_PROCESS_RELATION_TYPE
@@ -704,9 +705,9 @@ exports.SPINAL_TICKET_SERVICE_STEP_RELATION_NAME = 'SpinalSystemServiceTicketHas
 // export const STEP_RELATION_NAME: string = SPINAL_TICKET_SERVICE_STEP_RELATION_NAME; // PROCESS_TO_STEP_RELATION_NAME
 // export const STEP_TYPE: string = SPINAL_TICKET_SERVICE_STEP_TYPE;
 exports.ARCHIVED_STEP = {
-    name: "Archived",
+    name: 'Archived',
     order: -1,
-    color: "#FF0000"
+    color: '#FF0000'
 };
 exports.DEFAULT_STEPS = [
     {
@@ -761,25 +762,25 @@ var LOGS_EVENTS;
     LOGS_EVENTS[LOGS_EVENTS["move"] = 6] = "move";
 })(LOGS_EVENTS = exports.LOGS_EVENTS || (exports.LOGS_EVENTS = {}));
 exports.EVENTS_TO_LOG = Object.freeze({
-    1: "creation",
-    2: "moveToNext",
-    3: "moveToPrevious",
-    4: "archived",
-    5: "unarchive",
-    6: "move"
+    [LOGS_EVENTS.creation]: 'creation',
+    [LOGS_EVENTS.moveToNext]: 'moveToNext',
+    [LOGS_EVENTS.moveToPrevious]: 'moveToPrevious',
+    [LOGS_EVENTS.archived]: 'archived',
+    [LOGS_EVENTS.unarchive]: 'unarchive',
+    [LOGS_EVENTS.move]: 'move'
 });
 exports.LOG_RELATION_TYPE = exports.SPINAL_TICKET_SERVICE_LOG_RELATION_TYPE;
 exports.LOG_RELATION_NAME = exports.SPINAL_TICKET_SERVICE_LOG_RELATION_NAME;
 exports.LOG_TYPE = exports.SERVICE_LOG_TYPE;
 exports.LOGS_EVENTS_STEPS = LOGS_EVENTS;
 exports.LOGS_EVENTS_STRING = [
-    "none",
-    "creation",
-    "moveToNext",
-    "moveToPrevious",
-    "archived",
-    "unarchive",
-    "move"
+    'none',
+    'creation',
+    'moveToNext',
+    'moveToPrevious',
+    'archived',
+    'unarchive',
+    'move'
 ];
 /////////////////////////////////////////
 /////////////// Target /////////////////
@@ -2026,10 +2027,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("d836a3dc34c0d030").render;
     script.staticRenderFns = require("d836a3dc34c0d030").staticRenderFns;
-    script._scopeId = "data-v-0a2567";
+    script._scopeId = "data-v-c992cb";
     script.__cssModules = require("37f8e31a14bafb62").default;
     require("63aa0a5dea5ddb00").default(script);
-    script.__scopeId = 'data-v-0a2567';
+    script.__scopeId = 'data-v-c992cb';
     script.__file = "createContextDialog.vue";
 };
 initialize();
@@ -2141,10 +2142,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("fbf48d88ca670da1").render;
     script.staticRenderFns = require("fbf48d88ca670da1").staticRenderFns;
-    script._scopeId = "data-v-ce74c0";
+    script._scopeId = "data-v-c87560";
     script.__cssModules = require("13fe14883e1fef94").default;
     require("9a7b7b51be1f170f").default(script);
-    script.__scopeId = 'data-v-ce74c0';
+    script.__scopeId = 'data-v-c87560';
     script.__file = "sortable-list.vue";
 };
 initialize();
@@ -2203,10 +2204,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("ee825984db4399a6").render;
     script.staticRenderFns = require("ee825984db4399a6").staticRenderFns;
-    script._scopeId = "data-v-e8de4c";
+    script._scopeId = "data-v-ec6a93";
     script.__cssModules = require("760e3e23d88ca595").default;
     require("b97cff2841900a4b").default(script);
-    script.__scopeId = 'data-v-e8de4c';
+    script.__scopeId = 'data-v-ec6a93';
     script.__file = "popover.vue";
 };
 initialize();
@@ -2622,10 +2623,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("7d4b323774cff46e").render;
     script.staticRenderFns = require("7d4b323774cff46e").staticRenderFns;
-    script._scopeId = "data-v-adc56e";
+    script._scopeId = "data-v-441e53";
     script.__cssModules = require("c687d9d6b7466d02").default;
     require("d0836959917586b9").default(script);
-    script.__scopeId = 'data-v-adc56e';
+    script.__scopeId = 'data-v-441e53';
     script.__file = "createProcessDialog.vue";
 };
 initialize();
@@ -2776,10 +2777,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("90e36e69e10b6f8a").render;
     script.staticRenderFns = require("90e36e69e10b6f8a").staticRenderFns;
-    script._scopeId = "data-v-70743b";
+    script._scopeId = "data-v-8b66dd";
     script.__cssModules = require("49708d7946b8d98").default;
     require("c7cd1b6a91790da7").default(script);
-    script.__scopeId = 'data-v-70743b';
+    script.__scopeId = 'data-v-8b66dd';
     script.__file = "createStepDialog.vue";
 };
 initialize();
@@ -3042,10 +3043,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("2a9a142d6cb891fa").render;
     script.staticRenderFns = require("2a9a142d6cb891fa").staticRenderFns;
-    script._scopeId = "data-v-92f705";
+    script._scopeId = "data-v-18d518";
     script.__cssModules = require("7be61592bcdfe25d").default;
     require("5d93fc935e3f9787").default(script);
-    script.__scopeId = 'data-v-92f705';
+    script.__scopeId = 'data-v-18d518';
     script.__file = "createTicket.vue";
 };
 initialize();
@@ -3193,10 +3194,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("32af7a28fa65dbc").render;
     script.staticRenderFns = require("32af7a28fa65dbc").staticRenderFns;
-    script._scopeId = "data-v-314e63";
+    script._scopeId = "data-v-cfb62a";
     script.__cssModules = require("b804daa960246aa7").default;
     require("c8dd0f5c980dbade").default(script);
-    script.__scopeId = 'data-v-314e63';
+    script.__scopeId = 'data-v-cfb62a';
     script.__file = "attachment.vue";
 };
 initialize();
@@ -3568,10 +3569,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("fff3494e17408c36").render;
     script.staticRenderFns = require("fff3494e17408c36").staticRenderFns;
-    script._scopeId = "data-v-270f7e";
+    script._scopeId = "data-v-291269";
     script.__cssModules = require("45d66c9f784c0393").default;
     require("58b0fd2d0d08ca1a").default(script);
-    script.__scopeId = 'data-v-270f7e';
+    script.__scopeId = 'data-v-291269';
     script.__file = "selectProcessDialog.vue";
 };
 initialize();
@@ -3779,10 +3780,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("2b08c376d05d1b63").render;
     script.staticRenderFns = require("2b08c376d05d1b63").staticRenderFns;
-    script._scopeId = "data-v-c478b6";
+    script._scopeId = "data-v-2d3fb3";
     script.__cssModules = require("6102d4c68b0ec87e").default;
     require("980cbab45a6f82ae").default(script);
-    script.__scopeId = 'data-v-c478b6';
+    script.__scopeId = 'data-v-2d3fb3';
     script.__file = "selectProcess.vue";
 };
 initialize();
@@ -3842,10 +3843,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("3f373969f3c4e449").render;
     script.staticRenderFns = require("3f373969f3c4e449").staticRenderFns;
-    script._scopeId = "data-v-a826f5";
+    script._scopeId = "data-v-744f05";
     script.__cssModules = require("269f43c875d733f1").default;
     require("deed5c0e56ce1834").default(script);
-    script.__scopeId = 'data-v-a826f5';
+    script.__scopeId = 'data-v-744f05';
     script.__file = "linkerTemplate.vue";
 };
 initialize();
@@ -4034,10 +4035,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("f135a6e79fc69328").render;
     script.staticRenderFns = require("f135a6e79fc69328").staticRenderFns;
-    script._scopeId = "data-v-a8c81c";
+    script._scopeId = "data-v-afea8d";
     script.__cssModules = require("7afe6bbff0d12208").default;
     require("723f4a2f178fd8d").default(script);
-    script.__scopeId = 'data-v-a8c81c';
+    script.__scopeId = 'data-v-afea8d';
     script.__file = "tickets.vue";
 };
 initialize();
@@ -4590,9 +4591,9 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("7c090ac03f1172ab").render;
     script.staticRenderFns = require("7c090ac03f1172ab").staticRenderFns;
-    script._scopeId = "data-v-65e5e0";
+    script._scopeId = "data-v-ae42d4";
     require("a04b81f91a386088").default(script);
-    script.__scopeId = 'data-v-65e5e0';
+    script.__scopeId = 'data-v-ae42d4';
     script.__file = "createCommonIncidentDialog.vue";
 };
 initialize();
@@ -4749,9 +4750,9 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("4bad814cd7478395").render;
     script.staticRenderFns = require("4bad814cd7478395").staticRenderFns;
-    script._scopeId = "data-v-29fd08";
+    script._scopeId = "data-v-25c923";
     require("2ff6b6e4780659e1").default(script);
-    script.__scopeId = 'data-v-29fd08';
+    script.__scopeId = 'data-v-25c923';
     script.__file = "confirmDialog.vue";
 };
 initialize();
@@ -4923,10 +4924,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("33ca3de3f0b78fa6").render;
     script.staticRenderFns = require("33ca3de3f0b78fa6").staticRenderFns;
-    script._scopeId = "data-v-ca358f";
+    script._scopeId = "data-v-740e09";
     script.__cssModules = require("164364fc4e972210").default;
     require("8c153075a9921c7b").default(script);
-    script.__scopeId = 'data-v-ca358f';
+    script.__scopeId = 'data-v-740e09';
     script.__file = "ticketManager.vue";
 };
 initialize();
@@ -5148,10 +5149,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("21fc7ed871838a40").render;
     script.staticRenderFns = require("21fc7ed871838a40").staticRenderFns;
-    script._scopeId = "data-v-45826b";
+    script._scopeId = "data-v-27e04c";
     script.__cssModules = require("6b2391558e1fd5fe").default;
     require("8827f89ab071d040").default(script);
-    script.__scopeId = 'data-v-45826b';
+    script.__scopeId = 'data-v-27e04c';
     script.__file = "listItem.vue";
 };
 initialize();
@@ -5327,10 +5328,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("77f58d716a2be9ff").render;
     script.staticRenderFns = require("77f58d716a2be9ff").staticRenderFns;
-    script._scopeId = "data-v-add9b8";
+    script._scopeId = "data-v-0f2a5c";
     script.__cssModules = require("66789ab74fc1e3be").default;
     require("d87bf35bc4a1bc05").default(script);
-    script.__scopeId = 'data-v-add9b8';
+    script.__scopeId = 'data-v-0f2a5c';
     script.__file = "ticketDetailPanel.vue";
 };
 initialize();
@@ -5503,10 +5504,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("69e34190bc6f882f").render;
     script.staticRenderFns = require("69e34190bc6f882f").staticRenderFns;
-    script._scopeId = "data-v-dad557";
+    script._scopeId = "data-v-c04990";
     script.__cssModules = require("a6f3498e43a5c761").default;
     require("2f5f283f7ca69a1c").default(script);
-    script.__scopeId = 'data-v-dad557';
+    script.__scopeId = 'data-v-c04990';
     script.__file = "logsTemplate.vue";
 };
 initialize();
@@ -5542,10 +5543,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("9e83154f6a351c5e").render;
     script.staticRenderFns = require("9e83154f6a351c5e").staticRenderFns;
-    script._scopeId = "data-v-532470";
+    script._scopeId = "data-v-9e280d";
     script.__cssModules = require("4ee95ee082b4da19").default;
     require("27cf93e5c6f22942").default(script);
-    script.__scopeId = 'data-v-532470';
+    script.__scopeId = 'data-v-9e280d';
     script.__file = "log.vue";
 };
 initialize();
@@ -5948,10 +5949,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("7ef26c3c921fa345").render;
     script.staticRenderFns = require("7ef26c3c921fa345").staticRenderFns;
-    script._scopeId = "data-v-34fc86";
+    script._scopeId = "data-v-3067f0";
     script.__cssModules = require("ff2e9f09d31e01b1").default;
     require("804fe3fdf9254fc").default(script);
-    script.__scopeId = 'data-v-34fc86';
+    script.__scopeId = 'data-v-3067f0';
     script.__file = "manageTicketPanel.vue";
 };
 initialize();
