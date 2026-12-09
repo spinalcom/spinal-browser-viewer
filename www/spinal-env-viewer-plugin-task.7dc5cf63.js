@@ -812,10 +812,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("afaf2aca2b688c41").render;
     script.staticRenderFns = require("afaf2aca2b688c41").staticRenderFns;
-    script._scopeId = "data-v-ca28c0";
+    script._scopeId = "data-v-4992bd";
     script.__cssModules = require("eddd5913f351f4d9").default;
     require("bcd742a27c4e10ed").default(script);
-    script.__scopeId = 'data-v-ca28c0';
+    script.__scopeId = 'data-v-4992bd';
     script.__file = "createContext.vue";
 };
 initialize();
@@ -951,10 +951,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("eab3ad9ba127c69c").render;
     script.staticRenderFns = require("eab3ad9ba127c69c").staticRenderFns;
-    script._scopeId = "data-v-278503";
+    script._scopeId = "data-v-5a17ab";
     script.__cssModules = require("d9daa9149bef7af8").default;
     require("121d70f81f8324ea").default(script);
-    script.__scopeId = 'data-v-278503';
+    script.__scopeId = 'data-v-5a17ab';
     script.__file = "createTask.vue";
 };
 initialize();
@@ -8629,7 +8629,7 @@ exports.VERSION = VERSION;
 exports.Zone = Zone;
 
 },{}],"eCo7f":[function(require,module,exports,__globalThis) {
-module.exports = JSON.parse("{\"_from\":\"weekstart@^1.0.1\",\"_id\":\"weekstart@1.1.0\",\"_inBundle\":false,\"_integrity\":\"sha512-ZO3I7c7J9nwGN1PZKZeBYAsuwWEsCOZi5T68cQoVNYrzrpp5Br0Bgi0OF4l8kH/Ez7nKfxa5mSsXjsgris3+qg==\",\"_location\":\"/weekstart\",\"_phantomChildren\":{},\"_requested\":{\"type\":\"range\",\"registry\":true,\"raw\":\"weekstart@^1.0.1\",\"name\":\"weekstart\",\"escapedName\":\"weekstart\",\"rawSpec\":\"^1.0.1\",\"saveSpec\":null,\"fetchSpec\":\"^1.0.1\"},\"_requiredBy\":[\"/spinal-env-viewer-plugin-task\"],\"_resolved\":\"https://registry.npmjs.org/weekstart/-/weekstart-1.1.0.tgz\",\"_shasum\":\"af642eb10dc24b1af9d4dcc0415056edc087b897\",\"_spec\":\"weekstart@^1.0.1\",\"_where\":\"/tmp/spinal-utils/94b41f91-d374-4771-87b5-27ced6f04b14/repositories\",\"author\":{\"name\":\"Denis Sikuler\"},\"bugs\":{\"url\":\"https://github.com/gamtiq/weekstart/issues\"},\"bundleDependencies\":false,\"deprecated\":false,\"description\":\"Library to get first day of week.\",\"devDependencies\":{\"@babel/preset-env\":\"^7.13.10\",\"eslint\":\"^7.22.0\",\"eslint-config-guard\":\"^2.0.1\",\"ink-docstrap\":\"1.3.2\",\"jest\":\"^26.6.3\",\"jsdoc\":\"^3.6.6\",\"jsdoc-file\":\"^1.0.1\",\"microbundle\":\"0.4.4\",\"version-bump-prompt\":\"^6.1.0\"},\"files\":[\"dist\",\"full.js\",\"full.d.ts\",\"index.d.ts\",\"src\",\"History.md\"],\"homepage\":\"https://github.com/gamtiq/weekstart\",\"keywords\":[\"week\",\"start\",\"first\",\"day\",\"locale\",\"country\",\"region\"],\"license\":\"MIT\",\"main\":\"dist/commonjs/main.js\",\"module\":\"dist/es-module/main.js\",\"name\":\"weekstart\",\"repository\":{\"type\":\"git\",\"url\":\"git://github.com/gamtiq/weekstart.git\"},\"scripts\":{\"all\":\"npm run check-all && npm run doc && npm run build\",\"build\":\"npm run build-umd && npm run build-commonjs && npm run build-esm && npm run build-umd-min\",\"build-commonjs\":\"microbundle build \\\"src/!(*.test).js\\\" --output dist/commonjs --format cjs --strict --no-compress\",\"build-esm\":\"microbundle build \\\"src/!(*.test).js\\\" --output dist/es-module --format es --no-compress\",\"build-umd\":\"microbundle build src/main.js src/full.js --output dist --format umd --strict --no-compress\",\"build-umd-min\":\"microbundle build src/main.js src/full.js --output dist/min --format umd --strict\",\"check\":\"npm run lint && npm test\",\"check-all\":\"npm run lint-all && npm test\",\"doc\":\"jsdoc -c jsdoc-conf.js\",\"lint\":\"eslint --cache --max-warnings 0 \\\"**/*.js\\\"\",\"lint-all\":\"eslint --max-warnings 0 \\\"**/*.js\\\"\",\"lint-all-error\":\"eslint \\\"**/*.js\\\"\",\"lint-error\":\"eslint --cache \\\"**/*.js\\\"\",\"release\":\"bump patch --commit --tag --all --push package.json package-lock.json bower.json component.json\",\"release-major\":\"bump major --commit --tag --all --push package.json package-lock.json bower.json component.json\",\"release-minor\":\"bump minor --commit --tag --all --push package.json package-lock.json bower.json component.json\",\"test\":\"jest\"},\"types\":\"./index.d.ts\",\"umd:main\":\"dist/main.js\",\"version\":\"1.1.0\"}");
+module.exports = JSON.parse("{\"name\":\"weekstart\",\"version\":\"1.1.0\",\"description\":\"Library to get first day of week.\",\"homepage\":\"https://github.com/gamtiq/weekstart\",\"main\":\"dist/commonjs/main.js\",\"module\":\"dist/es-module/main.js\",\"umd:main\":\"dist/main.js\",\"files\":[\"dist\",\"full.js\",\"full.d.ts\",\"index.d.ts\",\"src\",\"History.md\"],\"keywords\":[\"week\",\"start\",\"first\",\"day\",\"locale\",\"country\",\"region\"],\"devDependencies\":{\"@babel/preset-env\":\"^7.13.10\",\"eslint\":\"^7.22.0\",\"eslint-config-guard\":\"^2.0.1\",\"ink-docstrap\":\"1.3.2\",\"jest\":\"^26.6.3\",\"jsdoc\":\"^3.6.6\",\"jsdoc-file\":\"^1.0.1\",\"microbundle\":\"0.4.4\",\"version-bump-prompt\":\"^6.1.0\"},\"scripts\":{\"lint\":\"eslint --cache --max-warnings 0 \\\"**/*.js\\\"\",\"lint-error\":\"eslint --cache \\\"**/*.js\\\"\",\"lint-all\":\"eslint --max-warnings 0 \\\"**/*.js\\\"\",\"lint-all-error\":\"eslint \\\"**/*.js\\\"\",\"test\":\"jest\",\"check\":\"npm run lint && npm test\",\"check-all\":\"npm run lint-all && npm test\",\"doc\":\"jsdoc -c jsdoc-conf.js\",\"build-commonjs\":\"microbundle build \\\"src/!(*.test).js\\\" --output dist/commonjs --format cjs --strict --no-compress\",\"build-esm\":\"microbundle build \\\"src/!(*.test).js\\\" --output dist/es-module --format es --no-compress\",\"build-umd\":\"microbundle build src/main.js src/full.js --output dist --format umd --strict --no-compress\",\"build-umd-min\":\"microbundle build src/main.js src/full.js --output dist/min --format umd --strict\",\"build\":\"npm run build-umd && npm run build-commonjs && npm run build-esm && npm run build-umd-min\",\"all\":\"npm run check-all && npm run doc && npm run build\",\"release\":\"bump patch --commit --tag --all --push package.json package-lock.json bower.json component.json\",\"release-minor\":\"bump minor --commit --tag --all --push package.json package-lock.json bower.json component.json\",\"release-major\":\"bump major --commit --tag --all --push package.json package-lock.json bower.json component.json\"},\"author\":{\"name\":\"Denis Sikuler\"},\"repository\":{\"type\":\"git\",\"url\":\"git://github.com/gamtiq/weekstart.git\"},\"bugs\":{\"url\":\"https://github.com/gamtiq/weekstart/issues\"},\"license\":\"MIT\",\"types\":\"./index.d.ts\"}");
 
 },{}],"17COp":[function(require,module,exports,__globalThis) {
 var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
@@ -9004,10 +9004,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("4c9610db9930cda0").render;
     script.staticRenderFns = require("4c9610db9930cda0").staticRenderFns;
-    script._scopeId = "data-v-b175ae";
+    script._scopeId = "data-v-0f6726";
     script.__cssModules = require("a490e9667cd5bd7b").default;
     require("1b7c393ee2db24ae").default(script);
-    script.__scopeId = 'data-v-b175ae';
+    script.__scopeId = 'data-v-0f6726';
     script.__file = "selectTaskGroup.vue";
 };
 initialize();
@@ -9191,10 +9191,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("45c800af33994312").render;
     script.staticRenderFns = require("45c800af33994312").staticRenderFns;
-    script._scopeId = "data-v-67c390";
+    script._scopeId = "data-v-ab70b5";
     script.__cssModules = require("e9a23165bbfba54b").default;
     require("b3b0f83539f0b032").default(script);
-    script.__scopeId = 'data-v-67c390';
+    script.__scopeId = 'data-v-ab70b5';
     script.__file = "linkerTemplate.vue";
 };
 initialize();
@@ -9377,10 +9377,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("a563f5172073b9f4").render;
     script.staticRenderFns = require("a563f5172073b9f4").staticRenderFns;
-    script._scopeId = "data-v-91c9e1";
+    script._scopeId = "data-v-ae9306";
     script.__cssModules = require("9517306d6cc6f344").default;
     require("a9d689fe9e3b139f").default(script);
-    script.__scopeId = 'data-v-91c9e1';
+    script.__scopeId = 'data-v-ae9306';
     script.__file = "taskForm.vue";
 };
 initialize();
@@ -9833,10 +9833,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("514cfec9e1b06c8a").render;
     script.staticRenderFns = require("514cfec9e1b06c8a").staticRenderFns;
-    script._scopeId = "data-v-c5ff53";
+    script._scopeId = "data-v-114623";
     script.__cssModules = require("5c00754cbd2fbc0b").default;
     require("7f6c472c046f6889").default(script);
-    script.__scopeId = 'data-v-c5ff53';
+    script.__scopeId = 'data-v-114623';
     script.__file = "editTask.vue";
 };
 initialize();
@@ -10102,10 +10102,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("16801a9635acd63a").render;
     script.staticRenderFns = require("16801a9635acd63a").staticRenderFns;
-    script._scopeId = "data-v-3fafcd";
+    script._scopeId = "data-v-09fc66";
     script.__cssModules = require("c5c5dbd9cc614553").default;
     require("77091d72c75ddf65").default(script);
-    script.__scopeId = 'data-v-3fafcd';
+    script.__scopeId = 'data-v-09fc66';
     script.__file = "confirm-dialog.vue";
 };
 initialize();
@@ -10306,10 +10306,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("e620721d38dc7ea0").render;
     script.staticRenderFns = require("e620721d38dc7ea0").staticRenderFns;
-    script._scopeId = "data-v-6ce78e";
+    script._scopeId = "data-v-c5bd67";
     script.__cssModules = require("79c263eab6af1ba8").default;
     require("694610824cca8b76").default(script);
-    script.__scopeId = 'data-v-6ce78e';
+    script.__scopeId = 'data-v-c5bd67';
     script.__file = "delete-all.vue";
 };
 initialize();
@@ -10742,10 +10742,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("a194596b385a160c").render;
     script.staticRenderFns = require("a194596b385a160c").staticRenderFns;
-    script._scopeId = "data-v-4434b9";
+    script._scopeId = "data-v-dd8064";
     script.__cssModules = require("9a02250486fd93ad").default;
     require("a75fa4f2f30d6f54").default(script);
-    script.__scopeId = 'data-v-4434b9';
+    script.__scopeId = 'data-v-dd8064';
     script.__file = "taskPanel.vue";
 };
 initialize();
@@ -14644,10 +14644,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("7d5d115ed5c99cc4").render;
     script.staticRenderFns = require("7d5d115ed5c99cc4").staticRenderFns;
-    script._scopeId = "data-v-a035bb";
+    script._scopeId = "data-v-c8bf71";
     script.__cssModules = require("fb85bef0ae0e808d").default;
     require("531be01f15003f72").default(script);
-    script.__scopeId = 'data-v-a035bb';
+    script.__scopeId = 'data-v-c8bf71';
     script.__file = "seeEventDetail.vue";
 };
 initialize();
@@ -14757,10 +14757,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("8f19034ced63ec75").render;
     script.staticRenderFns = require("8f19034ced63ec75").staticRenderFns;
-    script._scopeId = "data-v-c77a68";
+    script._scopeId = "data-v-2638f2";
     script.__cssModules = require("6d93f73c355fb1c8").default;
     require("7d6af082d6d7a8a3").default(script);
-    script.__scopeId = 'data-v-c77a68';
+    script.__scopeId = 'data-v-2638f2';
     script.__file = "tasksCalendar.vue";
 };
 initialize();

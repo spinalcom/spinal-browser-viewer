@@ -719,10 +719,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("c7abcc866f4ec8fc").render;
     script.staticRenderFns = require("c7abcc866f4ec8fc").staticRenderFns;
-    script._scopeId = "data-v-88da47";
+    script._scopeId = "data-v-d8e24a";
     script.__cssModules = require("464d0e3b2573882").default;
     require("868f24a75dd03ab3").default(script);
-    script.__scopeId = 'data-v-88da47';
+    script.__scopeId = 'data-v-d8e24a';
     script.__file = "LinkAndManageContextTicketMission.vue";
 };
 initialize();
@@ -892,10 +892,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("ecc6fbc64b412399").render;
     script.staticRenderFns = require("ecc6fbc64b412399").staticRenderFns;
-    script._scopeId = "data-v-dbac3a";
+    script._scopeId = "data-v-b43c08";
     script.__cssModules = require("2a4879a533ff3461").default;
     require("4f0e981a37fbdff").default(script);
-    script.__scopeId = 'data-v-dbac3a';
+    script.__scopeId = 'data-v-b43c08';
     script.__file = "SetUpSelectedOrgan.vue";
 };
 initialize();
@@ -1046,9 +1046,9 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("88115b8567a89d2d").render;
     script.staticRenderFns = require("88115b8567a89d2d").staticRenderFns;
-    script._scopeId = "data-v-16545c";
+    script._scopeId = "data-v-93f95e";
     require("d9d674d478874ccd").default(script);
-    script.__scopeId = 'data-v-16545c';
+    script.__scopeId = 'data-v-93f95e';
     script.__file = "SetUpToolbar.vue";
 };
 initialize();
@@ -1381,10 +1381,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("b8a75d10a77357ec").render;
     script.staticRenderFns = require("b8a75d10a77357ec").staticRenderFns;
-    script._scopeId = "data-v-e2447a";
+    script._scopeId = "data-v-f64c18";
     script.__cssModules = require("65a9b5f443759b37").default;
     require("53521bcc04d2aa60").default(script);
-    script.__scopeId = 'data-v-e2447a';
+    script.__scopeId = 'data-v-f64c18';
     script.__file = "SetUpContextEquip.vue";
 };
 initialize();
@@ -1868,7 +1868,7 @@ var __exportStar = this && this.__exportStar || function(m, exports1) {
 Object.defineProperty(exports, "__esModule", {
     value: true
 });
-exports.ARCHIVE_TICKET_RELATIONS = exports.ARCHIVE_TICKET_TIMESTAMP_ATTR_SPATIAL = exports.ARCHIVE_TICKET_TIMESTAMP_ATTR_PROCESS = exports.ARCHIVE_TICKET_RELATION_TYPE = exports.ARCHIVE_TICKET_PART_TICKET_RELATION = exports.ARCHIVE_TICKET_PART_TYPE = exports.ARCHIVE_TICKET_PART_RELATION = exports.SPATIAL_ARCHIVE_TICKET_TYPE = exports.SPATIAL_ARCHIVE_TICKET_RELATION = exports.PROCESS_ARCHIVE_TICKET_TYPE = exports.PROCESS_ARCHIVE_TICKET_RELATION = exports._TICKET_PRIORITIES = exports.LOGS_EVENTS_STEPS = exports.LOG_TYPE = exports.LOG_RELATION_NAME = exports.LOG_RELATION_TYPE = exports._DEFAULT_INCIDENTS_NAME = exports.INCIDENT_TYPE = exports.INCIDENT_RELATION_NAME = exports.INCIDENT_RELATION_TYPE = exports.INCIDENT_SECTION_RELATION_NAME = exports.INCIDENT_SECTION_TYPE = exports.INCIDENT_SECTION_RELATION_TYPE = exports._DEFAULT_STEPS = exports._ARCHIVED_STEP = exports.DEFAULT_STEPS = exports.ARCHIVED_STEP = exports.STEP_TYPE = exports.STEP_RELATION_NAME = exports.STEP_RELATION_TYPE = exports._PROCESS_TYPE = exports.PROCESS_RELATION_NAME = exports.PROCESS_RELATION_TYPE = exports.ALARM_RELATION_NAME = exports.TICKET_ATTRIBUTE_OCCURENCE_NAME = exports.TIKET_TYPE = exports.TICKET_RELATION_NAME = exports.TICKET_RELATION_TYPE = exports.TICKET_CONTEXT_SUBTYPE_LIST = exports.TICKET_CONTEXT_TYPE = exports.GEO_TYPES = void 0;
+exports.ARCHIVE_TICKET_RELATIONS = exports.ARCHIVE_TICKET_TIMESTAMP_ATTR_SPATIAL = exports.ARCHIVE_TICKET_TIMESTAMP_ATTR_PROCESS = exports.ARCHIVE_TICKET_RELATION_TYPE = exports.ARCHIVE_TICKET_PART_TICKET_RELATION = exports.ARCHIVE_TICKET_PART_TYPE = exports.ARCHIVE_TICKET_PART_RELATION = exports.SPATIAL_ARCHIVE_TICKET_TYPE = exports.SPATIAL_ARCHIVE_TICKET_RELATION = exports.PROCESS_ARCHIVE_TICKET_TYPE = exports.PROCESS_ARCHIVE_TICKET_RELATION = exports._TICKET_PRIORITIES = exports.LOGS_EVENTS_STEPS = exports.LOG_TYPE = exports.LOG_RELATION_NAME = exports.LOG_RELATION_TYPE = exports._DEFAULT_INCIDENTS_NAME = exports.INCIDENT_TYPE = exports.INCIDENT_RELATION_NAME = exports.INCIDENT_RELATION_TYPE = exports.INCIDENT_SECTION_RELATION_NAME = exports.INCIDENT_SECTION_TYPE = exports.INCIDENT_SECTION_RELATION_TYPE = exports._DEFAULT_STEPS = exports._ARCHIVED_STEP = exports.DEFAULT_STEPS = exports.ARCHIVED_STEP = exports.STEP_TYPE = exports.STEP_RELATION_NAME = exports.STEP_RELATION_TYPE = exports._PROCESS_TYPE = exports.PROCESS_RELATION_NAME = exports.PROCESS_RELATION_TYPE = exports.TICKET_ATTRIBUTE_CATEGORY_NAME = exports.ALARM_RELATION_NAME = exports.TICKET_ATTRIBUTE_OCCURENCE_NAME = exports.TIKET_TYPE = exports.TICKET_RELATION_NAME = exports.TICKET_RELATION_TYPE = exports.TICKET_CONTEXT_SUBTYPE_LIST = exports.TICKET_CONTEXT_TYPE = exports.GEO_TYPES = void 0;
 /*
  * Copyright 2019 SpinalCom - www.spinalcom.com
  *
@@ -1913,6 +1913,7 @@ exports.TICKET_RELATION_NAME = OLD_CONSTANTS.SPINAL_TICKET_SERVICE_TICKET_RELATI
 exports.TIKET_TYPE = OLD_CONSTANTS.SPINAL_TICKET_SERVICE_TICKET_TYPE;
 exports.TICKET_ATTRIBUTE_OCCURENCE_NAME = 'Occurrence number';
 exports.ALARM_RELATION_NAME = 'hasAlarm';
+exports.TICKET_ATTRIBUTE_CATEGORY_NAME = 'default';
 /////////////////////////////////////////
 /////////////// PROCESS /////////////////
 exports.PROCESS_RELATION_TYPE = OLD_CONSTANTS.SPINAL_TICKET_SERVICE_PROCESS_RELATION_TYPE; // CONTEXT_TO_PROCESS_RELATION_TYPE
@@ -2037,9 +2038,9 @@ exports.SPINAL_TICKET_SERVICE_STEP_RELATION_NAME = 'SpinalSystemServiceTicketHas
 // export const STEP_RELATION_NAME: string = SPINAL_TICKET_SERVICE_STEP_RELATION_NAME; // PROCESS_TO_STEP_RELATION_NAME
 // export const STEP_TYPE: string = SPINAL_TICKET_SERVICE_STEP_TYPE;
 exports.ARCHIVED_STEP = {
-    name: "Archived",
+    name: 'Archived',
     order: -1,
-    color: "#FF0000"
+    color: '#FF0000'
 };
 exports.DEFAULT_STEPS = [
     {
@@ -2094,25 +2095,25 @@ var LOGS_EVENTS;
     LOGS_EVENTS[LOGS_EVENTS["move"] = 6] = "move";
 })(LOGS_EVENTS = exports.LOGS_EVENTS || (exports.LOGS_EVENTS = {}));
 exports.EVENTS_TO_LOG = Object.freeze({
-    1: "creation",
-    2: "moveToNext",
-    3: "moveToPrevious",
-    4: "archived",
-    5: "unarchive",
-    6: "move"
+    [LOGS_EVENTS.creation]: 'creation',
+    [LOGS_EVENTS.moveToNext]: 'moveToNext',
+    [LOGS_EVENTS.moveToPrevious]: 'moveToPrevious',
+    [LOGS_EVENTS.archived]: 'archived',
+    [LOGS_EVENTS.unarchive]: 'unarchive',
+    [LOGS_EVENTS.move]: 'move'
 });
 exports.LOG_RELATION_TYPE = exports.SPINAL_TICKET_SERVICE_LOG_RELATION_TYPE;
 exports.LOG_RELATION_NAME = exports.SPINAL_TICKET_SERVICE_LOG_RELATION_NAME;
 exports.LOG_TYPE = exports.SERVICE_LOG_TYPE;
 exports.LOGS_EVENTS_STEPS = LOGS_EVENTS;
 exports.LOGS_EVENTS_STRING = [
-    "none",
-    "creation",
-    "moveToNext",
-    "moveToPrevious",
-    "archived",
-    "unarchive",
-    "move"
+    'none',
+    'creation',
+    'moveToNext',
+    'moveToPrevious',
+    'archived',
+    'unarchive',
+    'move'
 ];
 /////////////////////////////////////////
 /////////////// Target /////////////////

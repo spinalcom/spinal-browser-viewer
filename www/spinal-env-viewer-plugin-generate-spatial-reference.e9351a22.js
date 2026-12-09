@@ -265,10 +265,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("cf0aeb7a2db2442").render;
     script.staticRenderFns = require("cf0aeb7a2db2442").staticRenderFns;
-    script._scopeId = "data-v-a51249";
+    script._scopeId = "data-v-6ff1fc";
     script.__cssModules = require("deac2695f5dda173").default;
     require("45325a20062400ab").default(script);
-    script.__scopeId = 'data-v-a51249';
+    script.__scopeId = 'data-v-6ff1fc';
     script.__file = "SelectModelModal.vue";
 };
 initialize();
@@ -284,6 +284,9 @@ var _advencedSelectModelVueDefault = parcelHelpers.interopDefault(_advencedSelec
 var _spatialDiffSettingsVue = require("./diffViewer/SpatialDiffSettings.vue");
 var _spatialDiffSettingsVueDefault = parcelHelpers.interopDefault(_spatialDiffSettingsVue);
 var _spinalSpatialReferential = require("spinal-spatial-referential");
+var _spinalEnvViewerContextGeographicService = require("spinal-env-viewer-context-geographic-service");
+var _getObjFromRvtModel = require("../services/getObjFromRvtModel");
+var _spinalCoreConnectorjs = require("spinal-core-connectorjs");
 var scriptExports = {
     name: 'DialogGenerateContext',
     components: {
@@ -301,13 +304,17 @@ var scriptExports = {
             archiData: null,
             buildingServId: NaN,
             isRawDataGen: false,
+            isFloorOnlyImport: false,
             BIMGeocontextServId: NaN,
             selectedModel: null,
-            selectedModelModal: null,
+            selectedModelModal: [],
             showDialog: false,
             showSnackbar: false,
             msgSnackbar: '',
             durationSnakebar: Infinity,
+            floorsNames: [],
+            selectedFloorNames: [],
+            showDialogCenterPos: false,
             scripts: [
                 {
                     divider: true,
@@ -335,7 +342,7 @@ var scriptExports = {
                 },
                 {
                     title: 'Set center postion attribute in context spatial',
-                    fct: this.setCenterPosInContextGeo
+                    fct: this.openDialogCenterPosInContextGeo
                 }
             ],
             updateBimobjectsName: true,
@@ -399,9 +406,45 @@ var scriptExports = {
             const graph = (0, _spinalSpatialReferential.getGraph)();
             return (0, _spinalSpatialReferential.setAreaInContextGeo)(graph);
         },
-        setCenterPosInContextGeo () {
+        async openDialogCenterPosInContextGeo () {
+            this.showDialogCenterPos = true;
+            this.floorsNames = [];
+            this.selectedFloorNames = [];
             const graph = (0, _spinalSpatialReferential.getGraph)();
-            return (0, _spinalSpatialReferential.setCenterPosInContextGeo)(graph, this.callbackScript);
+            const context = await (0, _spinalSpatialReferential.getContextSpatial)(graph);
+            const relationNames = [
+                (0, _spinalEnvViewerContextGeographicService.SITE_RELATION),
+                (0, _spinalEnvViewerContextGeographicService.BUILDING_RELATION),
+                (0, _spinalEnvViewerContextGeographicService.FLOOR_RELATION)
+            ];
+            const floorNodes = await context.find(relationNames, (node)=>{
+                return node.info.type.get() === (0, _spinalEnvViewerContextGeographicService.FLOOR_TYPE);
+            });
+            for (const floorNode of floorNodes)this.floorsNames.push(floorNode.info.name.get());
+        // this.selectedFloorNames = this.floorsNames.slice();
+        },
+        async setCenterPosInContextGeo () {
+            this.showDialogCenterPos = false;
+            if (this.selectedFloorNames.length === 0) return;
+            const graph = (0, _spinalSpatialReferential.getGraph)();
+            const context = await (0, _spinalSpatialReferential.getContextSpatial)(graph);
+            const relationNames = [
+                (0, _spinalEnvViewerContextGeographicService.SITE_RELATION),
+                (0, _spinalEnvViewerContextGeographicService.BUILDING_RELATION),
+                (0, _spinalEnvViewerContextGeographicService.FLOOR_RELATION)
+            ];
+            const floorNodes = await context.find(relationNames, (node)=>{
+                return this.selectedFloorNames.includes(node.info.name.get());
+            });
+            this.spin = true;
+            try {
+                await (0, _spinalSpatialReferential.setCenterPosInContextGeoByFloors)(context, floorNodes, this.callbackScript);
+            } catch (e) {
+                console.error(e);
+            } finally{
+                this.spin = false;
+                this.showDialogCenterPos = false;
+            }
         },
         callbackScript (msg) {
             if (!msg || msg === 'done') this.durationSnakebar = 4000;
@@ -429,20 +472,24 @@ var scriptExports = {
         },
         async generate (opt) {
             this.spin = true;
-            const graph = (0, _spinalSpatialReferential.getGraph)();
             try {
+                console.log('generate with opt', opt);
                 this.selectedModel = opt.selectedModel;
+                const graph = (0, _spinalSpatialReferential.getGraph)();
                 const bimFile = this.getBimFile();
-                const viewer = (0, _spinalSpatialReferential.getViewer)();
-                console.log('start load bimfile');
-                const archi = await (0, _spinalSpatialReferential.getArchi)(graph, this.configName, bimFile, viewer);
-                (0, _spinalSpatialReferential.transformArchi)(archi);
-                console.log('get Archi Done', archi);
-                this.archiData = archi;
-                this.hideDiffSettings = false;
-                this.isRawDataGen = opt.isRawData;
-                this.buildingServId = opt.buildingServId;
-                this.BIMGeocontextServId = opt.BIMGeocontextServId;
+                if (opt.isFloorOnlyImport) await this.generateFloorOnly(opt, bimFile, graph);
+                else {
+                    console.log('start load bimfile');
+                    const viewer = (0, _spinalSpatialReferential.getViewer)();
+                    const archi = await (0, _spinalSpatialReferential.getArchi)(graph, this.configName, bimFile, viewer);
+                    (0, _spinalSpatialReferential.transformArchi)(archi);
+                    console.log('get Archi Done', archi);
+                    this.archiData = archi;
+                    this.hideDiffSettings = false;
+                    this.isRawDataGen = opt.isRawData;
+                    this.buildingServId = opt.buildingServId;
+                    this.BIMGeocontextServId = opt.BIMGeocontextServId;
+                }
             } catch (e) {
                 console.error(e);
             } finally{
@@ -455,6 +502,37 @@ var scriptExports = {
             spatialConfig.saveConfig(cfg);
             await this.generate(cfg.basic);
         },
+        async generateFloorOnly (opt, bimFile, graph) {
+            console.log('start generateFloorOnly', opt);
+            if (!opt.levelSelect || !opt.structureSelect) {
+                const configModel = await (0, _spinalSpatialReferential.loadConfig)(graph);
+                const config = configModel.getConfig(this.configName);
+                opt.levelSelect = config.levelSelect.get();
+                opt.structureSelect = config.structureSelect.get();
+            }
+            const cfgFloor = opt.levelSelect;
+            const cfgFloorStructure = opt.structureSelect;
+            let model = (0, _getObjFromRvtModel.getModelByName)(this.selectedModel);
+            if (!model) {
+                const viewer = (0, _spinalSpatialReferential.getViewer)();
+                model = await (0, _spinalSpatialReferential.loadBimFile)(bimFile, viewer);
+            }
+            const floorsdata = await (0, _spinalSpatialReferential.getArchiFloorOnly)(model, cfgFloor, cfgFloorStructure);
+            const structs = floorsdata.structures.filter((structData)=>{
+                return model.isNodeExists(structData.dbId);
+            });
+            floorsdata.structures = structs;
+            const levels = (0, _spinalSpatialReferential.getLevelsWithAssignedStructures)(floorsdata);
+            const cmds = await (0, _spinalSpatialReferential.createCmdFloorOnlyImport)((0, _spinalCoreConnectorjs.FileSystem)._objects[opt.BIMGeocontextServId], levels, bimFile.info.id.get());
+            const { node, context, data } = await (0, _spinalSpatialReferential.saveCmdsGenerateGeo)(cmds);
+            (0, _spinalSpatialReferential.addNodeGraphService)(node);
+            await (0, _spinalSpatialReferential.waitPathSendToHub)(data);
+            spinal.spinalPanelManagerService.openPanel('CmdRunViewer', {
+                dataCmd: cmds,
+                node,
+                contextId: context.info.id.get()
+            });
+        },
         opened () {},
         removed () {},
         close () {},
@@ -464,7 +542,7 @@ var scriptExports = {
 var options = typeof scriptExports === 'function' ? scriptExports.options : scriptExports;
 exports.default = options; // parcel transformer vue2 compiler hack
 
-},{"./BasicSelectModel.vue":"1tQzJ","./AdvancedSelect/AdvencedSelectModel.vue":"brvGJ","./diffViewer/SpatialDiffSettings.vue":"gdzzF","spinal-spatial-referential":"avADC","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"1tQzJ":[function(require,module,exports,__globalThis) {
+},{"./BasicSelectModel.vue":"1tQzJ","./AdvancedSelect/AdvencedSelectModel.vue":"brvGJ","./diffViewer/SpatialDiffSettings.vue":"gdzzF","spinal-spatial-referential":"avADC","spinal-env-viewer-context-geographic-service":"5QjJf","../services/getObjFromRvtModel":"aCyTd","spinal-core-connectorjs":"2uyD7","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"1tQzJ":[function(require,module,exports,__globalThis) {
 var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 parcelHelpers.defineInteropFlag(exports);
 let script;
@@ -473,10 +551,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("dbee58c23ca58fbe").render;
     script.staticRenderFns = require("dbee58c23ca58fbe").staticRenderFns;
-    script._scopeId = "data-v-fa5831";
+    script._scopeId = "data-v-a46cfc";
     script.__cssModules = require("77934f7f04eaa300").default;
     require("ad040a605dea86fe").default(script);
-    script.__scopeId = 'data-v-fa5831';
+    script.__scopeId = 'data-v-a46cfc';
     script.__file = "BasicSelectModel.vue";
 };
 initialize();
@@ -515,6 +593,7 @@ var scriptExports = {
             buildingSelectedValue: null,
             buildings: [],
             isRawData: false,
+            isFloorOnlyImport: false,
             newContextValue: '',
             openDialogNewcontext: false,
             contextSelectedValue: null,
@@ -580,6 +659,7 @@ var scriptExports = {
         onContinue () {
             this.$emit('continue', {
                 isRawData: this.isRawData,
+                isFloorOnlyImport: this.isFloorOnlyImport,
                 selectedModel: this.selectedModel,
                 buildingServId: this.buildingSelectedValue,
                 BIMGeocontextServId: this.contextSelectedValue
@@ -621,6 +701,14 @@ var render = function() {
                     }
                 }, _vm._l(_vm.bimfiles, function(bimfile, idx) {
                     return _c('md-option', {
+                        directives: [
+                            {
+                                name: "tooltip",
+                                rawName: "v-tooltip",
+                                value: bimfile,
+                                expression: "bimfile"
+                            }
+                        ],
                         key: idx,
                         attrs: {
                             "value": bimfile
@@ -642,6 +730,18 @@ var render = function() {
             }, [
                 _vm._v("Mode Raw Data")
             ]),
+            _vm._v(" "),
+            _vm.isRawData ? _c('md-checkbox', {
+                model: {
+                    value: _vm.isFloorOnlyImport,
+                    callback: function($$v) {
+                        _vm.isFloorOnlyImport = $$v;
+                    },
+                    expression: "isFloorOnlyImport"
+                }
+            }, [
+                _vm._v("Import only reference objects to floors")
+            ]) : _vm._e(),
             _vm._v(" "),
             _vm.isRawData ? _c('md-field', [
                 _c('label', {
@@ -839,10 +939,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("3dde13f7983352d7").render;
     script.staticRenderFns = require("3dde13f7983352d7").staticRenderFns;
-    script._scopeId = "data-v-aca11e";
+    script._scopeId = "data-v-1bbba0";
     script.__cssModules = require("2e2dea8e206343c5").default;
     require("7819e45466f5d459").default(script);
-    script.__scopeId = 'data-v-aca11e';
+    script.__scopeId = 'data-v-1bbba0';
     script.__file = "AdvencedSelectModel.vue";
 };
 initialize();
@@ -910,7 +1010,8 @@ var scriptExports = {
     },
     computed: {
         structureStep () {
-            return this.isRoomRefOK ? 4 : 5;
+            if (!this.basic.isFloorOnlyImport) return this.isRoomRefOK ? 4 : 5;
+            else return 3;
         }
     },
     methods: {
@@ -923,6 +1024,7 @@ var scriptExports = {
         },
         onLevelSelect (value) {
             this.levelSelect = value;
+            if (this.basic.isFloorOnlyImport) this.roomSelect = [];
             this.e1 = this.e1 + 1;
         },
         onRoomSelect (value) {
@@ -992,10 +1094,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("ad90951ced3e18b1").render;
     script.staticRenderFns = require("ad90951ced3e18b1").staticRenderFns;
-    script._scopeId = "data-v-4ed981";
+    script._scopeId = "data-v-d9c90c";
     script.__cssModules = require("6bbdd55cc247d950").default;
     require("3c30f226f8b68e80").default(script);
-    script.__scopeId = 'data-v-4ed981';
+    script.__scopeId = 'data-v-d9c90c';
     script.__file = "showTestList.vue";
 };
 initialize();
@@ -1347,9 +1449,9 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("7926ce54eac87a8f").render;
     script.staticRenderFns = require("7926ce54eac87a8f").staticRenderFns;
-    script._scopeId = "data-v-d540a7";
+    script._scopeId = "data-v-9a38ec";
     require("7b5f6cfe9455c7e1").default(script);
-    script.__scopeId = 'data-v-d540a7';
+    script.__scopeId = 'data-v-9a38ec';
     script.__file = "BtnTooltip.vue";
 };
 initialize();
@@ -1669,9 +1771,9 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("cab1f9d9d64f27ae").render;
     script.staticRenderFns = require("cab1f9d9d64f27ae").staticRenderFns;
-    script._scopeId = "data-v-651b37";
+    script._scopeId = "data-v-768b1f";
     require("7d546d397ae991cf").default(script);
-    script.__scopeId = 'data-v-651b37';
+    script.__scopeId = 'data-v-768b1f';
     script.__file = "AdvenceSettings.vue";
 };
 initialize();
@@ -1834,10 +1936,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("6fc4eca86727e31a").render;
     script.staticRenderFns = require("6fc4eca86727e31a").staticRenderFns;
-    script._scopeId = "data-v-535e45";
+    script._scopeId = "data-v-510a58";
     script.__cssModules = require("ec766ff4aaf1e79a").default;
     require("a58a4919c4c9145c").default(script);
-    script.__scopeId = 'data-v-535e45';
+    script.__scopeId = 'data-v-510a58';
     script.__file = "DialogAddCat.vue";
 };
 initialize();
@@ -2476,9 +2578,9 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("bb7b4f4c9f1cd414").render;
     script.staticRenderFns = require("bb7b4f4c9f1cd414").staticRenderFns;
-    script._scopeId = "data-v-944ddf";
+    script._scopeId = "data-v-6062bb";
     require("22d93ec9b291d073").default(script);
-    script.__scopeId = 'data-v-944ddf';
+    script.__scopeId = 'data-v-6062bb';
     script.__file = "AdvenceSettingStructure.vue";
 };
 initialize();
@@ -2945,164 +3047,166 @@ var render = function() {
                 })
             ], 1),
             _vm._v(" "),
-            _c('v-stepper-step', {
-                attrs: {
-                    "step": "3"
-                }
-            }, [
-                _vm._v(" Rooms ")
-            ]),
-            _vm._v(" "),
-            _c('v-stepper-content', {
-                attrs: {
-                    "step": "3"
-                }
-            }, [
-                _c('AdvenceSettings', {
-                    attrs: {
-                        "model-name": _vm.basic.selectedModel,
-                        "revit-cat": [
-                            "Revit Pi\xe8ces",
-                            'Revit Rooms'
-                        ]
-                    },
-                    on: {
-                        "seeList": _vm.seeTestList,
-                        "continue": _vm.onRoomSelect,
-                        "cancel": _vm.onCancel
-                    }
-                }, [
-                    _c('v-checkbox', {
-                        attrs: {
-                            "label": "Use Rooms 3D as Reference."
-                        },
-                        model: {
-                            value: _vm.isRoomRefOK,
-                            callback: function($$v) {
-                                _vm.isRoomRefOK = $$v;
-                            },
-                            expression: "isRoomRefOK"
-                        }
-                    }),
-                    _vm._v(" "),
-                    _vm.isRoomRefOK ? [
-                        _c('v-text-field', {
-                            attrs: {
-                                "label": "Attribut name of the Room's number in the Level."
-                            },
-                            model: {
-                                value: _vm.floorRoomNbr,
-                                callback: function($$v) {
-                                    _vm.floorRoomNbr = $$v;
-                                },
-                                expression: "floorRoomNbr"
-                            }
-                        }),
-                        _vm._v(" "),
-                        _c('v-text-field', {
-                            attrs: {
-                                "label": "Attribut name to rename the Room",
-                                "placeholder": "Optional"
-                            },
-                            model: {
-                                value: _vm.floorRoomName,
-                                callback: function($$v) {
-                                    _vm.floorRoomName = $$v;
-                                },
-                                expression: "floorRoomName"
-                            }
-                        }),
-                        _vm._v(" "),
-                        _c('v-text-field', {
-                            attrs: {
-                                "label": "Attribut name to rename the Level",
-                                "placeholder": "Optional"
-                            },
-                            model: {
-                                value: _vm.floorLevelName,
-                                callback: function($$v) {
-                                    _vm.floorLevelName = $$v;
-                                },
-                                expression: "floorLevelName"
-                            }
-                        })
-                    ] : _vm._e()
-                ], 2)
-            ], 1),
-            _vm._v(" "),
-            !_vm.isRoomRefOK ? [
+            !_vm.basic.isFloorOnlyImport ? [
                 _c('v-stepper-step', {
                     attrs: {
-                        "step": "4"
+                        "step": "3"
                     }
                 }, [
-                    _vm._v("\n        Floors*\n        "),
-                    _c('small', [
-                        _vm._v("Optional")
-                    ])
+                    _vm._v(" Rooms ")
                 ]),
                 _vm._v(" "),
                 _c('v-stepper-content', {
                     attrs: {
-                        "step": "4"
+                        "step": "3"
                     }
                 }, [
                     _c('AdvenceSettings', {
                         attrs: {
                             "model-name": _vm.basic.selectedModel,
                             "revit-cat": [
-                                'Revit Sols',
-                                'Revit Floors'
+                                "Revit Pi\xe8ces",
+                                'Revit Rooms'
                             ]
                         },
                         on: {
                             "seeList": _vm.seeTestList,
-                            "continue": _vm.onFloorSelect,
+                            "continue": _vm.onRoomSelect,
                             "cancel": _vm.onCancel
                         }
                     }, [
-                        _c('v-text-field', {
+                        _c('v-checkbox', {
                             attrs: {
-                                "label": "Attribut name of the Room's number in the Level."
+                                "label": "Use Rooms 3D as Reference."
                             },
                             model: {
-                                value: _vm.floorRoomNbr,
+                                value: _vm.isRoomRefOK,
                                 callback: function($$v) {
-                                    _vm.floorRoomNbr = $$v;
+                                    _vm.isRoomRefOK = $$v;
                                 },
-                                expression: "floorRoomNbr"
+                                expression: "isRoomRefOK"
                             }
                         }),
                         _vm._v(" "),
-                        _c('v-text-field', {
-                            attrs: {
-                                "label": "Attribut name to rename the Room",
-                                "placeholder": "Optional"
-                            },
-                            model: {
-                                value: _vm.floorRoomName,
-                                callback: function($$v) {
-                                    _vm.floorRoomName = $$v;
+                        _vm.isRoomRefOK ? [
+                            _c('v-text-field', {
+                                attrs: {
+                                    "label": "Attribut name of the Room's number in the Level."
                                 },
-                                expression: "floorRoomName"
-                            }
-                        }),
-                        _vm._v(" "),
-                        _c('v-text-field', {
-                            attrs: {
-                                "label": "Attribut name to rename the Level",
-                                "placeholder": "Optional"
-                            },
-                            model: {
-                                value: _vm.floorLevelName,
-                                callback: function($$v) {
-                                    _vm.floorLevelName = $$v;
+                                model: {
+                                    value: _vm.floorRoomNbr,
+                                    callback: function($$v) {
+                                        _vm.floorRoomNbr = $$v;
+                                    },
+                                    expression: "floorRoomNbr"
+                                }
+                            }),
+                            _vm._v(" "),
+                            _c('v-text-field', {
+                                attrs: {
+                                    "label": "Attribut name to rename the Room",
+                                    "placeholder": "Optional"
                                 },
-                                expression: "floorLevelName"
+                                model: {
+                                    value: _vm.floorRoomName,
+                                    callback: function($$v) {
+                                        _vm.floorRoomName = $$v;
+                                    },
+                                    expression: "floorRoomName"
+                                }
+                            }),
+                            _vm._v(" "),
+                            _c('v-text-field', {
+                                attrs: {
+                                    "label": "Attribut name to rename the Level",
+                                    "placeholder": "Optional"
+                                },
+                                model: {
+                                    value: _vm.floorLevelName,
+                                    callback: function($$v) {
+                                        _vm.floorLevelName = $$v;
+                                    },
+                                    expression: "floorLevelName"
+                                }
+                            })
+                        ] : _vm._e()
+                    ], 2)
+                ], 1),
+                _vm._v(" "),
+                !_vm.isRoomRefOK ? [
+                    _c('v-stepper-step', {
+                        attrs: {
+                            "step": "4"
+                        }
+                    }, [
+                        _vm._v("\n          Floors*\n          "),
+                        _c('small', [
+                            _vm._v("Optional")
+                        ])
+                    ]),
+                    _vm._v(" "),
+                    _c('v-stepper-content', {
+                        attrs: {
+                            "step": "4"
+                        }
+                    }, [
+                        _c('AdvenceSettings', {
+                            attrs: {
+                                "model-name": _vm.basic.selectedModel,
+                                "revit-cat": [
+                                    'Revit Sols',
+                                    'Revit Floors'
+                                ]
+                            },
+                            on: {
+                                "seeList": _vm.seeTestList,
+                                "continue": _vm.onFloorSelect,
+                                "cancel": _vm.onCancel
                             }
-                        })
+                        }, [
+                            _c('v-text-field', {
+                                attrs: {
+                                    "label": "Attribut name of the Room's number in the Level."
+                                },
+                                model: {
+                                    value: _vm.floorRoomNbr,
+                                    callback: function($$v) {
+                                        _vm.floorRoomNbr = $$v;
+                                    },
+                                    expression: "floorRoomNbr"
+                                }
+                            }),
+                            _vm._v(" "),
+                            _c('v-text-field', {
+                                attrs: {
+                                    "label": "Attribut name to rename the Room",
+                                    "placeholder": "Optional"
+                                },
+                                model: {
+                                    value: _vm.floorRoomName,
+                                    callback: function($$v) {
+                                        _vm.floorRoomName = $$v;
+                                    },
+                                    expression: "floorRoomName"
+                                }
+                            }),
+                            _vm._v(" "),
+                            _c('v-text-field', {
+                                attrs: {
+                                    "label": "Attribut name to rename the Level",
+                                    "placeholder": "Optional"
+                                },
+                                model: {
+                                    value: _vm.floorLevelName,
+                                    callback: function($$v) {
+                                        _vm.floorLevelName = $$v;
+                                    },
+                                    expression: "floorLevelName"
+                                }
+                            })
+                        ], 1)
                     ], 1)
-                ], 1)
+                ] : _vm._e()
             ] : _vm._e(),
             _vm._v(" "),
             _c('v-stepper-step', {
@@ -3206,10 +3310,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("36a63cf3b4adc00b").render;
     script.staticRenderFns = require("36a63cf3b4adc00b").staticRenderFns;
-    script._scopeId = "data-v-5df4b4";
+    script._scopeId = "data-v-949714";
     script.__cssModules = require("4a1a94dee6b914e6").default;
     require("3fa5a73ea5c1ae8e").default(script);
-    script.__scopeId = 'data-v-5df4b4';
+    script.__scopeId = 'data-v-949714';
     script.__file = "SpatialDiffSettings.vue";
 };
 initialize();
@@ -3346,7 +3450,6 @@ var scriptExports = {
             console.log('buildingServerId', this.buildingServerId);
             console.log('BIMGeocontextServId', this.BIMGeocontextServId);
             const floorNodes = this.isRawDataGen ? await (0, _spinalSpatialReferential.getFloorNodesFromBIMGeo)(this.BIMGeocontextServId) : await (0, _spinalSpatialReferential.getFloorNodesFromGeo)(this.buildingServerId);
-            console.log('2');
             for (const floorNode of floorNodes){
                 const data = {
                     label: floorNode.info.name.get(),
@@ -3581,9 +3684,9 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("5ac3b00dec018d3b").render;
     script.staticRenderFns = require("5ac3b00dec018d3b").staticRenderFns;
-    script._scopeId = "data-v-32866b";
+    script._scopeId = "data-v-0a0f12";
     require("46130936a38e9a6b").default(script);
-    script.__scopeId = 'data-v-32866b';
+    script.__scopeId = 'data-v-0a0f12';
     script.__file = "SpinalTableDiffInfo.vue";
 };
 initialize();
@@ -3727,9 +3830,9 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("9363630113aadfc8").render;
     script.staticRenderFns = require("9363630113aadfc8").staticRenderFns;
-    script._scopeId = "data-v-080bd2";
+    script._scopeId = "data-v-a84088";
     require("9b9390b922fef28f").default(script);
-    script.__scopeId = 'data-v-080bd2';
+    script.__scopeId = 'data-v-a84088';
     script.__file = "SpinalTableDel.vue";
 };
 initialize();
@@ -3860,9 +3963,9 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("9561c198c80f025e").render;
     script.staticRenderFns = require("9561c198c80f025e").staticRenderFns;
-    script._scopeId = "data-v-c5cdbb";
+    script._scopeId = "data-v-7593df";
     require("d203fed6a4d00585").default(script);
-    script.__scopeId = 'data-v-c5cdbb';
+    script.__scopeId = 'data-v-7593df';
     script.__file = "SpinalTableRoomNew.vue";
 };
 initialize();
@@ -3953,10 +4056,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("147db5c02c23d8d4").render;
     script.staticRenderFns = require("147db5c02c23d8d4").staticRenderFns;
-    script._scopeId = "data-v-06ca8d";
+    script._scopeId = "data-v-a41756";
     script.__cssModules = require("819ce40583937024").default;
     require("846df68aae200510").default(script);
-    script.__scopeId = 'data-v-06ca8d';
+    script.__scopeId = 'data-v-a41756';
     script.__file = "SpinalRoomNew.vue";
 };
 initialize();
@@ -4029,10 +4132,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("c6062af9fa29609e").render;
     script.staticRenderFns = require("c6062af9fa29609e").staticRenderFns;
-    script._scopeId = "data-v-82d018";
+    script._scopeId = "data-v-88ab70";
     script.__cssModules = require("f0e78a4e9cbab728").default;
     require("8887e04c2577b111").default(script);
-    script.__scopeId = 'data-v-82d018';
+    script.__scopeId = 'data-v-88ab70';
     script.__file = "BtnGroupViewInViewer.vue";
 };
 initialize();
@@ -4471,10 +4574,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("a1572ede2ec05708").render;
     script.staticRenderFns = require("a1572ede2ec05708").staticRenderFns;
-    script._scopeId = "data-v-241a60";
+    script._scopeId = "data-v-98bd05";
     script.__cssModules = require("64203b026dce6f49").default;
     require("4c3d058ae80b1210").default(script);
-    script.__scopeId = 'data-v-241a60';
+    script.__scopeId = 'data-v-98bd05';
     script.__file = "SpinalTableRoomUpdate.vue";
 };
 initialize();
@@ -4549,10 +4652,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("a2d7eb7a8e4d8d").render;
     script.staticRenderFns = require("a2d7eb7a8e4d8d").staticRenderFns;
-    script._scopeId = "data-v-f8ff50";
+    script._scopeId = "data-v-5b305c";
     script.__cssModules = require("be9b1ce7f85cac4d").default;
     require("19184ddcfdf95881").default(script);
-    script.__scopeId = 'data-v-f8ff50';
+    script.__scopeId = 'data-v-5b305c';
     script.__file = "SpinalTableRoomUpdateDetails.vue";
 };
 initialize();
@@ -4944,9 +5047,9 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("6644a5d87911711a").render;
     script.staticRenderFns = require("6644a5d87911711a").staticRenderFns;
-    script._scopeId = "data-v-1fd57e";
+    script._scopeId = "data-v-922bbb";
     require("4b04935ae051d55b").default(script);
-    script.__scopeId = 'data-v-1fd57e';
+    script.__scopeId = 'data-v-922bbb';
     script.__file = "SpinalTableStructNew.vue";
 };
 initialize();
@@ -5690,6 +5793,7 @@ var render = function() {
                     "buildingServerId": _vm.buildingServId,
                     "bimFileId": _vm.bimFileId,
                     "isRawDataGen": _vm.isRawDataGen,
+                    "isFloorOnlyImport": _vm.isFloorOnlyImport,
                     "BIMGeocontextServId": _vm.BIMGeocontextServId
                 },
                 on: {
@@ -5699,29 +5803,57 @@ var render = function() {
                 }
             }) : _vm._e(),
             _vm._v(" "),
-            _c('md-dialog', {
+            _c('v-dialog', {
                 attrs: {
-                    "md-active": _vm.showDialog
+                    "fill-width": ""
                 },
-                on: {
-                    "update:mdActive": function($event) {
-                        _vm.showDialog = $event;
+                model: {
+                    value: _vm.showDialog,
+                    callback: function($$v) {
+                        _vm.showDialog = $$v;
                     },
-                    "update:md-active": function($event) {
-                        _vm.showDialog = $event;
-                    }
+                    expression: "showDialog"
                 }
             }, [
-                _c('md-dialog-title', [
-                    _vm._v("Choose which bimFile to update")
-                ]),
-                _vm._v(" "),
-                _c('md-dialog-content', [
-                    _c('md-field', [
-                        _c('md-select', {
+                _c('v-card', [
+                    _c('v-card-title', {
+                        staticClass: "headline"
+                    }, [
+                        _vm._v("Update bimobjects from externalIds")
+                    ]),
+                    _vm._v(" "),
+                    _c('v-card-text', [
+                        _c('v-select', {
                             attrs: {
+                                "items": _vm.bimfiles,
+                                "label": "Choose which bimFile to update",
                                 "multiple": ""
                             },
+                            scopedSlots: _vm._u([
+                                {
+                                    key: "item",
+                                    fn: function(ref) {
+                                        var item = ref.item;
+                                        var tile = ref.tile;
+                                        return [
+                                            _c('v-checkbox', {
+                                                directives: [
+                                                    {
+                                                        name: "tooltip",
+                                                        rawName: "v-tooltip",
+                                                        value: item,
+                                                        expression: "item"
+                                                    }
+                                                ],
+                                                attrs: {
+                                                    "value": tile.props.value,
+                                                    "label": item
+                                                }
+                                            })
+                                        ];
+                                    }
+                                }
+                            ]),
                             model: {
                                 value: _vm.selectedModelModal,
                                 callback: function($$v) {
@@ -5729,65 +5861,185 @@ var render = function() {
                                 },
                                 expression: "selectedModelModal"
                             }
-                        }, _vm._l(_vm.bimfiles, function(bimFileName) {
-                            return _c('md-option', {
-                                key: bimFileName,
-                                attrs: {
-                                    "value": bimFileName
-                                }
-                            }, [
-                                _vm._v(_vm._s(bimFileName))
-                            ]);
-                        }), 1)
+                        }),
+                        _vm._v(" "),
+                        _c('v-checkbox', {
+                            attrs: {
+                                "label": "update bimobjects name"
+                            },
+                            model: {
+                                value: _vm.updateBimobjectsName,
+                                callback: function($$v) {
+                                    _vm.updateBimobjectsName = $$v;
+                                },
+                                expression: "updateBimobjectsName"
+                            }
+                        }),
+                        _vm._v(" "),
+                        _c('v-checkbox', {
+                            attrs: {
+                                "label": "update bimobjects dbid"
+                            },
+                            model: {
+                                value: _vm.updateBimobjectsDbid,
+                                callback: function($$v) {
+                                    _vm.updateBimobjectsDbid = $$v;
+                                },
+                                expression: "updateBimobjectsDbid"
+                            }
+                        })
                     ], 1),
                     _vm._v(" "),
-                    _c('v-checkbox', {
-                        attrs: {
-                            "label": "update bimobjects name"
-                        },
-                        model: {
-                            value: _vm.updateBimobjectsName,
-                            callback: function($$v) {
-                                _vm.updateBimobjectsName = $$v;
+                    _c('v-card-actions', [
+                        _c('v-btn', {
+                            attrs: {
+                                "color": "darken-1",
+                                "flat": "flat"
                             },
-                            expression: "updateBimobjectsName"
-                        }
-                    }),
-                    _vm._v(" "),
-                    _c('v-checkbox', {
-                        attrs: {
-                            "label": "update bimobjects dbid"
-                        },
-                        model: {
-                            value: _vm.updateBimobjectsDbid,
-                            callback: function($$v) {
-                                _vm.updateBimobjectsDbid = $$v;
-                            },
-                            expression: "updateBimobjectsDbid"
-                        }
-                    })
-                ], 1),
-                _vm._v(" "),
-                _c('md-dialog-actions', [
-                    _c('md-button', {
-                        staticClass: "md-primary",
-                        on: {
-                            "click": function($event) {
-                                _vm.showDialog = false;
+                            on: {
+                                "click": function($event) {
+                                    _vm.selectedModelModal.length === _vm.bimfiles.length ? _vm.selectedModelModal = [] : _vm.selectedModelModal = _vm.bimfiles.slice();
+                                }
                             }
-                        }
+                        }, [
+                            _vm._v("\n            " + _vm._s(_vm.selectedModelModal.length === _vm.bimfiles.length ? 'unselect all' : 'select all') + "\n          ")
+                        ]),
+                        _vm._v(" "),
+                        _c('v-spacer'),
+                        _vm._v(" "),
+                        _c('v-btn', {
+                            attrs: {
+                                "color": "red darken-1",
+                                "flat": "flat"
+                            },
+                            on: {
+                                "click": function($event) {
+                                    _vm.showDialog = false;
+                                }
+                            }
+                        }, [
+                            _vm._v("\n            Close\n          ")
+                        ]),
+                        _vm._v(" "),
+                        _c('v-btn', {
+                            attrs: {
+                                "color": "green darken-1",
+                                "flat": "flat"
+                            },
+                            on: {
+                                "click": _vm.updateDbIdsConfirm
+                            }
+                        }, [
+                            _vm._v("\n            Confirm\n          ")
+                        ])
+                    ], 1)
+                ], 1)
+            ], 1),
+            _vm._v(" "),
+            _c('v-dialog', {
+                attrs: {
+                    "width": "500"
+                },
+                model: {
+                    value: _vm.showDialogCenterPos,
+                    callback: function($$v) {
+                        _vm.showDialogCenterPos = $$v;
+                    },
+                    expression: "showDialogCenterPos"
+                }
+            }, [
+                _c('v-card', [
+                    _c('v-card-title', {
+                        staticClass: "headline"
                     }, [
-                        _vm._v("Close")
+                        _vm._v("Set center postion attribute in context spatial")
                     ]),
                     _vm._v(" "),
-                    _c('md-button', {
-                        staticClass: "md-primary",
-                        on: {
-                            "click": _vm.updateDbIdsConfirm
-                        }
-                    }, [
-                        _vm._v("confirm")
-                    ])
+                    _c('v-card-text', [
+                        _c('v-select', {
+                            attrs: {
+                                "items": _vm.floorsNames,
+                                "label": "Choose which floors to update",
+                                "multiple": ""
+                            },
+                            scopedSlots: _vm._u([
+                                {
+                                    key: "item",
+                                    fn: function(ref) {
+                                        var item = ref.item;
+                                        var tile = ref.tile;
+                                        return [
+                                            _c('v-checkbox', {
+                                                directives: [
+                                                    {
+                                                        name: "tooltip",
+                                                        rawName: "v-tooltip",
+                                                        value: item,
+                                                        expression: "item"
+                                                    }
+                                                ],
+                                                attrs: {
+                                                    "value": _vm.selectedFloorNames.includes(item),
+                                                    "label": item
+                                                }
+                                            })
+                                        ];
+                                    }
+                                }
+                            ]),
+                            model: {
+                                value: _vm.selectedFloorNames,
+                                callback: function($$v) {
+                                    _vm.selectedFloorNames = $$v;
+                                },
+                                expression: "selectedFloorNames"
+                            }
+                        })
+                    ], 1),
+                    _vm._v(" "),
+                    _c('v-card-actions', [
+                        _c('v-btn', {
+                            attrs: {
+                                "color": "darken-1",
+                                "flat": "flat"
+                            },
+                            on: {
+                                "click": function($event) {
+                                    _vm.selectedFloorNames.length === _vm.floorsNames.length ? _vm.selectedFloorNames = [] : _vm.selectedFloorNames = _vm.floorsNames.slice();
+                                }
+                            }
+                        }, [
+                            _vm._v("\n            " + _vm._s(_vm.selectedFloorNames.length === _vm.floorsNames.length ? 'unselect all' : 'select all') + "\n          ")
+                        ]),
+                        _vm._v(" "),
+                        _c('v-spacer'),
+                        _vm._v(" "),
+                        _c('v-btn', {
+                            attrs: {
+                                "color": "red darken-1",
+                                "flat": "flat"
+                            },
+                            on: {
+                                "click": function($event) {
+                                    _vm.showDialogCenterPos = false;
+                                }
+                            }
+                        }, [
+                            _vm._v("\n            Close\n          ")
+                        ]),
+                        _vm._v(" "),
+                        _c('v-btn', {
+                            attrs: {
+                                "color": "green darken-1",
+                                "flat": "flat"
+                            },
+                            on: {
+                                "click": _vm.setCenterPosInContextGeo
+                            }
+                        }, [
+                            _vm._v("\n            Confirm\n          ")
+                        ])
+                    ], 1)
                 ], 1)
             ], 1),
             _vm._v(" "),
@@ -5855,10 +6107,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("767a9bbddfd07f99").render;
     script.staticRenderFns = require("767a9bbddfd07f99").staticRenderFns;
-    script._scopeId = "data-v-37d3a9";
+    script._scopeId = "data-v-6fa9c5";
     script.__cssModules = require("9d0f1833590e0c0b").default;
     require("6808993b12ec982").default(script);
-    script.__scopeId = 'data-v-37d3a9';
+    script.__scopeId = 'data-v-6fa9c5';
     script.__file = "ProjectObjectInContext.vue";
 };
 initialize();
@@ -5872,11 +6124,14 @@ var _groupConfigVue = require("./groupConfig/GroupConfig.vue");
 var _groupConfigVueDefault = parcelHelpers.interopDefault(_groupConfigVue);
 var _selectedGroupVue = require("./SelectedGroup/SelectedGroup.vue");
 var _selectedGroupVueDefault = parcelHelpers.interopDefault(_selectedGroupVue);
+var _assignFloorVue = require("./AssingFloor/AssignFloor.vue");
+var _assignFloorVueDefault = parcelHelpers.interopDefault(_assignFloorVue);
 var scriptExports = {
     name: 'ProjectObjectInContext',
     components: {
         GroupeConfig: (0, _groupConfigVueDefault.default),
-        SelectedGroup: (0, _selectedGroupVueDefault.default)
+        SelectedGroup: (0, _selectedGroupVueDefault.default),
+        AssignFloor: (0, _assignFloorVueDefault.default)
     },
     data () {
         return {
@@ -5887,7 +6142,13 @@ var scriptExports = {
             progress: 100,
             errorMode: true,
             msgSnackbar: '',
-            showSnackbar: false
+            showSnackbar: false,
+            showAssignFloor: false,
+            levelsFound: [],
+            configFloorProjection: [],
+            showVerification: false,
+            verificationData: [],
+            verifiPageSize: 25
         };
     },
     mounted () {},
@@ -5938,52 +6199,185 @@ var scriptExports = {
                 if (cfg.uid === configUidToGen) return cfg;
             }
         },
+        async prepareItems (configUidToGens) {
+            const lstItemsToAproximate = [];
+            const lstItemsToIntersect = [];
+            for(let idx = 0; idx < configUidToGens.length; idx++){
+                const configToGen = this.getConfigByUid(configUidToGens[idx]);
+                if (!configToGen) {
+                    console.error(`${configUidToGens[idx]} skipped no config found with this uid`);
+                    continue;
+                }
+                const { itemsToAproximate, itemsToIntersect } = await (0, _spinalSpatialReferential.prepareIntersects)(configToGen);
+                if (itemsToAproximate.length > 0) lstItemsToAproximate.push(itemsToAproximate);
+                if (itemsToIntersect.length > 0) lstItemsToIntersect.push(itemsToIntersect);
+            }
+            return {
+                lstItemsToAproximate,
+                lstItemsToIntersect
+            };
+        },
         async generate (configUidToGens) {
+            this.configUidToGens = configUidToGens;
             await this.onSave(configUidToGens);
-            this.progress = 0;
+            this.progress = NaN;
             try {
-                const roomRef = await (0, _spinalSpatialReferential.getRoomRefByFloor)();
-                this.progress = 25;
-                const floorsZData = await (0, _spinalSpatialReferential.getRefFloorZMinMax)(roomRef);
-                const mergedRoomRef = (0, _spinalSpatialReferential.mergeRoomRef)(roomRef);
-                const intersectRes = {
+                const { lstItemsToAproximate, lstItemsToIntersect } = await this.prepareItems(configUidToGens);
+                this.lstItemsToIntersect = lstItemsToIntersect;
+                if (lstItemsToAproximate.length > 0) {
+                    const { levelsFound, configFloorProjection } = await (0, _spinalSpatialReferential.initFloorAssign)(lstItemsToAproximate, (0, _spinalSpatialReferential.getRealNode)(this.contextId));
+                    this.lstItemsToAproximate = lstItemsToAproximate;
+                    this.levelsFound = levelsFound;
+                    this.configFloorProjection = configFloorProjection;
+                    this.showAssignFloor = true;
+                    this.progress = 100;
+                    return;
+                }
+                this.progress = 100;
+                this.generate_intersects();
+            } catch (error) {
+                console.error(error);
+                this.progress = 100;
+            }
+        // this.progress = 0;
+        // try {
+        //   const roomRef = await getRoomRefByFloor();
+        //   this.progress = 25;
+        //   const floorsZData = await getRefFloorZMinMax(roomRef);
+        //   const mergedRoomRef = mergeRoomRef(roomRef);
+        //   const intersectRes = {
+        //     selection: [],
+        //     intersects: [],
+        //   };
+        //   for (let idx = 0; idx < configUidToGens.length; idx++) {
+        //     const configToGen = this.getConfigByUid(configUidToGens[idx]);
+        //     if (!configToGen) {
+        //       console.error(
+        //         `${configUidToGens[idx]} skipped no config found with this uid`
+        //       );
+        //       continue;
+        //     }
+        //     const { itemsToAproximate, itemsToIntersect } =
+        //       await prepareIntersects(configToGen);
+        //     const intersectResTmp = await raycastItemToMesh(
+        //       itemsToIntersect,
+        //       mergedRoomRef
+        //     );
+        //     // merge intersectRes
+        //     mergeIntersectRes(intersectRes, intersectResTmp);
+        //     this.progress = (configUidToGens.length / (idx + 1)) * 66;
+        //     console.log(
+        //       'raycasting %d% => %d/%d',
+        //       (configUidToGens.length / (idx + 1)) * 100,
+        //       idx + 1,
+        //       configUidToGens.length
+        //     );
+        //   }
+        //   console.log('raycasting', intersectRes);
+        //   const cmdNotFounds = await createCmdNotFound(intersectRes);
+        //   console.log('cmdNotFounds', cmdNotFounds);
+        //   this.progress = 80;
+        //   const cmdProject = await createCmdProjection(
+        //     intersectRes.intersects,
+        //     this.contextId,
+        //     floorsZData
+        //   );
+        //   console.log('cmdProject', cmdProject);
+        //   this.progress = 90;
+        //   const cmd = cmdNotFounds.concat(cmdProject);
+        //   const {
+        //     node,
+        //     context: contextCmd,
+        //     data,
+        //   } = await saveCmdsProjectionGeo(cmd);
+        //   addNodeGraphService(node);
+        //   await waitPathSendToHub(data);
+        //   console.log('done', cmd);
+        //   spinal.spinalPanelManagerService.openPanel('CmdRunViewer', {
+        //     dataCmd: cmd,
+        //     node,
+        //     contextId: contextCmd.info.id.get(),
+        //   });
+        // } catch (error) {
+        //   console.error(error);
+        // } finally {
+        //   this.progress = 100;
+        // }
+        },
+        async validateGenerate () {
+            const cmdNotFounds = await (0, _spinalSpatialReferential.createCmdNotFound)(this.intersectRes);
+            console.log('cmdNotFounds', cmdNotFounds);
+            const cmdProject = await (0, _spinalSpatialReferential.createCmdProjection)(this.intersectRes.intersects, this.contextId, this.floorsZData);
+            console.log('cmdProject', cmdProject);
+            // this.progress = 90;
+            const cmd = cmdNotFounds.concat(cmdProject);
+            const { node, context: contextCmd, data } = await (0, _spinalSpatialReferential.saveCmdsProjectionGeo)(cmd);
+            (0, _spinalSpatialReferential.addNodeGraphService)(node);
+            await (0, _spinalSpatialReferential.waitPathSendToHub)(data);
+            this.showVerification = false;
+            console.log('done', cmd);
+            spinal.spinalPanelManagerService.openPanel('CmdRunViewer', {
+                dataCmd: cmd,
+                node,
+                contextId: contextCmd.info.id.get()
+            });
+            this.cleanupProjectionTester();
+        },
+        async generate_intersects () {
+            this.progress = NaN;
+            try {
+                const roomRefsByFloor = await (0, _spinalSpatialReferential.getRoomRefByFloor)();
+                this.floorsZData = await (0, _spinalSpatialReferential.getRefFloorZMinMax)(roomRefsByFloor);
+                const mergedRoomRef = (0, _spinalSpatialReferential.mergeRoomRef)(roomRefsByFloor);
+                const config = await (0, _spinalSpatialReferential.getOrCreateProjectionFloorConfig)((0, _spinalSpatialReferential.getRealNode)(this.contextId));
+                this.intersectRes = {
                     selection: [],
                     intersects: []
                 };
-                for(let idx = 0; idx < configUidToGens.length; idx++){
-                    const configToGen = this.getConfigByUid(configUidToGens[idx]);
-                    if (!configToGen) {
-                        console.error(`${configUidToGens[idx]} skipped no config found with this uid`);
-                        continue;
-                    }
-                    const intersectResTmp = await (0, _spinalSpatialReferential.getIntersects)(configToGen, mergedRoomRef);
-                    // merge intersectRes
-                    (0, _spinalSpatialReferential.mergeIntersectRes)(intersectRes, intersectResTmp);
-                    this.progress = configUidToGens.length / (idx + 1) * 66;
-                    console.log('raycasting %d% => %d/%d', configUidToGens.length / (idx + 1) * 100, idx + 1, configUidToGens.length);
+                if (this.lstItemsToAproximate) for(let idx = 0; idx < this.lstItemsToAproximate.length; idx++){
+                    const itemsToAproximate = this.lstItemsToAproximate[idx];
+                    const intersectResTmp = await (0, _spinalSpatialReferential.aproximateItemsToFloors)(itemsToAproximate, roomRefsByFloor, config);
+                    (0, _spinalSpatialReferential.mergeIntersectRes)(this.intersectRes, {
+                        selection: itemsToAproximate,
+                        intersects: intersectResTmp
+                    });
+                    console.log('aproximating items to floors %d / %d', idx + 1, this.lstItemsToAproximate.length);
                 }
-                console.log('raycasting', intersectRes);
-                const cmdNotFounds = await (0, _spinalSpatialReferential.createCmdNotFound)(intersectRes);
-                console.log('cmdNotFounds', cmdNotFounds);
-                this.progress = 80;
-                const cmdProject = await (0, _spinalSpatialReferential.createCmdProjection)(intersectRes.intersects, this.contextId, floorsZData);
-                console.log('cmdProject', cmdProject);
-                this.progress = 90;
-                const cmd = cmdNotFounds.concat(cmdProject);
-                const { node, context: contextCmd, data } = await (0, _spinalSpatialReferential.saveCmdsProjectionGeo)(cmd);
-                (0, _spinalSpatialReferential.addNodeGraphService)(node);
-                await (0, _spinalSpatialReferential.waitPathSendToHub)(data);
-                console.log('done', cmd);
-                spinal.spinalPanelManagerService.openPanel('CmdRunViewer', {
-                    dataCmd: cmd,
-                    node,
-                    contextId: contextCmd.info.id.get()
-                });
+                if (this.lstItemsToIntersect) for(let idx = 0; idx < this.lstItemsToIntersect.length; idx++){
+                    const itemsToIntersect = this.lstItemsToIntersect[idx];
+                    const intersectResTmp = await (0, _spinalSpatialReferential.raycastItemToMesh)(itemsToIntersect, mergedRoomRef);
+                    (0, _spinalSpatialReferential.mergeIntersectRes)(this.intersectRes, {
+                        selection: itemsToIntersect,
+                        intersects: intersectResTmp
+                    });
+                    console.log('raycasting %d / %d', idx + 1, this.lstItemsToIntersect.length);
+                }
+                // same for raycast intersects
+                console.log('intersectRes', this.intersectRes);
+                this.projectionTester = new (0, _spinalSpatialReferential.ProjectionTester)(this.intersectRes.intersects, roomRefsByFloor);
+                this.verificationData = this.projectionTester.getFloorsDataUx();
+                this.verifiPageSize = this.projectionTester.pageSize;
+                this.showVerification = true;
             } catch (error) {
                 console.error(error);
+                this.progress = 100;
             } finally{
                 this.progress = 100;
             }
+        },
+        updateItemIndex (newIndex, item) {
+            item.index = newIndex;
+            this.verificationData = this.verificationData.map((it)=>{
+                if (it.id === item.id) it.index = newIndex;
+                else it.index = 0;
+                return it;
+            });
+            if (this.projectionTester) this.projectionTester.colorRooms(item.id, newIndex - 1);
+        },
+        async onConfirmAssignFloor ({ levelsFoundAssigned, spatialLevels }) {
+            await (0, _spinalSpatialReferential.updateProjectionFloorConfig)((0, _spinalSpatialReferential.getRealNode)(this.contextId), levelsFoundAssigned, spatialLevels);
+            this.showAssignFloor = false;
+            this.generate_intersects();
         },
         deleteGroup (uid) {
             const index = this.groupConfigs.findIndex((itm)=>itm.uid === uid);
@@ -6000,19 +6394,38 @@ var scriptExports = {
             this.groupConfigs = await (0, _spinalSpatialReferential.getProjectionConfig)(context);
             this.progress = 100;
         },
+        cleanupProjectionTester () {
+            if (this.projectionTester) {
+                this.projectionTester.clearColors();
+                this.projectionTester = null;
+                this.progress = 100;
+            }
+        },
         async opened (contextId) {
             this.contextId = contextId;
             return this.getConfig();
         },
-        removed () {},
+        removed () {
+            this.cleanupProjectionTester();
+        },
         close () {},
         closeDialog () {}
+    },
+    // watch: {
+    //   verificationPage(newPage) {
+    //     // console.log('verificationPage changed to:', newPage);
+    //     if (this.showVerification && this.projectionTester)
+    //       this.projectionTester.colorRooms(newPage - 1);
+    //   },
+    // },
+    beforeDestroy () {
+        this.cleanupProjectionTester();
     }
 };
 var options = typeof scriptExports === 'function' ? scriptExports.options : scriptExports;
 exports.default = options; // parcel transformer vue2 compiler hack
 
-},{"spinal-spatial-referential":"avADC","./groupConfig/GroupConfig.vue":"5gASF","./SelectedGroup/SelectedGroup.vue":"1gjOg","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"5gASF":[function(require,module,exports,__globalThis) {
+},{"spinal-spatial-referential":"avADC","./groupConfig/GroupConfig.vue":"5gASF","./SelectedGroup/SelectedGroup.vue":"1gjOg","./AssingFloor/AssignFloor.vue":"1FwrO","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"5gASF":[function(require,module,exports,__globalThis) {
 var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 parcelHelpers.defineInteropFlag(exports);
 let script;
@@ -6021,10 +6434,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("3ed887e590c64141").render;
     script.staticRenderFns = require("3ed887e590c64141").staticRenderFns;
-    script._scopeId = "data-v-dddf46";
+    script._scopeId = "data-v-32383f";
     script.__cssModules = require("c544968f9be3d70d").default;
     require("19d3c78000f22dde").default(script);
-    script.__scopeId = 'data-v-dddf46';
+    script.__scopeId = 'data-v-32383f';
     script.__file = "GroupConfig.vue";
 };
 initialize();
@@ -6100,9 +6513,9 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("cef261b3c2623ca0").render;
     script.staticRenderFns = require("cef261b3c2623ca0").staticRenderFns;
-    script._scopeId = "data-v-f04f5a";
+    script._scopeId = "data-v-4f0c3b";
     require("39af4446494e8e95").default(script);
-    script.__scopeId = 'data-v-f04f5a';
+    script.__scopeId = 'data-v-4f0c3b';
     script.__file = "AddAGroupConfig.vue";
 };
 initialize();
@@ -6260,9 +6673,9 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("73de4440da56012e").render;
     script.staticRenderFns = require("73de4440da56012e").staticRenderFns;
-    script._scopeId = "data-v-5496e4";
+    script._scopeId = "data-v-d6472b";
     require("c84d2ce81a049bdc").default(script);
-    script.__scopeId = 'data-v-5496e4';
+    script.__scopeId = 'data-v-d6472b';
     script.__file = "GroupConfigItemBtn.vue";
 };
 initialize();
@@ -6644,10 +7057,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("fb88a14bfe643078").render;
     script.staticRenderFns = require("fb88a14bfe643078").staticRenderFns;
-    script._scopeId = "data-v-9f378e";
+    script._scopeId = "data-v-fc5382";
     script.__cssModules = require("9a114330b3c17ae0").default;
     require("793cb238d3286a53").default(script);
-    script.__scopeId = 'data-v-9f378e';
+    script.__scopeId = 'data-v-fc5382';
     script.__file = "SelectedGroup.vue";
 };
 initialize();
@@ -6671,7 +7084,8 @@ var scriptExports = {
         'name',
         'uid',
         'list',
-        'canSave'
+        'canSave',
+        'progress'
     ],
     components: {
         AddAGroup: (0, _addAGroupVueDefault.default),
@@ -6709,13 +7123,13 @@ var scriptExports = {
                 this.uid
             ]);
         },
-        addSelection () {
+        addSelection ({ stopAtLeaf, aproximateByLevel }) {
             this.$emit('savableCfg');
-            return (0, _spinalSpatialReferential.addSelectionToList)(this.list, (0, _spinalSpatialReferential.getViewer)());
+            return (0, _spinalSpatialReferential.addSelectionToList)(this.list, stopAtLeaf, aproximateByLevel, (0, _spinalSpatialReferential.getViewer)());
         },
-        addAGroup (groupeName) {
+        addAGroup ({ groupName, stopAtLeaf, aproximateByLevel }) {
             this.$emit('savableCfg');
-            (0, _spinalSpatialReferential.addToProjectionGroup)(this.list, groupeName);
+            (0, _spinalSpatialReferential.addToProjectionGroup)(this.list, groupName, stopAtLeaf, aproximateByLevel);
         },
         isProjectionGroup: (0, _spinalSpatialReferential.isProjectionGroup),
         addViewerSelection (idx) {
@@ -6752,6 +7166,8 @@ var scriptExports = {
                     item.offset.r = editItem.offset.r;
                     item.offset.t = editItem.offset.t;
                     item.offset.z = editItem.offset.z;
+                    item.stopAtLeaf = editItem.stopAtLeaf;
+                    item.aproximateByLevel = editItem.aproximateByLevel;
                     this.$emit('savableCfg');
                     break;
                 }
@@ -6772,10 +7188,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("dc2ce155e7099b44").render;
     script.staticRenderFns = require("dc2ce155e7099b44").staticRenderFns;
-    script._scopeId = "data-v-45cbc3";
+    script._scopeId = "data-v-fc19ad";
     script.__cssModules = require("d4cffe5b050e49d2").default;
     require("95942f7ac33d1af0").default(script);
-    script.__scopeId = 'data-v-45cbc3';
+    script.__scopeId = 'data-v-fc19ad';
     script.__file = "AddAGroup.vue";
 };
 initialize();
@@ -6791,7 +7207,9 @@ var scriptExports = {
         return {
             groupName: '',
             show: false,
-            radioSelection: '3d'
+            radioSelection: '3d',
+            stopAtLeaf: false,
+            aproximateByLevel: false
         };
     },
     computed: {
@@ -6810,8 +7228,15 @@ var scriptExports = {
             this.$refs['dialog-add-a-group'].showModal();
         },
         onConfirm () {
-            if (this.radioSelection === '3d') this.$emit('addSelection');
-            else this.$emit('addAGroup', this.groupName);
+            if (this.radioSelection === '3d') this.$emit('addSelection', {
+                stopAtLeaf: this.stopAtLeaf,
+                aproximateByLevel: this.aproximateByLevel
+            });
+            else this.$emit('addAGroup', {
+                groupName: this.groupName,
+                stopAtLeaf: this.stopAtLeaf,
+                aproximateByLevel: this.aproximateByLevel
+            });
             this.show = false;
         }
     }
@@ -6908,7 +7333,33 @@ var render = function() {
                         },
                         expression: "groupName"
                     }
-                }) : _vm._e()
+                }) : _vm._e(),
+                _vm._v(" "),
+                _c('v-checkbox', {
+                    attrs: {
+                        "label": "Stop at leaf nodes"
+                    },
+                    model: {
+                        value: _vm.stopAtLeaf,
+                        callback: function($$v) {
+                            _vm.stopAtLeaf = $$v;
+                        },
+                        expression: "stopAtLeaf"
+                    }
+                }),
+                _vm._v(" "),
+                _c('v-checkbox', {
+                    attrs: {
+                        "label": "Aproximate by level"
+                    },
+                    model: {
+                        value: _vm.aproximateByLevel,
+                        callback: function($$v) {
+                            _vm.aproximateByLevel = $$v;
+                        },
+                        expression: "aproximateByLevel"
+                    }
+                })
             ], 1),
             _vm._v(" "),
             _c('v-card-actions', [
@@ -6963,9 +7414,9 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("e091960448e77787").render;
     script.staticRenderFns = require("e091960448e77787").staticRenderFns;
-    script._scopeId = "data-v-bdfbf9";
+    script._scopeId = "data-v-5cd35b";
     require("102b1524cac8b1f6").default(script);
-    script.__scopeId = 'data-v-bdfbf9';
+    script.__scopeId = 'data-v-5cd35b';
     script.__file = "BimGroupsListHeaderBouttons.vue";
 };
 initialize();
@@ -7201,10 +7652,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("2433d421089c2f9b").render;
     script.staticRenderFns = require("2433d421089c2f9b").staticRenderFns;
-    script._scopeId = "data-v-08c338";
+    script._scopeId = "data-v-a4aefb";
     script.__cssModules = require("a15c2408aca50823").default;
     require("7b3e9e68d9f2feb").default(script);
-    script.__scopeId = 'data-v-08c338';
+    script.__scopeId = 'data-v-a4aefb';
     script.__file = "BimGroupsItemContent.vue";
 };
 initialize();
@@ -7373,10 +7824,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("25986ec6b4121bc").render;
     script.staticRenderFns = require("25986ec6b4121bc").staticRenderFns;
-    script._scopeId = "data-v-604508";
+    script._scopeId = "data-v-5d129b";
     script.__cssModules = require("d9b0c33c97431722").default;
     require("5c1cbb1910592beb").default(script);
-    script.__scopeId = 'data-v-604508';
+    script.__scopeId = 'data-v-5d129b';
     script.__file = "BimGroupsItemEdit.vue";
 };
 initialize();
@@ -7411,7 +7862,9 @@ var scriptExports = {
                 z: 0
             },
             uid: 0,
-            previewMode: 0
+            previewMode: 0,
+            stopAtLeaf: false,
+            aproximateByLevel: false
         };
     },
     conputed: {
@@ -7429,6 +7882,8 @@ var scriptExports = {
                 this.offset.z = this.itemToEdit.offset.z;
                 this.uid = this.itemToEdit.uid;
                 this.previewMode = 0;
+                this.stopAtLeaf = this.itemToEdit.stopAtLeaf || false;
+                this.aproximateByLevel = this.itemToEdit.aproximateByLevel || false;
             }
         }
     },
@@ -7461,7 +7916,9 @@ var scriptExports = {
             this.$emit('close', {
                 name: this.name,
                 offset: this.offset,
-                uid: this.uid
+                uid: this.uid,
+                stopAtLeaf: this.stopAtLeaf,
+                aproximateByLevel: this.aproximateByLevel
             });
         }
     }
@@ -7478,10 +7935,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("92c87ad29a40e2b3").render;
     script.staticRenderFns = require("92c87ad29a40e2b3").staticRenderFns;
-    script._scopeId = "data-v-32ebed";
+    script._scopeId = "data-v-ec2d46";
     script.__cssModules = require("e8d230a1be906695").default;
     require("8076d7254d7a949f").default(script);
-    script.__scopeId = 'data-v-32ebed';
+    script.__scopeId = 'data-v-ec2d46';
     script.__file = "BimGroupsItemEditOffset.vue";
 };
 initialize();
@@ -7956,6 +8413,32 @@ var render = function() {
                                 },
                                 expression: "name"
                             }
+                        }),
+                        _vm._v(" "),
+                        _c('v-checkbox', {
+                            attrs: {
+                                "label": "Stop at leaf nodes"
+                            },
+                            model: {
+                                value: _vm.stopAtLeaf,
+                                callback: function($$v) {
+                                    _vm.stopAtLeaf = $$v;
+                                },
+                                expression: "stopAtLeaf"
+                            }
+                        }),
+                        _vm._v(" "),
+                        _c('v-checkbox', {
+                            attrs: {
+                                "label": "Aproximate by level"
+                            },
+                            model: {
+                                value: _vm.aproximateByLevel,
+                                callback: function($$v) {
+                                    _vm.aproximateByLevel = $$v;
+                                },
+                                expression: "aproximateByLevel"
+                            }
                         })
                     ], 1),
                     _vm._v(" "),
@@ -8087,13 +8570,13 @@ var render = function() {
         ], 1),
         _vm._v(" "),
         _c('div', {
-            staticClass: "geolocate-selected-groupe-main"
+            staticClass: "geolocate-selected-groupe-main spinal-scrollbar"
         }, [
             _c('md-card', {
                 staticClass: "geolocate-groupe-card"
             }, [
                 _c('div', {
-                    staticClass: "geolocate-groupe-card-content spinal-scrollbar"
+                    staticClass: "geolocate-groupe-card-content"
                 }, [
                     _c('v-list', {
                         staticClass: "spinal-project-item-main-list"
@@ -8295,6 +8778,13 @@ var render = function() {
             ])
         ], 1),
         _vm._v(" "),
+        _vm.progress != 100 ? _c('v-progress-linear', {
+            staticClass: "spinal-project-item-group-progressbar",
+            attrs: {
+                "value": _vm.progress
+            }
+        }) : _vm._e(),
+        _vm._v(" "),
         _c('BimGroupsItemEdit', {
             attrs: {
                 "item-to-edit": _vm.itemToEdit
@@ -8315,6 +8805,320 @@ parcelHelpers.defineInteropFlag(exports);
 let NOOP = ()=>{};
 exports.default = (script)=>{};
 
+},{"@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"1FwrO":[function(require,module,exports,__globalThis) {
+var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
+parcelHelpers.defineInteropFlag(exports);
+let script;
+let initialize = ()=>{
+    script = require("d44edaaae26dfe0");
+    if (script.__esModule) script = script.default;
+    script.render = require("c594e15d8284cd9b").render;
+    script.staticRenderFns = require("c594e15d8284cd9b").staticRenderFns;
+    script._scopeId = "data-v-8dbd9a";
+    script.__cssModules = require("1f58f2970fac1e7b").default;
+    require("a7af05c09bc8d8c9").default(script);
+    script.__scopeId = 'data-v-8dbd9a';
+    script.__file = "AssignFloor.vue";
+};
+initialize();
+exports.default = script;
+
+},{"d44edaaae26dfe0":"cDRk2","c594e15d8284cd9b":"5exTP","1f58f2970fac1e7b":"2lLYk","a7af05c09bc8d8c9":"diSlV","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"cDRk2":[function(require,module,exports,__globalThis) {
+var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
+parcelHelpers.defineInteropFlag(exports);
+var _spinalSpatialReferential = require("spinal-spatial-referential");
+var _spinalCoreConnectorjs = require("spinal-core-connectorjs");
+var scriptExports = {
+    name: 'AssignFloor',
+    props: {
+        levelsFound: {
+            type: Array,
+            required: true
+        },
+        configFloorProjection: {
+            type: Array,
+            required: true
+        },
+        value: {
+            type: Boolean,
+            required: true
+        }
+    },
+    data () {
+        return {
+            levelsFoundAssigned: [],
+            spatialLevels: [],
+            floorIdSelected: null
+        };
+    },
+    methods: {
+        onInput (value) {
+            this.$emit('input', value);
+        },
+        onConfirm () {
+            this.$emit('confirm', {
+                levelsFoundAssigned: this.levelsFoundAssigned,
+                spatialLevels: this.spatialLevels
+            });
+        },
+        addToSelected (item) {
+            // remove existing
+            this.levelsFoundAssigned = this.levelsFoundAssigned.filter((level)=>!(level.bimFileId === item.bimFileId && level.floorDbId === item.floorDbId));
+            for (const spinalfloor of this.spatialLevels)if (spinalfloor.floorId === this.floorIdSelected) {
+                this.levelsFoundAssigned.push({
+                    ...item,
+                    targetFloorName: spinalfloor.name,
+                    targetFloorId: spinalfloor.floorId
+                });
+                break;
+            }
+        }
+    },
+    computed: {
+        levelsFoundComputed () {
+            return this.levelsFound.filter((level)=>this.levelsFoundAssigned.findIndex((l)=>l.bimFileId === level.bimFileId && l.floorDbId === level.floorDbId) === -1).map((level)=>({
+                    ...level,
+                    bimFileName: (0, _spinalSpatialReferential.getRealNode)(level.bimFileId)?.info?.name?.get() || 'unknown'
+                }));
+        }
+    },
+    watch: {
+        configFloorProjection: {
+            immediate: true,
+            deep: true,
+            async handler (newVal) {
+                this.levelsFoundAssigned = [];
+                this.spatialLevels = [];
+                for (const level of newVal){
+                    const spatialLevelNode = (0, _spinalCoreConnectorjs.FileSystem)._objects[level.floorId];
+                    for (const child of level.floorData){
+                        const bimFileNode = (0, _spinalSpatialReferential.getRealNode)(child.bimFileId);
+                        if (bimFileNode) {
+                            const model = (0, _spinalSpatialReferential.getModelByBimFileIdLoaded)(bimFileNode.info.id.get());
+                            const props = await (0, _spinalSpatialReferential.getProperties)(model, child.floorDbId);
+                            const item = {
+                                bimFileName: bimFileNode.info.name.get(),
+                                bimFileId: child.bimFileId,
+                                name: props?.name || `Dbid: ${child.floorDbId}`,
+                                floorDbId: child.floorDbId,
+                                targetFloorName: spatialLevelNode.info.name.get(),
+                                targetFloorId: level.floorId
+                            };
+                            this.levelsFoundAssigned.push(item);
+                        }
+                    }
+                    this.spatialLevels.push({
+                        name: spatialLevelNode.info.name.get(),
+                        floorId: level.floorId
+                    });
+                }
+            }
+        }
+    }
+};
+var options = typeof scriptExports === 'function' ? scriptExports.options : scriptExports;
+exports.default = options; // parcel transformer vue2 compiler hack
+
+},{"spinal-spatial-referential":"avADC","spinal-core-connectorjs":"2uyD7","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"5exTP":[function(require,module,exports,__globalThis) {
+var render = function() {
+    var _vm = this;
+    var _h = _vm.$createElement;
+    var _c = _vm._self._c || _h;
+    return _c('v-dialog', {
+        attrs: {
+            "value": _vm.value,
+            "attach": "body"
+        },
+        on: {
+            "input": _vm.onInput
+        }
+    }, [
+        _c('v-card', [
+            _c('v-card-title', [
+                _vm._v(" Assign Floor ")
+            ]),
+            _vm._v(" "),
+            _c('v-card-text', [
+                _c('v-layout', {
+                    staticClass: "project-bimobj-assignfloor-layout"
+                }, [
+                    _c('v-flex', {
+                        staticClass: "project-bimobj-assignfloor-flex spinal-scrollbar",
+                        attrs: {
+                            "xs4": ""
+                        }
+                    }, [
+                        _c('v-list', {
+                            attrs: {
+                                "dense": "",
+                                "two-line": ""
+                            }
+                        }, [
+                            _c('v-subheader', [
+                                _vm._v("\n              Select the target floor to assign levels to\n            ")
+                            ]),
+                            _vm._v(" "),
+                            _vm._l(_vm.spatialLevels, function(spatialLevel) {
+                                return _c('v-list-tile', {
+                                    key: spatialLevel.floorId,
+                                    class: {
+                                        'grey lighten-2': _vm.floorIdSelected === spatialLevel.floorId
+                                    },
+                                    attrs: {
+                                        "ripple": ""
+                                    },
+                                    on: {
+                                        "click": function($event) {
+                                            _vm.floorIdSelected = spatialLevel.floorId;
+                                        }
+                                    }
+                                }, [
+                                    _c('v-list-tile-content', [
+                                        _c('v-list-tile-title', [
+                                            _vm._v("\n                  " + _vm._s(spatialLevel.name) + "\n                ")
+                                        ])
+                                    ], 1)
+                                ], 1);
+                            })
+                        ], 2)
+                    ], 1),
+                    _vm._v(" "),
+                    _c('v-flex', {
+                        staticClass: "project-bimobj-assignfloor-flex spinal-scrollbar",
+                        attrs: {
+                            "xs8": ""
+                        }
+                    }, [
+                        _c('v-list', {
+                            attrs: {
+                                "dense": "",
+                                "two-line": ""
+                            }
+                        }, [
+                            _c('v-subheader', [
+                                _vm._v("\n              Floor found to assign (" + _vm._s(_vm.levelsFoundComputed.length) + ")\n            ")
+                            ]),
+                            _vm._v(" "),
+                            _vm._l(_vm.levelsFoundComputed, function(item) {
+                                return _c('v-list-tile', {
+                                    key: item.bimFileId + "." + item.floorDbId
+                                }, [
+                                    _c('v-list-tile-content', [
+                                        _c('v-list-tile-title', [
+                                            _vm._v("\n                  " + _vm._s(item.name) + "\n                ")
+                                        ]),
+                                        _vm._v(" "),
+                                        _c('v-list-tile-sub-title', [
+                                            _vm._v("\n                  " + _vm._s(item.bimFileName) + "\n                ")
+                                        ])
+                                    ], 1),
+                                    _vm._v(" "),
+                                    _c('v-list-tile-action', [
+                                        _c('v-icon', {
+                                            attrs: {
+                                                "color": "green lighten-1",
+                                                "disabled": _vm.floorIdSelected === null
+                                            },
+                                            on: {
+                                                "click": function($event) {
+                                                    return _vm.addToSelected(item);
+                                                }
+                                            }
+                                        }, [
+                                            _vm._v("\n                  add\n                ")
+                                        ])
+                                    ], 1)
+                                ], 1);
+                            }),
+                            _vm._v(" "),
+                            _c('v-divider'),
+                            _vm._v(" "),
+                            _c('v-subheader', [
+                                _vm._v("\n              Already assigned (" + _vm._s(_vm.levelsFoundAssigned.length) + ")\n            ")
+                            ]),
+                            _vm._v(" "),
+                            _vm._l(_vm.levelsFoundAssigned, function(item) {
+                                return _c('v-list-tile', {
+                                    key: item.bimFileId + "." + item.floorDbId
+                                }, [
+                                    _c('v-list-tile-content', [
+                                        _c('v-list-tile-title', [
+                                            _vm._v("\n                  " + _vm._s(item.name) + "\n                  "),
+                                            _c('span', [
+                                                _vm._v("> " + _vm._s(item.targetFloorName))
+                                            ])
+                                        ]),
+                                        _vm._v(" "),
+                                        _c('v-list-tile-sub-title', [
+                                            _vm._v("\n                  " + _vm._s(item.bimFileName) + "\n                ")
+                                        ])
+                                    ], 1),
+                                    _vm._v(" "),
+                                    _c('v-list-tile-action', [
+                                        _c('v-icon', {
+                                            attrs: {
+                                                "color": "grey lighten-1",
+                                                "disabled": _vm.floorIdSelected === null
+                                            },
+                                            on: {
+                                                "click": function($event) {
+                                                    return _vm.addToSelected(item);
+                                                }
+                                            }
+                                        }, [
+                                            _vm._v("\n                  add\n                ")
+                                        ])
+                                    ], 1)
+                                ], 1);
+                            })
+                        ], 2)
+                    ], 1)
+                ], 1)
+            ], 1),
+            _vm._v(" "),
+            _c('v-card-actions', [
+                _c('v-spacer'),
+                _vm._v(" "),
+                _c('v-btn', {
+                    attrs: {
+                        "color": "red darken-1",
+                        "flat": ""
+                    },
+                    on: {
+                        "click": function($event) {
+                            return _vm.$emit('input', false);
+                        }
+                    }
+                }, [
+                    _vm._v("\n        Cancel\n      ")
+                ]),
+                _vm._v(" "),
+                _c('v-btn', {
+                    attrs: {
+                        "color": "green darken-1",
+                        "flat": "",
+                        "disabled": _vm.levelsFoundComputed.length > 0
+                    },
+                    on: {
+                        "click": _vm.onConfirm
+                    }
+                }, [
+                    _vm._v("\n        Confirm\n      ")
+                ])
+            ], 1)
+        ], 1)
+    ], 1);
+};
+var staticRenderFns = [];
+exports.render = render;
+exports.staticRenderFns = staticRenderFns;
+
+},{}],"2lLYk":[function() {},{}],"diSlV":[function(require,module,exports,__globalThis) {
+var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
+parcelHelpers.defineInteropFlag(exports);
+let NOOP = ()=>{};
+exports.default = (script)=>{};
+
 },{"@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"epc7F":[function(require,module,exports,__globalThis) {
 var render = function() {
     var _vm = this;
@@ -8329,7 +9133,66 @@ var render = function() {
         _c('div', {
             staticClass: "geolocate-bimObj-container"
         }, [
-            _vm.selectedGroup === undefined ? _c('GroupeConfig', {
+            _vm.showVerification ? _c('v-card', {
+                staticClass: "geolocate-bimObj-verif-card pa-3 mb-3"
+            }, [
+                _c('v-card-text', {
+                    staticClass: "geolocate-bimObj-card-verif-content"
+                }, [
+                    _vm._l(_vm.verificationData, function(item) {
+                        return [
+                            _c('v-subheader', [
+                                _vm._v(" " + _vm._s(item.name) + " (" + _vm._s(item.size) + ") ")
+                            ]),
+                            _vm._v(" "),
+                            _c('v-pagination', {
+                                attrs: {
+                                    "value": item.index,
+                                    "length": Math.ceil(item.size / _vm.verifiPageSize)
+                                },
+                                on: {
+                                    "input": function($event) {
+                                        return _vm.updateItemIndex($event, item);
+                                    }
+                                }
+                            }),
+                            _vm._v(" "),
+                            _c('v-divider')
+                        ];
+                    })
+                ], 2),
+                _vm._v(" "),
+                _c('v-card-actions', [
+                    _c('v-spacer'),
+                    _vm._v(" "),
+                    _c('v-btn', {
+                        attrs: {
+                            "color": "red",
+                            "text": ""
+                        },
+                        on: {
+                            "click": function($event) {
+                                _vm.showVerification = false;
+                                _vm.cleanupProjectionTester();
+                            }
+                        }
+                    }, [
+                        _vm._v("\n          Cancel\n        ")
+                    ]),
+                    _vm._v(" "),
+                    _c('v-btn', {
+                        attrs: {
+                            "color": "primary",
+                            "text": ""
+                        },
+                        on: {
+                            "click": _vm.validateGenerate
+                        }
+                    }, [
+                        _vm._v("\n          Validate\n        ")
+                    ])
+                ], 1)
+            ], 1) : _vm.selectedGroup === undefined ? _c('GroupeConfig', {
                 attrs: {
                     "groupConfigs": _vm.groupConfigs
                 },
@@ -8345,6 +9208,7 @@ var render = function() {
                     "name": _vm.selectedGroup.name,
                     "uid": _vm.selectedGroup.uid,
                     "list": _vm.selectedGroup.data,
+                    "progress": _vm.selectedGroup.progress,
                     "can-save": _vm.cleanCfg
                 },
                 on: {
@@ -8359,8 +9223,28 @@ var render = function() {
                 }
             }),
             _vm._v(" "),
+            _c('AssignFloor', {
+                attrs: {
+                    "levelsFound": _vm.levelsFound,
+                    "configFloorProjection": _vm.configFloorProjection
+                },
+                on: {
+                    "confirm": _vm.onConfirmAssignFloor
+                },
+                model: {
+                    value: _vm.showAssignFloor,
+                    callback: function($$v) {
+                        _vm.showAssignFloor = $$v;
+                    },
+                    expression: "showAssignFloor"
+                }
+            }),
+            _vm._v(" "),
             _vm.progress != 100 ? _c('v-progress-linear', {
                 staticClass: "geolocate-bimObj-progressbar",
+                attrs: {
+                    "indeterminate": isNaN(_vm.progress)
+                },
                 model: {
                     value: _vm.progress,
                     callback: function($$v) {
@@ -8423,10 +9307,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("9d035768641302f6").render;
     script.staticRenderFns = require("9d035768641302f6").staticRenderFns;
-    script._scopeId = "data-v-a85579";
+    script._scopeId = "data-v-c8a635";
     script.__cssModules = require("29d92b5b2089ea39").default;
     require("1bfe16ae6bdf940").default(script);
-    script.__scopeId = 'data-v-a85579';
+    script.__scopeId = 'data-v-c8a635';
     script.__file = "AssingView.vue";
 };
 initialize();
@@ -8436,8 +9320,10 @@ exports.default = script;
 var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 parcelHelpers.defineInteropFlag(exports);
 var _spinalSpatialReferential = require("spinal-spatial-referential");
+var _spinalSpatialReferentialDefault = parcelHelpers.interopDefault(_spinalSpatialReferential);
 var _assingDataViewVue = require("./AssingDataView.vue");
 var _assingDataViewVueDefault = parcelHelpers.interopDefault(_assingDataViewVue);
+var _utilities = require("spinal-env-viewer-plugin-standard_button/js/utilities");
 var scriptExports = {
     name: 'AssingView',
     components: {
@@ -8473,6 +9359,17 @@ var scriptExports = {
         async generate () {
             this.$refs.assingDataView.generate();
         },
+        async isolateFloor () {
+            const graph = (0, _spinalSpatialReferential.getGraph)();
+            const spatialContext = await (0, _spinalSpatialReferential.getContextSpatial)(graph);
+            const floorNode = FileSystem._objects[this.selectedSpatial[0].server_id];
+            const rooms = await floorNode.getChildrenInContext(spatialContext);
+            const floorRoomRefs = await Promise.all(rooms.map((room)=>room.getChildren((0, _spinalSpatialReferentialDefault.default).constants.GEO_REFERENCE_ROOM_RELATION)));
+            const nodes = floorRoomRefs.flat();
+            const lstByModel = await (0, _utilities.utilities).sortBIMObjectByModel(nodes);
+            const arrRes = (0, _utilities.utilities).organizeBimObjectForAggregateViewer(lstByModel, 'ids');
+            window.spinal.ForgeViewer.viewer.impl.visibilityManager.aggregateIsolate(arrRes);
+        },
         async opened ({ contextId, selectedNodeId }) {
             this.contextId = contextId;
             this.selectedNodeId = selectedNodeId;
@@ -8485,7 +9382,7 @@ var scriptExports = {
 var options = typeof scriptExports === 'function' ? scriptExports.options : scriptExports;
 exports.default = options; // parcel transformer vue2 compiler hack
 
-},{"spinal-spatial-referential":"avADC","./AssingDataView.vue":"5M0au","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"5M0au":[function(require,module,exports,__globalThis) {
+},{"spinal-spatial-referential":"avADC","./AssingDataView.vue":"5M0au","spinal-env-viewer-plugin-standard_button/js/utilities":"ktewa","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"5M0au":[function(require,module,exports,__globalThis) {
 var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 parcelHelpers.defineInteropFlag(exports);
 let script;
@@ -8494,10 +9391,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("b86cfd3fada2dc7a").render;
     script.staticRenderFns = require("b86cfd3fada2dc7a").staticRenderFns;
-    script._scopeId = "data-v-9fd194";
+    script._scopeId = "data-v-4418ed";
     script.__cssModules = require("579bd541f2ec37d8").default;
     require("d2dee664bba8d226").default(script);
-    script.__scopeId = 'data-v-9fd194';
+    script.__scopeId = 'data-v-4418ed';
     script.__file = "AssingDataView.vue";
 };
 initialize();
@@ -8596,10 +9493,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("8043542bd11e51be").render;
     script.staticRenderFns = require("8043542bd11e51be").staticRenderFns;
-    script._scopeId = "data-v-6b72e1";
+    script._scopeId = "data-v-c78f16";
     script.__cssModules = require("fb4c8d47e2298361").default;
     require("abb244c93fc2a724").default(script);
-    script.__scopeId = 'data-v-6b72e1';
+    script.__scopeId = 'data-v-c78f16';
     script.__file = "AssingDataViewList.vue";
 };
 initialize();
@@ -8696,10 +9593,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("17462c0befa24b04").render;
     script.staticRenderFns = require("17462c0befa24b04").staticRenderFns;
-    script._scopeId = "data-v-0531fc";
+    script._scopeId = "data-v-d09cf6";
     script.__cssModules = require("260594d71246258a").default;
     require("3bd84b9af9144ee9").default(script);
-    script.__scopeId = 'data-v-0531fc';
+    script.__scopeId = 'data-v-d09cf6';
     script.__file = "AssignDataViewRoomName.vue";
 };
 initialize();
@@ -9033,7 +9930,152 @@ parcelHelpers.defineInteropFlag(exports);
 let NOOP = ()=>{};
 exports.default = (script)=>{};
 
-},{"@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"2h2oY":[function(require,module,exports,__globalThis) {
+},{"@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"ktewa":[function(require,module,exports,__globalThis) {
+/*
+ * Copyright 2021 SpinalCom - www.spinalcom.com
+ *
+ * This file is part of SpinalCore.
+ *
+ * Please read all of the following terms and conditions
+ * of the Free Software license Agreement ("Agreement")
+ * carefully.
+ *
+ * This Agreement is a legally binding contract between
+ * the Licensee (as defined below) and SpinalCom that
+ * sets forth the terms and conditions that govern your
+ * use of the Program. By installing and/or using the
+ * Program, you agree to abide by all the terms and
+ * conditions stated or referenced herein.
+ *
+ * If you do not agree to abide by these terms and
+ * conditions, do not demonstrate your acceptance and do
+ * not install or use the Program.
+ * You should have received a copy of the license along
+ * with this file. If not, see
+ * <http://resources.spinalcom.com/licenses.pdf>.
+ */ var _spinalEnvViewerGraphService = require("spinal-env-viewer-graph-service");
+// import {
+//   // ROOMS_CATEGORY_RELATION,
+//   // ROOMS_TO_ELEMENT_RELATION,
+//   // ROOMS_GROUP_RELATION,
+//   // EQUIPMENTS_CATEGORY_RELATION,
+//   // EQUIPMENTS_TO_ELEMENT_RELATION,
+//   // EQUIPMENTS_GROUP_RELATION,
+//   // ROOMS_GROUP_CONTEXT,
+//   // ROOMS_GROUP,
+//   // ROOMS_CATEGORY,
+//   // EQUIPMENTS_GROUP_CONTEXT,
+//   // EQUIPMENTS_CATEGORY,
+//   // EQUIPMENTS_GROUP
+//   groupService
+// } from 'spinal-env-viewer-room-manager/services/service';
+var _spinalEnvViewerPluginGroupManagerService = require("spinal-env-viewer-plugin-group-manager-service");
+var _constants = require("spinal-env-viewer-context-geographic-service/build/constants");
+var _spinalModelBmsnetwork = require("spinal-model-bmsnetwork");
+var _spinalEnvViewerPluginNetworkTreeService = require("spinal-env-viewer-plugin-network-tree-service");
+const SELECTrelationList = [
+    (0, _constants.SITE_RELATION),
+    (0, _constants.BUILDING_RELATION),
+    (0, _constants.FLOOR_RELATION),
+    (0, _constants.ZONE_RELATION),
+    (0, _constants.ROOM_RELATION),
+    (0, _constants.EQUIPMENT_RELATION),
+    (0, _constants.REFERENCE_RELATION),
+    `${(0, _constants.REFERENCE_RELATION)}.ROOM`,
+    "hasBIMObject",
+    // groupService.constants.CONTEXT_TO_CATEGORY_RELATION,
+    // groupService.constants.CATEGORY_TO_GROUP_RELATION,
+    // groupService.constants.GROUP_TO_ROOMS_RELATION,
+    // groupService.constants.GROUP_TO_EQUIPMENTS_RELATION,
+    // groupService.constants.GROUP_TO_ENDPOINT_RELATION,
+    (0, _spinalEnvViewerPluginGroupManagerService.groupManagerService).constants.CONTEXT_TO_CATEGORY_RELATION,
+    (0, _spinalEnvViewerPluginGroupManagerService.groupManagerService).constants.CATEGORY_TO_GROUP_RELATION,
+    ...Object.values((0, _spinalEnvViewerPluginGroupManagerService.groupManagerService).constants.OLD_RELATIONS_TYPES),
+    `groupHas${(0, _constants.ROOM_TYPE)}`,
+    `groupHas${(0, _constants.EQUIPMENT_TYPE)}`,
+    `groupHas${(0, _constants.SITE_TYPE)}`,
+    `groupHas${(0, _constants.BUILDING_TYPE)}`,
+    `groupHas${(0, _constants.FLOOR_TYPE)}`,
+    `groupHas${(0, _constants.ZONE_TYPE)}`,
+    `groupHas${(0, _spinalModelBmsnetwork.SpinalBmsEndpoint).nodeTypeName}`
+];
+const isShownParam = [
+    (0, _constants.SITE_TYPE),
+    (0, _constants.BUILDING_TYPE),
+    (0, _constants.FLOOR_TYPE),
+    (0, _constants.ZONE_TYPE),
+    (0, _constants.ROOM_TYPE),
+    (0, _constants.EQUIPMENT_TYPE),
+    // ...groupService.constants.CONTEXTS_TYPES,
+    // ...groupService.constants.GROUPS_TYPES,
+    // groupService.constants.CATEGORY_TYPE
+    ...Object.values((0, _spinalEnvViewerPluginGroupManagerService.groupManagerService).constants.OLD_CONTEXTS_TYPES),
+    ...Object.values((0, _spinalEnvViewerPluginGroupManagerService.groupManagerService).constants.OLD_GROUPS_TYPES),
+    (0, _spinalEnvViewerPluginGroupManagerService.groupManagerService).constants.CATEGORY_TYPE,
+    `${(0, _constants.ROOM_TYPE)}Group`,
+    `${(0, _constants.EQUIPMENT_TYPE)}Group`,
+    `${(0, _constants.SITE_TYPE)}Group`,
+    `${(0, _constants.BUILDING_TYPE)}Group`,
+    `${(0, _constants.FLOOR_TYPE)}Group`,
+    `${(0, _constants.ZONE_TYPE)}Group`,
+    `${(0, _constants.ROOM_TYPE)}GroupContext`,
+    `${(0, _constants.EQUIPMENT_TYPE)}GroupContext`,
+    `${(0, _constants.SITE_TYPE)}GroupContext`,
+    `${(0, _constants.BUILDING_TYPE)}GroupContext`,
+    `${(0, _constants.FLOOR_TYPE)}GroupContext`,
+    `${(0, _constants.ZONE_TYPE)}GroupContext`
+];
+const utilities = {
+    async sortBIMObjectByModel (arrayOfBIMObject) {
+        let arrayModel = [];
+        for(const key in spinal.BimObjectService.mappingBimFileIdModelId)if (spinal.BimObjectService.mappingBimFileIdModelId.hasOwnProperty(key)) {
+            const element = spinal.BimObjectService.mappingBimFileIdModelId[key];
+            let obj = {
+                dbid: [],
+                model: element
+            };
+            arrayModel.push(obj);
+        }
+        for(let i = 0; i < arrayOfBIMObject.length; i++){
+            (0, _spinalEnvViewerGraphService.SpinalGraphService)._addNode(arrayOfBIMObject[i]);
+            let bim = (0, _spinalEnvViewerGraphService.SpinalGraphService).getNode(arrayOfBIMObject[i].info.id.get());
+            try {
+                let spinalModel = window.spinal.BimObjectService.mappingBimFileIdModelId[bim.bimFileId.get()];
+                if (spinalModel) for(let j = 0; j < arrayModel.length; j++){
+                    const element = arrayModel[j];
+                    if (element.model.modelId === spinalModel.modelId) element.dbid.push(bim.dbid.get());
+                }
+            } catch (error) {
+                console.error("skip node because bimFileId is not defined", error);
+            }
+        }
+        return arrayModel;
+    },
+    organizeBimObjectForAggregateViewer (bimObjects, name_of_key) {
+        const aggregate = bimObjects.reduce((res, el)=>{
+            if (el.dbid && el.dbid.length > 0) for (const { model } of el.model.modelScene){
+                let found = false;
+                for (const item of res)if (item.model === model) {
+                    item[name_of_key].push(...el.dbid);
+                    found = true;
+                }
+                if (!found) res.push({
+                    model,
+                    [name_of_key]: Array.from(el.dbid)
+                });
+            }
+            return res;
+        }, []);
+        return aggregate;
+    }
+};
+module.exports = {
+    SELECTrelationList,
+    isShownParam,
+    utilities
+};
+
+},{"spinal-env-viewer-graph-service":"9n7zp","spinal-env-viewer-plugin-group-manager-service":"tSLpq","spinal-env-viewer-context-geographic-service/build/constants":"eV0id","spinal-model-bmsnetwork":"gzkbg","spinal-env-viewer-plugin-network-tree-service":"7oQhf"}],"2h2oY":[function(require,module,exports,__globalThis) {
 var render = function() {
     var _vm = this;
     var _h = _vm.$createElement;
@@ -9068,6 +10110,28 @@ var render = function() {
             }, [
                 _c('v-icon', [
                     _vm._v("image_search")
+                ])
+            ], 1),
+            _vm._v(" "),
+            _c('v-btn', {
+                directives: [
+                    {
+                        name: "tooltip",
+                        rawName: "v-tooltip",
+                        value: 'isolate all the floor of the level selected',
+                        expression: "'isolate all the floor of the level selected'"
+                    }
+                ],
+                attrs: {
+                    "icon": "",
+                    "disabled": _vm.selectedSpatial.length === 0 || _vm.selectedSpatial[0].type !== 'floor'
+                },
+                on: {
+                    "click": _vm.isolateFloor
+                }
+            }, [
+                _c('v-icon', [
+                    _vm._v("settings_overscan")
                 ])
             ], 1),
             _vm._v(" "),
@@ -9942,10 +11006,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("5bdc2be33592b255").render;
     script.staticRenderFns = require("5bdc2be33592b255").staticRenderFns;
-    script._scopeId = "data-v-13a3dd";
+    script._scopeId = "data-v-865439";
     script.__cssModules = require("5e94c97249626d9b").default;
     require("95f9cf92371054d2").default(script);
-    script.__scopeId = 'data-v-13a3dd';
+    script.__scopeId = 'data-v-865439';
     script.__file = "SpinalDiffViewer.vue";
 };
 initialize();
@@ -10031,10 +11095,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("519265e0c902e647").render;
     script.staticRenderFns = require("519265e0c902e647").staticRenderFns;
-    script._scopeId = "data-v-732dae";
+    script._scopeId = "data-v-8b155c";
     script.__cssModules = require("bbacf12dc2fd3d83").default;
     require("6ff32198bd7c2e93").default(script);
-    script.__scopeId = 'data-v-732dae';
+    script.__scopeId = 'data-v-8b155c';
     script.__file = "SpinalDiffFloorViewer.vue";
 };
 initialize();
@@ -10568,9 +11632,9 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("cc9bd09bff684564").render;
     script.staticRenderFns = require("cc9bd09bff684564").staticRenderFns;
-    script._scopeId = "data-v-4defc3";
+    script._scopeId = "data-v-53e3fa";
     require("af7da5013f42ffaf").default(script);
-    script.__scopeId = 'data-v-4defc3';
+    script.__scopeId = 'data-v-53e3fa';
     script.__file = "CmdRunViewer.vue";
 };
 initialize();
@@ -10616,8 +11680,8 @@ const CmdRunViewer = {
                 this.mode = node.info.generationType.get();
                 try {
                     this.loading = true;
-                    if (this.mode === (0, _spinalSpatialReferential.GENERATION_GEO_TYPE)) await this.$refs.CmdRunViewerGeo.setUp(node, option.contextId);
-                    else if (this.mode === (0, _spinalSpatialReferential.GENERATION_PROJECTION_TYPE)) await this.$refs.CmdRunViewerProjection.setUp(node, option.contextId);
+                    if (this.mode === (0, _spinalSpatialReferential.GENERATION_GEO_TYPE)) await this.$refs.CmdRunViewerGeo.setUp(node, option.contextId, option.dataCmd);
+                    else if (this.mode === (0, _spinalSpatialReferential.GENERATION_PROJECTION_TYPE)) await this.$refs.CmdRunViewerProjection.setUp(node, option.contextId, option.dataCmd);
                 } catch (error) {
                     console.error(error);
                     this.snackbarError = true;
@@ -10685,10 +11749,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("63888420c3bb5afb").render;
     script.staticRenderFns = require("63888420c3bb5afb").staticRenderFns;
-    script._scopeId = "data-v-b5630e";
+    script._scopeId = "data-v-82da1b";
     script.__cssModules = require("bab77301b9884030").default;
     require("f4b6b623a7769e2d").default(script);
-    script.__scopeId = 'data-v-b5630e';
+    script.__scopeId = 'data-v-82da1b';
     script.__file = "CmdRunViewerGeo.vue";
 };
 initialize();
@@ -10717,12 +11781,18 @@ var scriptExports = {
         }
     },
     methods: {
-        async setUp (node, contextId) {
+        async setUp (node, contextId, dataCmd = null) {
             this.indexCmd = 0;
             this.idxInCmd = 0;
             this.status = 0;
             this.nodeId = node.info.id.get();
             this.contextId = contextId;
+            if (dataCmd) {
+                this.dataCmd = dataCmd;
+                this.cmdLen = this.dataCmd.map((it)=>it.length);
+                console.log('this.dataCmd', this.dataCmd, this.cmdLen);
+                return;
+            }
             const servId = (0, _spinalSpatialReferential.getCmdServId)(node);
             const getData = await (0, _axiosDefault.default).get(`/sceen/_?u=${servId}`, {
                 responseType: 'blob'
@@ -10800,10 +11870,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("b1518935342ae186").render;
     script.staticRenderFns = require("b1518935342ae186").staticRenderFns;
-    script._scopeId = "data-v-14991d";
+    script._scopeId = "data-v-9be014";
     script.__cssModules = require("1f53f0213e11cd01").default;
     require("d651bfdd22ae5d64").default(script);
-    script.__scopeId = 'data-v-14991d';
+    script.__scopeId = 'data-v-9be014';
     script.__file = "CmdRunViewerProjection.vue";
 };
 initialize();
@@ -10826,11 +11896,15 @@ var scriptExports = {
         };
     },
     methods: {
-        async setUp (node, contextId) {
+        async setUp (node, contextId, dataCmd = null) {
             this.$emit('status', 0);
             this.progress = 0;
             this.nodeId = node.info.id.get();
             this.contextId = contextId;
+            if (dataCmd) {
+                this.dataCmd = dataCmd;
+                return;
+            }
             const servId = (0, _spinalSpatialReferential.getCmdServId)(node);
             const getData = await (0, _axiosDefault.default).get(`/sceen/_?u=${servId}`, {
                 responseType: 'blob'
@@ -11111,10 +12185,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("527aaf6c8ed0ff1b").render;
     script.staticRenderFns = require("527aaf6c8ed0ff1b").staticRenderFns;
-    script._scopeId = "data-v-5ea8bf";
+    script._scopeId = "data-v-b87813";
     script.__cssModules = require("1c2d5ae62d500295").default;
     require("3e7c781798feedc9").default(script);
-    script.__scopeId = 'data-v-5ea8bf';
+    script.__scopeId = 'data-v-b87813';
     script.__file = "SpinalMergeBimGeo.vue";
 };
 initialize();
@@ -11875,6 +12949,515 @@ spinalCore.register_models([
     SpinalBIMObject
 ]);
 
-},{"e30868c801f59ada":"2uyD7"}]},[], null, "parcelRequire94c2")
+},{"e30868c801f59ada":"2uyD7"}],"9Nkbe":[function(require,module,exports,__globalThis) {
+"use strict";
+Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+const bimService_1 = require("edfb101c687f070e");
+exports.bimObjectManagerService = bimService_1.default;
+
+},{"edfb101c687f070e":"cXqcc"}],"cXqcc":[function(require,module,exports,__globalThis) {
+"use strict";
+var __awaiter = this && this.__awaiter || function(thisArg, _arguments, P, generator) {
+    return new (P || (P = Promise))(function(resolve, reject) {
+        function fulfilled(value) {
+            try {
+                step(generator.next(value));
+            } catch (e) {
+                reject(e);
+            }
+        }
+        function rejected(value) {
+            try {
+                step(generator["throw"](value));
+            } catch (e) {
+                reject(e);
+            }
+        }
+        function step(result) {
+            result.done ? resolve(result.value) : new P(function(resolve) {
+                resolve(result.value);
+            }).then(fulfilled, rejected);
+        }
+        step((generator = generator.apply(thisArg, _arguments || [])).next());
+    });
+};
+Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+class BimObjectManagerService {
+    constructor(){}
+    getAllBimObjectsProperties(model) {
+        return this.getBimObjectProperties([
+            {
+                model: model,
+                selection: this.getLeafDbIds(model).selection
+            }
+        ]);
+    }
+    getBimObjectProperties(argBimObjects) {
+        // let properties = [];
+        let bimOjects = Array.isArray(argBimObjects) ? argBimObjects : [
+            argBimObjects
+        ];
+        let promises = bimOjects.map((el)=>{
+            return this._getProperties(el.model, el.selection);
+        });
+        return Promise.all(promises).then((res)=>{
+            return res;
+        });
+    }
+    getLeafDbIds(model, rootId) {
+        const tree = model.getInstanceTree();
+        const dbIds = [];
+        if (typeof rootId === "undefined") rootId = [
+            tree.nodeAccess.rootId
+        ];
+        else rootId = Array.isArray(rootId) ? rootId : [
+            rootId
+        ];
+        rootId.forEach((el)=>{
+            const queue = [
+                el
+            ];
+            let hasChildren;
+            while(queue.length){
+                let id = queue.pop();
+                hasChildren = false;
+                tree.enumNodeChildren(id, (childId)=>{
+                    hasChildren = true;
+                    queue.push(childId);
+                });
+                if (!hasChildren) dbIds.push(id);
+            }
+        });
+        return {
+            model: model,
+            selection: dbIds
+        };
+    }
+    getBimObjectsByPropertiesName(model, properties) {
+        return this.getAllBimObjectsProperties(model).then((res)=>{
+            let result = [];
+            for(let i = 0; i < res.length; i++){
+                const element = res[i];
+                for(let j = 0; j < element.properties.length; j++){
+                    const property = element.properties[j];
+                    if (typeof this._getLabel(property, properties) !== "undefined") result.push(property);
+                // }
+                }
+                return result;
+            }
+        });
+    }
+    getBimObjectsValidated(referential, regEx) {
+        return this.getBimObjectProperties(referential).then((res)=>{
+            return res.map((element)=>{
+                return {
+                    model: element.model,
+                    properties: element.properties.filter((el)=>{
+                        return this._isValid(el, regEx);
+                    })
+                };
+            });
+        });
+    }
+    getBimObjectsByName(model, bimObjectName, labelName) {
+        return new Promise((resolve)=>{
+            model.search(bimObjectName.trim(), (res)=>__awaiter(this, void 0, void 0, function*() {
+                    let properties = yield this.getBimObjectProperties([
+                        {
+                            model: model,
+                            selection: res
+                        }
+                    ]);
+                    resolve(properties);
+                }), ()=>{
+                resolve([]);
+            }, labelName);
+        });
+    }
+    ////////////////////////////////////////////////////////////////////////
+    //                             PRIVATES                               //
+    ////////////////////////////////////////////////////////////////////////
+    _getProperties(model, selection) {
+        return __awaiter(this, void 0, void 0, function*() {
+            let properties = selection.map((el)=>{
+                return new Promise((resolve)=>{
+                    model.getProperties(el, (res)=>{
+                        // properties.push(res);
+                        resolve(res);
+                    }, (err)=>{
+                        resolve(undefined);
+                    });
+                });
+            });
+            return {
+                model: model,
+                properties: yield Promise.all(properties)
+            };
+        });
+    }
+    _getAllDbIds(model) {
+        var instanceTree = model.getData().instanceTree;
+        var allDbIdsStr = Object.keys(instanceTree.nodeAccess.dbIdToIndex);
+        return allDbIdsStr.map(function(id) {
+            return parseInt(id);
+        });
+    }
+    _getLabel(bim, properties) {
+        for(let i = 0; i < properties.length; i++){
+            const propertieValue = properties[i].value;
+            const propertyName = properties[i].name;
+            const found = bim.properties.find((el)=>{
+                return typeof propertieValue === "undefined" || propertieValue.length === 0 ? el.displayName.toLowerCase() === propertyName.trim().toLocaleLowerCase() : el.displayName.toLowerCase() === propertyName.trim().toLocaleLowerCase() && propertieValue == el.displayValue;
+            });
+            if (typeof found === "undefined") return undefined;
+        }
+        return true;
+    }
+    _isValid(el, regEx) {
+        for(let i = 0; i < regEx.length; i++){
+            let nameRegex = regEx[i].nameRegex;
+            let valueRegex = regEx[i].valueRegex;
+            let found = el.properties.find((res)=>{
+                if (typeof valueRegex === "undefined") return nameRegex.test(res.displayName);
+                return nameRegex.test(res.displayName) && valueRegex.test(res.displayValue);
+            });
+            if (typeof found === "undefined") return false;
+        }
+        return true;
+    }
+}
+exports.default = new BimObjectManagerService();
+
+},{}],"jhUEF":[function(require,module,exports,__globalThis) {
+"use strict";
+
+},{}],"3vmkr":[function(require,module,exports,__globalThis) {
+// Copyright Joyent, Inc. and other Node contributors.
+//
+// Permission is hereby granted, free of charge, to any person obtaining a
+// copy of this software and associated documentation files (the
+// "Software"), to deal in the Software without restriction, including
+// without limitation the rights to use, copy, modify, merge, publish,
+// distribute, sublicense, and/or sell copies of the Software, and to permit
+// persons to whom the Software is furnished to do so, subject to the
+// following conditions:
+//
+// The above copyright notice and this permission notice shall be included
+// in all copies or substantial portions of the Software.
+//
+// THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
+// OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+// MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN
+// NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM,
+// DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR
+// OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE
+// USE OR OTHER DEALINGS IN THE SOFTWARE.
+'use strict';
+/*<replacement>*/ var Buffer = require("2a29807c689a070a").Buffer;
+/*</replacement>*/ var isEncoding = Buffer.isEncoding || function(encoding) {
+    encoding = '' + encoding;
+    switch(encoding && encoding.toLowerCase()){
+        case 'hex':
+        case 'utf8':
+        case 'utf-8':
+        case 'ascii':
+        case 'binary':
+        case 'base64':
+        case 'ucs2':
+        case 'ucs-2':
+        case 'utf16le':
+        case 'utf-16le':
+        case 'raw':
+            return true;
+        default:
+            return false;
+    }
+};
+function _normalizeEncoding(enc) {
+    if (!enc) return 'utf8';
+    var retried;
+    while(true)switch(enc){
+        case 'utf8':
+        case 'utf-8':
+            return 'utf8';
+        case 'ucs2':
+        case 'ucs-2':
+        case 'utf16le':
+        case 'utf-16le':
+            return 'utf16le';
+        case 'latin1':
+        case 'binary':
+            return 'latin1';
+        case 'base64':
+        case 'ascii':
+        case 'hex':
+            return enc;
+        default:
+            if (retried) return; // undefined
+            enc = ('' + enc).toLowerCase();
+            retried = true;
+    }
+}
+// Do not cache `Buffer.isEncoding` when checking encoding names as some
+// modules monkey-patch it to support additional encodings
+function normalizeEncoding(enc) {
+    var nenc = _normalizeEncoding(enc);
+    if (typeof nenc !== 'string' && (Buffer.isEncoding === isEncoding || !isEncoding(enc))) throw new Error('Unknown encoding: ' + enc);
+    return nenc || enc;
+}
+// StringDecoder provides an interface for efficiently splitting a series of
+// buffers into a series of JS strings without breaking apart multi-byte
+// characters.
+exports.StringDecoder = StringDecoder;
+function StringDecoder(encoding) {
+    this.encoding = normalizeEncoding(encoding);
+    var nb;
+    switch(this.encoding){
+        case 'utf16le':
+            this.text = utf16Text;
+            this.end = utf16End;
+            nb = 4;
+            break;
+        case 'utf8':
+            this.fillLast = utf8FillLast;
+            nb = 4;
+            break;
+        case 'base64':
+            this.text = base64Text;
+            this.end = base64End;
+            nb = 3;
+            break;
+        default:
+            this.write = simpleWrite;
+            this.end = simpleEnd;
+            return;
+    }
+    this.lastNeed = 0;
+    this.lastTotal = 0;
+    this.lastChar = Buffer.allocUnsafe(nb);
+}
+StringDecoder.prototype.write = function(buf) {
+    if (buf.length === 0) return '';
+    var r;
+    var i;
+    if (this.lastNeed) {
+        r = this.fillLast(buf);
+        if (r === undefined) return '';
+        i = this.lastNeed;
+        this.lastNeed = 0;
+    } else i = 0;
+    if (i < buf.length) return r ? r + this.text(buf, i) : this.text(buf, i);
+    return r || '';
+};
+StringDecoder.prototype.end = utf8End;
+// Returns only complete characters in a Buffer
+StringDecoder.prototype.text = utf8Text;
+// Attempts to complete a partial non-UTF-8 character using bytes from a Buffer
+StringDecoder.prototype.fillLast = function(buf) {
+    if (this.lastNeed <= buf.length) {
+        buf.copy(this.lastChar, this.lastTotal - this.lastNeed, 0, this.lastNeed);
+        return this.lastChar.toString(this.encoding, 0, this.lastTotal);
+    }
+    buf.copy(this.lastChar, this.lastTotal - this.lastNeed, 0, buf.length);
+    this.lastNeed -= buf.length;
+};
+// Checks the type of a UTF-8 byte, whether it's ASCII, a leading byte, or a
+// continuation byte. If an invalid byte is detected, -2 is returned.
+function utf8CheckByte(byte) {
+    if (byte <= 0x7F) return 0;
+    else if (byte >> 5 === 0x06) return 2;
+    else if (byte >> 4 === 0x0E) return 3;
+    else if (byte >> 3 === 0x1E) return 4;
+    return byte >> 6 === 0x02 ? -1 : -2;
+}
+// Checks at most 3 bytes at the end of a Buffer in order to detect an
+// incomplete multi-byte UTF-8 character. The total number of bytes (2, 3, or 4)
+// needed to complete the UTF-8 character (if applicable) are returned.
+function utf8CheckIncomplete(self, buf, i) {
+    var j = buf.length - 1;
+    if (j < i) return 0;
+    var nb = utf8CheckByte(buf[j]);
+    if (nb >= 0) {
+        if (nb > 0) self.lastNeed = nb - 1;
+        return nb;
+    }
+    if (--j < i || nb === -2) return 0;
+    nb = utf8CheckByte(buf[j]);
+    if (nb >= 0) {
+        if (nb > 0) self.lastNeed = nb - 2;
+        return nb;
+    }
+    if (--j < i || nb === -2) return 0;
+    nb = utf8CheckByte(buf[j]);
+    if (nb >= 0) {
+        if (nb > 0) {
+            if (nb === 2) nb = 0;
+            else self.lastNeed = nb - 3;
+        }
+        return nb;
+    }
+    return 0;
+}
+// Validates as many continuation bytes for a multi-byte UTF-8 character as
+// needed or are available. If we see a non-continuation byte where we expect
+// one, we "replace" the validated continuation bytes we've seen so far with
+// a single UTF-8 replacement character ('\ufffd'), to match v8's UTF-8 decoding
+// behavior. The continuation byte check is included three times in the case
+// where all of the continuation bytes for a character exist in the same buffer.
+// It is also done this way as a slight performance increase instead of using a
+// loop.
+function utf8CheckExtraBytes(self, buf, p) {
+    if ((buf[0] & 0xC0) !== 0x80) {
+        self.lastNeed = 0;
+        return '\ufffd';
+    }
+    if (self.lastNeed > 1 && buf.length > 1) {
+        if ((buf[1] & 0xC0) !== 0x80) {
+            self.lastNeed = 1;
+            return '\ufffd';
+        }
+        if (self.lastNeed > 2 && buf.length > 2) {
+            if ((buf[2] & 0xC0) !== 0x80) {
+                self.lastNeed = 2;
+                return '\ufffd';
+            }
+        }
+    }
+}
+// Attempts to complete a multi-byte UTF-8 character using bytes from a Buffer.
+function utf8FillLast(buf) {
+    var p = this.lastTotal - this.lastNeed;
+    var r = utf8CheckExtraBytes(this, buf, p);
+    if (r !== undefined) return r;
+    if (this.lastNeed <= buf.length) {
+        buf.copy(this.lastChar, p, 0, this.lastNeed);
+        return this.lastChar.toString(this.encoding, 0, this.lastTotal);
+    }
+    buf.copy(this.lastChar, p, 0, buf.length);
+    this.lastNeed -= buf.length;
+}
+// Returns all complete UTF-8 characters in a Buffer. If the Buffer ended on a
+// partial character, the character's bytes are buffered until the required
+// number of bytes are available.
+function utf8Text(buf, i) {
+    var total = utf8CheckIncomplete(this, buf, i);
+    if (!this.lastNeed) return buf.toString('utf8', i);
+    this.lastTotal = total;
+    var end = buf.length - (total - this.lastNeed);
+    buf.copy(this.lastChar, 0, end);
+    return buf.toString('utf8', i, end);
+}
+// For UTF-8, a replacement character is added when ending on a partial
+// character.
+function utf8End(buf) {
+    var r = buf && buf.length ? this.write(buf) : '';
+    if (this.lastNeed) return r + '\ufffd';
+    return r;
+}
+// UTF-16LE typically needs two bytes per character, but even if we have an even
+// number of bytes available, we need to check if we end on a leading/high
+// surrogate. In that case, we need to wait for the next two bytes in order to
+// decode the last character properly.
+function utf16Text(buf, i) {
+    if ((buf.length - i) % 2 === 0) {
+        var r = buf.toString('utf16le', i);
+        if (r) {
+            var c = r.charCodeAt(r.length - 1);
+            if (c >= 0xD800 && c <= 0xDBFF) {
+                this.lastNeed = 2;
+                this.lastTotal = 4;
+                this.lastChar[0] = buf[buf.length - 2];
+                this.lastChar[1] = buf[buf.length - 1];
+                return r.slice(0, -1);
+            }
+        }
+        return r;
+    }
+    this.lastNeed = 1;
+    this.lastTotal = 2;
+    this.lastChar[0] = buf[buf.length - 1];
+    return buf.toString('utf16le', i, buf.length - 1);
+}
+// For UTF-16LE we do not explicitly append special replacement characters if we
+// end on a partial character, we simply let v8 handle that.
+function utf16End(buf) {
+    var r = buf && buf.length ? this.write(buf) : '';
+    if (this.lastNeed) {
+        var end = this.lastTotal - this.lastNeed;
+        return r + this.lastChar.toString('utf16le', 0, end);
+    }
+    return r;
+}
+function base64Text(buf, i) {
+    var n = (buf.length - i) % 3;
+    if (n === 0) return buf.toString('base64', i);
+    this.lastNeed = 3 - n;
+    this.lastTotal = 3;
+    if (n === 1) this.lastChar[0] = buf[buf.length - 1];
+    else {
+        this.lastChar[0] = buf[buf.length - 2];
+        this.lastChar[1] = buf[buf.length - 1];
+    }
+    return buf.toString('base64', i, buf.length - n);
+}
+function base64End(buf) {
+    var r = buf && buf.length ? this.write(buf) : '';
+    if (this.lastNeed) return r + this.lastChar.toString('base64', 0, 3 - this.lastNeed);
+    return r;
+}
+// Pass bytes on through for single-byte encodings (e.g. ascii, latin1, hex)
+function simpleWrite(buf) {
+    return buf.toString(this.encoding);
+}
+function simpleEnd(buf) {
+    return buf && buf.length ? this.write(buf) : '';
+}
+
+},{"2a29807c689a070a":"eW7r9"}],"eW7r9":[function(require,module,exports,__globalThis) {
+/*! safe-buffer. MIT License. Feross Aboukhadijeh <https://feross.org/opensource> */ /* eslint-disable node/no-deprecated-api */ var buffer = require("7e0d6ecd698c3ca6");
+var Buffer = buffer.Buffer;
+// alternative to using Object.keys for old browsers
+function copyProps(src, dst) {
+    for(var key in src)dst[key] = src[key];
+}
+if (Buffer.from && Buffer.alloc && Buffer.allocUnsafe && Buffer.allocUnsafeSlow) module.exports = buffer;
+else {
+    // Copy properties from require('buffer')
+    copyProps(buffer, exports);
+    exports.Buffer = SafeBuffer;
+}
+function SafeBuffer(arg, encodingOrOffset, length) {
+    return Buffer(arg, encodingOrOffset, length);
+}
+SafeBuffer.prototype = Object.create(Buffer.prototype);
+// Copy static methods from Buffer
+copyProps(Buffer, SafeBuffer);
+SafeBuffer.from = function(arg, encodingOrOffset, length) {
+    if (typeof arg === 'number') throw new TypeError('Argument must not be a number');
+    return Buffer(arg, encodingOrOffset, length);
+};
+SafeBuffer.alloc = function(size, fill, encoding) {
+    if (typeof size !== 'number') throw new TypeError('Argument must be a number');
+    var buf = Buffer(size);
+    if (fill !== undefined) {
+        if (typeof encoding === 'string') buf.fill(fill, encoding);
+        else buf.fill(fill);
+    } else buf.fill(0);
+    return buf;
+};
+SafeBuffer.allocUnsafe = function(size) {
+    if (typeof size !== 'number') throw new TypeError('Argument must be a number');
+    return Buffer(size);
+};
+SafeBuffer.allocUnsafeSlow = function(size) {
+    if (typeof size !== 'number') throw new TypeError('Argument must be a number');
+    return buffer.SlowBuffer(size);
+};
+
+},{"7e0d6ecd698c3ca6":"fCgem"}]},[], null, "parcelRequire94c2")
 
 //# sourceMappingURL=spinal-env-viewer-plugin-generate-spatial-reference.e9351a22.js.map

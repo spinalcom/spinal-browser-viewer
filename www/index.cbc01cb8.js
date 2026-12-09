@@ -142,10 +142,10 @@
       this[globalName] = mainExports;
     }
   }
-})({"fu8ak":[function(require,module,exports,__globalThis) {
-require("fea30df80ec1ba32").register(require("63d866b766382dc6").getBundleURL('13Gz7'), JSON.parse("[\"13Gz7\",\"index.cbc01cb8.js\",\"8JuqC\",\"spinal-env-viewer-context-geographic.84816a5a.js\",\"g7eVr\",\"build.7dc8429d.js\",\"aSRO5\",\"spinal-env-viewer-context-menu-service.ebdac754.js\",\"bBy4z\",\"spinal-env-viewer-plugin-circular-menu.0c6e4b20.js\",\"b2SxD\",\"spinal-env-viewer-plugin-circular-menu.3ca7933c.css\",\"iI6OK\",\"spinal-env-viewer-plugin-dashboard-standard.4d56014a.js\",\"3UKN1\",\"dist.8820b390.js\",\"9Cbdz\",\"spinal-env-viewer-plugin-dashboard-standard.b96a4ded.css\",\"8EHzY\",\"spinal-env-viewer-plugin-documentation.b77f57cc.js\",\"dqfTF\",\"dist.98fb3e50.js\",\"lAVtw\",\"spinal-env-viewer-plugin-documentation.95383d35.js\",\"bg1FH\",\"spinal-env-viewer-plugin-documentation.8ee67abe.js\",\"s4leD\",\"spinal-env-viewer-plugin-documentation.586e61e5.js\",\"7d3yk\",\"spinal-env-viewer-plugin-documentation.43c31fd1.css\",\"aDilA\",\"spinal-env-viewer-plugin-endpoint_chart_viewer.050b8672.js\",\"gJ7QG\",\"spinal-env-viewer-plugin-endpoint_chart_viewer.45b756f7.css\",\"jzdKR\",\"spinal-env-viewer-plugin-generate_geographic_context.094e65fb.js\",\"aSv9m\",\"spinal-env-viewer-plugin-generate_geographic_context.204ee615.css\",\"U3Pvs\",\"spinal-env-viewer-plugin-graph-manager.eaf7147e.js\",\"7fcmZ\",\"spinal-env-viewer-plugin-graph-manager.8abadd17.js\",\"laILJ\",\"spinal-env-viewer-plugin-graph-manager.f83e5af2.js\",\"brFTy\",\"spinal-env-viewer-plugin-graph-manager.9a640b82.css\",\"5FblX\",\"spinal-env-viewer-plugin-graph_export.3ad7ce76.js\",\"d2HfA\",\"spinal-env-viewer-plugin-node-inspector.cdfc840a.js\",\"5uyVG\",\"spinal-env-viewer-plugin-node-inspector.2e0877d2.css\",\"9DGaa\",\"spinal-env-viewer-plugin-scene.df9e561d.js\",\"7DrDv\",\"spinal-env-viewer-plugin-scene.0cea2fcf.js\",\"akK14\",\"spinal-env-viewer-plugin-scene.17d410dc.css\",\"kP5i0\",\"spinal-env-viewer-plugin-spinal-linker.e60a1580.js\",\"izPZE\",\"spinal-env-viewer-plugin-spinal-linker.0c497666.css\",\"jHWka\",\"spinal-env-viewer-plugin-standard_button.79d2a047.js\",\"2IXdV\",\"spinal-env-viewer-plugin-standard_button.f29941fe.css\",\"gKw0D\",\"spinal-env-viewer-plugin-standard_button.0cb1f8fd.js\",\"kHEfo\",\"spinal-env-viewer-plugin-version.d44c28fc.js\",\"l4g5Y\",\"spinal-env-viewer-plugin-version.b01709d6.css\",\"9ktZ0\",\"spinal-env-viewer-room-manager.70f115ef.js\",\"bgmq4\",\"dist.58795e0e.js\",\"luuQM\",\"spinal-env-viewer-room-manager.7317d2fc.js\",\"hUAuQ\",\"spinal-env-viewer-room-manager.771d02d0.css\",\"9paV8\",\"spinal-env-viewer-window-selection.5df05372.js\",\"3Qckv\",\"spinal-env-viewer-plugin-item_model_selector.5d86f179.js\",\"cGCKR\",\"spinal-env-viewer-plugin-task.7dc5cf63.js\",\"6BWFL\",\"en.es.10f652f2.js\",\"aRBsc\",\"ar.es.2429d8bd.js\",\"4OxpP\",\"bg.es.40100971.js\",\"04W38\",\"bn.es.8114e657.js\",\"4lFjx\",\"bs.es.b96a0568.js\",\"9ZjgO\",\"ca.es.c7cc8618.js\",\"aEDym\",\"cs.es.a3508a9c.js\",\"eLpfs\",\"da.es.589414b5.js\",\"kT0El\",\"de.es.ad45982a.js\",\"5BN10\",\"el.es.a7c88415.js\",\"grPG9\",\"es.es.811ced04.js\",\"Kk1gA\",\"fa.es.0d63d391.js\",\"fcNpg\",\"fr.es.6b346bf3.js\",\"hDRR3\",\"he.es.ce307f8a.js\",\"1eD2g\",\"hr.es.c7989f82.js\",\"7CAEU\",\"hu.es.e931829b.js\",\"8aWF0\",\"id.es.b9a4b337.js\",\"hJdUj\",\"is.es.b026578f.js\",\"1chdk\",\"it.es.3c105c09.js\",\"g1Ncl\",\"ja.es.ff8c4440.js\",\"3RGrr\",\"ka.es.4a5ef02e.js\",\"8VUYv\",\"ko.es.4d9b2463.js\",\"52U5g\",\"lt.es.837fd1f6.js\",\"55LUS\",\"mn.es.c8450385.js\",\"aqTm9\",\"nl.es.60596d88.js\",\"aoOeE\",\"no.es.c3078b24.js\",\"6Sflq\",\"pl.es.5f3ecbf7.js\",\"7ggR2\",\"pt-br.es.145e85d2.js\",\"5O3Zi\",\"ro.es.4a153ae8.js\",\"5dyzZ\",\"ru.es.a7754dd5.js\",\"9W8C8\",\"sk.es.524b0204.js\",\"9T9u0\",\"sl.es.7fec110e.js\",\"bzj8N\",\"sq.es.a7c10d38.js\",\"fqKtT\",\"sr.es.2ee41722.js\",\"8y07x\",\"sv.es.e6bdae5b.js\",\"aVDJh\",\"tr.es.d5314870.js\",\"feeHb\",\"uk.es.e9f3e0a5.js\",\"5kSTG\",\"vi.es.f97ac906.js\",\"fiofN\",\"zh-cn.es.130befec.js\",\"3UlqZ\",\"zh-hk.es.ae8c6c89.js\",\"hAcVI\",\"drag-and-drop.es.3f680b69.js\",\"8GwKQ\",\"spinal-env-viewer-plugin-note-standard-buttons-service.4f884407.js\",\"9tHWY\",\"spinal-env-viewer-plugin-task.5ece747c.css\",\"4QBSt\",\"spinal-env-viewer-plugin-graph_viewer.ce1d8f15.js\",\"f4stD\",\"spinal-env-viewer-plugin-network-tree.b309b6aa.js\",\"jowb9\",\"link-edit.da5cc525.svg\",\"5TG4M\",\"slash.8ad850e2.svg\",\"gCpdZ\",\"dist.088dc50a.js\",\"kFsvN\",\"spinal-env-viewer-plugin-network-tree.95587486.css\",\"9zwmk\",\"spinal-env-viewer-plugin-network-tree.51d1397c.js\",\"6m9C3\",\"spinal-env-viewer-plugin-network-tree.6800d51a.js\",\"alD19\",\"spinal-env-viewer-plugin-control-endpoint.388c4e7d.js\",\"dNwoI\",\"spinal-env-viewer-plugin-control-endpoint.4ef157bb.css\",\"fdCK4\",\"spinal-env-viewer-plugin-upload.569cee3c.js\",\"fWucc\",\"spinal-env-viewer-plugin-upload.4370d313.css\",\"kdcfB\",\"spinal-env-viewer-plugin-bacnet-manager.981a40e8.js\",\"5w9u5\",\"add.1f6a38a1.svg\",\"1k0T9\",\"spinal-env-viewer-plugin-bacnet-manager.52226714.css\",\"loL5V\",\"spinal-env-viewer-plugin-bacnet-manager.4a9cc1bf.js\",\"jZDRs\",\"spinal-env-viewer-plugin-device_profile.831cefc7.js\",\"kCgG9\",\"spinal-env-viewer-plugin-device_profile.5dda2ecc.css\",\"fFA7l\",\"spinal-env-viewer-service.ec91ecc3.js\",\"dqMpD\",\"device.f3be3275.svg\",\"6Kt0u\",\"light.807aca9d.svg\",\"3CrKh\",\"circle.2f8534aa.svg\",\"jkRjr\",\"remote_controller.938c1adc.svg\",\"fR1yt\",\"windows_contact.dc8f7a23.svg\",\"8dkej\",\"fan_coil.c7b31c9b.svg\",\"kklY8\",\"blind.93d5b028.svg\",\"lRHG8\",\"spinal-env-viewer-service.d93d9092.js\",\"baVAZ\",\"spinal-env-viewer-standard-attributs.4dfa48da.js\",\"5akQs\",\"spinal-env-viewer-plugin-dashboard-panel.c17f1417.js\",\"8pTeP\",\"spinal-env-viewer-plugin-dashboard-panel.35b1020c.css\",\"9Di3k\",\"spinal-env-viewer-plugin-filter.3ed84a48.js\",\"6elT5\",\"spinal-env-viewer-plugin-filter.0340c060.css\",\"hZSNQ\",\"spinal-env-viewer-plugin-ticket.3d655dba.js\",\"eGmQR\",\"spinal-env-viewer-plugin-ticket.35d5fe9e.js\",\"kduNZ\",\"spinal-env-viewer-plugin-ticket.ffece6af.js\",\"4Mnel\",\"spinal-env-viewer-plugin-ticket.3fc51ba2.css\",\"dhjCb\",\"spinal-env-viewer-plugin-generate-spatial-reference.e9351a22.js\",\"jxMEs\",\"spinal-env-viewer-plugin-generate-spatial-reference.f878b923.css\",\"6qSiH\",\"spinal-env-viewer-plugin-attribute-manager.d55131e7.js\",\"4f6YB\",\"spinal-env-viewer-plugin-attribute-manager.28ce7f3c.css\",\"82pYl\",\"spinal-env-viewer-plugin-organ_ticket_mission.d8efabbe.js\",\"4mE4f\",\"spinal-env-viewer-plugin-organ_ticket_mission.1450ffdf.css\",\"1ZjK8\",\"dist.f505aa71.js\",\"jeldx\",\"spinal-env-viewer-plugin-analysis.622520c8.js\",\"hPecM\",\"spinal-env-viewer-plugin-analysis.e933588b.css\",\"IL6JA\",\"spinal-env-viewer-plugin-offset-calcul.639620cf.js\",\"5oThY\",\"spinal-env-viewer-plugin-offset-calcul.58d8758a.css\",\"dwPF5\",\"spinal-env-viewer-plugin-opcua-manager.5beedd2c.js\",\"WsZaA\",\"spinal-env-viewer-plugin-opcua-manager.1863a1e9.css\",\"iX7Kq\",\"index.27409106.css\"]"));
+})({"dCKnQ":[function(require,module,exports,__globalThis) {
+require("b8994da867351a31").register(require("ff4a30c062068b68").getBundleURL('13Gz7'), JSON.parse("[\"13Gz7\",\"index.cbc01cb8.js\",\"8JuqC\",\"spinal-env-viewer-context-geographic.84816a5a.js\",\"g7eVr\",\"build.7dc8429d.js\",\"aSRO5\",\"spinal-env-viewer-context-menu-service.ebdac754.js\",\"bBy4z\",\"spinal-env-viewer-plugin-circular-menu.0c6e4b20.js\",\"b2SxD\",\"spinal-env-viewer-plugin-circular-menu.3ca7933c.css\",\"iI6OK\",\"spinal-env-viewer-plugin-dashboard-standard.4d56014a.js\",\"3UKN1\",\"dist.8820b390.js\",\"9Cbdz\",\"spinal-env-viewer-plugin-dashboard-standard.b96a4ded.css\",\"8EHzY\",\"spinal-env-viewer-plugin-documentation.b77f57cc.js\",\"dqfTF\",\"dist.98fb3e50.js\",\"3DOD6\",\"spinal-env-viewer-plugin-documentation.80fbccf7.js\",\"bg1FH\",\"spinal-env-viewer-plugin-documentation.8ee67abe.js\",\"s4leD\",\"spinal-env-viewer-plugin-documentation.586e61e5.js\",\"7d3yk\",\"spinal-env-viewer-plugin-documentation.43c31fd1.css\",\"aDilA\",\"spinal-env-viewer-plugin-endpoint_chart_viewer.050b8672.js\",\"gJ7QG\",\"spinal-env-viewer-plugin-endpoint_chart_viewer.45b756f7.css\",\"jzdKR\",\"spinal-env-viewer-plugin-generate_geographic_context.094e65fb.js\",\"aSv9m\",\"spinal-env-viewer-plugin-generate_geographic_context.204ee615.css\",\"U3Pvs\",\"spinal-env-viewer-plugin-graph-manager.eaf7147e.js\",\"7fcmZ\",\"spinal-env-viewer-plugin-graph-manager.8abadd17.js\",\"laILJ\",\"spinal-env-viewer-plugin-graph-manager.f83e5af2.js\",\"brFTy\",\"spinal-env-viewer-plugin-graph-manager.9a640b82.css\",\"5FblX\",\"spinal-env-viewer-plugin-graph_export.3ad7ce76.js\",\"d2HfA\",\"spinal-env-viewer-plugin-node-inspector.cdfc840a.js\",\"5uyVG\",\"spinal-env-viewer-plugin-node-inspector.2e0877d2.css\",\"9DGaa\",\"spinal-env-viewer-plugin-scene.df9e561d.js\",\"7DrDv\",\"spinal-env-viewer-plugin-scene.0cea2fcf.js\",\"akK14\",\"spinal-env-viewer-plugin-scene.17d410dc.css\",\"kP5i0\",\"spinal-env-viewer-plugin-spinal-linker.e60a1580.js\",\"izPZE\",\"spinal-env-viewer-plugin-spinal-linker.0c497666.css\",\"jHWka\",\"spinal-env-viewer-plugin-standard_button.79d2a047.js\",\"2IXdV\",\"spinal-env-viewer-plugin-standard_button.f29941fe.css\",\"gKw0D\",\"spinal-env-viewer-plugin-standard_button.0cb1f8fd.js\",\"kHEfo\",\"spinal-env-viewer-plugin-version.d44c28fc.js\",\"l4g5Y\",\"spinal-env-viewer-plugin-version.b01709d6.css\",\"9ktZ0\",\"spinal-env-viewer-room-manager.70f115ef.js\",\"bgmq4\",\"dist.58795e0e.js\",\"luuQM\",\"spinal-env-viewer-room-manager.7317d2fc.js\",\"hUAuQ\",\"spinal-env-viewer-room-manager.771d02d0.css\",\"9paV8\",\"spinal-env-viewer-window-selection.5df05372.js\",\"3Qckv\",\"spinal-env-viewer-plugin-item_model_selector.5d86f179.js\",\"cGCKR\",\"spinal-env-viewer-plugin-task.7dc5cf63.js\",\"6BWFL\",\"en.es.10f652f2.js\",\"aRBsc\",\"ar.es.2429d8bd.js\",\"4OxpP\",\"bg.es.40100971.js\",\"04W38\",\"bn.es.8114e657.js\",\"4lFjx\",\"bs.es.b96a0568.js\",\"9ZjgO\",\"ca.es.c7cc8618.js\",\"aEDym\",\"cs.es.a3508a9c.js\",\"eLpfs\",\"da.es.589414b5.js\",\"kT0El\",\"de.es.ad45982a.js\",\"5BN10\",\"el.es.a7c88415.js\",\"grPG9\",\"es.es.811ced04.js\",\"Kk1gA\",\"fa.es.0d63d391.js\",\"fcNpg\",\"fr.es.6b346bf3.js\",\"hDRR3\",\"he.es.ce307f8a.js\",\"1eD2g\",\"hr.es.c7989f82.js\",\"7CAEU\",\"hu.es.e931829b.js\",\"8aWF0\",\"id.es.b9a4b337.js\",\"hJdUj\",\"is.es.b026578f.js\",\"1chdk\",\"it.es.3c105c09.js\",\"g1Ncl\",\"ja.es.ff8c4440.js\",\"3RGrr\",\"ka.es.4a5ef02e.js\",\"8VUYv\",\"ko.es.4d9b2463.js\",\"52U5g\",\"lt.es.837fd1f6.js\",\"55LUS\",\"mn.es.c8450385.js\",\"aqTm9\",\"nl.es.60596d88.js\",\"aoOeE\",\"no.es.c3078b24.js\",\"6Sflq\",\"pl.es.5f3ecbf7.js\",\"7ggR2\",\"pt-br.es.145e85d2.js\",\"5O3Zi\",\"ro.es.4a153ae8.js\",\"5dyzZ\",\"ru.es.a7754dd5.js\",\"9W8C8\",\"sk.es.524b0204.js\",\"9T9u0\",\"sl.es.7fec110e.js\",\"bzj8N\",\"sq.es.a7c10d38.js\",\"fqKtT\",\"sr.es.2ee41722.js\",\"8y07x\",\"sv.es.e6bdae5b.js\",\"aVDJh\",\"tr.es.d5314870.js\",\"feeHb\",\"uk.es.e9f3e0a5.js\",\"5kSTG\",\"vi.es.f97ac906.js\",\"fiofN\",\"zh-cn.es.130befec.js\",\"3UlqZ\",\"zh-hk.es.ae8c6c89.js\",\"hAcVI\",\"drag-and-drop.es.3f680b69.js\",\"8GwKQ\",\"spinal-env-viewer-plugin-note-standard-buttons-service.4f884407.js\",\"9tHWY\",\"spinal-env-viewer-plugin-task.5ece747c.css\",\"4QBSt\",\"spinal-env-viewer-plugin-graph_viewer.ce1d8f15.js\",\"f4stD\",\"spinal-env-viewer-plugin-network-tree.b309b6aa.js\",\"jowb9\",\"link-edit.da5cc525.svg\",\"5TG4M\",\"slash.8ad850e2.svg\",\"gCpdZ\",\"dist.088dc50a.js\",\"kFsvN\",\"spinal-env-viewer-plugin-network-tree.95587486.css\",\"44Kuw\",\"spinal-env-viewer-plugin-network-tree.a3019227.js\",\"8wSXJ\",\"spinal-env-viewer-plugin-network-tree.6449bb6d.js\",\"ka7fO\",\"spinal-env-viewer-plugin-network-tree.a92c0832.js\",\"alD19\",\"spinal-env-viewer-plugin-control-endpoint.388c4e7d.js\",\"dNwoI\",\"spinal-env-viewer-plugin-control-endpoint.4ef157bb.css\",\"fdCK4\",\"spinal-env-viewer-plugin-upload.569cee3c.js\",\"fWucc\",\"spinal-env-viewer-plugin-upload.4370d313.css\",\"kdcfB\",\"spinal-env-viewer-plugin-bacnet-manager.981a40e8.js\",\"5w9u5\",\"add.1f6a38a1.svg\",\"1k0T9\",\"spinal-env-viewer-plugin-bacnet-manager.52226714.css\",\"hjDAt\",\"spinal-env-viewer-plugin-bacnet-manager.efde452e.js\",\"cn9fi\",\"spinal-env-viewer-plugin-bacnet-manager.35bd7ad1.js\",\"jZDRs\",\"spinal-env-viewer-plugin-device_profile.831cefc7.js\",\"kCgG9\",\"spinal-env-viewer-plugin-device_profile.5dda2ecc.css\",\"fFA7l\",\"spinal-env-viewer-service.ec91ecc3.js\",\"dqMpD\",\"device.f3be3275.svg\",\"6Kt0u\",\"light.807aca9d.svg\",\"3CrKh\",\"circle.2f8534aa.svg\",\"jkRjr\",\"remote_controller.938c1adc.svg\",\"fR1yt\",\"windows_contact.dc8f7a23.svg\",\"8dkej\",\"fan_coil.c7b31c9b.svg\",\"kklY8\",\"blind.93d5b028.svg\",\"94b2b\",\"spinal-env-viewer-service.c364958a.js\",\"baVAZ\",\"spinal-env-viewer-standard-attributs.4dfa48da.js\",\"5akQs\",\"spinal-env-viewer-plugin-dashboard-panel.c17f1417.js\",\"8pTeP\",\"spinal-env-viewer-plugin-dashboard-panel.35b1020c.css\",\"9Di3k\",\"spinal-env-viewer-plugin-filter.3ed84a48.js\",\"6elT5\",\"spinal-env-viewer-plugin-filter.0340c060.css\",\"hZSNQ\",\"spinal-env-viewer-plugin-ticket.3d655dba.js\",\"eGmQR\",\"spinal-env-viewer-plugin-ticket.35d5fe9e.js\",\"flw7l\",\"spinal-env-viewer-plugin-ticket.eb65cfd7.js\",\"4Mnel\",\"spinal-env-viewer-plugin-ticket.3fc51ba2.css\",\"dhjCb\",\"spinal-env-viewer-plugin-generate-spatial-reference.e9351a22.js\",\"jxMEs\",\"spinal-env-viewer-plugin-generate-spatial-reference.f878b923.css\",\"6qSiH\",\"spinal-env-viewer-plugin-attribute-manager.d55131e7.js\",\"4f6YB\",\"spinal-env-viewer-plugin-attribute-manager.28ce7f3c.css\",\"82pYl\",\"spinal-env-viewer-plugin-organ_ticket_mission.d8efabbe.js\",\"4mE4f\",\"spinal-env-viewer-plugin-organ_ticket_mission.1450ffdf.css\",\"1ZjK8\",\"dist.f505aa71.js\",\"jeldx\",\"spinal-env-viewer-plugin-analysis.622520c8.js\",\"hPecM\",\"spinal-env-viewer-plugin-analysis.e933588b.css\",\"IL6JA\",\"spinal-env-viewer-plugin-offset-calcul.639620cf.js\",\"5oThY\",\"spinal-env-viewer-plugin-offset-calcul.58d8758a.css\",\"7PSmP\",\"spinal-env-viewer-plugin-opcua-manager.2814922b.js\",\"gxaXV\",\"spinal-env-viewer-plugin-opcua-manager.5a8d9f9d.css\",\"iX7Kq\",\"index.27409106.css\"]"));
 
-},{"fea30df80ec1ba32":"gS3k4","63d866b766382dc6":"lgJ39"}],"gS3k4":[function(require,module,exports,__globalThis) {
+},{"b8994da867351a31":"gS3k4","ff4a30c062068b68":"lgJ39"}],"gS3k4":[function(require,module,exports,__globalThis) {
 "use strict";
 var mapping = new Map();
 function register(baseUrl, manifest) {
@@ -6470,10 +6470,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("8a4954974a3e2a08").render;
     script.staticRenderFns = require("8a4954974a3e2a08").staticRenderFns;
-    script._scopeId = "data-v-263617";
+    script._scopeId = "data-v-6c306a";
     script.__cssModules = require("f5f81ab60053088e").default;
     require("7e9898e9b122e745").default(script);
-    script.__scopeId = 'data-v-263617';
+    script.__scopeId = 'data-v-6c306a';
     script.__file = "App.vue";
 };
 initialize();
@@ -6524,10 +6524,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("f15864c5c5402877").render;
     script.staticRenderFns = require("f15864c5c5402877").staticRenderFns;
-    script._scopeId = "data-v-d28ca5";
+    script._scopeId = "data-v-ef277d";
     script.__cssModules = require("860cf64167baff16").default;
     require("2931b2c99cae818c").default(script);
-    script.__scopeId = 'data-v-d28ca5';
+    script.__scopeId = 'data-v-ef277d';
     script.__file = "SpinalHeader.vue";
 };
 initialize();
@@ -6651,33 +6651,6 @@ var _spinalEnvViewerGraphService = require("spinal-env-viewer-graph-service");
 var _spinalCoreConnectorjs = require("spinal-core-connectorjs");
 var _getParameterByName = require("../utils/getParameterByName");
 var _loadPlugins = require("../loadPlugins");
-var __awaiter = undefined && undefined.__awaiter || function(thisArg, _arguments, P, generator) {
-    function adopt(value) {
-        return value instanceof P ? value : new P(function(resolve) {
-            resolve(value);
-        });
-    }
-    return new (P || (P = Promise))(function(resolve, reject) {
-        function fulfilled(value) {
-            try {
-                step(generator.next(value));
-            } catch (e) {
-                reject(e);
-            }
-        }
-        function rejected(value) {
-            try {
-                step(generator["throw"](value));
-            } catch (e) {
-                reject(e);
-            }
-        }
-        function step(result) {
-            result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected);
-        }
-        step((generator = generator.apply(thisArg, _arguments || [])).next());
-    });
-};
 var __classPrivateFieldGet = undefined && undefined.__classPrivateFieldGet || function(receiver, state, kind, f) {
     if (kind === "a" && !f) throw new TypeError("Private accessor was defined without a getter");
     if (typeof state === "function" ? receiver !== state || !f : !state.has(receiver)) throw new TypeError("Cannot read private member from an object whose class did not declare it");
@@ -6718,34 +6691,30 @@ class SpinalSystem {
     getUser() {
         return this.getauth();
     }
-    _connect_remote_connect() {
-        return __awaiter(this, void 0, void 0, function*() {
-            yield (0, _loadPlugins.loadPlugins)();
-            const token = localStorage.getItem('tokenKey');
-            this.session = yield (0, _spinalCoreConnectorjs.spinalCore).createSession(this.serverHost, `Bearer ${token}`);
-            this.conn = (0, _spinalCoreConnectorjs.spinalCore).connectWithSessionId(this.serverHost, this.session.sessionNumber, token);
-        });
+    async _connect_remote_connect() {
+        await (0, _loadPlugins.loadPlugins)();
+        const token = localStorage.getItem('tokenKey');
+        this.session = await (0, _spinalCoreConnectorjs.spinalCore).createSession(this.serverHost, `Bearer ${token}`);
+        this.conn = (0, _spinalCoreConnectorjs.spinalCore).connectWithSessionId(this.serverHost, this.session.sessionNumber, token);
     }
-    _connect() {
-        return __awaiter(this, void 0, void 0, function*() {
-            yield (0, _loadPlugins.loadPlugins)();
-            const user = this.getauth();
-            if (this.user.username) {
-                const response = yield (0, _axiosDefault.default).get(`${this.serverHost}/get_user_id`, {
-                    params: {
-                        u: user.username,
-                        p: user.password
-                    }
-                });
-                let id = parseInt(response.data);
-                if (id > 0) {
-                    const host = this.serverHost.replace(/https?:\/\//, '');
-                    this.conn = (0, _spinalCoreConnectorjs.spinalCore).connect(`http://${id}:${user.password}@${host}/`);
-                    return;
+    async _connect() {
+        await (0, _loadPlugins.loadPlugins)();
+        const user = this.getauth();
+        if (this.user.username) {
+            const response = await (0, _axiosDefault.default).get(`${this.serverHost}/get_user_id`, {
+                params: {
+                    u: user.username,
+                    p: user.password
                 }
+            });
+            let id = parseInt(response.data);
+            if (id > 0) {
+                const host = this.serverHost.replace(/https?:\/\//, '');
+                this.conn = (0, _spinalCoreConnectorjs.spinalCore).connect(`http://${id}:${user.password}@${host}/`);
+                return;
             }
-            throw new Error('Authentication Connection Error');
-        });
+        }
+        throw new Error('Authentication Connection Error');
     }
     connect() {
         if (this.connectPromise != null) return this.connectPromise;
@@ -6772,68 +6741,60 @@ class SpinalSystem {
     getPath() {
         return this.getModelPath();
     }
-    getModel() {
-        return __awaiter(this, void 0, void 0, function*() {
-            if (USE_REMOTE_CONNECT === true) {
-                const m = yield this.loadRemote();
-                yield (0, _spinalEnvViewerGraphService.SpinalGraphService).setGraph(m);
-                return m;
-            } else {
-                // try {
-                const path = this.getModelPath();
-                const m = yield this.load(path);
-                yield (0, _spinalEnvViewerGraphService.SpinalGraphService).setGraph(m);
-                return m;
-            // } catch (e) {
-            // const m = await (<Promise<SpinalGraph>>(
-            //   this.load('/__users__/admin/Digital twin')
-            // ));
-            // await SpinalGraphService.setGraph(m);
-            // return m;
-            // }
-            }
-        });
+    async getModel() {
+        if (USE_REMOTE_CONNECT === true) {
+            const m = await this.loadRemote();
+            await (0, _spinalEnvViewerGraphService.SpinalGraphService).setGraph(m);
+            return m;
+        } else {
+            // try {
+            const path = this.getModelPath();
+            const m = await this.load(path);
+            await (0, _spinalEnvViewerGraphService.SpinalGraphService).setGraph(m);
+            return m;
+        // } catch (e) {
+        // const m = await (<Promise<SpinalGraph>>(
+        //   this.load('/__users__/admin/Digital twin')
+        // ));
+        // await SpinalGraphService.setGraph(m);
+        // return m;
+        // }
+        }
     }
-    loadRemote() {
-        return __awaiter(this, void 0, void 0, function*() {
-            yield this.connect();
-            const server_id = this.session.graphServerId;
-            const m = this.loadedPtr.get(server_id);
-            if (m) return m;
-            const graph = this.conn.load_ptr(server_id);
-            this.loadedPtr.set(server_id, graph);
-            return graph;
-        });
+    async loadRemote() {
+        await this.connect();
+        const server_id = this.session.graphServerId;
+        const m = this.loadedPtr.get(server_id);
+        if (m) return m;
+        const graph = this.conn.load_ptr(server_id);
+        this.loadedPtr.set(server_id, graph);
+        return graph;
     }
-    load(path) {
-        return __awaiter(this, void 0, void 0, function*() {
-            yield this.connect();
-            const m = this.loadPromise.get(path);
-            if (m) return m;
-            try {
-                const prom = (0, _spinalCoreConnectorjs.spinalCore).load(this.conn, path);
-                this.loadPromise.set(path, prom);
-                return yield prom;
-            } catch (error) {
-                throw new Error(`load Error path: '${path}'`);
-            }
-        });
+    async load(path) {
+        await this.connect();
+        const m = this.loadPromise.get(path);
+        if (m) return m;
+        try {
+            const prom = (0, _spinalCoreConnectorjs.spinalCore).load(this.conn, path);
+            this.loadPromise.set(path, prom);
+            return await prom;
+        } catch (error) {
+            throw new Error(`load Error path: '${path}'`);
+        }
     }
-    loadPtr(ptr) {
-        return __awaiter(this, void 0, void 0, function*() {
-            if (ptr instanceof (0, _spinalCoreConnectorjs.File)) return this.loadPtr(ptr._ptr);
-            yield this.connect();
-            const server_id = ptr.data.value;
-            const m = this.loadedPtr.get(server_id);
-            if (m) return m;
-            try {
-                const prom = this.conn.load_ptr(server_id);
-                this.loadedPtr.set(server_id, prom);
-                return yield prom;
-            } catch (error) {
-                throw new Error(`LoadedPtr Error server_id: '${server_id}'`);
-            }
-        });
+    async loadPtr(ptr) {
+        if (ptr instanceof (0, _spinalCoreConnectorjs.File)) return this.loadPtr(ptr._ptr);
+        await this.connect();
+        const server_id = ptr.data.value;
+        const m = this.loadedPtr.get(server_id);
+        if (m) return m;
+        try {
+            const prom = this.conn.load_ptr(server_id);
+            this.loadedPtr.set(server_id, prom);
+            return await prom;
+        } catch (error) {
+            throw new Error(`LoadedPtr Error server_id: '${server_id}'`);
+        }
     }
     waitModelRdy(model) {
         if (model._server_id && !(0, _spinalCoreConnectorjs.FileSystem)._tmp_objects[model._server_id]) return Promise.resolve(model);
@@ -6876,6 +6837,7 @@ exports.default = SpinalSystem;
 var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 parcelHelpers.defineInteropFlag(exports);
 parcelHelpers.export(exports, "default", ()=>(0, _axiosJsDefault.default));
+parcelHelpers.export(exports, "create", ()=>create);
 parcelHelpers.export(exports, "Axios", ()=>Axios);
 parcelHelpers.export(exports, "AxiosError", ()=>AxiosError);
 parcelHelpers.export(exports, "CanceledError", ()=>CanceledError);
@@ -6897,7 +6859,7 @@ var _axiosJsDefault = parcelHelpers.interopDefault(_axiosJs);
 // This module is intended to unwrap Axios default export as named.
 // Keep top-level export same with static properties
 // so that it can keep same with es module or cjs
-const { Axios, AxiosError, CanceledError, isCancel, CancelToken, VERSION, all, Cancel, isAxiosError, spread, toFormData, AxiosHeaders, HttpStatusCode, formToJSON, getAdapter, mergeConfig } = (0, _axiosJsDefault.default);
+const { Axios, AxiosError, CanceledError, isCancel, CancelToken, VERSION, all, Cancel, isAxiosError, spread, toFormData, AxiosHeaders, HttpStatusCode, formToJSON, getAdapter, mergeConfig, create } = (0, _axiosJsDefault.default);
 
 },{"./lib/axios.js":"63MyY","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"63MyY":[function(require,module,exports,__globalThis) {
 var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
@@ -7001,6 +6963,113 @@ var process = require("a8d2c3349c87a903");
 // utils is a library of generic helper functions non-specific to axios
 const { toString } = Object.prototype;
 const { getPrototypeOf } = Object;
+const { iterator, toStringTag } = Symbol;
+/* Creating a function that will check if an object has a property. */ const hasOwnProperty = (({ hasOwnProperty })=>(obj, prop)=>hasOwnProperty.call(obj, prop))(Object.prototype);
+const isUnsafeObjectKey = (prop)=>typeof prop === 'string' && (prop === '__proto__' || prop === 'constructor' || prop === 'prototype');
+/**
+ * Determine whether an inherited object must be treated as a shared-prototype
+ * boundary. Cross-realm Object.prototype objects cannot be distinguished
+ * reliably from application-created null-prototype objects because their
+ * properties are mutable, so all inherited terminal prototypes are excluded
+ * as a fail-closed boundary. A null-prototype source still keeps its own
+ * properties, as produced by mergeConfig and other safe materialization paths.
+ *
+ * @param {*} obj The object to inspect
+ * @param {*} prototype The object's prototype
+ * @param {boolean} source Whether obj is the original traversal source
+ *
+ * @returns {boolean} True when obj is a safe prototype traversal boundary
+ */ const isPrototypeBoundary = (obj, prototype, source)=>obj === Object.prototype || !source && prototype === null;
+/**
+ * Determine whether an object can retain its identity through code paths that
+ * add, replace, and remove config properties without bypassing unsafe-key
+ * filtering. Immutable objects, unsafe-key-bearing objects, and objects with
+ * accessor or restricted data properties must be materialized instead.
+ *
+ * @param {*} obj The object to inspect
+ *
+ * @returns {boolean} True when every own property is safe and fully mutable
+ */ const isSafeAndFullyMutable = (obj)=>{
+    if (!Object.isExtensible(obj)) return false;
+    const props = Object.getOwnPropertyNames(obj);
+    if (Object.getOwnPropertySymbols) props.push(...Object.getOwnPropertySymbols(obj));
+    return props.every((prop)=>{
+        if (isUnsafeObjectKey(prop)) return false;
+        const descriptor = Object.getOwnPropertyDescriptor(obj, prop);
+        return !!descriptor && descriptor.configurable && descriptor.writable === true;
+    });
+};
+/**
+ * Walk the prototype chain (excluding the source realm's Object.prototype)
+ * looking for an own `prop`. This distinguishes genuine own/inherited members
+ * — including class accessors and template prototypes — from members injected
+ * via Object.prototype pollution (e.g. `Object.prototype.username = '...'`),
+ * which live on Object.prototype itself and are therefore never matched.
+ *
+ * @param {*} thing The value whose chain to inspect
+ * @param {string|symbol} prop The property key to look for
+ *
+ * @returns {boolean} True when `prop` is owned below Object.prototype
+ */ const hasOwnInPrototypeChain = (thing, prop)=>{
+    let obj = thing;
+    const seen = [];
+    while(obj != null){
+        if (seen.indexOf(obj) !== -1) return false;
+        seen.push(obj);
+        const prototype = getPrototypeOf(obj);
+        if (isPrototypeBoundary(obj, prototype, obj === thing)) return false;
+        if (hasOwnProperty(obj, prop)) return true;
+        obj = prototype;
+    }
+    return false;
+};
+/**
+ * Read `obj[prop]` only when it is safe from Object.prototype pollution. Own
+ * properties and members inherited from a non-Object.prototype source (a class
+ * instance or template object) are honored; a value reachable only through a
+ * polluted Object.prototype is ignored and `undefined` is returned.
+ *
+ * @param {*} obj The source object
+ * @param {string|symbol} prop The property key to read
+ *
+ * @returns {*} The resolved value, or undefined when unsafe/absent
+ */ const getSafeProp = (obj, prop)=>obj != null && hasOwnInPrototypeChain(obj, prop) ? obj[prop] : undefined;
+/**
+ * Flatten an object and its application-defined prototype chain into a
+ * null-prototype object. Members inherited only from the source realm's
+ * Object.prototype are deliberately excluded, while class/template members
+ * below that boundary are preserved.
+ *
+ * @param {*} thing The value to flatten
+ *
+ * @returns {*} A null-prototype copy, or the original value when it is already
+ * structurally safe or is not an object
+ */ const toSafeFlatObject = (thing)=>{
+    if (thing == null || typeof thing !== 'object' && typeof thing !== 'function') return thing;
+    const sourcePrototype = getPrototypeOf(thing);
+    if (sourcePrototype === null && isSafeAndFullyMutable(thing)) return thing;
+    const result = Object.create(null);
+    const merged = Object.create(null);
+    const seen = [];
+    let current = thing;
+    while(current != null){
+        if (seen.indexOf(current) !== -1) break;
+        seen.push(current);
+        const prototype = current === thing ? sourcePrototype : getPrototypeOf(current);
+        if (isPrototypeBoundary(current, prototype, current === thing)) break;
+        const props = Object.getOwnPropertyNames(current);
+        if (Object.getOwnPropertySymbols) props.push(...Object.getOwnPropertySymbols(current));
+        for (const prop of props){
+            if (isUnsafeObjectKey(prop)) continue;
+            if (!hasOwnProperty(merged, prop)) {
+                result[prop] = thing[prop];
+                merged[prop] = true;
+            }
+        }
+        current = prototype;
+    }
+    return result;
+};
 const kindOf = ((cache)=>(thing)=>{
         const str = toString.call(thing);
         return cache[str] || (cache[str] = str.slice(8, -1).toLowerCase());
@@ -7011,7 +7080,7 @@ const kindOfTest = (type)=>{
 };
 const typeOfTest = (type)=>(thing)=>typeof thing === type;
 /**
- * Determine if a value is an Array
+ * Determine if a value is a non-null object
  *
  * @param {Object} val The value to test
  *
@@ -7092,9 +7161,34 @@ const typeOfTest = (type)=>(thing)=>typeof thing === type;
  *
  * @returns {boolean} True if value is a plain Object, otherwise false
  */ const isPlainObject = (val)=>{
-    if (kindOf(val) !== 'object') return false;
+    if (!isObject(val)) return false;
     const prototype = getPrototypeOf(val);
-    return (prototype === null || prototype === Object.prototype || Object.getPrototypeOf(prototype) === null) && !(Symbol.toStringTag in val) && !(Symbol.iterator in val);
+    return (prototype === null || prototype === Object.prototype || getPrototypeOf(prototype) === null) && // Treat own Symbol.toStringTag or Symbol.iterator members as evidence the
+    // value is tagged/iterable, ignoring members reachable only through shared
+    // or terminal prototype boundaries. This is exactly what
+    // hasOwnInPrototypeChain(val, prop) computes here: every prototype admitted
+    // above (null, Object.prototype, or a terminal null-prototype template) is
+    // a boundary, so the walk never inspects anything but `val`'s own members,
+    // and stops before even those when `val` is itself the boundary
+    // Object.prototype. Checking that inline avoids allocating the walker's
+    // `seen` list twice per call on the mergeConfig / merge hot path.
+    (isPrototypeBoundary(val, prototype, true) || !hasOwnProperty(val, toStringTag) && !hasOwnProperty(val, iterator));
+};
+/**
+ * Determine if a value is an empty object (safely handles Buffers)
+ *
+ * @param {*} val The value to test
+ *
+ * @returns {boolean} True if value is an empty object, otherwise false
+ */ const isEmptyObject = (val)=>{
+    // Early return for non-objects or Buffers to prevent RangeError
+    if (!isObject(val) || isBuffer(val)) return false;
+    try {
+        return Object.keys(val).length === 0 && Object.getPrototypeOf(val) === Object.prototype;
+    } catch (e) {
+        // Fallback for any other objects that might cause RangeError with Object.keys()
+        return false;
+    }
 };
 /**
  * Determine if a value is a Date
@@ -7111,6 +7205,27 @@ const typeOfTest = (type)=>(thing)=>typeof thing === type;
  * @returns {boolean} True if value is a File, otherwise false
  */ const isFile = kindOfTest('File');
 /**
+ * Determine if a value is a React Native Blob
+ * React Native "blob": an object with a `uri` attribute. Optionally, it can
+ * also have a `name` and `type` attribute to specify filename and content type
+ *
+ * @see https://github.com/facebook/react-native/blob/26684cf3adf4094eb6c405d345a75bf8c7c0bf88/Libraries/Network/FormData.js#L68-L71
+ *
+ * @param {*} value The value to test
+ *
+ * @returns {boolean} True if value is a React Native Blob, otherwise false
+ */ const isReactNativeBlob = (value)=>{
+    return !!(value && typeof value.uri !== 'undefined');
+};
+/**
+ * Determine if environment is React Native
+ * ReactNative `FormData` has a non-standard `getParts()` method
+ *
+ * @param {*} formData The formData to test
+ *
+ * @returns {boolean} True if environment is React Native, otherwise false
+ */ const isReactNative = (formData)=>formData && typeof formData.getParts !== 'undefined';
+/**
  * Determine if a value is a Blob
  *
  * @param {*} val The value to test
@@ -7122,8 +7237,9 @@ const typeOfTest = (type)=>(thing)=>typeof thing === type;
  *
  * @param {*} val The value to test
  *
- * @returns {boolean} True if value is a File, otherwise false
+ * @returns {boolean} True if value is a FileList, otherwise false
  */ const isFileList = kindOfTest('FileList');
+const isSet = kindOfTest('Set');
 /**
  * Determine if a value is a Stream
  *
@@ -7137,10 +7253,25 @@ const typeOfTest = (type)=>(thing)=>typeof thing === type;
  * @param {*} thing The value to test
  *
  * @returns {boolean} True if value is an FormData, otherwise false
- */ const isFormData = (thing)=>{
-    let kind;
-    return thing && (typeof FormData === 'function' && thing instanceof FormData || isFunction(thing.append) && ((kind = kindOf(thing)) === 'formdata' || // detect form-data instance
-    kind === 'object' && isFunction(thing.toString) && thing.toString() === '[object FormData]'));
+ */ function getGlobal() {
+    if (typeof globalThis !== 'undefined') return globalThis;
+    if (typeof self !== 'undefined') return self;
+    if (typeof window !== 'undefined') return window;
+    if (typeof global !== 'undefined') return global;
+    return {};
+}
+const G = getGlobal();
+const FormDataCtor = typeof G.FormData !== 'undefined' ? G.FormData : undefined;
+const isFormData = (thing)=>{
+    if (!thing) return false;
+    if (FormDataCtor && thing instanceof FormDataCtor) return true;
+    // Reject plain objects inheriting directly from Object.prototype so prototype-pollution gadgets can't spoof FormData.
+    const proto = getPrototypeOf(thing);
+    if (!proto || proto === Object.prototype) return false;
+    if (!isFunction(thing.append)) return false;
+    const kind = kindOf(thing);
+    return kind === 'formdata' || // detect form-data instance
+    kind === 'object' && isFunction(thing.toString) && thing.toString() === '[object FormData]';
 };
 /**
  * Determine if a value is a URLSearchParams object
@@ -7161,7 +7292,9 @@ const [isReadableStream, isRequest, isResponse, isHeaders] = [
  * @param {String} str The String to trim
  *
  * @returns {String} The String freed of excess whitespace
- */ const trim = (str)=>str.trim ? str.trim() : str.replace(/^[\s\uFEFF\xA0]+|[\s\uFEFF\xA0]+$/g, '');
+ */ const trim = (str)=>{
+    return str.trim ? str.trim() : str.replace(/^[\s\uFEFF\xA0]+|[\s\uFEFF\xA0]+$/g, '');
+};
 /**
  * Iterate over an Array or an Object invoking a function for each item.
  *
@@ -7171,10 +7304,11 @@ const [isReadableStream, isRequest, isResponse, isHeaders] = [
  * If 'obj' is an Object callback will be called passing
  * the value, key, and complete object for each property.
  *
- * @param {Object|Array} obj The object to iterate
+ * @param {Object|Array<unknown>} obj The object to iterate
  * @param {Function} fn The callback to invoke for each item
  *
- * @param {Boolean} [allOwnKeys = false]
+ * @param {Object} [options]
+ * @param {Boolean} [options.allOwnKeys = false]
  * @returns {any}
  */ function forEach(obj, fn, { allOwnKeys = false } = {}) {
     // Don't bother if no value provided
@@ -7188,6 +7322,8 @@ const [isReadableStream, isRequest, isResponse, isHeaders] = [
     if (isArray(obj)) // Iterate over array values
     for(i = 0, l = obj.length; i < l; i++)fn.call(null, obj[i], i, obj);
     else {
+        // Buffer check
+        if (isBuffer(obj)) return;
         // Iterate over object keys
         const keys = allOwnKeys ? Object.getOwnPropertyNames(obj) : Object.keys(obj);
         const len = keys.length;
@@ -7198,7 +7334,15 @@ const [isReadableStream, isRequest, isResponse, isHeaders] = [
         }
     }
 }
-function findKey(obj, key) {
+/**
+ * Finds a key in an object, case-insensitive, returning the actual key name.
+ * Returns null if the object is a Buffer or if no match is found.
+ *
+ * @param {Object} obj - The object to search.
+ * @param {string} key - The key to find (case-insensitive).
+ * @returns {?string} The actual key name if found, otherwise null.
+ */ function findKey(obj, key) {
+    if (isBuffer(obj)) return null;
     key = key.toLowerCase();
     const keys = Object.keys(obj);
     let i = keys.length;
@@ -7210,8 +7354,8 @@ function findKey(obj, key) {
     return null;
 }
 const _global = (()=>{
-    /*eslint no-undef:0*/ if (typeof globalThis !== "undefined") return globalThis;
-    return typeof self !== "undefined" ? self : typeof window !== 'undefined' ? window : global;
+    /*eslint no-undef:0*/ if (typeof globalThis !== 'undefined') return globalThis;
+    return typeof self !== 'undefined' ? self : typeof window !== 'undefined' ? window : global;
 })();
 const isContextDefined = (context)=>!isUndefined(context) && context !== _global;
 /**
@@ -7224,24 +7368,54 @@ const isContextDefined = (context)=>!isUndefined(context) && context !== _global
  * Example:
  *
  * ```js
- * var result = merge({foo: 123}, {foo: 456});
+ * const result = merge({foo: 123}, {foo: 456});
  * console.log(result.foo); // outputs 456
  * ```
  *
  * @param {Object} obj1 Object to merge
  *
  * @returns {Object} Result of all merge properties
- */ function merge() {
-    const { caseless } = isContextDefined(this) && this || {};
+ */ function merge(...objs) {
+    const { caseless, skipUndefined } = isContextDefined(this) && this || {};
     const result = {};
+    // Caseless lookup only applies to string keys — symbol keys are
+    // identity-matched. Every string key that reaches `result` passes through
+    // this index first, so it can never hold two case variants of one key and a
+    // lowercase -> key map is exactly what findKey(result, key) would rescan
+    // Object.keys(result) for on each assignment.
+    const lowerCaseKeys = caseless ? Object.create(null) : null;
     const assignValue = (val, key)=>{
-        const targetKey = caseless && findKey(result, key) || key;
-        if (isPlainObject(result[targetKey]) && isPlainObject(val)) result[targetKey] = merge(result[targetKey], val);
+        // Skip dangerous property names to prevent prototype pollution
+        if (key === '__proto__' || key === 'constructor' || key === 'prototype') return;
+        let targetKey = key;
+        if (lowerCaseKeys && typeof key === 'string') {
+            const lowerKey = key.toLowerCase();
+            const knownKey = lowerCaseKeys[lowerKey];
+            // A key recorded but absent from `result` was skipped by skipUndefined;
+            // the later spelling wins then, as it does for findKey.
+            if (knownKey !== undefined && hasOwnProperty(result, knownKey)) targetKey = knownKey;
+            else lowerCaseKeys[lowerKey] = key;
+        }
+        // Read via own-prop only — a bare `result[targetKey]` walks the prototype
+        // chain, so a polluted Object.prototype value could surface here and get
+        // copied into the merged result.
+        const existing = hasOwnProperty(result, targetKey) ? result[targetKey] : undefined;
+        if (isPlainObject(existing) && isPlainObject(val)) result[targetKey] = merge(existing, val);
         else if (isPlainObject(val)) result[targetKey] = merge({}, val);
         else if (isArray(val)) result[targetKey] = val.slice();
-        else result[targetKey] = val;
+        else if (!skipUndefined || !isUndefined(val)) result[targetKey] = val;
     };
-    for(let i = 0, l = arguments.length; i < l; i++)arguments[i] && forEach(arguments[i], assignValue);
+    for(let i = 0, l = objs.length; i < l; i++){
+        const source = objs[i];
+        if (!source || isBuffer(source)) continue;
+        forEach(source, assignValue);
+        if (typeof source !== 'object' || isArray(source) || !Object.getOwnPropertySymbols) continue;
+        const symbols = Object.getOwnPropertySymbols(source);
+        for(let j = 0; j < symbols.length; j++){
+            const symbol = symbols[j];
+            if (propertyIsEnumerable.call(source, symbol)) assignValue(source[symbol], symbol);
+        }
+    }
     return result;
 }
 /**
@@ -7251,12 +7425,27 @@ const isContextDefined = (context)=>!isUndefined(context) && context !== _global
  * @param {Object} b The object to copy properties from
  * @param {Object} thisArg The object to bind function to
  *
- * @param {Boolean} [allOwnKeys]
+ * @param {Object} [options]
+ * @param {Boolean} [options.allOwnKeys]
  * @returns {Object} The resulting value of object a
  */ const extend = (a, b, thisArg, { allOwnKeys } = {})=>{
     forEach(b, (val, key)=>{
-        if (thisArg && isFunction(val)) a[key] = (0, _bindJsDefault.default)(val, thisArg);
-        else a[key] = val;
+        if (thisArg && isFunction(val)) Object.defineProperty(a, key, {
+            // Null-proto descriptor so a polluted Object.prototype.get cannot
+            // hijack defineProperty's accessor-vs-data resolution.
+            __proto__: null,
+            value: (0, _bindJsDefault.default)(val, thisArg),
+            writable: true,
+            enumerable: true,
+            configurable: true
+        });
+        else Object.defineProperty(a, key, {
+            __proto__: null,
+            value: val,
+            writable: true,
+            enumerable: true,
+            configurable: true
+        });
     }, {
         allOwnKeys
     });
@@ -7269,7 +7458,7 @@ const isContextDefined = (context)=>!isUndefined(context) && context !== _global
  *
  * @returns {string} content value without BOM
  */ const stripBOM = (content)=>{
-    if (content.charCodeAt(0) === 0xFEFF) content = content.slice(1);
+    if (content.charCodeAt(0) === 0xfeff) content = content.slice(1);
     return content;
 };
 /**
@@ -7282,8 +7471,15 @@ const isContextDefined = (context)=>!isUndefined(context) && context !== _global
  * @returns {void}
  */ const inherits = (constructor, superConstructor, props, descriptors)=>{
     constructor.prototype = Object.create(superConstructor.prototype, descriptors);
-    constructor.prototype.constructor = constructor;
+    Object.defineProperty(constructor.prototype, 'constructor', {
+        __proto__: null,
+        value: constructor,
+        writable: true,
+        enumerable: false,
+        configurable: true
+    });
     Object.defineProperty(constructor, 'super', {
+        __proto__: null,
         value: superConstructor.prototype
     });
     props && Object.assign(constructor.prototype, props);
@@ -7343,7 +7539,24 @@ const isContextDefined = (context)=>!isUndefined(context) && context !== _global
     if (!thing) return null;
     if (isArray(thing)) return thing;
     let i = thing.length;
-    if (!isNumber(i)) return null;
+    if (!Number.isSafeInteger(i) || i < 0 || i > 0xffffffff) return null;
+    // Bound the copy by actual indexed properties, including hidden and inherited
+    // members of array-like collections, rather than by the declared length alone.
+    const indexes = new Set();
+    const seen = new Set();
+    let source = thing;
+    while(source != null && indexes.size < i){
+        if (seen.has(source)) return null;
+        seen.add(source);
+        const prototype = getPrototypeOf(source);
+        if (isPrototypeBoundary(source, prototype, source === thing)) break;
+        Object.getOwnPropertyNames(source).forEach((key)=>{
+            const index = +key;
+            if (Number.isInteger(index) && index >= 0 && index < i && String(index) === key && hasOwnProperty(source, key)) indexes.add(index);
+        });
+        source = prototype;
+    }
+    if (indexes.size !== i) return null;
     const arr = new Array(i);
     while(i-- > 0)arr[i] = thing[i];
     return arr;
@@ -7370,10 +7583,10 @@ const isTypedArray = ((TypedArray)=>{
  *
  * @returns {void}
  */ const forEachEntry = (obj, fn)=>{
-    const generator = obj && obj[Symbol.iterator];
-    const iterator = generator.call(obj);
+    const generator = obj && obj[iterator];
+    const _iterator = generator.call(obj);
     let result;
-    while((result = iterator.next()) && !result.done){
+    while((result = _iterator.next()) && !result.done){
         const pair = result.value;
         fn.call(obj, pair[0], pair[1]);
     }
@@ -7397,7 +7610,7 @@ const toCamelCase = (str)=>{
         return p1.toUpperCase() + p2;
     });
 };
-/* Creating a function that will check if an object has a property. */ const hasOwnProperty = (({ hasOwnProperty })=>(obj, prop)=>hasOwnProperty.call(obj, prop))(Object.prototype);
+const { propertyIsEnumerable } = Object.prototype;
 /**
  * Determine if a value is a RegExp object
  *
@@ -7424,7 +7637,7 @@ const reduceDescriptors = (obj, reducer)=>{
             'arguments',
             'caller',
             'callee'
-        ].indexOf(name) !== -1) return false;
+        ].includes(name)) return false;
         const value = obj[name];
         if (!isFunction(value)) return;
         descriptor.enumerable = false;
@@ -7433,11 +7646,18 @@ const reduceDescriptors = (obj, reducer)=>{
             return;
         }
         if (!descriptor.set) descriptor.set = ()=>{
-            throw Error('Can not rewrite read-only method \'' + name + '\'');
+            throw Error("Can not rewrite read-only method '" + name + "'");
         };
     });
 };
-const toObjectSet = (arrayOrString, delimiter)=>{
+/**
+ * Converts an array or a delimited string into an object set with values as keys and true as values.
+ * Useful for fast membership checks.
+ *
+ * @param {Array|string} arrayOrString - The array or string to convert.
+ * @param {string} delimiter - The delimiter to use if input is a string.
+ * @returns {Object} An object with keys from the array or string, values set to true.
+ */ const toObjectSet = (arrayOrString, delimiter)=>{
     const obj = {};
     const define = (arr)=>{
         arr.forEach((value)=>{
@@ -7451,19 +7671,6 @@ const noop = ()=>{};
 const toFiniteNumber = (value, defaultValue)=>{
     return value != null && Number.isFinite(value = +value) ? value : defaultValue;
 };
-const ALPHA = 'abcdefghijklmnopqrstuvwxyz';
-const DIGIT = '0123456789';
-const ALPHABET = {
-    DIGIT,
-    ALPHA,
-    ALPHA_DIGIT: ALPHA + ALPHA.toUpperCase() + DIGIT
-};
-const generateString = (size = 16, alphabet = ALPHABET.ALPHA_DIGIT)=>{
-    let str = '';
-    const { length } = alphabet;
-    while(size--)str += alphabet[Math.random() * length | 0];
-    return str;
-};
 /**
  * If the thing is a FormData object, return true, otherwise return false.
  *
@@ -7471,46 +7678,97 @@ const generateString = (size = 16, alphabet = ALPHABET.ALPHA_DIGIT)=>{
  *
  * @returns {boolean}
  */ function isSpecCompliantForm(thing) {
-    return !!(thing && isFunction(thing.append) && thing[Symbol.toStringTag] === 'FormData' && thing[Symbol.iterator]);
+    return !!(thing && isFunction(thing.append) && thing[toStringTag] === 'FormData' && thing[iterator]);
 }
-const toJSONObject = (obj)=>{
-    const stack = new Array(10);
-    const visit = (source, i)=>{
+/**
+ * Recursively converts an object to a JSON-compatible object, handling circular references and Buffers.
+ *
+ * @param {Object} obj - The object to convert.
+ * @returns {Object} The JSON-compatible object.
+ */ const toJSONObject = (obj)=>{
+    const visited = new WeakSet();
+    const visit = (source)=>{
         if (isObject(source)) {
-            if (stack.indexOf(source) >= 0) return;
+            if (visited.has(source)) return;
+            //Buffer check
+            if (isBuffer(source)) return source;
             if (!('toJSON' in source)) {
-                stack[i] = source;
-                const target = isArray(source) ? [] : {};
-                forEach(source, (value, key)=>{
-                    const reducedValue = visit(value, i + 1);
-                    !isUndefined(reducedValue) && (target[key] = reducedValue);
-                });
-                stack[i] = undefined;
+                // add-on descent / delete-on-ascent: preserves path semantics, so DAG nodes serialise at every occurrence (see #7230).
+                visited.add(source);
+                let target;
+                if (isSet(source)) {
+                    target = [];
+                    for (const value of source){
+                        const reducedValue = visit(value);
+                        !isUndefined(reducedValue) && target.push(reducedValue);
+                    }
+                } else {
+                    target = isArray(source) ? [] : {};
+                    forEach(source, (value, key)=>{
+                        const reducedValue = visit(value);
+                        !isUndefined(reducedValue) && (target[key] = reducedValue);
+                    });
+                }
+                visited.delete(source);
                 return target;
             }
         }
         return source;
     };
-    return visit(obj, 0);
+    return visit(obj);
 };
-const isAsyncFn = kindOfTest('AsyncFunction');
-const isThenable = (thing)=>thing && (isObject(thing) || isFunction(thing)) && isFunction(thing.then) && isFunction(thing.catch);
+/**
+ * Determines if a value is an async function.
+ *
+ * @param {*} thing - The value to test.
+ * @returns {boolean} True if value is an async function, otherwise false.
+ */ const isAsyncFn = kindOfTest('AsyncFunction');
+/**
+ * Determines if a value is thenable (has then and catch methods).
+ *
+ * @param {*} thing - The value to test.
+ * @returns {boolean} True if value is thenable, otherwise false.
+ */ const isThenable = (thing)=>thing && (isObject(thing) || isFunction(thing)) && isFunction(thing.then) && isFunction(thing.catch);
 // original code
 // https://github.com/DigitalBrainJS/AxiosPromise/blob/16deab13710ec09779922131f3fa5954320f83ab/lib/utils.js#L11-L34
-const _setImmediate = ((setImmediateSupported, postMessageSupported)=>{
+/**
+ * Provides a cross-platform setImmediate implementation.
+ * Uses native setImmediate if available, otherwise falls back to postMessage or setTimeout.
+ *
+ * @param {boolean} setImmediateSupported - Whether setImmediate is supported.
+ * @param {boolean} postMessageSupported - Whether postMessage is supported.
+ * @returns {Function} A function to schedule a callback asynchronously.
+ */ const _setImmediate = ((setImmediateSupported, postMessageSupported)=>{
     if (setImmediateSupported) return setImmediate;
     return postMessageSupported ? ((token, callbacks)=>{
-        _global.addEventListener("message", ({ source, data })=>{
+        _global.addEventListener('message', ({ source, data })=>{
             if (source === _global && data === token) callbacks.length && callbacks.shift()();
         }, false);
         return (cb)=>{
             callbacks.push(cb);
-            _global.postMessage(token, "*");
+            _global.postMessage(token, '*');
         };
     })(`axios@${Math.random()}`, []) : (cb)=>setTimeout(cb);
 })(typeof setImmediate === 'function', isFunction(_global.postMessage));
-const asap = typeof queueMicrotask !== 'undefined' ? queueMicrotask.bind(_global) : typeof process !== 'undefined' && process.nextTick || _setImmediate;
+/**
+ * Schedules a microtask or asynchronous callback as soon as possible.
+ * Uses queueMicrotask if available, otherwise falls back to process.nextTick or _setImmediate.
+ *
+ * @type {Function}
+ */ const asap = typeof queueMicrotask !== 'undefined' ? queueMicrotask.bind(_global) : typeof process !== 'undefined' && process.nextTick || _setImmediate;
 // *********************
+const isIterable = (thing)=>thing != null && isFunction(thing[iterator]);
+/**
+ * Determine if a value is iterable via an iterator that is NOT sourced solely
+ * from a polluted Object.prototype. Use this instead of `isIterable` whenever
+ * the iterable comes from untrusted input (e.g. user-supplied header sources),
+ * so `Object.prototype[Symbol.iterator] = ...` cannot turn an ordinary object
+ * into an attacker-controlled entries iterator.
+ *
+ * @param {*} thing The value to test
+ *
+ * @returns {boolean} True if value has a non-polluted iterator
+ */ const isSafeIterable = (thing)=>thing != null && hasOwnInPrototypeChain(thing, iterator) && isIterable(thing);
 exports.default = {
     isArray,
     isArrayBuffer,
@@ -7522,6 +7780,7 @@ exports.default = {
     isBoolean,
     isObject,
     isPlainObject,
+    isEmptyObject,
     isReadableStream,
     isRequest,
     isResponse,
@@ -7529,6 +7788,8 @@ exports.default = {
     isUndefined,
     isDate,
     isFile,
+    isReactNativeBlob,
+    isReactNative,
     isBlob,
     isRegExp,
     isFunction,
@@ -7552,6 +7813,9 @@ exports.default = {
     isHTMLForm,
     hasOwnProperty,
     hasOwnProp: hasOwnProperty,
+    hasOwnInPrototypeChain,
+    getSafeProp,
+    toSafeFlatObject,
     reduceDescriptors,
     freezeMethods,
     toObjectSet,
@@ -7561,14 +7825,14 @@ exports.default = {
     findKey,
     global: _global,
     isContextDefined,
-    ALPHABET,
-    generateString,
     isSpecCompliantForm,
     toJSONObject,
     isAsyncFn,
     isThenable,
     setImmediate: _setImmediate,
-    asap
+    asap,
+    isIterable,
+    isSafeIterable
 };
 
 },{"a8d2c3349c87a903":"d5jf4","./helpers/bind.js":"haRQb","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"d5jf4":[function(require,module,exports,__globalThis) {
@@ -7730,7 +7994,7 @@ function bind(fn, thisArg) {
 },{"@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"cpqD8":[function(require,module,exports,__globalThis) {
 var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 parcelHelpers.defineInteropFlag(exports);
-var _utilsJs = require("./../utils.js");
+var _utilsJs = require("../utils.js");
 var _utilsJsDefault = parcelHelpers.interopDefault(_utilsJs);
 var _buildURLJs = require("../helpers/buildURL.js");
 var _buildURLJsDefault = parcelHelpers.interopDefault(_buildURLJs);
@@ -7738,16 +8002,50 @@ var _interceptorManagerJs = require("./InterceptorManager.js");
 var _interceptorManagerJsDefault = parcelHelpers.interopDefault(_interceptorManagerJs);
 var _dispatchRequestJs = require("./dispatchRequest.js");
 var _dispatchRequestJsDefault = parcelHelpers.interopDefault(_dispatchRequestJs);
+var _assertValidRequestUrlJs = require("./assertValidRequestUrl.js");
+var _assertValidRequestUrlJsDefault = parcelHelpers.interopDefault(_assertValidRequestUrlJs);
+var _adaptersJs = require("../adapters/adapters.js");
+var _adaptersJsDefault = parcelHelpers.interopDefault(_adaptersJs);
+var _indexJs = require("../defaults/index.js");
+var _indexJsDefault = parcelHelpers.interopDefault(_indexJs);
 var _mergeConfigJs = require("./mergeConfig.js");
 var _mergeConfigJsDefault = parcelHelpers.interopDefault(_mergeConfigJs);
 var _buildFullPathJs = require("./buildFullPath.js");
 var _buildFullPathJsDefault = parcelHelpers.interopDefault(_buildFullPathJs);
+var _methodListJs = require("./methodList.js");
+var _methodListJsDefault = parcelHelpers.interopDefault(_methodListJs);
 var _validatorJs = require("../helpers/validator.js");
 var _validatorJsDefault = parcelHelpers.interopDefault(_validatorJs);
 var _axiosHeadersJs = require("./AxiosHeaders.js");
 var _axiosHeadersJsDefault = parcelHelpers.interopDefault(_axiosHeadersJs);
+var _transitionalJs = require("../defaults/transitional.js");
+var _transitionalJsDefault = parcelHelpers.interopDefault(_transitionalJs);
+var _axiosErrorJs = require("./AxiosError.js");
 'use strict';
 const validators = (0, _validatorJsDefault.default).validators;
+// Recognize header maps without consuming objects intended as literal values.
+// AxiosHeaders from other builds share a brand and header-container interface,
+// but not constructor identity. A tag and toJSON alone can describe a literal.
+const isHeadersBucket = (value)=>{
+    if (value == null || (0, _utilsJsDefault.default).isPlainObject(value) || value instanceof (0, _axiosHeadersJsDefault.default)) return true;
+    try {
+        return (0, _utilsJsDefault.default).isObject(value) && (0, _utilsJsDefault.default).getSafeProp(value, Symbol.toStringTag) === 'AxiosHeaders' && [
+            'toJSON',
+            'set',
+            'get',
+            'has',
+            'delete',
+            'clear',
+            'normalize',
+            'concat',
+            'toString',
+            Symbol.iterator
+        ].every((method)=>(0, _utilsJsDefault.default).isFunction((0, _utilsJsDefault.default).getSafeProp(value, method)));
+    } catch (e) {
+        // A failed optional brand probe must not prevent literal header serialization.
+        return false;
+    }
+};
 /**
  * Create a new instance of Axios
  *
@@ -7756,7 +8054,7 @@ const validators = (0, _validatorJsDefault.default).validators;
  * @return {Axios} A new instance of Axios
  */ class Axios {
     constructor(instanceConfig){
-        this.defaults = instanceConfig;
+        this.defaults = instanceConfig || {};
         this.interceptors = {
             request: new (0, _interceptorManagerJsDefault.default)(),
             response: new (0, _interceptorManagerJsDefault.default)()
@@ -7773,17 +8071,35 @@ const validators = (0, _validatorJsDefault.default).validators;
         try {
             return await this._request(configOrUrl, config);
         } catch (err) {
-            if (err instanceof Error) {
+            if (err instanceof Error) try {
                 let dummy = {};
                 Error.captureStackTrace ? Error.captureStackTrace(dummy) : dummy = new Error();
+                const dummyStack = dummy.stack;
+                let stack = '';
                 // slice off the Error: ... line
-                const stack = dummy.stack ? dummy.stack.replace(/^.+\n/, '') : '';
-                try {
-                    if (!err.stack) err.stack = stack;
-                    else if (stack && !String(err.stack).endsWith(stack.replace(/^.+\n.+\n/, ''))) err.stack += '\n' + stack;
-                } catch (e) {
-                // ignore the case where "stack" is an un-writable property
+                if (typeof dummyStack === 'string') {
+                    const firstNewlineIndex = dummyStack.indexOf('\n');
+                    stack = firstNewlineIndex === -1 ? '' : dummyStack.slice(firstNewlineIndex + 1);
                 }
+                if (!err.stack) err.stack = stack;
+                else if (stack) {
+                    // Match a common suffix after the 2 top frames when available,
+                    // otherwise compare the full reconstructed stack.
+                    const firstNewlineIndex = stack.indexOf('\n');
+                    const secondNewlineIndex = firstNewlineIndex === -1 ? -1 : stack.indexOf('\n', firstNewlineIndex + 1);
+                    const duplicateCheckSuffix = secondNewlineIndex === -1 ? stack : stack.slice(secondNewlineIndex + 1);
+                    // `AxiosError.from()` may have already inlined the wrapped error's
+                    // stack under a `Caused by:` marker. Keep the reconstructed caller
+                    // frames ahead of that marker so stack-only reporters do not read
+                    // them as part of the low-level cause.
+                    const currentStack = String(err.stack);
+                    const causeIndex = (0, _axiosErrorJs.getCauseStackIndex)(err, currentStack);
+                    const stackHead = causeIndex === -1 ? currentStack : currentStack.slice(0, causeIndex);
+                    const causeSection = causeIndex === -1 ? '' : currentStack.slice(causeIndex);
+                    if (!stackHead.endsWith(duplicateCheckSuffix)) err.stack = stackHead + '\n' + stack + causeSection;
+                }
+            } catch (e) {
+            // Ignore failures from custom stack hooks or un-writable stack properties.
             }
             throw err;
         }
@@ -7799,7 +8115,11 @@ const validators = (0, _validatorJsDefault.default).validators;
         if (transitional !== undefined) (0, _validatorJsDefault.default).assertOptions(transitional, {
             silentJSONParsing: validators.transitional(validators.boolean),
             forcedJSONParsing: validators.transitional(validators.boolean),
-            clarifyTimeoutError: validators.transitional(validators.boolean)
+            clarifyTimeoutError: validators.transitional(validators.boolean),
+            legacyInterceptorReqResOrdering: validators.transitional(validators.boolean),
+            advertiseZstdAcceptEncoding: validators.transitional(validators.boolean),
+            validateStatusUndefinedResolves: validators.transitional(validators.boolean),
+            encodeBasicAuthUsername: validators.transitional(validators.boolean)
         }, false);
         if (paramsSerializer != null) {
             if ((0, _utilsJsDefault.default).isFunction(paramsSerializer)) config.paramsSerializer = {
@@ -7810,24 +8130,22 @@ const validators = (0, _validatorJsDefault.default).validators;
                 serialize: validators.function
             }, true);
         }
+        // Set config.allowAbsoluteUrls
+        if (config.allowAbsoluteUrls !== undefined) ;
+        else if ((0, _utilsJsDefault.default).hasOwnProp(this.defaults, 'allowAbsoluteUrls') && this.defaults.allowAbsoluteUrls !== undefined) config.allowAbsoluteUrls = this.defaults.allowAbsoluteUrls;
+        else config.allowAbsoluteUrls = true;
         (0, _validatorJsDefault.default).assertOptions(config, {
             baseUrl: validators.spelling('baseURL'),
             withXsrfToken: validators.spelling('withXSRFToken')
         }, true);
         // Set config.method
-        config.method = (config.method || this.defaults.method || 'get').toLowerCase();
-        // Flatten headers
-        let contextHeaders = headers && (0, _utilsJsDefault.default).merge(headers.common, headers[config.method]);
-        headers && (0, _utilsJsDefault.default).forEach([
-            'delete',
-            'get',
-            'head',
-            'post',
-            'put',
-            'patch',
-            'common'
-        ], (method)=>{
-            delete headers[method];
+        config.method = ((0, _utilsJsDefault.default).getSafeProp(config, 'method') || (0, _utilsJsDefault.default).getSafeProp(this.defaults, 'method') || 'get').toLowerCase();
+        // Flatten header defaults without consuming literal method-named headers.
+        const commonHeaders = (0, _utilsJsDefault.default).getSafeProp(headers, 'common');
+        const methodHeaders = (0, _utilsJsDefault.default).getSafeProp(headers, config.method);
+        const contextHeaders = headers && (0, _utilsJsDefault.default).merge(isHeadersBucket(commonHeaders) ? commonHeaders : undefined, isHeadersBucket(methodHeaders) ? methodHeaders : undefined);
+        headers && (0, _utilsJsDefault.default).forEach((0, _methodListJsDefault.default).concat('common'), (method)=>{
+            if (isHeadersBucket((0, _utilsJsDefault.default).getSafeProp(headers, method))) delete headers[method];
         });
         config.headers = (0, _axiosHeadersJsDefault.default).concat(contextHeaders, headers);
         // filter out skipped interceptors
@@ -7836,7 +8154,10 @@ const validators = (0, _validatorJsDefault.default).validators;
         this.interceptors.request.forEach(function unshiftRequestInterceptors(interceptor) {
             if (typeof interceptor.runWhen === 'function' && interceptor.runWhen(config) === false) return;
             synchronousRequestInterceptors = synchronousRequestInterceptors && interceptor.synchronous;
-            requestInterceptorChain.unshift(interceptor.fulfilled, interceptor.rejected);
+            const transitional = config.transitional || (0, _transitionalJsDefault.default);
+            const legacyInterceptorReqResOrdering = transitional && transitional.legacyInterceptorReqResOrdering;
+            if (legacyInterceptorReqResOrdering) requestInterceptorChain.unshift(interceptor.fulfilled, interceptor.rejected);
+            else requestInterceptorChain.push(interceptor.fulfilled, interceptor.rejected);
         });
         const responseInterceptorChain = [];
         this.interceptors.response.forEach(function pushResponseInterceptors(interceptor) {
@@ -7850,8 +8171,8 @@ const validators = (0, _validatorJsDefault.default).validators;
                 (0, _dispatchRequestJsDefault.default).bind(this),
                 undefined
             ];
-            chain.unshift.apply(chain, requestInterceptorChain);
-            chain.push.apply(chain, responseInterceptorChain);
+            chain.unshift(...requestInterceptorChain);
+            chain.push(...responseInterceptorChain);
             len = chain.length;
             promise = Promise.resolve(config);
             while(i < len)promise = promise.then(chain[i++], chain[i++]);
@@ -7859,21 +8180,29 @@ const validators = (0, _validatorJsDefault.default).validators;
         }
         len = requestInterceptorChain.length;
         let newConfig = config;
-        i = 0;
         while(i < len){
             const onFulfilled = requestInterceptorChain[i++];
             const onRejected = requestInterceptorChain[i++];
             try {
-                newConfig = onFulfilled(newConfig);
+                newConfig = onFulfilled ? onFulfilled(newConfig) : newConfig;
             } catch (error) {
-                onRejected.call(this, error);
+                if (!onRejected) {
+                    promise = Promise.reject(error);
+                    break;
+                }
+                try {
+                    const rejectedResult = onRejected.call(this, error);
+                    if ((0, _utilsJsDefault.default).isThenable(rejectedResult)) promise = Promise.resolve(rejectedResult).then(()=>(0, _dispatchRequestJsDefault.default).call(this, newConfig));
+                } catch (rejectedError) {
+                    promise = Promise.reject(rejectedError);
+                }
                 break;
             }
         }
-        try {
+        if (!promise) try {
             promise = (0, _dispatchRequestJsDefault.default).call(this, newConfig);
         } catch (error) {
-            return Promise.reject(error);
+            promise = Promise.reject(error);
         }
         i = 0;
         len = responseInterceptorChain.length;
@@ -7882,7 +8211,8 @@ const validators = (0, _validatorJsDefault.default).validators;
     }
     getUri(config) {
         config = (0, _mergeConfigJsDefault.default)(this.defaults, config);
-        const fullPath = (0, _buildFullPathJsDefault.default)(config.baseURL, config.url);
+        (0, _assertValidRequestUrlJsDefault.default)(config, ()=>(0, _adaptersJsDefault.default).getAdapter(config.adapter || (0, _indexJsDefault.default).adapter, config));
+        const fullPath = (0, _buildFullPathJsDefault.default)(config.baseURL, config.url, config.allowAbsoluteUrls, config);
         return (0, _buildURLJsDefault.default)(fullPath, config.params, config.paramsSerializer);
     }
 }
@@ -7893,21 +8223,22 @@ const validators = (0, _validatorJsDefault.default).validators;
     'head',
     'options'
 ], function forEachMethodNoData(method) {
-    /*eslint func-names:0*/ Axios.prototype[method] = function(url, config) {
+    /*eslint func-names:0*/ Axios.prototype[method] = async function(url, config) {
         return this.request((0, _mergeConfigJsDefault.default)(config || {}, {
             method,
             url,
-            data: (config || {}).data
+            data: config && (0, _utilsJsDefault.default).hasOwnProp(config, 'data') ? config.data : undefined
         }));
     };
 });
 (0, _utilsJsDefault.default).forEach([
     'post',
     'put',
-    'patch'
+    'patch',
+    'query'
 ], function forEachMethodWithData(method) {
-    /*eslint func-names:0*/ function generateHTTPMethod(isForm) {
-        return function httpMethod(url, data, config) {
+    function generateHTTPMethod(isForm) {
+        return async function httpMethod(url, data, config) {
             return this.request((0, _mergeConfigJsDefault.default)(config || {}, {
                 method,
                 headers: isForm ? {
@@ -7919,48 +8250,55 @@ const validators = (0, _validatorJsDefault.default).validators;
         };
     }
     Axios.prototype[method] = generateHTTPMethod();
-    Axios.prototype[method + 'Form'] = generateHTTPMethod(true);
+    // QUERY is a safe/idempotent read method; multipart form bodies don't fit
+    // its semantics, so no queryForm shorthand is generated.
+    if (method !== 'query') Axios.prototype[method + 'Form'] = generateHTTPMethod(true);
 });
 exports.default = Axios;
 
-},{"./../utils.js":"5By4s","../helpers/buildURL.js":"3bwC2","./InterceptorManager.js":"1VRIM","./dispatchRequest.js":"6sjJ6","./mergeConfig.js":"b85oP","./buildFullPath.js":"1I5TW","../helpers/validator.js":"9vgkY","./AxiosHeaders.js":"cgSSx","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"3bwC2":[function(require,module,exports,__globalThis) {
+},{"../utils.js":"5By4s","../helpers/buildURL.js":"3bwC2","./InterceptorManager.js":"1VRIM","./dispatchRequest.js":"6sjJ6","./assertValidRequestUrl.js":"1ik4g","../adapters/adapters.js":"d7JxI","../defaults/index.js":"hXfHM","./mergeConfig.js":"b85oP","./buildFullPath.js":"1I5TW","./methodList.js":"1daa5","../helpers/validator.js":"9vgkY","./AxiosHeaders.js":"cgSSx","../defaults/transitional.js":"lM32f","./AxiosError.js":"3u8Tl","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"3bwC2":[function(require,module,exports,__globalThis) {
 var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 parcelHelpers.defineInteropFlag(exports);
-parcelHelpers.export(exports, "default", ()=>buildURL);
-var _utilsJs = require("../utils.js");
-var _utilsJsDefault = parcelHelpers.interopDefault(_utilsJs);
-var _axiosURLSearchParamsJs = require("../helpers/AxiosURLSearchParams.js");
-var _axiosURLSearchParamsJsDefault = parcelHelpers.interopDefault(_axiosURLSearchParamsJs);
-'use strict';
 /**
- * It replaces all instances of the characters `:`, `$`, `,`, `+`, `[`, and `]` with their
- * URI encoded counterparts
+ * It replaces URL-encoded forms of `:`, `$`, `,`, and spaces with
+ * their plain counterparts (`:`, `$`, `,`, `+`).
  *
  * @param {string} val The value to be encoded.
  *
  * @returns {string} The encoded value.
- */ function encode(val) {
-    return encodeURIComponent(val).replace(/%3A/gi, ':').replace(/%24/g, '$').replace(/%2C/gi, ',').replace(/%20/g, '+').replace(/%5B/gi, '[').replace(/%5D/gi, ']');
+ */ parcelHelpers.export(exports, "encode", ()=>encode);
+parcelHelpers.export(exports, "default", ()=>buildURL);
+var _utilsJs = require("../utils.js");
+var _utilsJsDefault = parcelHelpers.interopDefault(_utilsJs);
+var _axiosURLSearchParamsJs = require("./AxiosURLSearchParams.js");
+var _axiosURLSearchParamsJsDefault = parcelHelpers.interopDefault(_axiosURLSearchParamsJs);
+'use strict';
+function encode(val) {
+    return encodeURIComponent(val).replace(/%3A/gi, ':').replace(/%24/g, '$').replace(/%2C/gi, ',').replace(/%20/g, '+');
 }
 function buildURL(url, params, options) {
-    /*eslint no-param-reassign:0*/ if (!params) return url;
-    const _encode = options && options.encode || encode;
-    if ((0, _utilsJsDefault.default).isFunction(options)) options = {
+    if (!params) return url;
+    url = url || '';
+    const _options = (0, _utilsJsDefault.default).isFunction(options) ? {
         serialize: options
-    };
-    const serializeFn = options && options.serialize;
+    } : options;
+    // Read serializer options pollution-safely: own properties and methods on a
+    // class/template prototype are honored, but values injected onto a polluted
+    // Object.prototype are ignored.
+    const _encode = (0, _utilsJsDefault.default).getSafeProp(_options, 'encode') || encode;
+    const serializeFn = (0, _utilsJsDefault.default).getSafeProp(_options, 'serialize');
     let serializedParams;
-    if (serializeFn) serializedParams = serializeFn(params, options);
-    else serializedParams = (0, _utilsJsDefault.default).isURLSearchParams(params) ? params.toString() : new (0, _axiosURLSearchParamsJsDefault.default)(params, options).toString(_encode);
+    if (serializeFn) serializedParams = serializeFn(params, _options);
+    else serializedParams = (0, _utilsJsDefault.default).isURLSearchParams(params) ? params.toString() : new (0, _axiosURLSearchParamsJsDefault.default)(params, _options).toString(_encode);
     if (serializedParams) {
-        const hashmarkIndex = url.indexOf("#");
+        const hashmarkIndex = url.indexOf('#');
         if (hashmarkIndex !== -1) url = url.slice(0, hashmarkIndex);
         url += (url.indexOf('?') === -1 ? '?' : '&') + serializedParams;
     }
     return url;
 }
 
-},{"../utils.js":"5By4s","../helpers/AxiosURLSearchParams.js":"hz84m","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"hz84m":[function(require,module,exports,__globalThis) {
+},{"../utils.js":"5By4s","./AxiosURLSearchParams.js":"hz84m","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"hz84m":[function(require,module,exports,__globalThis) {
 var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 parcelHelpers.defineInteropFlag(exports);
 var _toFormDataJs = require("./toFormData.js");
@@ -7980,10 +8318,9 @@ var _toFormDataJsDefault = parcelHelpers.interopDefault(_toFormDataJs);
         '(': '%28',
         ')': '%29',
         '~': '%7E',
-        '%20': '+',
-        '%00': '\x00'
+        '%20': '+'
     };
-    return encodeURIComponent(str).replace(/[!'()~]|%20|%00/g, function replacer(match) {
+    return encodeURIComponent(str).replace(/[!'()~]|%20/g, function replacer(match) {
         return charMap[match];
     });
 }
@@ -8006,9 +8343,7 @@ prototype.append = function append(name, value) {
     ]);
 };
 prototype.toString = function toString(encoder) {
-    const _encode = encoder ? function(value) {
-        return encoder.call(this, value, encode);
-    } : encode;
+    const _encode = encoder ? (value)=>encoder.call(this, value, encode) : encode;
     return this._pairs.map(function each(pair) {
         return _encode(pair[0]) + '=' + _encode(pair[1]);
     }, '').join('&');
@@ -8018,6 +8353,7 @@ exports.default = AxiosURLSearchParams;
 },{"./toFormData.js":"ajoez","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"ajoez":[function(require,module,exports,__globalThis) {
 var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 parcelHelpers.defineInteropFlag(exports);
+parcelHelpers.export(exports, "DEFAULT_FORM_DATA_MAX_DEPTH", ()=>DEFAULT_FORM_DATA_MAX_DEPTH);
 var _utilsJs = require("../utils.js");
 var _utilsJsDefault = parcelHelpers.interopDefault(_utilsJs);
 var _axiosErrorJs = require("../core/AxiosError.js");
@@ -8025,8 +8361,10 @@ var _axiosErrorJsDefault = parcelHelpers.interopDefault(_axiosErrorJs);
 // temporary hotfix to avoid circular references until AxiosURLSearchParams is refactored
 var _formDataJs = require("../platform/node/classes/FormData.js");
 var _formDataJsDefault = parcelHelpers.interopDefault(_formDataJs);
-var Buffer = require("adfd9b103875c2dd").Buffer;
+var _bufferJs = require("../platform/node/classes/Buffer.js");
+var _bufferJsDefault = parcelHelpers.interopDefault(_bufferJs);
 'use strict';
+const DEFAULT_FORM_DATA_MAX_DEPTH = 100;
 /**
  * Determines if the given thing is a array or js object.
  *
@@ -8097,31 +8435,47 @@ const predicates = (0, _utilsJsDefault.default).toFlatObject((0, _utilsJsDefault
     if (!(0, _utilsJsDefault.default).isObject(obj)) throw new TypeError('target must be an object');
     // eslint-disable-next-line no-param-reassign
     formData = formData || new ((0, _formDataJsDefault.default) || FormData)();
-    // eslint-disable-next-line no-param-reassign
-    options = (0, _utilsJsDefault.default).toFlatObject(options, {
-        metaTokens: true,
-        dots: false,
-        indexes: false
-    }, false, function defined(option, source) {
-        // eslint-disable-next-line no-eq-null,eqeqeq
-        return !(0, _utilsJsDefault.default).isUndefined(source[option]);
-    });
-    const metaTokens = options.metaTokens;
+    const option = (name, fallback)=>{
+        const value = (0, _utilsJsDefault.default).getSafeProp(options, name);
+        return (0, _utilsJsDefault.default).isUndefined(value) ? fallback : value;
+    };
+    const metaTokens = option('metaTokens', true);
     // eslint-disable-next-line no-use-before-define
-    const visitor = options.visitor || defaultVisitor;
-    const dots = options.dots;
-    const indexes = options.indexes;
-    const _Blob = options.Blob || typeof Blob !== 'undefined' && Blob;
+    const visitor = option('visitor') || defaultVisitor;
+    const dots = option('dots', false);
+    const indexes = option('indexes', false);
+    const _Blob = option('Blob') || typeof Blob !== 'undefined' && Blob;
+    const maxDepth = option('maxDepth', DEFAULT_FORM_DATA_MAX_DEPTH);
     const useBlob = _Blob && (0, _utilsJsDefault.default).isSpecCompliantForm(formData);
+    const stack = [];
     if (!(0, _utilsJsDefault.default).isFunction(visitor)) throw new TypeError('visitor must be a function');
     function convertValue(value) {
         if (value === null) return '';
         if ((0, _utilsJsDefault.default).isDate(value)) return value.toISOString();
+        if ((0, _utilsJsDefault.default).isBoolean(value)) return value.toString();
         if (!useBlob && (0, _utilsJsDefault.default).isBlob(value)) throw new (0, _axiosErrorJsDefault.default)('Blob is not supported. Use a Buffer instead.');
-        if ((0, _utilsJsDefault.default).isArrayBuffer(value) || (0, _utilsJsDefault.default).isTypedArray(value)) return useBlob && typeof Blob === 'function' ? new Blob([
-            value
-        ]) : Buffer.from(value);
+        if ((0, _utilsJsDefault.default).isArrayBuffer(value) || (0, _utilsJsDefault.default).isTypedArray(value)) {
+            if (useBlob && typeof _Blob === 'function') return new _Blob([
+                value
+            ]);
+            if ((0, _bufferJsDefault.default) && (0, _bufferJsDefault.default).isBufferAvailable()) return (0, _bufferJsDefault.default).from(value);
+            throw new (0, _axiosErrorJsDefault.default)('Blob is not supported. Use a Buffer instead.', (0, _axiosErrorJsDefault.default).ERR_NOT_SUPPORT);
+        }
         return value;
+    }
+    function throwIfMaxDepthExceeded(depth) {
+        if (depth > maxDepth) throw new (0, _axiosErrorJsDefault.default)('Object is too deeply nested (' + depth + ' levels). Max depth: ' + maxDepth, (0, _axiosErrorJsDefault.default).ERR_FORM_DATA_DEPTH_EXCEEDED);
+    }
+    function stringifyWithDepthLimit(value, depth) {
+        if (maxDepth === Infinity) return JSON.stringify(value);
+        const ancestors = [];
+        return JSON.stringify(value, function limitDepth(_key, currentValue) {
+            if (!(0, _utilsJsDefault.default).isObject(currentValue)) return currentValue;
+            while(ancestors.length && ancestors[ancestors.length - 1] !== this)ancestors.pop();
+            ancestors.push(currentValue);
+            throwIfMaxDepthExceeded(depth + ancestors.length - 1);
+            return currentValue;
+        });
     }
     /**
    * Default visitor.
@@ -8134,12 +8488,16 @@ const predicates = (0, _utilsJsDefault.default).toFlatObject((0, _utilsJsDefault
    * @returns {boolean} return true to visit the each prop of the value recursively
    */ function defaultVisitor(value, key, path) {
         let arr = value;
+        if ((0, _utilsJsDefault.default).isReactNative(formData) && (0, _utilsJsDefault.default).isReactNativeBlob(value)) {
+            formData.append(renderKey(path, key, dots), convertValue(value));
+            return false;
+        }
         if (value && !path && typeof value === 'object') {
             if ((0, _utilsJsDefault.default).endsWith(key, '{}')) {
                 // eslint-disable-next-line no-param-reassign
                 key = metaTokens ? key : key.slice(0, -2);
                 // eslint-disable-next-line no-param-reassign
-                value = JSON.stringify(value);
+                value = stringifyWithDepthLimit(value, 1);
             } else if ((0, _utilsJsDefault.default).isArray(value) && isFlatArray(value) || ((0, _utilsJsDefault.default).isFileList(value) || (0, _utilsJsDefault.default).endsWith(key, '[]')) && (arr = (0, _utilsJsDefault.default).toArray(value))) {
                 // eslint-disable-next-line no-param-reassign
                 key = removeBrackets(key);
@@ -8156,21 +8514,21 @@ const predicates = (0, _utilsJsDefault.default).toFlatObject((0, _utilsJsDefault
         formData.append(renderKey(path, key, dots), convertValue(value));
         return false;
     }
-    const stack = [];
     const exposedHelpers = Object.assign(predicates, {
         defaultVisitor,
         convertValue,
         isVisitable
     });
-    function build(value, path) {
+    function build(value, path, depth = 0) {
         if ((0, _utilsJsDefault.default).isUndefined(value)) return;
-        if (stack.indexOf(value) !== -1) throw Error('Circular reference detected in ' + path.join('.'));
+        throwIfMaxDepthExceeded(depth);
+        if (stack.indexOf(value) !== -1) throw new Error('Circular reference detected in ' + path.join('.'));
         stack.push(value);
         (0, _utilsJsDefault.default).forEach(value, function each(el, key) {
             const result = !((0, _utilsJsDefault.default).isUndefined(el) || el === null) && visitor.call(formData, el, (0, _utilsJsDefault.default).isString(key) ? key.trim() : key, path, exposedHelpers);
             if (result === true) build(el, path ? path.concat(key) : [
                 key
-            ]);
+            ], depth + 1);
         });
         stack.pop();
     }
@@ -8180,1634 +8538,194 @@ const predicates = (0, _utilsJsDefault.default).toFlatObject((0, _utilsJsDefault
 }
 exports.default = toFormData;
 
-},{"adfd9b103875c2dd":"fCgem","../utils.js":"5By4s","../core/AxiosError.js":"3u8Tl","../platform/node/classes/FormData.js":"aFlee","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"fCgem":[function(require,module,exports,__globalThis) {
-/*!
- * The buffer module from node.js, for the browser.
- *
- * @author   Feross Aboukhadijeh <https://feross.org>
- * @license  MIT
- */ /* eslint-disable no-proto */ 'use strict';
-const base64 = require("9c62938f1dccc73c");
-const ieee754 = require("aceacb6a4531a9d2");
-const customInspectSymbol = typeof Symbol === 'function' && typeof Symbol['for'] === 'function' // eslint-disable-line dot-notation
- ? Symbol['for']('nodejs.util.inspect.custom') // eslint-disable-line dot-notation
- : null;
-exports.Buffer = Buffer;
-exports.SlowBuffer = SlowBuffer;
-exports.INSPECT_MAX_BYTES = 50;
-const K_MAX_LENGTH = 0x7fffffff;
-exports.kMaxLength = K_MAX_LENGTH;
-/**
- * If `Buffer.TYPED_ARRAY_SUPPORT`:
- *   === true    Use Uint8Array implementation (fastest)
- *   === false   Print warning and recommend using `buffer` v4.x which has an Object
- *               implementation (most compatible, even IE6)
- *
- * Browsers that support typed arrays are IE 10+, Firefox 4+, Chrome 7+, Safari 5.1+,
- * Opera 11.6+, iOS 4.2+.
- *
- * We report that the browser does not support typed arrays if the are not subclassable
- * using __proto__. Firefox 4-29 lacks support for adding new properties to `Uint8Array`
- * (See: https://bugzilla.mozilla.org/show_bug.cgi?id=695438). IE 10 lacks support
- * for __proto__ and has a buggy typed array implementation.
- */ Buffer.TYPED_ARRAY_SUPPORT = typedArraySupport();
-if (!Buffer.TYPED_ARRAY_SUPPORT && typeof console !== 'undefined' && typeof console.error === 'function') console.error("This browser lacks typed array (Uint8Array) support which is required by `buffer` v5.x. Use `buffer` v4.x if you require old browser support.");
-function typedArraySupport() {
-    // Can typed array instances can be augmented?
-    try {
-        const arr = new Uint8Array(1);
-        const proto = {
-            foo: function() {
-                return 42;
-            }
-        };
-        Object.setPrototypeOf(proto, Uint8Array.prototype);
-        Object.setPrototypeOf(arr, proto);
-        return arr.foo() === 42;
-    } catch (e) {
-        return false;
-    }
-}
-Object.defineProperty(Buffer.prototype, 'parent', {
-    enumerable: true,
-    get: function() {
-        if (!Buffer.isBuffer(this)) return undefined;
-        return this.buffer;
-    }
-});
-Object.defineProperty(Buffer.prototype, 'offset', {
-    enumerable: true,
-    get: function() {
-        if (!Buffer.isBuffer(this)) return undefined;
-        return this.byteOffset;
-    }
-});
-function createBuffer(length) {
-    if (length > K_MAX_LENGTH) throw new RangeError('The value "' + length + '" is invalid for option "size"');
-    // Return an augmented `Uint8Array` instance
-    const buf = new Uint8Array(length);
-    Object.setPrototypeOf(buf, Buffer.prototype);
-    return buf;
-}
-/**
- * The Buffer constructor returns instances of `Uint8Array` that have their
- * prototype changed to `Buffer.prototype`. Furthermore, `Buffer` is a subclass of
- * `Uint8Array`, so the returned instances will have all the node `Buffer` methods
- * and the `Uint8Array` methods. Square bracket notation works as expected -- it
- * returns a single octet.
- *
- * The `Uint8Array` prototype remains unmodified.
- */ function Buffer(arg, encodingOrOffset, length) {
-    // Common case.
-    if (typeof arg === 'number') {
-        if (typeof encodingOrOffset === 'string') throw new TypeError('The "string" argument must be of type string. Received type number');
-        return allocUnsafe(arg);
-    }
-    return from(arg, encodingOrOffset, length);
-}
-Buffer.poolSize = 8192 // not used by this implementation
-;
-function from(value, encodingOrOffset, length) {
-    if (typeof value === 'string') return fromString(value, encodingOrOffset);
-    if (ArrayBuffer.isView(value)) return fromArrayView(value);
-    if (value == null) throw new TypeError("The first argument must be one of type string, Buffer, ArrayBuffer, Array, or Array-like Object. Received type " + typeof value);
-    if (isInstance(value, ArrayBuffer) || value && isInstance(value.buffer, ArrayBuffer)) return fromArrayBuffer(value, encodingOrOffset, length);
-    if (typeof SharedArrayBuffer !== 'undefined' && (isInstance(value, SharedArrayBuffer) || value && isInstance(value.buffer, SharedArrayBuffer))) return fromArrayBuffer(value, encodingOrOffset, length);
-    if (typeof value === 'number') throw new TypeError('The "value" argument must not be of type number. Received type number');
-    const valueOf = value.valueOf && value.valueOf();
-    if (valueOf != null && valueOf !== value) return Buffer.from(valueOf, encodingOrOffset, length);
-    const b = fromObject(value);
-    if (b) return b;
-    if (typeof Symbol !== 'undefined' && Symbol.toPrimitive != null && typeof value[Symbol.toPrimitive] === 'function') return Buffer.from(value[Symbol.toPrimitive]('string'), encodingOrOffset, length);
-    throw new TypeError("The first argument must be one of type string, Buffer, ArrayBuffer, Array, or Array-like Object. Received type " + typeof value);
-}
-/**
- * Functionally equivalent to Buffer(arg, encoding) but throws a TypeError
- * if value is a number.
- * Buffer.from(str[, encoding])
- * Buffer.from(array)
- * Buffer.from(buffer)
- * Buffer.from(arrayBuffer[, byteOffset[, length]])
- **/ Buffer.from = function(value, encodingOrOffset, length) {
-    return from(value, encodingOrOffset, length);
-};
-// Note: Change prototype *after* Buffer.from is defined to workaround Chrome bug:
-// https://github.com/feross/buffer/pull/148
-Object.setPrototypeOf(Buffer.prototype, Uint8Array.prototype);
-Object.setPrototypeOf(Buffer, Uint8Array);
-function assertSize(size) {
-    if (typeof size !== 'number') throw new TypeError('"size" argument must be of type number');
-    else if (size < 0) throw new RangeError('The value "' + size + '" is invalid for option "size"');
-}
-function alloc(size, fill, encoding) {
-    assertSize(size);
-    if (size <= 0) return createBuffer(size);
-    if (fill !== undefined) // Only pay attention to encoding if it's a string. This
-    // prevents accidentally sending in a number that would
-    // be interpreted as a start offset.
-    return typeof encoding === 'string' ? createBuffer(size).fill(fill, encoding) : createBuffer(size).fill(fill);
-    return createBuffer(size);
-}
-/**
- * Creates a new filled Buffer instance.
- * alloc(size[, fill[, encoding]])
- **/ Buffer.alloc = function(size, fill, encoding) {
-    return alloc(size, fill, encoding);
-};
-function allocUnsafe(size) {
-    assertSize(size);
-    return createBuffer(size < 0 ? 0 : checked(size) | 0);
-}
-/**
- * Equivalent to Buffer(num), by default creates a non-zero-filled Buffer instance.
- * */ Buffer.allocUnsafe = function(size) {
-    return allocUnsafe(size);
-};
-/**
- * Equivalent to SlowBuffer(num), by default creates a non-zero-filled Buffer instance.
- */ Buffer.allocUnsafeSlow = function(size) {
-    return allocUnsafe(size);
-};
-function fromString(string, encoding) {
-    if (typeof encoding !== 'string' || encoding === '') encoding = 'utf8';
-    if (!Buffer.isEncoding(encoding)) throw new TypeError('Unknown encoding: ' + encoding);
-    const length = byteLength(string, encoding) | 0;
-    let buf = createBuffer(length);
-    const actual = buf.write(string, encoding);
-    if (actual !== length) // Writing a hex string, for example, that contains invalid characters will
-    // cause everything after the first invalid character to be ignored. (e.g.
-    // 'abxxcd' will be treated as 'ab')
-    buf = buf.slice(0, actual);
-    return buf;
-}
-function fromArrayLike(array) {
-    const length = array.length < 0 ? 0 : checked(array.length) | 0;
-    const buf = createBuffer(length);
-    for(let i = 0; i < length; i += 1)buf[i] = array[i] & 255;
-    return buf;
-}
-function fromArrayView(arrayView) {
-    if (isInstance(arrayView, Uint8Array)) {
-        const copy = new Uint8Array(arrayView);
-        return fromArrayBuffer(copy.buffer, copy.byteOffset, copy.byteLength);
-    }
-    return fromArrayLike(arrayView);
-}
-function fromArrayBuffer(array, byteOffset, length) {
-    if (byteOffset < 0 || array.byteLength < byteOffset) throw new RangeError('"offset" is outside of buffer bounds');
-    if (array.byteLength < byteOffset + (length || 0)) throw new RangeError('"length" is outside of buffer bounds');
-    let buf;
-    if (byteOffset === undefined && length === undefined) buf = new Uint8Array(array);
-    else if (length === undefined) buf = new Uint8Array(array, byteOffset);
-    else buf = new Uint8Array(array, byteOffset, length);
-    // Return an augmented `Uint8Array` instance
-    Object.setPrototypeOf(buf, Buffer.prototype);
-    return buf;
-}
-function fromObject(obj) {
-    if (Buffer.isBuffer(obj)) {
-        const len = checked(obj.length) | 0;
-        const buf = createBuffer(len);
-        if (buf.length === 0) return buf;
-        obj.copy(buf, 0, 0, len);
-        return buf;
-    }
-    if (obj.length !== undefined) {
-        if (typeof obj.length !== 'number' || numberIsNaN(obj.length)) return createBuffer(0);
-        return fromArrayLike(obj);
-    }
-    if (obj.type === 'Buffer' && Array.isArray(obj.data)) return fromArrayLike(obj.data);
-}
-function checked(length) {
-    // Note: cannot use `length < K_MAX_LENGTH` here because that fails when
-    // length is NaN (which is otherwise coerced to zero.)
-    if (length >= K_MAX_LENGTH) throw new RangeError("Attempt to allocate Buffer larger than maximum size: 0x" + K_MAX_LENGTH.toString(16) + ' bytes');
-    return length | 0;
-}
-function SlowBuffer(length) {
-    if (+length != length) length = 0;
-    return Buffer.alloc(+length);
-}
-Buffer.isBuffer = function isBuffer(b) {
-    return b != null && b._isBuffer === true && b !== Buffer.prototype // so Buffer.isBuffer(Buffer.prototype) will be false
-    ;
-};
-Buffer.compare = function compare(a, b) {
-    if (isInstance(a, Uint8Array)) a = Buffer.from(a, a.offset, a.byteLength);
-    if (isInstance(b, Uint8Array)) b = Buffer.from(b, b.offset, b.byteLength);
-    if (!Buffer.isBuffer(a) || !Buffer.isBuffer(b)) throw new TypeError('The "buf1", "buf2" arguments must be one of type Buffer or Uint8Array');
-    if (a === b) return 0;
-    let x = a.length;
-    let y = b.length;
-    for(let i = 0, len = Math.min(x, y); i < len; ++i)if (a[i] !== b[i]) {
-        x = a[i];
-        y = b[i];
-        break;
-    }
-    if (x < y) return -1;
-    if (y < x) return 1;
-    return 0;
-};
-Buffer.isEncoding = function isEncoding(encoding) {
-    switch(String(encoding).toLowerCase()){
-        case 'hex':
-        case 'utf8':
-        case 'utf-8':
-        case 'ascii':
-        case 'latin1':
-        case 'binary':
-        case 'base64':
-        case 'ucs2':
-        case 'ucs-2':
-        case 'utf16le':
-        case 'utf-16le':
-            return true;
-        default:
-            return false;
-    }
-};
-Buffer.concat = function concat(list, length) {
-    if (!Array.isArray(list)) throw new TypeError('"list" argument must be an Array of Buffers');
-    if (list.length === 0) return Buffer.alloc(0);
-    let i;
-    if (length === undefined) {
-        length = 0;
-        for(i = 0; i < list.length; ++i)length += list[i].length;
-    }
-    const buffer = Buffer.allocUnsafe(length);
-    let pos = 0;
-    for(i = 0; i < list.length; ++i){
-        let buf = list[i];
-        if (isInstance(buf, Uint8Array)) {
-            if (pos + buf.length > buffer.length) {
-                if (!Buffer.isBuffer(buf)) buf = Buffer.from(buf);
-                buf.copy(buffer, pos);
-            } else Uint8Array.prototype.set.call(buffer, buf, pos);
-        } else if (!Buffer.isBuffer(buf)) throw new TypeError('"list" argument must be an Array of Buffers');
-        else buf.copy(buffer, pos);
-        pos += buf.length;
-    }
-    return buffer;
-};
-function byteLength(string, encoding) {
-    if (Buffer.isBuffer(string)) return string.length;
-    if (ArrayBuffer.isView(string) || isInstance(string, ArrayBuffer)) return string.byteLength;
-    if (typeof string !== 'string') throw new TypeError('The "string" argument must be one of type string, Buffer, or ArrayBuffer. Received type ' + typeof string);
-    const len = string.length;
-    const mustMatch = arguments.length > 2 && arguments[2] === true;
-    if (!mustMatch && len === 0) return 0;
-    // Use a for loop to avoid recursion
-    let loweredCase = false;
-    for(;;)switch(encoding){
-        case 'ascii':
-        case 'latin1':
-        case 'binary':
-            return len;
-        case 'utf8':
-        case 'utf-8':
-            return utf8ToBytes(string).length;
-        case 'ucs2':
-        case 'ucs-2':
-        case 'utf16le':
-        case 'utf-16le':
-            return len * 2;
-        case 'hex':
-            return len >>> 1;
-        case 'base64':
-            return base64ToBytes(string).length;
-        default:
-            if (loweredCase) return mustMatch ? -1 : utf8ToBytes(string).length // assume utf8
-            ;
-            encoding = ('' + encoding).toLowerCase();
-            loweredCase = true;
-    }
-}
-Buffer.byteLength = byteLength;
-function slowToString(encoding, start, end) {
-    let loweredCase = false;
-    // No need to verify that "this.length <= MAX_UINT32" since it's a read-only
-    // property of a typed array.
-    // This behaves neither like String nor Uint8Array in that we set start/end
-    // to their upper/lower bounds if the value passed is out of range.
-    // undefined is handled specially as per ECMA-262 6th Edition,
-    // Section 13.3.3.7 Runtime Semantics: KeyedBindingInitialization.
-    if (start === undefined || start < 0) start = 0;
-    // Return early if start > this.length. Done here to prevent potential uint32
-    // coercion fail below.
-    if (start > this.length) return '';
-    if (end === undefined || end > this.length) end = this.length;
-    if (end <= 0) return '';
-    // Force coercion to uint32. This will also coerce falsey/NaN values to 0.
-    end >>>= 0;
-    start >>>= 0;
-    if (end <= start) return '';
-    if (!encoding) encoding = 'utf8';
-    while(true)switch(encoding){
-        case 'hex':
-            return hexSlice(this, start, end);
-        case 'utf8':
-        case 'utf-8':
-            return utf8Slice(this, start, end);
-        case 'ascii':
-            return asciiSlice(this, start, end);
-        case 'latin1':
-        case 'binary':
-            return latin1Slice(this, start, end);
-        case 'base64':
-            return base64Slice(this, start, end);
-        case 'ucs2':
-        case 'ucs-2':
-        case 'utf16le':
-        case 'utf-16le':
-            return utf16leSlice(this, start, end);
-        default:
-            if (loweredCase) throw new TypeError('Unknown encoding: ' + encoding);
-            encoding = (encoding + '').toLowerCase();
-            loweredCase = true;
-    }
-}
-// This property is used by `Buffer.isBuffer` (and the `is-buffer` npm package)
-// to detect a Buffer instance. It's not possible to use `instanceof Buffer`
-// reliably in a browserify context because there could be multiple different
-// copies of the 'buffer' package in use. This method works even for Buffer
-// instances that were created from another copy of the `buffer` package.
-// See: https://github.com/feross/buffer/issues/154
-Buffer.prototype._isBuffer = true;
-function swap(b, n, m) {
-    const i = b[n];
-    b[n] = b[m];
-    b[m] = i;
-}
-Buffer.prototype.swap16 = function swap16() {
-    const len = this.length;
-    if (len % 2 !== 0) throw new RangeError('Buffer size must be a multiple of 16-bits');
-    for(let i = 0; i < len; i += 2)swap(this, i, i + 1);
-    return this;
-};
-Buffer.prototype.swap32 = function swap32() {
-    const len = this.length;
-    if (len % 4 !== 0) throw new RangeError('Buffer size must be a multiple of 32-bits');
-    for(let i = 0; i < len; i += 4){
-        swap(this, i, i + 3);
-        swap(this, i + 1, i + 2);
-    }
-    return this;
-};
-Buffer.prototype.swap64 = function swap64() {
-    const len = this.length;
-    if (len % 8 !== 0) throw new RangeError('Buffer size must be a multiple of 64-bits');
-    for(let i = 0; i < len; i += 8){
-        swap(this, i, i + 7);
-        swap(this, i + 1, i + 6);
-        swap(this, i + 2, i + 5);
-        swap(this, i + 3, i + 4);
-    }
-    return this;
-};
-Buffer.prototype.toString = function toString() {
-    const length = this.length;
-    if (length === 0) return '';
-    if (arguments.length === 0) return utf8Slice(this, 0, length);
-    return slowToString.apply(this, arguments);
-};
-Buffer.prototype.toLocaleString = Buffer.prototype.toString;
-Buffer.prototype.equals = function equals(b) {
-    if (!Buffer.isBuffer(b)) throw new TypeError('Argument must be a Buffer');
-    if (this === b) return true;
-    return Buffer.compare(this, b) === 0;
-};
-Buffer.prototype.inspect = function inspect() {
-    let str = '';
-    const max = exports.INSPECT_MAX_BYTES;
-    str = this.toString('hex', 0, max).replace(/(.{2})/g, '$1 ').trim();
-    if (this.length > max) str += ' ... ';
-    return '<Buffer ' + str + '>';
-};
-if (customInspectSymbol) Buffer.prototype[customInspectSymbol] = Buffer.prototype.inspect;
-Buffer.prototype.compare = function compare(target, start, end, thisStart, thisEnd) {
-    if (isInstance(target, Uint8Array)) target = Buffer.from(target, target.offset, target.byteLength);
-    if (!Buffer.isBuffer(target)) throw new TypeError('The "target" argument must be one of type Buffer or Uint8Array. Received type ' + typeof target);
-    if (start === undefined) start = 0;
-    if (end === undefined) end = target ? target.length : 0;
-    if (thisStart === undefined) thisStart = 0;
-    if (thisEnd === undefined) thisEnd = this.length;
-    if (start < 0 || end > target.length || thisStart < 0 || thisEnd > this.length) throw new RangeError('out of range index');
-    if (thisStart >= thisEnd && start >= end) return 0;
-    if (thisStart >= thisEnd) return -1;
-    if (start >= end) return 1;
-    start >>>= 0;
-    end >>>= 0;
-    thisStart >>>= 0;
-    thisEnd >>>= 0;
-    if (this === target) return 0;
-    let x = thisEnd - thisStart;
-    let y = end - start;
-    const len = Math.min(x, y);
-    const thisCopy = this.slice(thisStart, thisEnd);
-    const targetCopy = target.slice(start, end);
-    for(let i = 0; i < len; ++i)if (thisCopy[i] !== targetCopy[i]) {
-        x = thisCopy[i];
-        y = targetCopy[i];
-        break;
-    }
-    if (x < y) return -1;
-    if (y < x) return 1;
-    return 0;
-};
-// Finds either the first index of `val` in `buffer` at offset >= `byteOffset`,
-// OR the last index of `val` in `buffer` at offset <= `byteOffset`.
-//
-// Arguments:
-// - buffer - a Buffer to search
-// - val - a string, Buffer, or number
-// - byteOffset - an index into `buffer`; will be clamped to an int32
-// - encoding - an optional encoding, relevant is val is a string
-// - dir - true for indexOf, false for lastIndexOf
-function bidirectionalIndexOf(buffer, val, byteOffset, encoding, dir) {
-    // Empty buffer means no match
-    if (buffer.length === 0) return -1;
-    // Normalize byteOffset
-    if (typeof byteOffset === 'string') {
-        encoding = byteOffset;
-        byteOffset = 0;
-    } else if (byteOffset > 0x7fffffff) byteOffset = 0x7fffffff;
-    else if (byteOffset < -2147483648) byteOffset = -2147483648;
-    byteOffset = +byteOffset // Coerce to Number.
-    ;
-    if (numberIsNaN(byteOffset)) // byteOffset: it it's undefined, null, NaN, "foo", etc, search whole buffer
-    byteOffset = dir ? 0 : buffer.length - 1;
-    // Normalize byteOffset: negative offsets start from the end of the buffer
-    if (byteOffset < 0) byteOffset = buffer.length + byteOffset;
-    if (byteOffset >= buffer.length) {
-        if (dir) return -1;
-        else byteOffset = buffer.length - 1;
-    } else if (byteOffset < 0) {
-        if (dir) byteOffset = 0;
-        else return -1;
-    }
-    // Normalize val
-    if (typeof val === 'string') val = Buffer.from(val, encoding);
-    // Finally, search either indexOf (if dir is true) or lastIndexOf
-    if (Buffer.isBuffer(val)) {
-        // Special case: looking for empty string/buffer always fails
-        if (val.length === 0) return -1;
-        return arrayIndexOf(buffer, val, byteOffset, encoding, dir);
-    } else if (typeof val === 'number') {
-        val = val & 0xFF // Search for a byte value [0-255]
-        ;
-        if (typeof Uint8Array.prototype.indexOf === 'function') {
-            if (dir) return Uint8Array.prototype.indexOf.call(buffer, val, byteOffset);
-            else return Uint8Array.prototype.lastIndexOf.call(buffer, val, byteOffset);
-        }
-        return arrayIndexOf(buffer, [
-            val
-        ], byteOffset, encoding, dir);
-    }
-    throw new TypeError('val must be string, number or Buffer');
-}
-function arrayIndexOf(arr, val, byteOffset, encoding, dir) {
-    let indexSize = 1;
-    let arrLength = arr.length;
-    let valLength = val.length;
-    if (encoding !== undefined) {
-        encoding = String(encoding).toLowerCase();
-        if (encoding === 'ucs2' || encoding === 'ucs-2' || encoding === 'utf16le' || encoding === 'utf-16le') {
-            if (arr.length < 2 || val.length < 2) return -1;
-            indexSize = 2;
-            arrLength /= 2;
-            valLength /= 2;
-            byteOffset /= 2;
-        }
-    }
-    function read(buf, i) {
-        if (indexSize === 1) return buf[i];
-        else return buf.readUInt16BE(i * indexSize);
-    }
-    let i;
-    if (dir) {
-        let foundIndex = -1;
-        for(i = byteOffset; i < arrLength; i++)if (read(arr, i) === read(val, foundIndex === -1 ? 0 : i - foundIndex)) {
-            if (foundIndex === -1) foundIndex = i;
-            if (i - foundIndex + 1 === valLength) return foundIndex * indexSize;
-        } else {
-            if (foundIndex !== -1) i -= i - foundIndex;
-            foundIndex = -1;
-        }
-    } else {
-        if (byteOffset + valLength > arrLength) byteOffset = arrLength - valLength;
-        for(i = byteOffset; i >= 0; i--){
-            let found = true;
-            for(let j = 0; j < valLength; j++)if (read(arr, i + j) !== read(val, j)) {
-                found = false;
-                break;
-            }
-            if (found) return i;
-        }
-    }
-    return -1;
-}
-Buffer.prototype.includes = function includes(val, byteOffset, encoding) {
-    return this.indexOf(val, byteOffset, encoding) !== -1;
-};
-Buffer.prototype.indexOf = function indexOf(val, byteOffset, encoding) {
-    return bidirectionalIndexOf(this, val, byteOffset, encoding, true);
-};
-Buffer.prototype.lastIndexOf = function lastIndexOf(val, byteOffset, encoding) {
-    return bidirectionalIndexOf(this, val, byteOffset, encoding, false);
-};
-function hexWrite(buf, string, offset, length) {
-    offset = Number(offset) || 0;
-    const remaining = buf.length - offset;
-    if (!length) length = remaining;
-    else {
-        length = Number(length);
-        if (length > remaining) length = remaining;
-    }
-    const strLen = string.length;
-    if (length > strLen / 2) length = strLen / 2;
-    let i;
-    for(i = 0; i < length; ++i){
-        const parsed = parseInt(string.substr(i * 2, 2), 16);
-        if (numberIsNaN(parsed)) return i;
-        buf[offset + i] = parsed;
-    }
-    return i;
-}
-function utf8Write(buf, string, offset, length) {
-    return blitBuffer(utf8ToBytes(string, buf.length - offset), buf, offset, length);
-}
-function asciiWrite(buf, string, offset, length) {
-    return blitBuffer(asciiToBytes(string), buf, offset, length);
-}
-function base64Write(buf, string, offset, length) {
-    return blitBuffer(base64ToBytes(string), buf, offset, length);
-}
-function ucs2Write(buf, string, offset, length) {
-    return blitBuffer(utf16leToBytes(string, buf.length - offset), buf, offset, length);
-}
-Buffer.prototype.write = function write(string, offset, length, encoding) {
-    // Buffer#write(string)
-    if (offset === undefined) {
-        encoding = 'utf8';
-        length = this.length;
-        offset = 0;
-    // Buffer#write(string, encoding)
-    } else if (length === undefined && typeof offset === 'string') {
-        encoding = offset;
-        length = this.length;
-        offset = 0;
-    // Buffer#write(string, offset[, length][, encoding])
-    } else if (isFinite(offset)) {
-        offset = offset >>> 0;
-        if (isFinite(length)) {
-            length = length >>> 0;
-            if (encoding === undefined) encoding = 'utf8';
-        } else {
-            encoding = length;
-            length = undefined;
-        }
-    } else throw new Error('Buffer.write(string, encoding, offset[, length]) is no longer supported');
-    const remaining = this.length - offset;
-    if (length === undefined || length > remaining) length = remaining;
-    if (string.length > 0 && (length < 0 || offset < 0) || offset > this.length) throw new RangeError('Attempt to write outside buffer bounds');
-    if (!encoding) encoding = 'utf8';
-    let loweredCase = false;
-    for(;;)switch(encoding){
-        case 'hex':
-            return hexWrite(this, string, offset, length);
-        case 'utf8':
-        case 'utf-8':
-            return utf8Write(this, string, offset, length);
-        case 'ascii':
-        case 'latin1':
-        case 'binary':
-            return asciiWrite(this, string, offset, length);
-        case 'base64':
-            // Warning: maxLength not taken into account in base64Write
-            return base64Write(this, string, offset, length);
-        case 'ucs2':
-        case 'ucs-2':
-        case 'utf16le':
-        case 'utf-16le':
-            return ucs2Write(this, string, offset, length);
-        default:
-            if (loweredCase) throw new TypeError('Unknown encoding: ' + encoding);
-            encoding = ('' + encoding).toLowerCase();
-            loweredCase = true;
-    }
-};
-Buffer.prototype.toJSON = function toJSON() {
-    return {
-        type: 'Buffer',
-        data: Array.prototype.slice.call(this._arr || this, 0)
-    };
-};
-function base64Slice(buf, start, end) {
-    if (start === 0 && end === buf.length) return base64.fromByteArray(buf);
-    else return base64.fromByteArray(buf.slice(start, end));
-}
-function utf8Slice(buf, start, end) {
-    end = Math.min(buf.length, end);
-    const res = [];
-    let i = start;
-    while(i < end){
-        const firstByte = buf[i];
-        let codePoint = null;
-        let bytesPerSequence = firstByte > 0xEF ? 4 : firstByte > 0xDF ? 3 : firstByte > 0xBF ? 2 : 1;
-        if (i + bytesPerSequence <= end) {
-            let secondByte, thirdByte, fourthByte, tempCodePoint;
-            switch(bytesPerSequence){
-                case 1:
-                    if (firstByte < 0x80) codePoint = firstByte;
-                    break;
-                case 2:
-                    secondByte = buf[i + 1];
-                    if ((secondByte & 0xC0) === 0x80) {
-                        tempCodePoint = (firstByte & 0x1F) << 0x6 | secondByte & 0x3F;
-                        if (tempCodePoint > 0x7F) codePoint = tempCodePoint;
-                    }
-                    break;
-                case 3:
-                    secondByte = buf[i + 1];
-                    thirdByte = buf[i + 2];
-                    if ((secondByte & 0xC0) === 0x80 && (thirdByte & 0xC0) === 0x80) {
-                        tempCodePoint = (firstByte & 0xF) << 0xC | (secondByte & 0x3F) << 0x6 | thirdByte & 0x3F;
-                        if (tempCodePoint > 0x7FF && (tempCodePoint < 0xD800 || tempCodePoint > 0xDFFF)) codePoint = tempCodePoint;
-                    }
-                    break;
-                case 4:
-                    secondByte = buf[i + 1];
-                    thirdByte = buf[i + 2];
-                    fourthByte = buf[i + 3];
-                    if ((secondByte & 0xC0) === 0x80 && (thirdByte & 0xC0) === 0x80 && (fourthByte & 0xC0) === 0x80) {
-                        tempCodePoint = (firstByte & 0xF) << 0x12 | (secondByte & 0x3F) << 0xC | (thirdByte & 0x3F) << 0x6 | fourthByte & 0x3F;
-                        if (tempCodePoint > 0xFFFF && tempCodePoint < 0x110000) codePoint = tempCodePoint;
-                    }
-            }
-        }
-        if (codePoint === null) {
-            // we did not generate a valid codePoint so insert a
-            // replacement char (U+FFFD) and advance only 1 byte
-            codePoint = 0xFFFD;
-            bytesPerSequence = 1;
-        } else if (codePoint > 0xFFFF) {
-            // encode to utf16 (surrogate pair dance)
-            codePoint -= 0x10000;
-            res.push(codePoint >>> 10 & 0x3FF | 0xD800);
-            codePoint = 0xDC00 | codePoint & 0x3FF;
-        }
-        res.push(codePoint);
-        i += bytesPerSequence;
-    }
-    return decodeCodePointsArray(res);
-}
-// Based on http://stackoverflow.com/a/22747272/680742, the browser with
-// the lowest limit is Chrome, with 0x10000 args.
-// We go 1 magnitude less, for safety
-const MAX_ARGUMENTS_LENGTH = 0x1000;
-function decodeCodePointsArray(codePoints) {
-    const len = codePoints.length;
-    if (len <= MAX_ARGUMENTS_LENGTH) return String.fromCharCode.apply(String, codePoints) // avoid extra slice()
-    ;
-    // Decode in chunks to avoid "call stack size exceeded".
-    let res = '';
-    let i = 0;
-    while(i < len)res += String.fromCharCode.apply(String, codePoints.slice(i, i += MAX_ARGUMENTS_LENGTH));
-    return res;
-}
-function asciiSlice(buf, start, end) {
-    let ret = '';
-    end = Math.min(buf.length, end);
-    for(let i = start; i < end; ++i)ret += String.fromCharCode(buf[i] & 0x7F);
-    return ret;
-}
-function latin1Slice(buf, start, end) {
-    let ret = '';
-    end = Math.min(buf.length, end);
-    for(let i = start; i < end; ++i)ret += String.fromCharCode(buf[i]);
-    return ret;
-}
-function hexSlice(buf, start, end) {
-    const len = buf.length;
-    if (!start || start < 0) start = 0;
-    if (!end || end < 0 || end > len) end = len;
-    let out = '';
-    for(let i = start; i < end; ++i)out += hexSliceLookupTable[buf[i]];
-    return out;
-}
-function utf16leSlice(buf, start, end) {
-    const bytes = buf.slice(start, end);
-    let res = '';
-    // If bytes.length is odd, the last 8 bits must be ignored (same as node.js)
-    for(let i = 0; i < bytes.length - 1; i += 2)res += String.fromCharCode(bytes[i] + bytes[i + 1] * 256);
-    return res;
-}
-Buffer.prototype.slice = function slice(start, end) {
-    const len = this.length;
-    start = ~~start;
-    end = end === undefined ? len : ~~end;
-    if (start < 0) {
-        start += len;
-        if (start < 0) start = 0;
-    } else if (start > len) start = len;
-    if (end < 0) {
-        end += len;
-        if (end < 0) end = 0;
-    } else if (end > len) end = len;
-    if (end < start) end = start;
-    const newBuf = this.subarray(start, end);
-    // Return an augmented `Uint8Array` instance
-    Object.setPrototypeOf(newBuf, Buffer.prototype);
-    return newBuf;
-};
-/*
- * Need to make sure that buffer isn't trying to write out of bounds.
- */ function checkOffset(offset, ext, length) {
-    if (offset % 1 !== 0 || offset < 0) throw new RangeError('offset is not uint');
-    if (offset + ext > length) throw new RangeError('Trying to access beyond buffer length');
-}
-Buffer.prototype.readUintLE = Buffer.prototype.readUIntLE = function readUIntLE(offset, byteLength, noAssert) {
-    offset = offset >>> 0;
-    byteLength = byteLength >>> 0;
-    if (!noAssert) checkOffset(offset, byteLength, this.length);
-    let val = this[offset];
-    let mul = 1;
-    let i = 0;
-    while(++i < byteLength && (mul *= 0x100))val += this[offset + i] * mul;
-    return val;
-};
-Buffer.prototype.readUintBE = Buffer.prototype.readUIntBE = function readUIntBE(offset, byteLength, noAssert) {
-    offset = offset >>> 0;
-    byteLength = byteLength >>> 0;
-    if (!noAssert) checkOffset(offset, byteLength, this.length);
-    let val = this[offset + --byteLength];
-    let mul = 1;
-    while(byteLength > 0 && (mul *= 0x100))val += this[offset + --byteLength] * mul;
-    return val;
-};
-Buffer.prototype.readUint8 = Buffer.prototype.readUInt8 = function readUInt8(offset, noAssert) {
-    offset = offset >>> 0;
-    if (!noAssert) checkOffset(offset, 1, this.length);
-    return this[offset];
-};
-Buffer.prototype.readUint16LE = Buffer.prototype.readUInt16LE = function readUInt16LE(offset, noAssert) {
-    offset = offset >>> 0;
-    if (!noAssert) checkOffset(offset, 2, this.length);
-    return this[offset] | this[offset + 1] << 8;
-};
-Buffer.prototype.readUint16BE = Buffer.prototype.readUInt16BE = function readUInt16BE(offset, noAssert) {
-    offset = offset >>> 0;
-    if (!noAssert) checkOffset(offset, 2, this.length);
-    return this[offset] << 8 | this[offset + 1];
-};
-Buffer.prototype.readUint32LE = Buffer.prototype.readUInt32LE = function readUInt32LE(offset, noAssert) {
-    offset = offset >>> 0;
-    if (!noAssert) checkOffset(offset, 4, this.length);
-    return (this[offset] | this[offset + 1] << 8 | this[offset + 2] << 16) + this[offset + 3] * 0x1000000;
-};
-Buffer.prototype.readUint32BE = Buffer.prototype.readUInt32BE = function readUInt32BE(offset, noAssert) {
-    offset = offset >>> 0;
-    if (!noAssert) checkOffset(offset, 4, this.length);
-    return this[offset] * 0x1000000 + (this[offset + 1] << 16 | this[offset + 2] << 8 | this[offset + 3]);
-};
-Buffer.prototype.readBigUInt64LE = defineBigIntMethod(function readBigUInt64LE(offset) {
-    offset = offset >>> 0;
-    validateNumber(offset, 'offset');
-    const first = this[offset];
-    const last = this[offset + 7];
-    if (first === undefined || last === undefined) boundsError(offset, this.length - 8);
-    const lo = first + this[++offset] * 256 + this[++offset] * 2 ** 16 + this[++offset] * 2 ** 24;
-    const hi = this[++offset] + this[++offset] * 256 + this[++offset] * 2 ** 16 + last * 2 ** 24;
-    return BigInt(lo) + (BigInt(hi) << BigInt(32));
-});
-Buffer.prototype.readBigUInt64BE = defineBigIntMethod(function readBigUInt64BE(offset) {
-    offset = offset >>> 0;
-    validateNumber(offset, 'offset');
-    const first = this[offset];
-    const last = this[offset + 7];
-    if (first === undefined || last === undefined) boundsError(offset, this.length - 8);
-    const hi = first * 2 ** 24 + this[++offset] * 2 ** 16 + this[++offset] * 256 + this[++offset];
-    const lo = this[++offset] * 2 ** 24 + this[++offset] * 2 ** 16 + this[++offset] * 256 + last;
-    return (BigInt(hi) << BigInt(32)) + BigInt(lo);
-});
-Buffer.prototype.readIntLE = function readIntLE(offset, byteLength, noAssert) {
-    offset = offset >>> 0;
-    byteLength = byteLength >>> 0;
-    if (!noAssert) checkOffset(offset, byteLength, this.length);
-    let val = this[offset];
-    let mul = 1;
-    let i = 0;
-    while(++i < byteLength && (mul *= 0x100))val += this[offset + i] * mul;
-    mul *= 0x80;
-    if (val >= mul) val -= Math.pow(2, 8 * byteLength);
-    return val;
-};
-Buffer.prototype.readIntBE = function readIntBE(offset, byteLength, noAssert) {
-    offset = offset >>> 0;
-    byteLength = byteLength >>> 0;
-    if (!noAssert) checkOffset(offset, byteLength, this.length);
-    let i = byteLength;
-    let mul = 1;
-    let val = this[offset + --i];
-    while(i > 0 && (mul *= 0x100))val += this[offset + --i] * mul;
-    mul *= 0x80;
-    if (val >= mul) val -= Math.pow(2, 8 * byteLength);
-    return val;
-};
-Buffer.prototype.readInt8 = function readInt8(offset, noAssert) {
-    offset = offset >>> 0;
-    if (!noAssert) checkOffset(offset, 1, this.length);
-    if (!(this[offset] & 0x80)) return this[offset];
-    return (0xff - this[offset] + 1) * -1;
-};
-Buffer.prototype.readInt16LE = function readInt16LE(offset, noAssert) {
-    offset = offset >>> 0;
-    if (!noAssert) checkOffset(offset, 2, this.length);
-    const val = this[offset] | this[offset + 1] << 8;
-    return val & 0x8000 ? val | 0xFFFF0000 : val;
-};
-Buffer.prototype.readInt16BE = function readInt16BE(offset, noAssert) {
-    offset = offset >>> 0;
-    if (!noAssert) checkOffset(offset, 2, this.length);
-    const val = this[offset + 1] | this[offset] << 8;
-    return val & 0x8000 ? val | 0xFFFF0000 : val;
-};
-Buffer.prototype.readInt32LE = function readInt32LE(offset, noAssert) {
-    offset = offset >>> 0;
-    if (!noAssert) checkOffset(offset, 4, this.length);
-    return this[offset] | this[offset + 1] << 8 | this[offset + 2] << 16 | this[offset + 3] << 24;
-};
-Buffer.prototype.readInt32BE = function readInt32BE(offset, noAssert) {
-    offset = offset >>> 0;
-    if (!noAssert) checkOffset(offset, 4, this.length);
-    return this[offset] << 24 | this[offset + 1] << 16 | this[offset + 2] << 8 | this[offset + 3];
-};
-Buffer.prototype.readBigInt64LE = defineBigIntMethod(function readBigInt64LE(offset) {
-    offset = offset >>> 0;
-    validateNumber(offset, 'offset');
-    const first = this[offset];
-    const last = this[offset + 7];
-    if (first === undefined || last === undefined) boundsError(offset, this.length - 8);
-    const val = this[offset + 4] + this[offset + 5] * 256 + this[offset + 6] * 2 ** 16 + (last << 24 // Overflow
-    );
-    return (BigInt(val) << BigInt(32)) + BigInt(first + this[++offset] * 256 + this[++offset] * 2 ** 16 + this[++offset] * 2 ** 24);
-});
-Buffer.prototype.readBigInt64BE = defineBigIntMethod(function readBigInt64BE(offset) {
-    offset = offset >>> 0;
-    validateNumber(offset, 'offset');
-    const first = this[offset];
-    const last = this[offset + 7];
-    if (first === undefined || last === undefined) boundsError(offset, this.length - 8);
-    const val = (first << 24) + // Overflow
-    this[++offset] * 2 ** 16 + this[++offset] * 256 + this[++offset];
-    return (BigInt(val) << BigInt(32)) + BigInt(this[++offset] * 2 ** 24 + this[++offset] * 2 ** 16 + this[++offset] * 256 + last);
-});
-Buffer.prototype.readFloatLE = function readFloatLE(offset, noAssert) {
-    offset = offset >>> 0;
-    if (!noAssert) checkOffset(offset, 4, this.length);
-    return ieee754.read(this, offset, true, 23, 4);
-};
-Buffer.prototype.readFloatBE = function readFloatBE(offset, noAssert) {
-    offset = offset >>> 0;
-    if (!noAssert) checkOffset(offset, 4, this.length);
-    return ieee754.read(this, offset, false, 23, 4);
-};
-Buffer.prototype.readDoubleLE = function readDoubleLE(offset, noAssert) {
-    offset = offset >>> 0;
-    if (!noAssert) checkOffset(offset, 8, this.length);
-    return ieee754.read(this, offset, true, 52, 8);
-};
-Buffer.prototype.readDoubleBE = function readDoubleBE(offset, noAssert) {
-    offset = offset >>> 0;
-    if (!noAssert) checkOffset(offset, 8, this.length);
-    return ieee754.read(this, offset, false, 52, 8);
-};
-function checkInt(buf, value, offset, ext, max, min) {
-    if (!Buffer.isBuffer(buf)) throw new TypeError('"buffer" argument must be a Buffer instance');
-    if (value > max || value < min) throw new RangeError('"value" argument is out of bounds');
-    if (offset + ext > buf.length) throw new RangeError('Index out of range');
-}
-Buffer.prototype.writeUintLE = Buffer.prototype.writeUIntLE = function writeUIntLE(value, offset, byteLength, noAssert) {
-    value = +value;
-    offset = offset >>> 0;
-    byteLength = byteLength >>> 0;
-    if (!noAssert) {
-        const maxBytes = Math.pow(2, 8 * byteLength) - 1;
-        checkInt(this, value, offset, byteLength, maxBytes, 0);
-    }
-    let mul = 1;
-    let i = 0;
-    this[offset] = value & 0xFF;
-    while(++i < byteLength && (mul *= 0x100))this[offset + i] = value / mul & 0xFF;
-    return offset + byteLength;
-};
-Buffer.prototype.writeUintBE = Buffer.prototype.writeUIntBE = function writeUIntBE(value, offset, byteLength, noAssert) {
-    value = +value;
-    offset = offset >>> 0;
-    byteLength = byteLength >>> 0;
-    if (!noAssert) {
-        const maxBytes = Math.pow(2, 8 * byteLength) - 1;
-        checkInt(this, value, offset, byteLength, maxBytes, 0);
-    }
-    let i = byteLength - 1;
-    let mul = 1;
-    this[offset + i] = value & 0xFF;
-    while(--i >= 0 && (mul *= 0x100))this[offset + i] = value / mul & 0xFF;
-    return offset + byteLength;
-};
-Buffer.prototype.writeUint8 = Buffer.prototype.writeUInt8 = function writeUInt8(value, offset, noAssert) {
-    value = +value;
-    offset = offset >>> 0;
-    if (!noAssert) checkInt(this, value, offset, 1, 0xff, 0);
-    this[offset] = value & 0xff;
-    return offset + 1;
-};
-Buffer.prototype.writeUint16LE = Buffer.prototype.writeUInt16LE = function writeUInt16LE(value, offset, noAssert) {
-    value = +value;
-    offset = offset >>> 0;
-    if (!noAssert) checkInt(this, value, offset, 2, 0xffff, 0);
-    this[offset] = value & 0xff;
-    this[offset + 1] = value >>> 8;
-    return offset + 2;
-};
-Buffer.prototype.writeUint16BE = Buffer.prototype.writeUInt16BE = function writeUInt16BE(value, offset, noAssert) {
-    value = +value;
-    offset = offset >>> 0;
-    if (!noAssert) checkInt(this, value, offset, 2, 0xffff, 0);
-    this[offset] = value >>> 8;
-    this[offset + 1] = value & 0xff;
-    return offset + 2;
-};
-Buffer.prototype.writeUint32LE = Buffer.prototype.writeUInt32LE = function writeUInt32LE(value, offset, noAssert) {
-    value = +value;
-    offset = offset >>> 0;
-    if (!noAssert) checkInt(this, value, offset, 4, 0xffffffff, 0);
-    this[offset + 3] = value >>> 24;
-    this[offset + 2] = value >>> 16;
-    this[offset + 1] = value >>> 8;
-    this[offset] = value & 0xff;
-    return offset + 4;
-};
-Buffer.prototype.writeUint32BE = Buffer.prototype.writeUInt32BE = function writeUInt32BE(value, offset, noAssert) {
-    value = +value;
-    offset = offset >>> 0;
-    if (!noAssert) checkInt(this, value, offset, 4, 0xffffffff, 0);
-    this[offset] = value >>> 24;
-    this[offset + 1] = value >>> 16;
-    this[offset + 2] = value >>> 8;
-    this[offset + 3] = value & 0xff;
-    return offset + 4;
-};
-function wrtBigUInt64LE(buf, value, offset, min, max) {
-    checkIntBI(value, min, max, buf, offset, 7);
-    let lo = Number(value & BigInt(0xffffffff));
-    buf[offset++] = lo;
-    lo = lo >> 8;
-    buf[offset++] = lo;
-    lo = lo >> 8;
-    buf[offset++] = lo;
-    lo = lo >> 8;
-    buf[offset++] = lo;
-    let hi = Number(value >> BigInt(32) & BigInt(0xffffffff));
-    buf[offset++] = hi;
-    hi = hi >> 8;
-    buf[offset++] = hi;
-    hi = hi >> 8;
-    buf[offset++] = hi;
-    hi = hi >> 8;
-    buf[offset++] = hi;
-    return offset;
-}
-function wrtBigUInt64BE(buf, value, offset, min, max) {
-    checkIntBI(value, min, max, buf, offset, 7);
-    let lo = Number(value & BigInt(0xffffffff));
-    buf[offset + 7] = lo;
-    lo = lo >> 8;
-    buf[offset + 6] = lo;
-    lo = lo >> 8;
-    buf[offset + 5] = lo;
-    lo = lo >> 8;
-    buf[offset + 4] = lo;
-    let hi = Number(value >> BigInt(32) & BigInt(0xffffffff));
-    buf[offset + 3] = hi;
-    hi = hi >> 8;
-    buf[offset + 2] = hi;
-    hi = hi >> 8;
-    buf[offset + 1] = hi;
-    hi = hi >> 8;
-    buf[offset] = hi;
-    return offset + 8;
-}
-Buffer.prototype.writeBigUInt64LE = defineBigIntMethod(function writeBigUInt64LE(value, offset = 0) {
-    return wrtBigUInt64LE(this, value, offset, BigInt(0), BigInt('0xffffffffffffffff'));
-});
-Buffer.prototype.writeBigUInt64BE = defineBigIntMethod(function writeBigUInt64BE(value, offset = 0) {
-    return wrtBigUInt64BE(this, value, offset, BigInt(0), BigInt('0xffffffffffffffff'));
-});
-Buffer.prototype.writeIntLE = function writeIntLE(value, offset, byteLength, noAssert) {
-    value = +value;
-    offset = offset >>> 0;
-    if (!noAssert) {
-        const limit = Math.pow(2, 8 * byteLength - 1);
-        checkInt(this, value, offset, byteLength, limit - 1, -limit);
-    }
-    let i = 0;
-    let mul = 1;
-    let sub = 0;
-    this[offset] = value & 0xFF;
-    while(++i < byteLength && (mul *= 0x100)){
-        if (value < 0 && sub === 0 && this[offset + i - 1] !== 0) sub = 1;
-        this[offset + i] = (value / mul >> 0) - sub & 0xFF;
-    }
-    return offset + byteLength;
-};
-Buffer.prototype.writeIntBE = function writeIntBE(value, offset, byteLength, noAssert) {
-    value = +value;
-    offset = offset >>> 0;
-    if (!noAssert) {
-        const limit = Math.pow(2, 8 * byteLength - 1);
-        checkInt(this, value, offset, byteLength, limit - 1, -limit);
-    }
-    let i = byteLength - 1;
-    let mul = 1;
-    let sub = 0;
-    this[offset + i] = value & 0xFF;
-    while(--i >= 0 && (mul *= 0x100)){
-        if (value < 0 && sub === 0 && this[offset + i + 1] !== 0) sub = 1;
-        this[offset + i] = (value / mul >> 0) - sub & 0xFF;
-    }
-    return offset + byteLength;
-};
-Buffer.prototype.writeInt8 = function writeInt8(value, offset, noAssert) {
-    value = +value;
-    offset = offset >>> 0;
-    if (!noAssert) checkInt(this, value, offset, 1, 0x7f, -128);
-    if (value < 0) value = 0xff + value + 1;
-    this[offset] = value & 0xff;
-    return offset + 1;
-};
-Buffer.prototype.writeInt16LE = function writeInt16LE(value, offset, noAssert) {
-    value = +value;
-    offset = offset >>> 0;
-    if (!noAssert) checkInt(this, value, offset, 2, 0x7fff, -32768);
-    this[offset] = value & 0xff;
-    this[offset + 1] = value >>> 8;
-    return offset + 2;
-};
-Buffer.prototype.writeInt16BE = function writeInt16BE(value, offset, noAssert) {
-    value = +value;
-    offset = offset >>> 0;
-    if (!noAssert) checkInt(this, value, offset, 2, 0x7fff, -32768);
-    this[offset] = value >>> 8;
-    this[offset + 1] = value & 0xff;
-    return offset + 2;
-};
-Buffer.prototype.writeInt32LE = function writeInt32LE(value, offset, noAssert) {
-    value = +value;
-    offset = offset >>> 0;
-    if (!noAssert) checkInt(this, value, offset, 4, 0x7fffffff, -2147483648);
-    this[offset] = value & 0xff;
-    this[offset + 1] = value >>> 8;
-    this[offset + 2] = value >>> 16;
-    this[offset + 3] = value >>> 24;
-    return offset + 4;
-};
-Buffer.prototype.writeInt32BE = function writeInt32BE(value, offset, noAssert) {
-    value = +value;
-    offset = offset >>> 0;
-    if (!noAssert) checkInt(this, value, offset, 4, 0x7fffffff, -2147483648);
-    if (value < 0) value = 0xffffffff + value + 1;
-    this[offset] = value >>> 24;
-    this[offset + 1] = value >>> 16;
-    this[offset + 2] = value >>> 8;
-    this[offset + 3] = value & 0xff;
-    return offset + 4;
-};
-Buffer.prototype.writeBigInt64LE = defineBigIntMethod(function writeBigInt64LE(value, offset = 0) {
-    return wrtBigUInt64LE(this, value, offset, -BigInt('0x8000000000000000'), BigInt('0x7fffffffffffffff'));
-});
-Buffer.prototype.writeBigInt64BE = defineBigIntMethod(function writeBigInt64BE(value, offset = 0) {
-    return wrtBigUInt64BE(this, value, offset, -BigInt('0x8000000000000000'), BigInt('0x7fffffffffffffff'));
-});
-function checkIEEE754(buf, value, offset, ext, max, min) {
-    if (offset + ext > buf.length) throw new RangeError('Index out of range');
-    if (offset < 0) throw new RangeError('Index out of range');
-}
-function writeFloat(buf, value, offset, littleEndian, noAssert) {
-    value = +value;
-    offset = offset >>> 0;
-    if (!noAssert) checkIEEE754(buf, value, offset, 4, 3.4028234663852886e+38, -340282346638528860000000000000000000000);
-    ieee754.write(buf, value, offset, littleEndian, 23, 4);
-    return offset + 4;
-}
-Buffer.prototype.writeFloatLE = function writeFloatLE(value, offset, noAssert) {
-    return writeFloat(this, value, offset, true, noAssert);
-};
-Buffer.prototype.writeFloatBE = function writeFloatBE(value, offset, noAssert) {
-    return writeFloat(this, value, offset, false, noAssert);
-};
-function writeDouble(buf, value, offset, littleEndian, noAssert) {
-    value = +value;
-    offset = offset >>> 0;
-    if (!noAssert) checkIEEE754(buf, value, offset, 8, 1.7976931348623157E+308, -179769313486231570000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000);
-    ieee754.write(buf, value, offset, littleEndian, 52, 8);
-    return offset + 8;
-}
-Buffer.prototype.writeDoubleLE = function writeDoubleLE(value, offset, noAssert) {
-    return writeDouble(this, value, offset, true, noAssert);
-};
-Buffer.prototype.writeDoubleBE = function writeDoubleBE(value, offset, noAssert) {
-    return writeDouble(this, value, offset, false, noAssert);
-};
-// copy(targetBuffer, targetStart=0, sourceStart=0, sourceEnd=buffer.length)
-Buffer.prototype.copy = function copy(target, targetStart, start, end) {
-    if (!Buffer.isBuffer(target)) throw new TypeError('argument should be a Buffer');
-    if (!start) start = 0;
-    if (!end && end !== 0) end = this.length;
-    if (targetStart >= target.length) targetStart = target.length;
-    if (!targetStart) targetStart = 0;
-    if (end > 0 && end < start) end = start;
-    // Copy 0 bytes; we're done
-    if (end === start) return 0;
-    if (target.length === 0 || this.length === 0) return 0;
-    // Fatal error conditions
-    if (targetStart < 0) throw new RangeError('targetStart out of bounds');
-    if (start < 0 || start >= this.length) throw new RangeError('Index out of range');
-    if (end < 0) throw new RangeError('sourceEnd out of bounds');
-    // Are we oob?
-    if (end > this.length) end = this.length;
-    if (target.length - targetStart < end - start) end = target.length - targetStart + start;
-    const len = end - start;
-    if (this === target && typeof Uint8Array.prototype.copyWithin === 'function') // Use built-in when available, missing from IE11
-    this.copyWithin(targetStart, start, end);
-    else Uint8Array.prototype.set.call(target, this.subarray(start, end), targetStart);
-    return len;
-};
-// Usage:
-//    buffer.fill(number[, offset[, end]])
-//    buffer.fill(buffer[, offset[, end]])
-//    buffer.fill(string[, offset[, end]][, encoding])
-Buffer.prototype.fill = function fill(val, start, end, encoding) {
-    // Handle string cases:
-    if (typeof val === 'string') {
-        if (typeof start === 'string') {
-            encoding = start;
-            start = 0;
-            end = this.length;
-        } else if (typeof end === 'string') {
-            encoding = end;
-            end = this.length;
-        }
-        if (encoding !== undefined && typeof encoding !== 'string') throw new TypeError('encoding must be a string');
-        if (typeof encoding === 'string' && !Buffer.isEncoding(encoding)) throw new TypeError('Unknown encoding: ' + encoding);
-        if (val.length === 1) {
-            const code = val.charCodeAt(0);
-            if (encoding === 'utf8' && code < 128 || encoding === 'latin1') // Fast path: If `val` fits into a single byte, use that numeric value.
-            val = code;
-        }
-    } else if (typeof val === 'number') val = val & 255;
-    else if (typeof val === 'boolean') val = Number(val);
-    // Invalid ranges are not set to a default, so can range check early.
-    if (start < 0 || this.length < start || this.length < end) throw new RangeError('Out of range index');
-    if (end <= start) return this;
-    start = start >>> 0;
-    end = end === undefined ? this.length : end >>> 0;
-    if (!val) val = 0;
-    let i;
-    if (typeof val === 'number') for(i = start; i < end; ++i)this[i] = val;
-    else {
-        const bytes = Buffer.isBuffer(val) ? val : Buffer.from(val, encoding);
-        const len = bytes.length;
-        if (len === 0) throw new TypeError('The value "' + val + '" is invalid for argument "value"');
-        for(i = 0; i < end - start; ++i)this[i + start] = bytes[i % len];
-    }
-    return this;
-};
-// CUSTOM ERRORS
-// =============
-// Simplified versions from Node, changed for Buffer-only usage
-const errors = {};
-function E(sym, getMessage, Base) {
-    errors[sym] = class NodeError extends Base {
-        constructor(){
-            super();
-            Object.defineProperty(this, 'message', {
-                value: getMessage.apply(this, arguments),
-                writable: true,
-                configurable: true
-            });
-            // Add the error code to the name to include it in the stack trace.
-            this.name = `${this.name} [${sym}]`;
-            // Access the stack to generate the error message including the error code
-            // from the name.
-            this.stack // eslint-disable-line no-unused-expressions
-            ;
-            // Reset the name to the actual name.
-            delete this.name;
-        }
-        get code() {
-            return sym;
-        }
-        set code(value) {
-            Object.defineProperty(this, 'code', {
-                configurable: true,
-                enumerable: true,
-                value,
-                writable: true
-            });
-        }
-        toString() {
-            return `${this.name} [${sym}]: ${this.message}`;
-        }
-    };
-}
-E('ERR_BUFFER_OUT_OF_BOUNDS', function(name) {
-    if (name) return `${name} is outside of buffer bounds`;
-    return 'Attempt to access memory outside buffer bounds';
-}, RangeError);
-E('ERR_INVALID_ARG_TYPE', function(name, actual) {
-    return `The "${name}" argument must be of type number. Received type ${typeof actual}`;
-}, TypeError);
-E('ERR_OUT_OF_RANGE', function(str, range, input) {
-    let msg = `The value of "${str}" is out of range.`;
-    let received = input;
-    if (Number.isInteger(input) && Math.abs(input) > 2 ** 32) received = addNumericalSeparator(String(input));
-    else if (typeof input === 'bigint') {
-        received = String(input);
-        if (input > BigInt(2) ** BigInt(32) || input < -(BigInt(2) ** BigInt(32))) received = addNumericalSeparator(received);
-        received += 'n';
-    }
-    msg += ` It must be ${range}. Received ${received}`;
-    return msg;
-}, RangeError);
-function addNumericalSeparator(val) {
-    let res = '';
-    let i = val.length;
-    const start = val[0] === '-' ? 1 : 0;
-    for(; i >= start + 4; i -= 3)res = `_${val.slice(i - 3, i)}${res}`;
-    return `${val.slice(0, i)}${res}`;
-}
-// CHECK FUNCTIONS
-// ===============
-function checkBounds(buf, offset, byteLength) {
-    validateNumber(offset, 'offset');
-    if (buf[offset] === undefined || buf[offset + byteLength] === undefined) boundsError(offset, buf.length - (byteLength + 1));
-}
-function checkIntBI(value, min, max, buf, offset, byteLength) {
-    if (value > max || value < min) {
-        const n = typeof min === 'bigint' ? 'n' : '';
-        let range;
-        if (byteLength > 3) {
-            if (min === 0 || min === BigInt(0)) range = `>= 0${n} and < 2${n} ** ${(byteLength + 1) * 8}${n}`;
-            else range = `>= -(2${n} ** ${(byteLength + 1) * 8 - 1}${n}) and < 2 ** ` + `${(byteLength + 1) * 8 - 1}${n}`;
-        } else range = `>= ${min}${n} and <= ${max}${n}`;
-        throw new errors.ERR_OUT_OF_RANGE('value', range, value);
-    }
-    checkBounds(buf, offset, byteLength);
-}
-function validateNumber(value, name) {
-    if (typeof value !== 'number') throw new errors.ERR_INVALID_ARG_TYPE(name, 'number', value);
-}
-function boundsError(value, length, type) {
-    if (Math.floor(value) !== value) {
-        validateNumber(value, type);
-        throw new errors.ERR_OUT_OF_RANGE(type || 'offset', 'an integer', value);
-    }
-    if (length < 0) throw new errors.ERR_BUFFER_OUT_OF_BOUNDS();
-    throw new errors.ERR_OUT_OF_RANGE(type || 'offset', `>= ${type ? 1 : 0} and <= ${length}`, value);
-}
-// HELPER FUNCTIONS
-// ================
-const INVALID_BASE64_RE = /[^+/0-9A-Za-z-_]/g;
-function base64clean(str) {
-    // Node takes equal signs as end of the Base64 encoding
-    str = str.split('=')[0];
-    // Node strips out invalid characters like \n and \t from the string, base64-js does not
-    str = str.trim().replace(INVALID_BASE64_RE, '');
-    // Node converts strings with length < 2 to ''
-    if (str.length < 2) return '';
-    // Node allows for non-padded base64 strings (missing trailing ===), base64-js does not
-    while(str.length % 4 !== 0)str = str + '=';
-    return str;
-}
-function utf8ToBytes(string, units) {
-    units = units || Infinity;
-    let codePoint;
-    const length = string.length;
-    let leadSurrogate = null;
-    const bytes = [];
-    for(let i = 0; i < length; ++i){
-        codePoint = string.charCodeAt(i);
-        // is surrogate component
-        if (codePoint > 0xD7FF && codePoint < 0xE000) {
-            // last char was a lead
-            if (!leadSurrogate) {
-                // no lead yet
-                if (codePoint > 0xDBFF) {
-                    // unexpected trail
-                    if ((units -= 3) > -1) bytes.push(0xEF, 0xBF, 0xBD);
-                    continue;
-                } else if (i + 1 === length) {
-                    // unpaired lead
-                    if ((units -= 3) > -1) bytes.push(0xEF, 0xBF, 0xBD);
-                    continue;
-                }
-                // valid lead
-                leadSurrogate = codePoint;
-                continue;
-            }
-            // 2 leads in a row
-            if (codePoint < 0xDC00) {
-                if ((units -= 3) > -1) bytes.push(0xEF, 0xBF, 0xBD);
-                leadSurrogate = codePoint;
-                continue;
-            }
-            // valid surrogate pair
-            codePoint = (leadSurrogate - 0xD800 << 10 | codePoint - 0xDC00) + 0x10000;
-        } else if (leadSurrogate) // valid bmp char, but last char was a lead
-        {
-            if ((units -= 3) > -1) bytes.push(0xEF, 0xBF, 0xBD);
-        }
-        leadSurrogate = null;
-        // encode utf8
-        if (codePoint < 0x80) {
-            if ((units -= 1) < 0) break;
-            bytes.push(codePoint);
-        } else if (codePoint < 0x800) {
-            if ((units -= 2) < 0) break;
-            bytes.push(codePoint >> 0x6 | 0xC0, codePoint & 0x3F | 0x80);
-        } else if (codePoint < 0x10000) {
-            if ((units -= 3) < 0) break;
-            bytes.push(codePoint >> 0xC | 0xE0, codePoint >> 0x6 & 0x3F | 0x80, codePoint & 0x3F | 0x80);
-        } else if (codePoint < 0x110000) {
-            if ((units -= 4) < 0) break;
-            bytes.push(codePoint >> 0x12 | 0xF0, codePoint >> 0xC & 0x3F | 0x80, codePoint >> 0x6 & 0x3F | 0x80, codePoint & 0x3F | 0x80);
-        } else throw new Error('Invalid code point');
-    }
-    return bytes;
-}
-function asciiToBytes(str) {
-    const byteArray = [];
-    for(let i = 0; i < str.length; ++i)// Node's code seems to be doing this and not & 0x7F..
-    byteArray.push(str.charCodeAt(i) & 0xFF);
-    return byteArray;
-}
-function utf16leToBytes(str, units) {
-    let c, hi, lo;
-    const byteArray = [];
-    for(let i = 0; i < str.length; ++i){
-        if ((units -= 2) < 0) break;
-        c = str.charCodeAt(i);
-        hi = c >> 8;
-        lo = c % 256;
-        byteArray.push(lo);
-        byteArray.push(hi);
-    }
-    return byteArray;
-}
-function base64ToBytes(str) {
-    return base64.toByteArray(base64clean(str));
-}
-function blitBuffer(src, dst, offset, length) {
-    let i;
-    for(i = 0; i < length; ++i){
-        if (i + offset >= dst.length || i >= src.length) break;
-        dst[i + offset] = src[i];
-    }
-    return i;
-}
-// ArrayBuffer or Uint8Array objects from other contexts (i.e. iframes) do not pass
-// the `instanceof` check but they should be treated as of that type.
-// See: https://github.com/feross/buffer/issues/166
-function isInstance(obj, type) {
-    return obj instanceof type || obj != null && obj.constructor != null && obj.constructor.name != null && obj.constructor.name === type.name;
-}
-function numberIsNaN(obj) {
-    // For IE11 support
-    return obj !== obj // eslint-disable-line no-self-compare
-    ;
-}
-// Create lookup table for `toString('hex')`
-// See: https://github.com/feross/buffer/issues/219
-const hexSliceLookupTable = function() {
-    const alphabet = '0123456789abcdef';
-    const table = new Array(256);
-    for(let i = 0; i < 16; ++i){
-        const i16 = i * 16;
-        for(let j = 0; j < 16; ++j)table[i16 + j] = alphabet[i] + alphabet[j];
-    }
-    return table;
-}();
-// Return not function with Error if BigInt not supported
-function defineBigIntMethod(fn) {
-    return typeof BigInt === 'undefined' ? BufferBigIntNotDefined : fn;
-}
-function BufferBigIntNotDefined() {
-    throw new Error('BigInt not supported');
-}
-
-},{"9c62938f1dccc73c":"eIiSV","aceacb6a4531a9d2":"cO95r"}],"eIiSV":[function(require,module,exports,__globalThis) {
-'use strict';
-exports.byteLength = byteLength;
-exports.toByteArray = toByteArray;
-exports.fromByteArray = fromByteArray;
-var lookup = [];
-var revLookup = [];
-var Arr = typeof Uint8Array !== 'undefined' ? Uint8Array : Array;
-var code = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';
-for(var i = 0, len = code.length; i < len; ++i){
-    lookup[i] = code[i];
-    revLookup[code.charCodeAt(i)] = i;
-}
-// Support decoding URL-safe base64 strings, as Node.js does.
-// See: https://en.wikipedia.org/wiki/Base64#URL_applications
-revLookup['-'.charCodeAt(0)] = 62;
-revLookup['_'.charCodeAt(0)] = 63;
-function getLens(b64) {
-    var len = b64.length;
-    if (len % 4 > 0) throw new Error('Invalid string. Length must be a multiple of 4');
-    // Trim off extra bytes after placeholder bytes are found
-    // See: https://github.com/beatgammit/base64-js/issues/42
-    var validLen = b64.indexOf('=');
-    if (validLen === -1) validLen = len;
-    var placeHoldersLen = validLen === len ? 0 : 4 - validLen % 4;
-    return [
-        validLen,
-        placeHoldersLen
-    ];
-}
-// base64 is 4/3 + up to two characters of the original data
-function byteLength(b64) {
-    var lens = getLens(b64);
-    var validLen = lens[0];
-    var placeHoldersLen = lens[1];
-    return (validLen + placeHoldersLen) * 3 / 4 - placeHoldersLen;
-}
-function _byteLength(b64, validLen, placeHoldersLen) {
-    return (validLen + placeHoldersLen) * 3 / 4 - placeHoldersLen;
-}
-function toByteArray(b64) {
-    var tmp;
-    var lens = getLens(b64);
-    var validLen = lens[0];
-    var placeHoldersLen = lens[1];
-    var arr = new Arr(_byteLength(b64, validLen, placeHoldersLen));
-    var curByte = 0;
-    // if there are placeholders, only get up to the last complete 4 chars
-    var len = placeHoldersLen > 0 ? validLen - 4 : validLen;
-    var i;
-    for(i = 0; i < len; i += 4){
-        tmp = revLookup[b64.charCodeAt(i)] << 18 | revLookup[b64.charCodeAt(i + 1)] << 12 | revLookup[b64.charCodeAt(i + 2)] << 6 | revLookup[b64.charCodeAt(i + 3)];
-        arr[curByte++] = tmp >> 16 & 0xFF;
-        arr[curByte++] = tmp >> 8 & 0xFF;
-        arr[curByte++] = tmp & 0xFF;
-    }
-    if (placeHoldersLen === 2) {
-        tmp = revLookup[b64.charCodeAt(i)] << 2 | revLookup[b64.charCodeAt(i + 1)] >> 4;
-        arr[curByte++] = tmp & 0xFF;
-    }
-    if (placeHoldersLen === 1) {
-        tmp = revLookup[b64.charCodeAt(i)] << 10 | revLookup[b64.charCodeAt(i + 1)] << 4 | revLookup[b64.charCodeAt(i + 2)] >> 2;
-        arr[curByte++] = tmp >> 8 & 0xFF;
-        arr[curByte++] = tmp & 0xFF;
-    }
-    return arr;
-}
-function tripletToBase64(num) {
-    return lookup[num >> 18 & 0x3F] + lookup[num >> 12 & 0x3F] + lookup[num >> 6 & 0x3F] + lookup[num & 0x3F];
-}
-function encodeChunk(uint8, start, end) {
-    var tmp;
-    var output = [];
-    for(var i = start; i < end; i += 3){
-        tmp = (uint8[i] << 16 & 0xFF0000) + (uint8[i + 1] << 8 & 0xFF00) + (uint8[i + 2] & 0xFF);
-        output.push(tripletToBase64(tmp));
-    }
-    return output.join('');
-}
-function fromByteArray(uint8) {
-    var tmp;
-    var len = uint8.length;
-    var extraBytes = len % 3 // if we have 1 byte left, pad 2 bytes
-    ;
-    var parts = [];
-    var maxChunkLength = 16383 // must be multiple of 3
-    ;
-    // go through the array every three bytes, we'll deal with trailing stuff later
-    for(var i = 0, len2 = len - extraBytes; i < len2; i += maxChunkLength)parts.push(encodeChunk(uint8, i, i + maxChunkLength > len2 ? len2 : i + maxChunkLength));
-    // pad the end with zeros, but make sure to not forget the extra bytes
-    if (extraBytes === 1) {
-        tmp = uint8[len - 1];
-        parts.push(lookup[tmp >> 2] + lookup[tmp << 4 & 0x3F] + '==');
-    } else if (extraBytes === 2) {
-        tmp = (uint8[len - 2] << 8) + uint8[len - 1];
-        parts.push(lookup[tmp >> 10] + lookup[tmp >> 4 & 0x3F] + lookup[tmp << 2 & 0x3F] + '=');
-    }
-    return parts.join('');
-}
-
-},{}],"cO95r":[function(require,module,exports,__globalThis) {
-/*! ieee754. BSD-3-Clause License. Feross Aboukhadijeh <https://feross.org/opensource> */ exports.read = function(buffer, offset, isLE, mLen, nBytes) {
-    var e, m;
-    var eLen = nBytes * 8 - mLen - 1;
-    var eMax = (1 << eLen) - 1;
-    var eBias = eMax >> 1;
-    var nBits = -7;
-    var i = isLE ? nBytes - 1 : 0;
-    var d = isLE ? -1 : 1;
-    var s = buffer[offset + i];
-    i += d;
-    e = s & (1 << -nBits) - 1;
-    s >>= -nBits;
-    nBits += eLen;
-    for(; nBits > 0; e = e * 256 + buffer[offset + i], i += d, nBits -= 8);
-    m = e & (1 << -nBits) - 1;
-    e >>= -nBits;
-    nBits += mLen;
-    for(; nBits > 0; m = m * 256 + buffer[offset + i], i += d, nBits -= 8);
-    if (e === 0) e = 1 - eBias;
-    else if (e === eMax) return m ? NaN : (s ? -1 : 1) * Infinity;
-    else {
-        m = m + Math.pow(2, mLen);
-        e = e - eBias;
-    }
-    return (s ? -1 : 1) * m * Math.pow(2, e - mLen);
-};
-exports.write = function(buffer, value, offset, isLE, mLen, nBytes) {
-    var e, m, c;
-    var eLen = nBytes * 8 - mLen - 1;
-    var eMax = (1 << eLen) - 1;
-    var eBias = eMax >> 1;
-    var rt = mLen === 23 ? Math.pow(2, -24) - Math.pow(2, -77) : 0;
-    var i = isLE ? 0 : nBytes - 1;
-    var d = isLE ? 1 : -1;
-    var s = value < 0 || value === 0 && 1 / value < 0 ? 1 : 0;
-    value = Math.abs(value);
-    if (isNaN(value) || value === Infinity) {
-        m = isNaN(value) ? 1 : 0;
-        e = eMax;
-    } else {
-        e = Math.floor(Math.log(value) / Math.LN2);
-        if (value * (c = Math.pow(2, -e)) < 1) {
-            e--;
-            c *= 2;
-        }
-        if (e + eBias >= 1) value += rt / c;
-        else value += rt * Math.pow(2, 1 - eBias);
-        if (value * c >= 2) {
-            e++;
-            c /= 2;
-        }
-        if (e + eBias >= eMax) {
-            m = 0;
-            e = eMax;
-        } else if (e + eBias >= 1) {
-            m = (value * c - 1) * Math.pow(2, mLen);
-            e = e + eBias;
-        } else {
-            m = value * Math.pow(2, eBias - 1) * Math.pow(2, mLen);
-            e = 0;
-        }
-    }
-    for(; mLen >= 8; buffer[offset + i] = m & 0xff, i += d, m /= 256, mLen -= 8);
-    e = e << mLen | m;
-    eLen += mLen;
-    for(; eLen > 0; buffer[offset + i] = e & 0xff, i += d, e /= 256, eLen -= 8);
-    buffer[offset + i - d] |= s * 128;
-};
-
-},{}],"3u8Tl":[function(require,module,exports,__globalThis) {
+},{"../utils.js":"5By4s","../core/AxiosError.js":"3u8Tl","../platform/node/classes/FormData.js":"aFlee","../platform/node/classes/Buffer.js":"aFlee","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"3u8Tl":[function(require,module,exports,__globalThis) {
 var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 parcelHelpers.defineInteropFlag(exports);
+parcelHelpers.export(exports, "REDACTED", ()=>REDACTED);
+parcelHelpers.export(exports, "CAUSED_BY_SEPARATOR", ()=>CAUSED_BY_SEPARATOR);
+// Match the section we appended, not marker-like text in an error message or
+// a replacement stack supplied by the caller. Do not re-read the cause's stack.
+parcelHelpers.export(exports, "getCauseStackIndex", ()=>getCauseStackIndex);
 var _utilsJs = require("../utils.js");
 var _utilsJsDefault = parcelHelpers.interopDefault(_utilsJs);
+var _axiosHeadersJs = require("./AxiosHeaders.js");
+var _axiosHeadersJsDefault = parcelHelpers.interopDefault(_axiosHeadersJs);
 'use strict';
-/**
- * Create an Error with the specified message, config, error code, request and response.
- *
- * @param {string} message The error message.
- * @param {string} [code] The error code (for example, 'ECONNABORTED').
- * @param {Object} [config] The config.
- * @param {Object} [request] The request.
- * @param {Object} [response] The response.
- *
- * @returns {Error} The created error.
- */ function AxiosError(message, code, config, request, response) {
-    Error.call(this);
-    if (Error.captureStackTrace) Error.captureStackTrace(this, this.constructor);
-    else this.stack = new Error().stack;
-    this.message = message;
-    this.name = 'AxiosError';
-    code && (this.code = code);
-    config && (this.config = config);
-    request && (this.request = request);
-    if (response) {
-        this.response = response;
-        this.status = response.status ? response.status : null;
+const REDACTED = '[REDACTED ****]';
+function hasOwnOrPrototypeToJSON(source) {
+    if ((0, _utilsJsDefault.default).hasOwnProp(source, 'toJSON')) return true;
+    let prototype = Object.getPrototypeOf(source);
+    while(prototype && prototype !== Object.prototype){
+        if ((0, _utilsJsDefault.default).hasOwnProp(prototype, 'toJSON')) return true;
+        prototype = Object.getPrototypeOf(prototype);
+    }
+    return false;
+}
+// Build a plain-object snapshot of `config` and replace the value of any key
+// (case-insensitive) listed in `redactKeys` with REDACTED. Walks through arrays
+// and AxiosHeaders, and short-circuits on circular references.
+function redactConfig(config, redactKeys) {
+    const lowerKeys = new Set(redactKeys.map((k)=>String(k).toLowerCase()));
+    const seen = [];
+    const visit = (source)=>{
+        if (source === null || typeof source !== 'object') return source;
+        if ((0, _utilsJsDefault.default).isBuffer(source)) return source;
+        if (seen.indexOf(source) !== -1) return undefined;
+        if (source instanceof (0, _axiosHeadersJsDefault.default)) source = source.toJSON();
+        seen.push(source);
+        let result;
+        if ((0, _utilsJsDefault.default).isArray(source)) {
+            result = [];
+            source.forEach((v, i)=>{
+                const reducedValue = visit(v);
+                if (!(0, _utilsJsDefault.default).isUndefined(reducedValue)) result[i] = reducedValue;
+            });
+        } else {
+            if (!(0, _utilsJsDefault.default).isPlainObject(source) && hasOwnOrPrototypeToJSON(source)) {
+                seen.pop();
+                return source;
+            }
+            result = Object.create(null);
+            for (const [key, value] of Object.entries(source)){
+                const reducedValue = lowerKeys.has(key.toLowerCase()) ? REDACTED : visit(value);
+                if (!(0, _utilsJsDefault.default).isUndefined(reducedValue)) result[key] = reducedValue;
+            }
+        }
+        seen.pop();
+        return result;
+    };
+    return visit(config);
+}
+function stringifySafely(value) {
+    try {
+        return String(value);
+    } catch (err) {
+        return '';
     }
 }
-(0, _utilsJsDefault.default).inherits(AxiosError, Error, {
-    toJSON: function toJSON() {
+function aggregateErrorMessage(error) {
+    const message = error.errors.map((entry)=>{
+        try {
+            return entry && entry.message ? stringifySafely(entry.message) : stringifySafely(entry);
+        } catch (err) {
+            return '';
+        }
+    }).filter(Boolean).join('; ');
+    return message || error.name || 'AggregateError';
+}
+const CAUSED_BY_SEPARATOR = '\nCaused by: ';
+const $causeStack = Symbol('causeStack');
+function getCauseStackIndex(error, stack) {
+    const causeStack = (0, _utilsJsDefault.default).hasOwnProp(error, $causeStack) && error[$causeStack];
+    return causeStack && stack.endsWith(causeStack) ? stack.length - causeStack.length : -1;
+}
+/**
+ * Append the stack of a wrapped error to `target.stack`.
+ *
+ * `cause` already exposes the original error for tooling that walks the standard
+ * cause chain, but many error reporters read `stack` and nothing else. Inlining
+ * the wrapped stack there means those reporters surface the underlying failure
+ * instead of the axios frames that normalized it (see #6670).
+ *
+ * Every read is defensive: a custom `Error.prepareStackTrace` hook, a runtime
+ * without stack support, or a replaced `stack` property can leave the value
+ * missing, non-string, or read-only, and normalizing an error must not throw
+ * because of that.
+ *
+ * @param {Error} target The AxiosError being built.
+ * @param {Error} source The error being wrapped.
+ *
+ * @returns {void}
+ */ function appendCauseStack(target, source) {
+    try {
+        const sourceStack = source && source.stack;
+        if (typeof sourceStack !== 'string' || !sourceStack) return;
+        const targetStack = target.stack;
+        if (typeof targetStack !== 'string' || !targetStack) return;
+        // Each call to `from()` creates a fresh target. Re-wrapping includes the
+        // previous stack verbatim, adding one cause section per wrap.
+        const causeStack = CAUSED_BY_SEPARATOR + sourceStack;
+        target.stack = targetStack + causeStack;
+        Object.defineProperty(target, $causeStack, {
+            __proto__: null,
+            value: causeStack
+        });
+    } catch (e) {
+    // Ignore failures from custom stack hooks or un-writable stack properties.
+    }
+}
+class AxiosError extends Error {
+    static from(error, code, config, request, response, customProps) {
+        // `AggregateError` (thrown by Node on dual-stack/Happy-Eyeballs connection
+        // failures) has an empty `message`; its detail lives in `errors[]`. Without
+        // this, the wrapped error surfaces with a blank message (see #6721).
+        let message = error.message;
+        if (!message && (0, _utilsJsDefault.default).isArray(error.errors) && error.errors.length) message = aggregateErrorMessage(error);
+        const axiosError = new AxiosError(message, code || error.code, config, request, response);
+        // Match native `Error` `cause` semantics: non-enumerable. The wrapped
+        // error often carries circular internals (sockets, requests, agents), so
+        // an enumerable `cause` makes structured loggers (pino/winston) and any
+        // own-property walk throw "Converting circular structure to JSON".
+        // Regression from #6982; see #7205. `__proto__: null` mirrors the
+        // `message` descriptor below (prototype-pollution-safe descriptor).
+        Object.defineProperty(axiosError, 'cause', {
+            __proto__: null,
+            value: error,
+            writable: true,
+            enumerable: false,
+            configurable: true
+        });
+        axiosError.name = error.name;
+        // Inline the wrapped stack for reporters that read only `stack`; the `cause`
+        // property above already covers cause-aware tooling.
+        appendCauseStack(axiosError, error);
+        // Preserve status from the original error if not already set from response
+        if (error.status != null && axiosError.status == null) axiosError.status = error.status;
+        customProps && Object.assign(axiosError, customProps);
+        return axiosError;
+    }
+    /**
+   * Create an Error with the specified message, config, error code, request and response.
+   *
+   * @param {string} message The error message.
+   * @param {string} [code] The error code (for example, 'ECONNABORTED').
+   * @param {Object} [config] The config.
+   * @param {Object} [request] The request.
+   * @param {Object} [response] The response.
+   *
+   * @returns {Error} The created error.
+   */ constructor(message, code, config, request, response){
+        super(message);
+        // Make message enumerable to maintain backward compatibility
+        // The native Error constructor sets message as non-enumerable,
+        // but axios < v1.13.3 had it as enumerable
+        Object.defineProperty(this, 'message', {
+            // Null-proto descriptor so a polluted Object.prototype.get cannot turn
+            // this data descriptor into an accessor descriptor on the way in.
+            __proto__: null,
+            value: message,
+            enumerable: true,
+            writable: true,
+            configurable: true
+        });
+        this.name = 'AxiosError';
+        this.isAxiosError = true;
+        code && (this.code = code);
+        config && (this.config = config);
+        request && (this.request = request);
+        if (response) {
+            this.response = response;
+            this.status = response.status;
+        }
+    }
+    toJSON() {
+        // Opt-in redaction: when the request config carries a `redact` array, the
+        // value of any matching key (case-insensitive, at any depth) is replaced
+        // with REDACTED in the serialized snapshot. Undefined or empty leaves the
+        // existing serialization behavior unchanged.
+        const config = this.config;
+        const redactKeys = config && (0, _utilsJsDefault.default).hasOwnProp(config, 'redact') ? config.redact : undefined;
+        const serializedConfig = (0, _utilsJsDefault.default).isArray(redactKeys) && redactKeys.length > 0 ? redactConfig(config, redactKeys) : (0, _utilsJsDefault.default).toJSONObject(config);
         return {
             // Standard
             message: this.message,
@@ -9821,51 +8739,441 @@ var _utilsJsDefault = parcelHelpers.interopDefault(_utilsJs);
             columnNumber: this.columnNumber,
             stack: this.stack,
             // Axios
-            config: (0, _utilsJsDefault.default).toJSONObject(this.config),
+            config: serializedConfig,
             code: this.code,
             status: this.status
         };
     }
-});
-const prototype = AxiosError.prototype;
-const descriptors = {};
-[
-    'ERR_BAD_OPTION_VALUE',
-    'ERR_BAD_OPTION',
-    'ECONNABORTED',
-    'ETIMEDOUT',
-    'ERR_NETWORK',
-    'ERR_FR_TOO_MANY_REDIRECTS',
-    'ERR_DEPRECATED',
-    'ERR_BAD_RESPONSE',
-    'ERR_BAD_REQUEST',
-    'ERR_CANCELED',
-    'ERR_NOT_SUPPORT',
-    'ERR_INVALID_URL'
-].forEach((code)=>{
-    descriptors[code] = {
-        value: code
+}
+// This can be changed to static properties as soon as the parser options in .eslint.cjs are updated.
+AxiosError.ERR_BAD_OPTION_VALUE = 'ERR_BAD_OPTION_VALUE';
+AxiosError.ERR_BAD_OPTION = 'ERR_BAD_OPTION';
+AxiosError.ECONNABORTED = 'ECONNABORTED';
+AxiosError.ETIMEDOUT = 'ETIMEDOUT';
+AxiosError.ECONNREFUSED = 'ECONNREFUSED';
+AxiosError.ERR_NETWORK = 'ERR_NETWORK';
+AxiosError.ERR_FR_TOO_MANY_REDIRECTS = 'ERR_FR_TOO_MANY_REDIRECTS';
+AxiosError.ERR_DEPRECATED = 'ERR_DEPRECATED';
+AxiosError.ERR_BAD_RESPONSE = 'ERR_BAD_RESPONSE';
+AxiosError.ERR_BAD_REQUEST = 'ERR_BAD_REQUEST';
+AxiosError.ERR_CANCELED = 'ERR_CANCELED';
+AxiosError.ERR_NOT_SUPPORT = 'ERR_NOT_SUPPORT';
+AxiosError.ERR_INVALID_URL = 'ERR_INVALID_URL';
+AxiosError.ERR_FORM_DATA_DEPTH_EXCEEDED = 'ERR_FORM_DATA_DEPTH_EXCEEDED';
+exports.default = AxiosError;
+
+},{"../utils.js":"5By4s","./AxiosHeaders.js":"cgSSx","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"cgSSx":[function(require,module,exports,__globalThis) {
+var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
+parcelHelpers.defineInteropFlag(exports);
+var _utilsJs = require("../utils.js");
+var _utilsJsDefault = parcelHelpers.interopDefault(_utilsJs);
+var _parseHeadersJs = require("../helpers/parseHeaders.js");
+var _parseHeadersJsDefault = parcelHelpers.interopDefault(_parseHeadersJs);
+var _sanitizeHeaderValueJs = require("../helpers/sanitizeHeaderValue.js");
+'use strict';
+const $internals = Symbol('internals');
+function normalizeHeader(header) {
+    return header && String(header).trim().toLowerCase();
+}
+function normalizeValue(value) {
+    if (value === false || value == null) return value;
+    return (0, _utilsJsDefault.default).isArray(value) ? value.map(normalizeValue) : (0, _sanitizeHeaderValueJs.sanitizeHeaderValue)(String(value));
+}
+function parseTokens(str) {
+    const tokens = Object.create(null);
+    const tokensRE = /([^\s,;=]+)\s*(?:=\s*([^,;]+))?/g;
+    let match;
+    while(match = tokensRE.exec(str))tokens[match[1]] = match[2];
+    return tokens;
+}
+const parameterNameRE = /^[!#$%&'*+\-.^_`|~0-9A-Za-z]+$/;
+function trimOWS(value) {
+    let start = 0;
+    let end = value.length;
+    while(start < end){
+        const code = value.charCodeAt(start);
+        if (code !== 0x09 && code !== 0x20) break;
+        start += 1;
+    }
+    while(end > start){
+        const code = value.charCodeAt(end - 1);
+        if (code !== 0x09 && code !== 0x20) break;
+        end -= 1;
+    }
+    return start === 0 && end === value.length ? value : value.slice(start, end);
+}
+function decodeQuotedString(value) {
+    const last = value.length - 1;
+    if (last < 1 || value.charCodeAt(0) !== 0x22 || value.charCodeAt(last) !== 0x22) return value;
+    let decoded = '';
+    for(let i = 1; i < last; i++){
+        const code = value.charCodeAt(i);
+        if (code === 0x22) return value;
+        if (code === 0x5c) {
+            i += 1;
+            if (i >= last) return value;
+        }
+        decoded += value[i];
+    }
+    return decoded;
+}
+function parseParameters(value) {
+    const parameters = Object.create(null);
+    const str = String(value);
+    let start = 0;
+    let quoted = false;
+    let escaped = false;
+    function parseParameter(end) {
+        const part = trimOWS(str.slice(start, end));
+        const equals = part.indexOf('=');
+        if (equals < 1) return;
+        const name = trimOWS(part.slice(0, equals));
+        if (!parameterNameRE.test(name)) return;
+        const normalizedName = name.toLowerCase();
+        if (normalizedName === '__proto__' || normalizedName === 'constructor' || normalizedName === 'prototype') return;
+        const parameterValue = trimOWS(part.slice(equals + 1));
+        parameters[normalizedName] = decodeQuotedString(parameterValue);
+    }
+    for(let i = 0; i < str.length; i++){
+        const code = str.charCodeAt(i);
+        if (quoted) {
+            if (escaped) escaped = false;
+            else if (code === 0x5c) escaped = true;
+            else if (code === 0x22) quoted = false;
+        } else if (code === 0x22) quoted = true;
+        else if (code === 0x2c || code === 0x3b) {
+            parseParameter(i);
+            start = i + 1;
+        }
+    }
+    parseParameter(str.length);
+    return parameters;
+}
+const isValidHeaderName = (str)=>/^[-_a-zA-Z0-9^`|~,!#$%&'*+.]+$/.test(str.trim());
+// `__proto__` is a valid field name, and the one name the uppercase mapping at
+// the bottom of this file cannot reach: it is inherited from Object.prototype
+// instead of being declared on AxiosHeaders.prototype, so `self.__proto__ = v`
+// runs the inherited setter. That silently discards the header, and an array
+// value replaces the instance prototype, taking every method with it.
+// Store it under the same kind of case variant that mapping uses for `set` and
+// `constructor`. Header lookup is caseless, so it reads back under either
+// spelling, and no own `__proto__` slot is ever created for a later
+// `Object.assign` to copy onto a plain object through the same setter.
+const PROTO_HEADER_SLOT = '__Proto__';
+const headerSlot = (name)=>name === '__proto__' ? PROTO_HEADER_SLOT : name;
+function matchHeaderValue(context, value, header, filter, isHeaderNameFilter) {
+    if ((0, _utilsJsDefault.default).isFunction(filter)) return filter.call(context, value, header);
+    if (isHeaderNameFilter) value = header;
+    if (!(0, _utilsJsDefault.default).isString(value)) return;
+    if ((0, _utilsJsDefault.default).isString(filter)) return value.indexOf(filter) !== -1;
+    if ((0, _utilsJsDefault.default).isRegExp(filter)) return filter.test(value);
+}
+function formatHeader(header) {
+    return header.trim().toLowerCase().replace(/([a-z\d])(\w*)/g, (w, char, str)=>{
+        return char.toUpperCase() + str;
+    });
+}
+function buildAccessors(obj, header) {
+    const accessorName = (0, _utilsJsDefault.default).toCamelCase(' ' + header);
+    [
+        'get',
+        'set',
+        'has'
+    ].forEach((methodName)=>{
+        Object.defineProperty(obj, methodName + accessorName, {
+            // Null-proto descriptor so a polluted Object.prototype.get cannot turn
+            // this data descriptor into an accessor descriptor on the way in.
+            __proto__: null,
+            value: function(arg1, arg2, arg3) {
+                return this[methodName].call(this, header, arg1, arg2, arg3);
+            },
+            configurable: true
+        });
+    });
+}
+class AxiosHeaders {
+    constructor(headers){
+        headers && this.set(headers);
+    }
+    set(header, valueOrRewrite, rewrite) {
+        const self = this;
+        function setHeader(_value, _header, _rewrite) {
+            const lHeader = normalizeHeader(_header);
+            if (!lHeader) return;
+            const key = (0, _utilsJsDefault.default).findKey(self, lHeader);
+            if (!key || self[key] === undefined || _rewrite === true || _rewrite === undefined && self[key] !== false) self[headerSlot(key || _header)] = normalizeValue(_value);
+        }
+        const setHeaders = (headers, _rewrite)=>(0, _utilsJsDefault.default).forEach(headers, (_value, _header)=>setHeader(_value, _header, _rewrite));
+        if ((0, _utilsJsDefault.default).isPlainObject(header) || header instanceof this.constructor) setHeaders(header, valueOrRewrite);
+        else if ((0, _utilsJsDefault.default).isString(header) && (header = header.trim()) && !isValidHeaderName(header)) setHeaders((0, _parseHeadersJsDefault.default)(header), valueOrRewrite);
+        else if ((0, _utilsJsDefault.default).isObject(header) && (0, _utilsJsDefault.default).isSafeIterable(header)) {
+            let obj = Object.create(null), dest, key;
+            for (const entry of header){
+                if (!(0, _utilsJsDefault.default).isArray(entry)) throw new TypeError('Object iterator must return a key-value pair');
+                key = entry[0];
+                if ((0, _utilsJsDefault.default).hasOwnProp(obj, key)) {
+                    dest = obj[key];
+                    obj[key] = (0, _utilsJsDefault.default).isArray(dest) ? [
+                        ...dest,
+                        entry[1]
+                    ] : [
+                        dest,
+                        entry[1]
+                    ];
+                } else obj[key] = entry[1];
+            }
+            setHeaders(obj, valueOrRewrite);
+        } else header != null && setHeader(valueOrRewrite, header, rewrite);
+        return this;
+    }
+    get(header, parser) {
+        header = normalizeHeader(header);
+        if (header) {
+            const key = (0, _utilsJsDefault.default).findKey(this, header);
+            if (key) {
+                const value = this[key];
+                if (!parser) return value;
+                if (parser === true) return parseTokens(value);
+                if ((0, _utilsJsDefault.default).isFunction(parser)) return parser.call(this, value, key);
+                if ((0, _utilsJsDefault.default).isRegExp(parser)) return parser.exec(value);
+                throw new TypeError('parser must be boolean|regexp|function');
+            }
+        }
+    }
+    has(header, matcher) {
+        header = normalizeHeader(header);
+        if (header) {
+            const key = (0, _utilsJsDefault.default).findKey(this, header);
+            return !!(key && this[key] !== undefined && (!matcher || matchHeaderValue(this, this[key], key, matcher)));
+        }
+        return false;
+    }
+    delete(header, matcher) {
+        const self = this;
+        let deleted = false;
+        function deleteHeader(_header) {
+            _header = normalizeHeader(_header);
+            if (_header) {
+                const key = (0, _utilsJsDefault.default).findKey(self, _header);
+                if (key && (!matcher || matchHeaderValue(self, self[key], key, matcher))) {
+                    delete self[key];
+                    deleted = true;
+                }
+            }
+        }
+        if ((0, _utilsJsDefault.default).isArray(header)) header.forEach(deleteHeader);
+        else deleteHeader(header);
+        return deleted;
+    }
+    clear(matcher) {
+        const keys = Object.keys(this);
+        let i = keys.length;
+        let deleted = false;
+        while(i--){
+            const key = keys[i];
+            if (!matcher || matchHeaderValue(this, this[key], key, matcher, true)) {
+                delete this[key];
+                deleted = true;
+            }
+        }
+        return deleted;
+    }
+    normalize(format) {
+        const self = this;
+        const headers = Object.create(null);
+        (0, _utilsJsDefault.default).forEach(this, (value, header)=>{
+            const key = (0, _utilsJsDefault.default).findKey(headers, header);
+            if (key) {
+                self[key] = normalizeValue(value);
+                delete self[header];
+                return;
+            }
+            const normalized = headerSlot(format ? formatHeader(header) : String(header).trim());
+            if (normalized !== header) delete self[header];
+            self[normalized] = normalizeValue(value);
+            headers[normalized] = true;
+        });
+        return this;
+    }
+    concat(...targets) {
+        return this.constructor.concat(this, ...targets);
+    }
+    toJSON(asStrings) {
+        const obj = Object.create(null);
+        (0, _utilsJsDefault.default).forEach(this, (value, header)=>{
+            value != null && value !== false && (obj[header] = asStrings && (0, _utilsJsDefault.default).isArray(value) ? value.join(', ') : value);
+        });
+        return obj;
+    }
+    [Symbol.iterator]() {
+        return Object.entries(this.toJSON())[Symbol.iterator]();
+    }
+    toString() {
+        return Object.entries(this.toJSON()).map(([header, value])=>header + ': ' + value).join('\n');
+    }
+    getSetCookie() {
+        const value = this.get('set-cookie');
+        return (0, _utilsJsDefault.default).isArray(value) ? value : value == null || value === false ? [] : [
+            value
+        ];
+    }
+    get [Symbol.toStringTag]() {
+        return 'AxiosHeaders';
+    }
+    static from(thing) {
+        return thing instanceof this ? thing : new this(thing);
+    }
+    static parseParameters(value) {
+        return parseParameters(value);
+    }
+    static concat(first, ...targets) {
+        const computed = new this(first);
+        targets.forEach((target)=>computed.set(target));
+        return computed;
+    }
+    static accessor(header) {
+        const internals = this[$internals] = this[$internals] = {
+            accessors: {}
+        };
+        const accessors = internals.accessors;
+        const prototype = this.prototype;
+        function defineAccessor(_header) {
+            const lHeader = normalizeHeader(_header);
+            if (!accessors[lHeader]) {
+                buildAccessors(prototype, _header);
+                accessors[lHeader] = true;
+            }
+        }
+        (0, _utilsJsDefault.default).isArray(header) ? header.forEach(defineAccessor) : defineAccessor(header);
+        return this;
+    }
+}
+AxiosHeaders.accessor([
+    'Content-Type',
+    'Content-Length',
+    'Content-Encoding',
+    'Accept',
+    'Accept-Encoding',
+    'User-Agent',
+    'Authorization'
+]);
+// reserved names hotfix
+(0, _utilsJsDefault.default).reduceDescriptors(AxiosHeaders.prototype, ({ value }, key)=>{
+    let mapped = key[0].toUpperCase() + key.slice(1); // map `set` => `Set`
+    return {
+        get: ()=>value,
+        set (headerValue) {
+            this[mapped] = headerValue;
+        }
     };
 });
-Object.defineProperties(AxiosError, descriptors);
-Object.defineProperty(prototype, 'isAxiosError', {
-    value: true
-});
-// eslint-disable-next-line func-names
-AxiosError.from = (error, code, config, request, response, customProps)=>{
-    const axiosError = Object.create(prototype);
-    (0, _utilsJsDefault.default).toFlatObject(error, axiosError, function filter(obj) {
-        return obj !== Error.prototype;
-    }, (prop)=>{
-        return prop !== 'isAxiosError';
+(0, _utilsJsDefault.default).freezeMethods(AxiosHeaders);
+exports.default = AxiosHeaders;
+
+},{"../utils.js":"5By4s","../helpers/parseHeaders.js":"kqDd5","../helpers/sanitizeHeaderValue.js":"fSESK","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"kqDd5":[function(require,module,exports,__globalThis) {
+var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
+parcelHelpers.defineInteropFlag(exports);
+var _utilsJs = require("../utils.js");
+var _utilsJsDefault = parcelHelpers.interopDefault(_utilsJs);
+'use strict';
+// RawAxiosHeaders whose duplicates are ignored by node
+// c.f. https://nodejs.org/api/http.html#http_message_headers
+const ignoreDuplicateOf = (0, _utilsJsDefault.default).toObjectSet([
+    'age',
+    'authorization',
+    'content-length',
+    'content-type',
+    'etag',
+    'expires',
+    'from',
+    'host',
+    'if-modified-since',
+    'if-unmodified-since',
+    'last-modified',
+    'location',
+    'max-forwards',
+    'proxy-authorization',
+    'referer',
+    'retry-after',
+    'user-agent'
+]);
+/**
+ * Parse headers into an object
+ *
+ * ```
+ * Date: Wed, 27 Aug 2014 08:58:49 GMT
+ * Content-Type: application/json
+ * Connection: keep-alive
+ * Transfer-Encoding: chunked
+ * ```
+ *
+ * @param {String} rawHeaders Headers needing to be parsed
+ *
+ * @returns {Object} Headers parsed into an object
+ */ exports.default = (rawHeaders)=>{
+    // Header names are data, including __proto__; avoid inherited setters.
+    const parsed = Object.create(null);
+    let key;
+    let val;
+    let i;
+    rawHeaders && rawHeaders.split('\n').forEach(function parser(line) {
+        i = line.indexOf(':');
+        key = line.substring(0, i).trim().toLowerCase();
+        val = line.substring(i + 1).trim();
+        const hasKey = (0, _utilsJsDefault.default).hasOwnProp(parsed, key);
+        if (!key || hasKey && (0, _utilsJsDefault.default).hasOwnProp(ignoreDuplicateOf, key)) return;
+        if (key === 'set-cookie') {
+            if (hasKey) parsed[key].push(val);
+            else parsed[key] = [
+                val
+            ];
+        } else parsed[key] = hasKey ? parsed[key] + ', ' + val : val;
     });
-    AxiosError.call(axiosError, error.message, code, config, request, response);
-    axiosError.cause = error;
-    axiosError.name = error.name;
-    customProps && Object.assign(axiosError, customProps);
-    return axiosError;
+    return parsed;
 };
-exports.default = AxiosError;
+
+},{"../utils.js":"5By4s","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"fSESK":[function(require,module,exports,__globalThis) {
+var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
+parcelHelpers.defineInteropFlag(exports);
+parcelHelpers.export(exports, "sanitizeHeaderValue", ()=>sanitizeHeaderValue);
+parcelHelpers.export(exports, "sanitizeByteStringHeaderValue", ()=>sanitizeByteStringHeaderValue);
+parcelHelpers.export(exports, "toByteStringHeaderObject", ()=>toByteStringHeaderObject);
+var _utilsJs = require("../utils.js");
+var _utilsJsDefault = parcelHelpers.interopDefault(_utilsJs);
+'use strict';
+function trimSPorHTAB(str) {
+    let start = 0;
+    let end = str.length;
+    while(start < end){
+        const code = str.charCodeAt(start);
+        if (code !== 0x09 && code !== 0x20) break;
+        start += 1;
+    }
+    while(end > start){
+        const code = str.charCodeAt(end - 1);
+        if (code !== 0x09 && code !== 0x20) break;
+        end -= 1;
+    }
+    return start === 0 && end === str.length ? str : str.slice(start, end);
+}
+// The control-code ranges are intentional: header sanitization strips C0/DEL bytes.
+// eslint-disable-next-line no-control-regex
+const INVALID_UNICODE_HEADER_VALUE_CHARS = new RegExp('[\\u0000-\\u0008\\u000a-\\u001f\\u007f]+', 'g');
+// eslint-disable-next-line no-control-regex
+const INVALID_BYTE_STRING_HEADER_VALUE_CHARS = new RegExp('[^\\u0009\\u0020-\\u007e\\u0080-\\u00ff]+', 'g');
+function sanitizeValue(value, invalidChars) {
+    if ((0, _utilsJsDefault.default).isArray(value)) return value.map((item)=>sanitizeValue(item, invalidChars));
+    return trimSPorHTAB(String(value).replace(invalidChars, ''));
+}
+const sanitizeHeaderValue = (value)=>sanitizeValue(value, INVALID_UNICODE_HEADER_VALUE_CHARS);
+const sanitizeByteStringHeaderValue = (value)=>sanitizeValue(value, INVALID_BYTE_STRING_HEADER_VALUE_CHARS);
+function toByteStringHeaderObject(headers) {
+    const byteStringHeaders = Object.create(null);
+    (0, _utilsJsDefault.default).forEach(headers.toJSON(), (value, header)=>{
+        byteStringHeaders[header] = sanitizeByteStringHeaderValue(value);
+    });
+    return byteStringHeaders;
+}
 
 },{"../utils.js":"5By4s","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"aFlee":[function(require,module,exports,__globalThis) {
 // eslint-disable-next-line strict
@@ -9876,44 +9184,112 @@ exports.default = null;
 },{"@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"1VRIM":[function(require,module,exports,__globalThis) {
 var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 parcelHelpers.defineInteropFlag(exports);
-var _utilsJs = require("./../utils.js");
+var _utilsJs = require("../utils.js");
 var _utilsJsDefault = parcelHelpers.interopDefault(_utilsJs);
 'use strict';
+const $internals = Symbol('internals');
+// `handlers` is public and may be replaced with a nullish value by user code;
+// `clear()` has always tolerated that. Treat it as an empty stack rather than
+// dereferencing it.
+function countHandlers(handlers) {
+    return handlers ? handlers.length : 0;
+}
+function trimHandlers(handlers) {
+    if (!handlers) return;
+    while(handlers.length && handlers[handlers.length - 1] === null)handlers.pop();
+}
+// Preserve the array-key coercion used before IDs were stored in a Map, without
+// treating null, empty strings, or noncanonical numeric strings as ID zero.
+function normalizeHandlerId(id) {
+    if (typeof id === 'string' && id !== '' && String(Number(id)) === id) return Number(id);
+    return id;
+}
+function syncHandlerEntries(manager, internals) {
+    const handlers = manager.handlers;
+    const length = countHandlers(handlers);
+    if (handlers !== internals.handlersRef) {
+        internals.handlersRef = handlers;
+        internals.handlerEntries.clear();
+    } else if (length !== internals.handlersLength) {
+        if (!length) internals.handlerEntries.clear();
+        else internals.handlerEntries.forEach(function removeStaleEntry(entry, id) {
+            if (handlers[entry.index] !== entry.handler) internals.handlerEntries.delete(id);
+        });
+    }
+    internals.handlersLength = length;
+}
 class InterceptorManager {
     constructor(){
         this.handlers = [];
+        this[$internals] = {
+            handlersRef: this.handlers,
+            handlersLength: this.handlers.length,
+            handlerEntries: new Map(),
+            iterationDepth: 0,
+            nextId: 0
+        };
     }
     /**
    * Add a new interceptor to the stack
    *
    * @param {Function} fulfilled The function to handle `then` for a `Promise`
    * @param {Function} rejected The function to handle `reject` for a `Promise`
+   * @param {Object} options The options for the interceptor, synchronous and runWhen
    *
    * @return {Number} An ID used to remove interceptor later
    */ use(fulfilled, rejected, options) {
-        this.handlers.push({
+        const handler = {
             fulfilled,
             rejected,
-            synchronous: options ? options.synchronous : false,
-            runWhen: options ? options.runWhen : null
+            // Options from a class or template object are read as usual; a value
+            // only inherited from Object.prototype is ignored.
+            synchronous: options && (0, _utilsJsDefault.default).hasOwnInPrototypeChain(options, 'synchronous') ? options.synchronous : false,
+            runWhen: options && (0, _utilsJsDefault.default).hasOwnInPrototypeChain(options, 'runWhen') ? options.runWhen : null
+        };
+        const internals = this[$internals];
+        if (this.handlers == null) this.handlers = [];
+        syncHandlerEntries(this, internals);
+        const id = internals.nextId++;
+        this.handlers.push(handler);
+        internals.handlerEntries.set(id, {
+            handler,
+            index: this.handlers.length - 1
         });
-        return this.handlers.length - 1;
+        internals.handlersLength = this.handlers.length;
+        return id;
     }
     /**
    * Remove an interceptor from the stack
    *
    * @param {Number} id The ID that was returned by `use`
    *
-   * @returns {Boolean} `true` if the interceptor was removed, `false` otherwise
+   * @returns {void}
    */ eject(id) {
-        if (this.handlers[id]) this.handlers[id] = null;
+        const internals = this[$internals];
+        syncHandlerEntries(this, internals);
+        const handlerId = normalizeHandlerId(id);
+        const entry = internals.handlerEntries.get(handlerId);
+        if (entry) {
+            internals.handlerEntries.delete(handlerId);
+            // Ignore IDs invalidated by clear or direct replacement of handlers.
+            if (this.handlers[entry.index] !== entry.handler) return;
+            this.handlers[entry.index] = null;
+            // Do not reuse an index while forEach is walking its length snapshot.
+            if (!internals.iterationDepth) {
+                trimHandlers(this.handlers);
+                internals.handlersLength = this.handlers.length;
+            }
+        }
     }
     /**
    * Clear all interceptors from the stack
    *
    * @returns {void}
    */ clear() {
-        if (this.handlers) this.handlers = [];
+        if (this.handlers) {
+            this.handlers = [];
+            syncHandlerEntries(this, this[$internals]);
+        }
     }
     /**
    * Iterate over all the registered interceptors
@@ -9925,14 +9301,25 @@ class InterceptorManager {
    *
    * @returns {void}
    */ forEach(fn) {
-        (0, _utilsJsDefault.default).forEach(this.handlers, function forEachHandler(h) {
-            if (h !== null) fn(h);
-        });
+        const internals = this[$internals];
+        syncHandlerEntries(this, internals);
+        internals.iterationDepth++;
+        try {
+            (0, _utilsJsDefault.default).forEach(this.handlers, function forEachHandler(h) {
+                if (h !== null) fn(h);
+            });
+        } finally{
+            if (!--internals.iterationDepth) {
+                syncHandlerEntries(this, internals);
+                trimHandlers(this.handlers);
+                internals.handlersLength = countHandlers(this.handlers);
+            }
+        }
     }
 }
 exports.default = InterceptorManager;
 
-},{"./../utils.js":"5By4s","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"6sjJ6":[function(require,module,exports,__globalThis) {
+},{"../utils.js":"5By4s","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"6sjJ6":[function(require,module,exports,__globalThis) {
 var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 parcelHelpers.defineInteropFlag(exports);
 parcelHelpers.export(exports, "default", ()=>dispatchRequest);
@@ -9948,6 +9335,10 @@ var _axiosHeadersJs = require("../core/AxiosHeaders.js");
 var _axiosHeadersJsDefault = parcelHelpers.interopDefault(_axiosHeadersJs);
 var _adaptersJs = require("../adapters/adapters.js");
 var _adaptersJsDefault = parcelHelpers.interopDefault(_adaptersJs);
+var _utilsJs = require("../utils.js");
+var _utilsJsDefault = parcelHelpers.interopDefault(_utilsJs);
+var _assertValidRequestUrlJs = require("./assertValidRequestUrl.js");
+var _assertValidRequestUrlJsDefault = parcelHelpers.interopDefault(_assertValidRequestUrlJs);
 'use strict';
 /**
  * Throws a `CanceledError` if cancellation has been requested.
@@ -9959,9 +9350,38 @@ var _adaptersJsDefault = parcelHelpers.interopDefault(_adaptersJs);
     if (config.cancelToken) config.cancelToken.throwIfRequested();
     if (config.signal && config.signal.aborted) throw new (0, _canceledErrorJsDefault.default)(null, config);
 }
-function dispatchRequest(config) {
+/**
+ * Resolve the clock used to time adapter execution.
+ *
+ * Prefers the monotonic `performance.now()` so wall-clock adjustments do not
+ * skew the measurement, and so frameworks that forbid reading the current
+ * time during prerendering (e.g. Next.js Cache Components) accept it. Falls
+ * back to `Date.now()` in runtimes without the High Resolution Time API.
+ *
+ * @returns {() => number} Millisecond clock
+ */ function resolveClock() {
+    return typeof performance !== 'undefined' && (0, _utilsJsDefault.default).isFunction(performance.now) ? ()=>performance.now() : Date.now;
+}
+/**
+ * Whole milliseconds elapsed since `start`, floored at zero.
+ *
+ * Rounded so the value stays an integer as with `Date.now()`. The fallback
+ * wall clock can move backwards mid-request, so the result is clamped.
+ *
+ * @param {() => number} now Clock returned by `resolveClock()`
+ * @param {number} start Timestamp read from `now`
+ *
+ * @returns {number} Non-negative elapsed milliseconds
+ */ function elapsedSince(now, start) {
+    return Math.max(0, Math.round(now() - start));
+}
+function dispatchRequest(_config) {
+    // Interceptors may replace the merged config with an ordinary object. Flatten
+    // it at the dispatch boundary so shared prototype members cannot become
+    // request behavior, while preserving intentional template/class members.
+    const config = (0, _utilsJsDefault.default).toSafeFlatObject(_config);
     throwIfCancellationRequested(config);
-    config.headers = (0, _axiosHeadersJsDefault.default).from(config.headers);
+    config.headers = (0, _axiosHeadersJsDefault.default).from((0, _utilsJsDefault.default).getSafeProp(config, 'headers'));
     // Transform request data
     config.data = (0, _transformDataJsDefault.default).call(config, config.transformRequest);
     if ([
@@ -9969,11 +9389,23 @@ function dispatchRequest(config) {
         'put',
         'patch'
     ].indexOf(config.method) !== -1) config.headers.setContentType('application/x-www-form-urlencoded', false);
-    const adapter = (0, _adaptersJsDefault.default).getAdapter(config.adapter || (0, _indexJsDefault.default).adapter);
+    const adapter = (0, _adaptersJsDefault.default).getAdapter(config.adapter || (0, _indexJsDefault.default).adapter, config);
+    // Runs after resolution so a custom adapter is recognized in any form.
+    (0, _assertValidRequestUrlJsDefault.default)(config, ()=>adapter);
+    const now = resolveClock();
+    const start = now();
     return adapter(config).then(function onAdapterResolution(response) {
         throwIfCancellationRequested(config);
-        // Transform response data
-        response.data = (0, _transformDataJsDefault.default).call(config, config.transformResponse, response);
+        response.duration = elapsedSince(now, start);
+        // Expose the current response on config so that transformResponse can
+        // attach it to any AxiosError it throws (e.g. on JSON parse failure).
+        // We clean it up afterwards to avoid polluting the config object.
+        config.response = response;
+        try {
+            response.data = (0, _transformDataJsDefault.default).call(config, config.transformResponse, response);
+        } finally{
+            delete config.response;
+        }
         response.headers = (0, _axiosHeadersJsDefault.default).from(response.headers);
         return response;
     }, function onAdapterRejection(reason) {
@@ -9981,7 +9413,13 @@ function dispatchRequest(config) {
             throwIfCancellationRequested(config);
             // Transform response data
             if (reason && reason.response) {
-                reason.response.data = (0, _transformDataJsDefault.default).call(config, config.transformResponse, reason.response);
+                reason.response.duration = elapsedSince(now, start);
+                config.response = reason.response;
+                try {
+                    reason.response.data = (0, _transformDataJsDefault.default).call(config, config.transformResponse, reason.response);
+                } finally{
+                    delete config.response;
+                }
                 reason.response.headers = (0, _axiosHeadersJsDefault.default).from(reason.response.headers);
             }
         }
@@ -9989,11 +9427,11 @@ function dispatchRequest(config) {
     });
 }
 
-},{"./transformData.js":"eRqJY","../cancel/isCancel.js":"a0VmF","../defaults/index.js":"hXfHM","../cancel/CanceledError.js":"9PwCG","../core/AxiosHeaders.js":"cgSSx","../adapters/adapters.js":"d7JxI","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"eRqJY":[function(require,module,exports,__globalThis) {
+},{"./transformData.js":"eRqJY","../cancel/isCancel.js":"a0VmF","../defaults/index.js":"hXfHM","../cancel/CanceledError.js":"9PwCG","../core/AxiosHeaders.js":"cgSSx","../adapters/adapters.js":"d7JxI","../utils.js":"5By4s","./assertValidRequestUrl.js":"1ik4g","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"eRqJY":[function(require,module,exports,__globalThis) {
 var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 parcelHelpers.defineInteropFlag(exports);
 parcelHelpers.export(exports, "default", ()=>transformData);
-var _utilsJs = require("./../utils.js");
+var _utilsJs = require("../utils.js");
 var _utilsJsDefault = parcelHelpers.interopDefault(_utilsJs);
 var _indexJs = require("../defaults/index.js");
 var _indexJsDefault = parcelHelpers.interopDefault(_indexJs);
@@ -10012,7 +9450,7 @@ function transformData(fns, response) {
     return data;
 }
 
-},{"./../utils.js":"5By4s","../defaults/index.js":"hXfHM","../core/AxiosHeaders.js":"cgSSx","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"hXfHM":[function(require,module,exports,__globalThis) {
+},{"../utils.js":"5By4s","../defaults/index.js":"hXfHM","../core/AxiosHeaders.js":"cgSSx","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"hXfHM":[function(require,module,exports,__globalThis) {
 var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 parcelHelpers.defineInteropFlag(exports);
 var _utilsJs = require("../utils.js");
@@ -10029,7 +9467,10 @@ var _indexJs = require("../platform/index.js");
 var _indexJsDefault = parcelHelpers.interopDefault(_indexJs);
 var _formDataToJSONJs = require("../helpers/formDataToJSON.js");
 var _formDataToJSONJsDefault = parcelHelpers.interopDefault(_formDataToJSONJs);
+var _methodListJs = require("../core/methodList.js");
+var _methodListJsDefault = parcelHelpers.interopDefault(_methodListJs);
 'use strict';
+const own = (obj, key)=>obj != null && (0, _utilsJsDefault.default).hasOwnProp(obj, key) ? obj[key] : undefined;
 /**
  * It takes a string, tries to parse it, and if it fails, it returns the stringified version
  * of the input
@@ -10071,12 +9512,14 @@ const defaults = {
             }
             let isFileList;
             if (isObjectPayload) {
-                if (contentType.indexOf('application/x-www-form-urlencoded') > -1) return (0, _toURLEncodedFormJsDefault.default)(data, this.formSerializer).toString();
+                const formSerializer = own(this, 'formSerializer');
+                if (contentType.indexOf('application/x-www-form-urlencoded') > -1) return (0, _toURLEncodedFormJsDefault.default)(data, formSerializer).toString();
                 if ((isFileList = (0, _utilsJsDefault.default).isFileList(data)) || contentType.indexOf('multipart/form-data') > -1) {
-                    const _FormData = this.env && this.env.FormData;
+                    const env = own(this, 'env');
+                    const _FormData = env && env.FormData;
                     return (0, _toFormDataJsDefault.default)(isFileList ? {
                         'files[]': data
-                    } : data, _FormData && new _FormData(), this.formSerializer);
+                    } : data, _FormData && new _FormData(), formSerializer);
                 }
             }
             if (isObjectPayload || hasJSONContentType) {
@@ -10088,18 +9531,19 @@ const defaults = {
     ],
     transformResponse: [
         function transformResponse(data) {
-            const transitional = this.transitional || defaults.transitional;
+            const transitional = own(this, 'transitional') || defaults.transitional;
             const forcedJSONParsing = transitional && transitional.forcedJSONParsing;
-            const JSONRequested = this.responseType === 'json';
+            const responseType = own(this, 'responseType');
+            const JSONRequested = responseType === 'json';
             if ((0, _utilsJsDefault.default).isResponse(data) || (0, _utilsJsDefault.default).isReadableStream(data)) return data;
-            if (data && (0, _utilsJsDefault.default).isString(data) && (forcedJSONParsing && !this.responseType || JSONRequested)) {
+            if (data && (0, _utilsJsDefault.default).isString(data) && (forcedJSONParsing && !responseType || JSONRequested)) {
                 const silentJSONParsing = transitional && transitional.silentJSONParsing;
                 const strictJSONParsing = !silentJSONParsing && JSONRequested;
                 try {
-                    return JSON.parse(data);
+                    return JSON.parse(data, own(this, 'parseReviver'));
                 } catch (e) {
                     if (strictJSONParsing) {
-                        if (e.name === 'SyntaxError') throw (0, _axiosErrorJsDefault.default).from(e, (0, _axiosErrorJsDefault.default).ERR_BAD_RESPONSE, this, null, this.response);
+                        if (e.name === 'SyntaxError') throw (0, _axiosErrorJsDefault.default).from(e, (0, _axiosErrorJsDefault.default).ERR_BAD_RESPONSE, this, null, own(this, 'response'));
                         throw e;
                     }
                 }
@@ -10124,31 +9568,28 @@ const defaults = {
     },
     headers: {
         common: {
-            'Accept': 'application/json, text/plain, */*',
+            Accept: 'application/json, text/plain, */*',
             'Content-Type': undefined
         }
     }
 };
-(0, _utilsJsDefault.default).forEach([
-    'delete',
-    'get',
-    'head',
-    'post',
-    'put',
-    'patch'
-], (method)=>{
+(0, _utilsJsDefault.default).forEach((0, _methodListJsDefault.default), (method)=>{
     defaults.headers[method] = {};
 });
 exports.default = defaults;
 
-},{"../utils.js":"5By4s","../core/AxiosError.js":"3u8Tl","./transitional.js":"lM32f","../helpers/toFormData.js":"ajoez","../helpers/toURLEncodedForm.js":"9hjry","../platform/index.js":"7tDev","../helpers/formDataToJSON.js":"01RfH","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"lM32f":[function(require,module,exports,__globalThis) {
+},{"../utils.js":"5By4s","../core/AxiosError.js":"3u8Tl","./transitional.js":"lM32f","../helpers/toFormData.js":"ajoez","../helpers/toURLEncodedForm.js":"9hjry","../platform/index.js":"7tDev","../helpers/formDataToJSON.js":"01RfH","../core/methodList.js":"1daa5","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"lM32f":[function(require,module,exports,__globalThis) {
 var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 parcelHelpers.defineInteropFlag(exports);
 'use strict';
 exports.default = {
     silentJSONParsing: true,
     forcedJSONParsing: true,
-    clarifyTimeoutError: false
+    clarifyTimeoutError: false,
+    legacyInterceptorReqResOrdering: true,
+    advertiseZstdAcceptEncoding: false,
+    validateStatusUndefinedResolves: true,
+    encodeBasicAuthUsername: false
 };
 
 },{"@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"9hjry":[function(require,module,exports,__globalThis) {
@@ -10163,15 +9604,16 @@ var _indexJs = require("../platform/index.js");
 var _indexJsDefault = parcelHelpers.interopDefault(_indexJs);
 'use strict';
 function toURLEncodedForm(data, options) {
-    return (0, _toFormDataJsDefault.default)(data, new (0, _indexJsDefault.default).classes.URLSearchParams(), Object.assign({
+    return (0, _toFormDataJsDefault.default)(data, new (0, _indexJsDefault.default).classes.URLSearchParams(), {
         visitor: function(value, key, path, helpers) {
             if ((0, _indexJsDefault.default).isNode && (0, _utilsJsDefault.default).isBuffer(value)) {
                 this.append(key, value.toString('base64'));
                 return false;
             }
             return helpers.defaultVisitor.apply(this, arguments);
-        }
-    }, options));
+        },
+        ...options
+    });
 }
 
 },{"../utils.js":"5By4s","./toFormData.js":"ajoez","../platform/index.js":"7tDev","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"7tDev":[function(require,module,exports,__globalThis) {
@@ -10281,7 +9723,14 @@ var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 parcelHelpers.defineInteropFlag(exports);
 var _utilsJs = require("../utils.js");
 var _utilsJsDefault = parcelHelpers.interopDefault(_utilsJs);
+var _axiosErrorJs = require("../core/AxiosError.js");
+var _axiosErrorJsDefault = parcelHelpers.interopDefault(_axiosErrorJs);
+var _toFormDataJs = require("./toFormData.js");
 'use strict';
+const MAX_DEPTH = (0, _toFormDataJs.DEFAULT_FORM_DATA_MAX_DEPTH);
+function throwIfDepthExceeded(index) {
+    if (index > MAX_DEPTH) throw new (0, _axiosErrorJsDefault.default)('FormData field is too deeply nested (' + index + ' levels). Max depth: ' + MAX_DEPTH, (0, _axiosErrorJsDefault.default).ERR_FORM_DATA_DEPTH_EXCEEDED);
+}
 /**
  * It takes a string like `foo[x][y][z]` and returns an array like `['foo', 'x', 'y', 'z']
  *
@@ -10289,13 +9738,24 @@ var _utilsJsDefault = parcelHelpers.interopDefault(_utilsJs);
  *
  * @returns An array of strings.
  */ function parsePropPath(name) {
-    // foo[x][y][z]
-    // foo.x.y.z
-    // foo-x-y-z
-    // foo x y z
-    return (0, _utilsJsDefault.default).matchAll(/\w+|\[(\w*)]/g, name).map((match)=>{
-        return match[0] === '[]' ? '' : match[1] || match[0];
-    });
+    // foo[x][y][z] -> ['foo', 'x', 'y', 'z']
+    // foo.x.y.z    -> ['foo', 'x', 'y', 'z']
+    // A path is split on `.` and on `[...]` groups. A segment — whether written
+    // in dot notation or captured inside brackets — may contain any character
+    // except `.`, `[` and `]`, so a key like `user-name` or `user name` is kept
+    // literal instead of being split (#5402). `.`, `[` and `]` keep their existing
+    // meaning, e.g. `foo[bar.baz]` -> ['foo', 'bar', 'baz'] and `[]` is an array push.
+    // Excluding `[` from the bracket group also makes the match fail fast at the
+    // next `[`, so a malformed name cannot rescan to the end of the string from
+    // every unmatched `[` — parsing stays linear in the length of the name.
+    const path = [];
+    const pattern = /[^.[\]]+|\[([^.[\]]*)]/g;
+    let match;
+    while((match = pattern.exec(name)) !== null){
+        throwIfDepthExceeded(path.length);
+        path.push(match[0] === '[]' ? '' : match[1] || match[0]);
+    }
+    return path;
 }
 /**
  * Convert an array to an object.
@@ -10315,6 +9775,24 @@ var _utilsJsDefault = parcelHelpers.interopDefault(_utilsJs);
     }
     return obj;
 }
+function normalizeArray(value) {
+    if (!(0, _utilsJsDefault.default).isArray(value)) return value;
+    const keys = Object.keys(value);
+    return keys.length !== value.length || keys.some((key, index)=>key !== String(index)) ? arrayToObject(value) : value;
+}
+function normalizeArrays(obj) {
+    const pending = [
+        obj
+    ];
+    while(pending.length){
+        const target = pending.pop();
+        Object.keys(target).forEach((key)=>{
+            const value = target[key] = normalizeArray(target[key]);
+            if ((0, _utilsJsDefault.default).isArray(value) || (0, _utilsJsDefault.default).isPlainObject(value)) pending.push(value);
+        });
+    }
+    return obj;
+}
 /**
  * It takes a FormData object and returns a JavaScript object
  *
@@ -10323,20 +9801,23 @@ var _utilsJsDefault = parcelHelpers.interopDefault(_utilsJs);
  * @returns {Object<string, any> | null} The converted object.
  */ function formDataToJSON(formData) {
     function buildPath(path, value, target, index) {
+        throwIfDepthExceeded(index);
         let name = path[index++];
         if (name === '__proto__') return true;
         const isNumericKey = Number.isFinite(+name);
         const isLast = index >= path.length;
         name = !name && (0, _utilsJsDefault.default).isArray(target) ? target.length : name;
         if (isLast) {
-            if ((0, _utilsJsDefault.default).hasOwnProp(target, name)) target[name] = [
-                target[name],
-                value
-            ];
-            else target[name] = value;
+            if ((0, _utilsJsDefault.default).hasOwnProp(target, name)) {
+                target[name] = normalizeArray(target[name]);
+                target[name] = (0, _utilsJsDefault.default).isArray(target[name]) ? target[name].concat(value) : [
+                    target[name],
+                    value
+                ];
+            } else target[name] = value;
             return !isNumericKey;
         }
-        if (!target[name] || !(0, _utilsJsDefault.default).isObject(target[name])) target[name] = [];
+        if (!(0, _utilsJsDefault.default).hasOwnProp(target, name) || !(0, _utilsJsDefault.default).isObject(target[name])) target[name] = [];
         const result = buildPath(path, value, target[name], index);
         if (result && (0, _utilsJsDefault.default).isArray(target[name])) target[name] = arrayToObject(target[name]);
         return !isNumericKey;
@@ -10346,277 +9827,32 @@ var _utilsJsDefault = parcelHelpers.interopDefault(_utilsJs);
         (0, _utilsJsDefault.default).forEachEntry(formData, (name, value)=>{
             buildPath(parsePropPath(name), value, obj, 0);
         });
-        return obj;
+        return normalizeArrays(obj);
     }
     return null;
 }
 exports.default = formDataToJSON;
 
-},{"../utils.js":"5By4s","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"cgSSx":[function(require,module,exports,__globalThis) {
+},{"../utils.js":"5By4s","../core/AxiosError.js":"3u8Tl","./toFormData.js":"ajoez","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"1daa5":[function(require,module,exports,__globalThis) {
 var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 parcelHelpers.defineInteropFlag(exports);
-var _utilsJs = require("../utils.js");
-var _utilsJsDefault = parcelHelpers.interopDefault(_utilsJs);
-var _parseHeadersJs = require("../helpers/parseHeaders.js");
-var _parseHeadersJsDefault = parcelHelpers.interopDefault(_parseHeadersJs);
 'use strict';
-const $internals = Symbol('internals');
-function normalizeHeader(header) {
-    return header && String(header).trim().toLowerCase();
-}
-function normalizeValue(value) {
-    if (value === false || value == null) return value;
-    return (0, _utilsJsDefault.default).isArray(value) ? value.map(normalizeValue) : String(value);
-}
-function parseTokens(str) {
-    const tokens = Object.create(null);
-    const tokensRE = /([^\s,;=]+)\s*(?:=\s*([^,;]+))?/g;
-    let match;
-    while(match = tokensRE.exec(str))tokens[match[1]] = match[2];
-    return tokens;
-}
-const isValidHeaderName = (str)=>/^[-_a-zA-Z0-9^`|~,!#$%&'*+.]+$/.test(str.trim());
-function matchHeaderValue(context, value, header, filter, isHeaderNameFilter) {
-    if ((0, _utilsJsDefault.default).isFunction(filter)) return filter.call(this, value, header);
-    if (isHeaderNameFilter) value = header;
-    if (!(0, _utilsJsDefault.default).isString(value)) return;
-    if ((0, _utilsJsDefault.default).isString(filter)) return value.indexOf(filter) !== -1;
-    if ((0, _utilsJsDefault.default).isRegExp(filter)) return filter.test(value);
-}
-function formatHeader(header) {
-    return header.trim().toLowerCase().replace(/([a-z\d])(\w*)/g, (w, char, str)=>{
-        return char.toUpperCase() + str;
-    });
-}
-function buildAccessors(obj, header) {
-    const accessorName = (0, _utilsJsDefault.default).toCamelCase(' ' + header);
-    [
-        'get',
-        'set',
-        'has'
-    ].forEach((methodName)=>{
-        Object.defineProperty(obj, methodName + accessorName, {
-            value: function(arg1, arg2, arg3) {
-                return this[methodName].call(this, header, arg1, arg2, arg3);
-            },
-            configurable: true
-        });
-    });
-}
-class AxiosHeaders {
-    constructor(headers){
-        headers && this.set(headers);
-    }
-    set(header, valueOrRewrite, rewrite) {
-        const self = this;
-        function setHeader(_value, _header, _rewrite) {
-            const lHeader = normalizeHeader(_header);
-            if (!lHeader) throw new Error('header name must be a non-empty string');
-            const key = (0, _utilsJsDefault.default).findKey(self, lHeader);
-            if (!key || self[key] === undefined || _rewrite === true || _rewrite === undefined && self[key] !== false) self[key || _header] = normalizeValue(_value);
-        }
-        const setHeaders = (headers, _rewrite)=>(0, _utilsJsDefault.default).forEach(headers, (_value, _header)=>setHeader(_value, _header, _rewrite));
-        if ((0, _utilsJsDefault.default).isPlainObject(header) || header instanceof this.constructor) setHeaders(header, valueOrRewrite);
-        else if ((0, _utilsJsDefault.default).isString(header) && (header = header.trim()) && !isValidHeaderName(header)) setHeaders((0, _parseHeadersJsDefault.default)(header), valueOrRewrite);
-        else if ((0, _utilsJsDefault.default).isHeaders(header)) for (const [key, value] of header.entries())setHeader(value, key, rewrite);
-        else header != null && setHeader(valueOrRewrite, header, rewrite);
-        return this;
-    }
-    get(header, parser) {
-        header = normalizeHeader(header);
-        if (header) {
-            const key = (0, _utilsJsDefault.default).findKey(this, header);
-            if (key) {
-                const value = this[key];
-                if (!parser) return value;
-                if (parser === true) return parseTokens(value);
-                if ((0, _utilsJsDefault.default).isFunction(parser)) return parser.call(this, value, key);
-                if ((0, _utilsJsDefault.default).isRegExp(parser)) return parser.exec(value);
-                throw new TypeError('parser must be boolean|regexp|function');
-            }
-        }
-    }
-    has(header, matcher) {
-        header = normalizeHeader(header);
-        if (header) {
-            const key = (0, _utilsJsDefault.default).findKey(this, header);
-            return !!(key && this[key] !== undefined && (!matcher || matchHeaderValue(this, this[key], key, matcher)));
-        }
-        return false;
-    }
-    delete(header, matcher) {
-        const self = this;
-        let deleted = false;
-        function deleteHeader(_header) {
-            _header = normalizeHeader(_header);
-            if (_header) {
-                const key = (0, _utilsJsDefault.default).findKey(self, _header);
-                if (key && (!matcher || matchHeaderValue(self, self[key], key, matcher))) {
-                    delete self[key];
-                    deleted = true;
-                }
-            }
-        }
-        if ((0, _utilsJsDefault.default).isArray(header)) header.forEach(deleteHeader);
-        else deleteHeader(header);
-        return deleted;
-    }
-    clear(matcher) {
-        const keys = Object.keys(this);
-        let i = keys.length;
-        let deleted = false;
-        while(i--){
-            const key = keys[i];
-            if (!matcher || matchHeaderValue(this, this[key], key, matcher, true)) {
-                delete this[key];
-                deleted = true;
-            }
-        }
-        return deleted;
-    }
-    normalize(format) {
-        const self = this;
-        const headers = {};
-        (0, _utilsJsDefault.default).forEach(this, (value, header)=>{
-            const key = (0, _utilsJsDefault.default).findKey(headers, header);
-            if (key) {
-                self[key] = normalizeValue(value);
-                delete self[header];
-                return;
-            }
-            const normalized = format ? formatHeader(header) : String(header).trim();
-            if (normalized !== header) delete self[header];
-            self[normalized] = normalizeValue(value);
-            headers[normalized] = true;
-        });
-        return this;
-    }
-    concat(...targets) {
-        return this.constructor.concat(this, ...targets);
-    }
-    toJSON(asStrings) {
-        const obj = Object.create(null);
-        (0, _utilsJsDefault.default).forEach(this, (value, header)=>{
-            value != null && value !== false && (obj[header] = asStrings && (0, _utilsJsDefault.default).isArray(value) ? value.join(', ') : value);
-        });
-        return obj;
-    }
-    [Symbol.iterator]() {
-        return Object.entries(this.toJSON())[Symbol.iterator]();
-    }
-    toString() {
-        return Object.entries(this.toJSON()).map(([header, value])=>header + ': ' + value).join('\n');
-    }
-    get [Symbol.toStringTag]() {
-        return 'AxiosHeaders';
-    }
-    static from(thing) {
-        return thing instanceof this ? thing : new this(thing);
-    }
-    static concat(first, ...targets) {
-        const computed = new this(first);
-        targets.forEach((target)=>computed.set(target));
-        return computed;
-    }
-    static accessor(header) {
-        const internals = this[$internals] = this[$internals] = {
-            accessors: {}
-        };
-        const accessors = internals.accessors;
-        const prototype = this.prototype;
-        function defineAccessor(_header) {
-            const lHeader = normalizeHeader(_header);
-            if (!accessors[lHeader]) {
-                buildAccessors(prototype, _header);
-                accessors[lHeader] = true;
-            }
-        }
-        (0, _utilsJsDefault.default).isArray(header) ? header.forEach(defineAccessor) : defineAccessor(header);
-        return this;
-    }
-}
-AxiosHeaders.accessor([
-    'Content-Type',
-    'Content-Length',
-    'Accept',
-    'Accept-Encoding',
-    'User-Agent',
-    'Authorization'
+const methodList = Object.freeze([
+    'get',
+    'delete',
+    'head',
+    'options',
+    'post',
+    'put',
+    'patch',
+    'purge',
+    'link',
+    'unlink',
+    'query'
 ]);
-// reserved names hotfix
-(0, _utilsJsDefault.default).reduceDescriptors(AxiosHeaders.prototype, ({ value }, key)=>{
-    let mapped = key[0].toUpperCase() + key.slice(1); // map `set` => `Set`
-    return {
-        get: ()=>value,
-        set (headerValue) {
-            this[mapped] = headerValue;
-        }
-    };
-});
-(0, _utilsJsDefault.default).freezeMethods(AxiosHeaders);
-exports.default = AxiosHeaders;
+exports.default = methodList;
 
-},{"../utils.js":"5By4s","../helpers/parseHeaders.js":"kqDd5","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"kqDd5":[function(require,module,exports,__globalThis) {
-var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
-parcelHelpers.defineInteropFlag(exports);
-var _utilsJs = require("./../utils.js");
-var _utilsJsDefault = parcelHelpers.interopDefault(_utilsJs);
-'use strict';
-// RawAxiosHeaders whose duplicates are ignored by node
-// c.f. https://nodejs.org/api/http.html#http_message_headers
-const ignoreDuplicateOf = (0, _utilsJsDefault.default).toObjectSet([
-    'age',
-    'authorization',
-    'content-length',
-    'content-type',
-    'etag',
-    'expires',
-    'from',
-    'host',
-    'if-modified-since',
-    'if-unmodified-since',
-    'last-modified',
-    'location',
-    'max-forwards',
-    'proxy-authorization',
-    'referer',
-    'retry-after',
-    'user-agent'
-]);
-/**
- * Parse headers into an object
- *
- * ```
- * Date: Wed, 27 Aug 2014 08:58:49 GMT
- * Content-Type: application/json
- * Connection: keep-alive
- * Transfer-Encoding: chunked
- * ```
- *
- * @param {String} rawHeaders Headers needing to be parsed
- *
- * @returns {Object} Headers parsed into an object
- */ exports.default = (rawHeaders)=>{
-    const parsed = {};
-    let key;
-    let val;
-    let i;
-    rawHeaders && rawHeaders.split('\n').forEach(function parser(line) {
-        i = line.indexOf(':');
-        key = line.substring(0, i).trim().toLowerCase();
-        val = line.substring(i + 1).trim();
-        if (!key || parsed[key] && ignoreDuplicateOf[key]) return;
-        if (key === 'set-cookie') {
-            if (parsed[key]) parsed[key].push(val);
-            else parsed[key] = [
-                val
-            ];
-        } else parsed[key] = parsed[key] ? parsed[key] + ', ' + val : val;
-    });
-    return parsed;
-};
-
-},{"./../utils.js":"5By4s","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"a0VmF":[function(require,module,exports,__globalThis) {
+},{"@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"a0VmF":[function(require,module,exports,__globalThis) {
 var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 parcelHelpers.defineInteropFlag(exports);
 parcelHelpers.export(exports, "default", ()=>isCancel);
@@ -10630,28 +9866,25 @@ var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 parcelHelpers.defineInteropFlag(exports);
 var _axiosErrorJs = require("../core/AxiosError.js");
 var _axiosErrorJsDefault = parcelHelpers.interopDefault(_axiosErrorJs);
-var _utilsJs = require("../utils.js");
-var _utilsJsDefault = parcelHelpers.interopDefault(_utilsJs);
 'use strict';
-/**
- * A `CanceledError` is an object that is thrown when an operation is canceled.
- *
- * @param {string=} message The message.
- * @param {Object=} config The config.
- * @param {Object=} request The request.
- *
- * @returns {CanceledError} The created error.
- */ function CanceledError(message, config, request) {
-    // eslint-disable-next-line no-eq-null,eqeqeq
-    (0, _axiosErrorJsDefault.default).call(this, message == null ? 'canceled' : message, (0, _axiosErrorJsDefault.default).ERR_CANCELED, config, request);
-    this.name = 'CanceledError';
+class CanceledError extends (0, _axiosErrorJsDefault.default) {
+    /**
+   * A `CanceledError` is an object that is thrown when an operation is canceled.
+   *
+   * @param {string=} message The message.
+   * @param {Object=} config The config.
+   * @param {Object=} request The request.
+   *
+   * @returns {CanceledError} The created error.
+   */ constructor(message, config, request){
+        super(message == null ? 'canceled' : message, (0, _axiosErrorJsDefault.default).ERR_CANCELED, config, request);
+        this.name = 'CanceledError';
+        this.__CANCEL__ = true;
+    }
 }
-(0, _utilsJsDefault.default).inherits(CanceledError, (0, _axiosErrorJsDefault.default), {
-    __CANCEL__: true
-});
 exports.default = CanceledError;
 
-},{"../core/AxiosError.js":"3u8Tl","../utils.js":"5By4s","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"d7JxI":[function(require,module,exports,__globalThis) {
+},{"../core/AxiosError.js":"3u8Tl","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"d7JxI":[function(require,module,exports,__globalThis) {
 var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 parcelHelpers.defineInteropFlag(exports);
 var _utilsJs = require("../utils.js");
@@ -10661,66 +9894,120 @@ var _httpJsDefault = parcelHelpers.interopDefault(_httpJs);
 var _xhrJs = require("./xhr.js");
 var _xhrJsDefault = parcelHelpers.interopDefault(_xhrJs);
 var _fetchJs = require("./fetch.js");
-var _fetchJsDefault = parcelHelpers.interopDefault(_fetchJs);
 var _axiosErrorJs = require("../core/AxiosError.js");
 var _axiosErrorJsDefault = parcelHelpers.interopDefault(_axiosErrorJs);
-const knownAdapters = {
+/**
+ * Known adapters mapping.
+ * Provides environment-specific adapters for Axios:
+ * - `http` for Node.js
+ * - `xhr` for browsers
+ * - `fetch` for fetch API-based requests
+ *
+ * @type {Object<string, Function|Object>}
+ */ const knownAdapters = {
     http: (0, _httpJsDefault.default),
     xhr: (0, _xhrJsDefault.default),
-    fetch: (0, _fetchJsDefault.default)
+    fetch: {
+        get: _fetchJs.getFetch
+    }
 };
+// Assign adapter names for easier debugging and identification
 (0, _utilsJsDefault.default).forEach(knownAdapters, (fn, value)=>{
     if (fn) {
         try {
+            // Null-proto descriptors so a polluted Object.prototype.get cannot turn
+            // these data descriptors into accessor descriptors on the way in.
             Object.defineProperty(fn, 'name', {
+                __proto__: null,
                 value
             });
         } catch (e) {
         // eslint-disable-next-line no-empty
         }
         Object.defineProperty(fn, 'adapterName', {
+            __proto__: null,
             value
         });
     }
 });
-const renderReason = (reason)=>`- ${reason}`;
-const isResolvedHandle = (adapter)=>(0, _utilsJsDefault.default).isFunction(adapter) || adapter === null || adapter === false;
-exports.default = {
-    getAdapter: (adapters)=>{
-        adapters = (0, _utilsJsDefault.default).isArray(adapters) ? adapters : [
-            adapters
-        ];
-        const { length } = adapters;
-        let nameOrAdapter;
-        let adapter;
-        const rejectedReasons = {};
-        for(let i = 0; i < length; i++){
-            nameOrAdapter = adapters[i];
-            let id;
-            adapter = nameOrAdapter;
-            if (!isResolvedHandle(nameOrAdapter)) {
-                adapter = knownAdapters[(id = String(nameOrAdapter)).toLowerCase()];
-                if (adapter === undefined) throw new (0, _axiosErrorJsDefault.default)(`Unknown adapter '${id}'`);
-            }
-            if (adapter) break;
-            rejectedReasons[id || '#' + i] = adapter;
+/**
+ * Render a rejection reason string for unknown or unsupported adapters
+ *
+ * @param {string} reason
+ * @returns {string}
+ */ const renderReason = (reason)=>`- ${reason}`;
+/**
+ * Check if the adapter is resolved (function, null, or false)
+ *
+ * @param {Function|null|false} adapter
+ * @returns {boolean}
+ */ const isResolvedHandle = (adapter)=>(0, _utilsJsDefault.default).isFunction(adapter) || adapter === null || adapter === false;
+/**
+ * Get the first suitable adapter from the provided list.
+ * Tries each adapter in order until a supported one is found.
+ * Throws an AxiosError if no adapter is suitable.
+ *
+ * @param {Array<string|Function>|string|Function} adapters - Adapter(s) by name or function.
+ * @param {Object} config - Axios request configuration
+ * @throws {AxiosError} If no suitable adapter is available
+ * @returns {Function} The resolved adapter function
+ */ function getAdapter(adapters, config) {
+    adapters = (0, _utilsJsDefault.default).isArray(adapters) ? adapters : [
+        adapters
+    ];
+    const { length } = adapters;
+    let nameOrAdapter;
+    let adapter;
+    const rejectedReasons = {};
+    for(let i = 0; i < length; i++){
+        nameOrAdapter = adapters[i];
+        let id;
+        adapter = nameOrAdapter;
+        if (!isResolvedHandle(nameOrAdapter)) {
+            adapter = knownAdapters[(id = String(nameOrAdapter)).toLowerCase()];
+            if (adapter === undefined) throw new (0, _axiosErrorJsDefault.default)(`Unknown adapter '${id}'`);
         }
-        if (!adapter) {
-            const reasons = Object.entries(rejectedReasons).map(([id, state])=>`adapter ${id} ` + (state === false ? 'is not supported by the environment' : 'is not available in the build'));
-            let s = length ? reasons.length > 1 ? 'since :\n' + reasons.map(renderReason).join('\n') : ' ' + renderReason(reasons[0]) : 'as no adapter specified';
-            throw new (0, _axiosErrorJsDefault.default)(`There is no suitable adapter to dispatch the request ` + s, 'ERR_NOT_SUPPORT');
-        }
-        return adapter;
-    },
-    adapters: knownAdapters
+        if (adapter && ((0, _utilsJsDefault.default).isFunction(adapter) || (adapter = adapter.get(config)))) break;
+        rejectedReasons[id || '#' + i] = adapter;
+    }
+    if (!adapter) {
+        const reasons = Object.entries(rejectedReasons).map(([id, state])=>`adapter ${id} ` + (state === false ? 'is not supported by the environment' : 'is not available in the build'));
+        let s = length ? reasons.length > 1 ? 'since :\n' + reasons.map(renderReason).join('\n') : ' ' + renderReason(reasons[0]) : 'as no adapter specified';
+        throw new (0, _axiosErrorJsDefault.default)(`There is no suitable adapter to dispatch the request ` + s, (0, _axiosErrorJsDefault.default).ERR_NOT_SUPPORT);
+    }
+    return adapter;
+}
+/**
+ * Check whether a resolved adapter function is one of the built-in adapters.
+ *
+ * @param {Function} adapter The adapter resolved by `getAdapter`
+ * @returns {boolean} `true` for the built-in `xhr`, `http` or `fetch` adapter
+ */ function isBuiltinAdapter(adapter) {
+    return !!adapter && (adapter === knownAdapters.xhr || adapter === knownAdapters.http || _fetchJs.isFetchAdapter(adapter));
+}
+/**
+ * Exports Axios adapters and utility to resolve an adapter
+ */ exports.default = {
+    /**
+   * Resolve an adapter from a list of adapter names or functions.
+   * @type {Function}
+   */ getAdapter,
+    /**
+   * Check whether a resolved adapter is a built-in one.
+   * @type {Function}
+   */ isBuiltinAdapter,
+    /**
+   * Exposes all known adapters
+   * @type {Object<string, Function|Object>}
+   */ adapters: knownAdapters
 };
 
 },{"../utils.js":"5By4s","./http.js":"aFlee","./xhr.js":"ldm57","./fetch.js":"lVBFV","../core/AxiosError.js":"3u8Tl","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"ldm57":[function(require,module,exports,__globalThis) {
 var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 parcelHelpers.defineInteropFlag(exports);
-var _utilsJs = require("./../utils.js");
+var _utilsJs = require("../utils.js");
 var _utilsJsDefault = parcelHelpers.interopDefault(_utilsJs);
-var _settleJs = require("./../core/settle.js");
+var _settleJs = require("../core/settle.js");
 var _settleJsDefault = parcelHelpers.interopDefault(_settleJs);
 var _transitionalJs = require("../defaults/transitional.js");
 var _transitionalJsDefault = parcelHelpers.interopDefault(_transitionalJs);
@@ -10728,28 +10015,69 @@ var _axiosErrorJs = require("../core/AxiosError.js");
 var _axiosErrorJsDefault = parcelHelpers.interopDefault(_axiosErrorJs);
 var _canceledErrorJs = require("../cancel/CanceledError.js");
 var _canceledErrorJsDefault = parcelHelpers.interopDefault(_canceledErrorJs);
+var _normalizeURLForProtocolCheckJs = require("../helpers/normalizeURLForProtocolCheck.js");
+var _normalizeURLForProtocolCheckJsDefault = parcelHelpers.interopDefault(_normalizeURLForProtocolCheckJs);
 var _parseProtocolJs = require("../helpers/parseProtocol.js");
 var _parseProtocolJsDefault = parcelHelpers.interopDefault(_parseProtocolJs);
 var _indexJs = require("../platform/index.js");
 var _indexJsDefault = parcelHelpers.interopDefault(_indexJs);
 var _axiosHeadersJs = require("../core/AxiosHeaders.js");
 var _axiosHeadersJsDefault = parcelHelpers.interopDefault(_axiosHeadersJs);
+var _cookiesJs = require("../helpers/cookies.js");
+var _cookiesJsDefault = parcelHelpers.interopDefault(_cookiesJs);
 var _progressEventReducerJs = require("../helpers/progressEventReducer.js");
 var _resolveConfigJs = require("../helpers/resolveConfig.js");
 var _resolveConfigJsDefault = parcelHelpers.interopDefault(_resolveConfigJs);
+var _sanitizeHeaderValueJs = require("../helpers/sanitizeHeaderValue.js");
 const isXHRAdapterSupported = typeof XMLHttpRequest !== 'undefined';
 exports.default = isXHRAdapterSupported && function(config) {
     return new Promise(function dispatchXhrRequest(resolve, reject) {
-        const _config = (0, _resolveConfigJsDefault.default)(config);
+        let useAsyncXsrf;
+        try {
+            const store = (0, _indexJsDefault.default).hasStandardBrowserEnv && typeof window !== 'undefined' && window.cookieStore;
+            useAsyncXsrf = store && (0, _utilsJsDefault.default).isFunction(store.get);
+        } catch (e) {
+        // A restricted Cookie Store getter must retain the synchronous fallback.
+        }
+        let xsrfCookieName;
+        const _config = (0, _resolveConfigJsDefault.default)(config, useAsyncXsrf ? (name)=>{
+            xsrfCookieName = name;
+            return null;
+        } : undefined);
         let requestData = _config.data;
         const requestHeaders = (0, _axiosHeadersJsDefault.default).from(_config.headers).normalize();
         let { responseType, onUploadProgress, onDownloadProgress } = _config;
         let onCanceled;
+        let timeoutId;
         let uploadThrottled, downloadThrottled;
-        let flushUpload, flushDownload;
+        let flushUpload, flushDownload, flushDownloadWithEvent;
         function done() {
-            flushUpload && flushUpload(); // flush events
-            flushDownload && flushDownload(); // flush events
+            clearTimeout(timeoutId);
+            // A final progress callback must not prevent the remaining cleanup.
+            // Report errors asynchronously, as onloadend and the throttle timer do.
+            try {
+                flushUpload && flushUpload(); // flush events
+            } catch (err) {
+                setTimeout(()=>{
+                    throw err;
+                });
+            }
+            try {
+                flushDownload && flushDownload(); // flush events
+            } catch (err) {
+                setTimeout(()=>{
+                    throw err;
+                });
+            }
+            // A flush can synchronously cancel the request and reenter done().
+            // In that case the inner call has already detached these listeners.
+            if (request) {
+                downloadThrottled && request.removeEventListener('progress', downloadThrottled);
+                if (request.upload) {
+                    uploadThrottled && request.upload.removeEventListener('progress', uploadThrottled);
+                    flushUpload && request.upload.removeEventListener('loadend', flushUpload);
+                }
+            }
             _config.cancelToken && _config.cancelToken.unsubscribe(onCanceled);
             _config.signal && _config.signal.removeEventListener('abort', onCanceled);
         }
@@ -10757,7 +10085,37 @@ exports.default = isXHRAdapterSupported && function(config) {
         request.open(_config.method.toUpperCase(), _config.url, true);
         // Set the request timeout in MS
         request.timeout = _config.timeout;
-        function onloadend() {
+        function onloadend(event) {
+            if (!request) return;
+            // Status 0 means no response was received, which onerror and onabort normally
+            // reject before this runs. Firefox 152 fires only readystatechange and loadend for
+            // navigation-canceled requests (https://bugzilla.mozilla.org/show_bug.cgi?id=1505389),
+            // leaving settle() to resolve them as an empty success. ECONNABORTED is the error
+            // onabort raised on Firefox 151. Reads over file:, which some environments report as
+            // status 0 on success, are excluded by the request URL's scheme after browser-style
+            // preprocessing, by the page origin's scheme for relative URLs (which inherit it), or
+            // by responseURL where implemented.
+            if (request.status === 0 && ((0, _parseProtocolJsDefault.default)((0, _normalizeURLForProtocolCheckJsDefault.default)(_config.url)) || (0, _parseProtocolJsDefault.default)((0, _indexJsDefault.default).origin)) !== 'file' && !(request.responseURL && request.responseURL.startsWith('file:'))) {
+                reject(new (0, _axiosErrorJsDefault.default)('Request aborted', (0, _axiosErrorJsDefault.default).ECONNABORTED, config, request));
+                done();
+                // Clean up request
+                request = null;
+                return;
+            }
+            // When loadend is still dispatching, flushing with it gives progress
+            // listeners a final delivery whose event has a live target. The legacy
+            // ready-state fallback has no event, so replay its pending progress.
+            // A throwing listener must not block settlement; rethrow asynchronously,
+            // matching how listener errors surface on the throttle timer path.
+            try {
+                if (event) flushDownloadWithEvent && flushDownloadWithEvent(event);
+                else flushDownload && flushDownload();
+            } catch (err) {
+                setTimeout(()=>{
+                    throw err;
+                });
+            }
+            // A final progress callback can cancel the request synchronously.
             if (!request) return;
             // Prepare the response
             const responseHeaders = (0, _axiosHeadersJsDefault.default).from('getAllResponseHeaders' in request && request.getAllResponseHeaders());
@@ -10789,7 +10147,7 @@ exports.default = isXHRAdapterSupported && function(config) {
             // handled by onerror instead
             // With one exception: request that using file: protocol, most browsers
             // will return status as 0 even though it's a successful request
-            if (request.status === 0 && !(request.responseURL && request.responseURL.indexOf('file:') === 0)) return;
+            if (request.status === 0 && !(request.responseURL && request.responseURL.startsWith('file:'))) return;
             // readystate handler is calling before onerror or ontimeout handlers,
             // so we should call onloadend on the next 'tick'
             setTimeout(onloadend);
@@ -10798,39 +10156,43 @@ exports.default = isXHRAdapterSupported && function(config) {
         request.onabort = function handleAbort() {
             if (!request) return;
             reject(new (0, _axiosErrorJsDefault.default)('Request aborted', (0, _axiosErrorJsDefault.default).ECONNABORTED, config, request));
+            done();
             // Clean up request
             request = null;
         };
         // Handle low level network errors
-        request.onerror = function handleError() {
-            // Real errors are hidden from us by the browser
-            // onerror should only fire if it's a network error
-            reject(new (0, _axiosErrorJsDefault.default)('Network Error', (0, _axiosErrorJsDefault.default).ERR_NETWORK, config, request));
-            // Clean up request
+        request.onerror = function handleError(event) {
+            // Browsers deliver a ProgressEvent in XHR onerror
+            // (message may be empty; when present, surface it)
+            // See https://developer.mozilla.org/docs/Web/API/XMLHttpRequest/error_event
+            const msg = event && event.message ? event.message : 'Network Error';
+            const err = new (0, _axiosErrorJsDefault.default)(msg, (0, _axiosErrorJsDefault.default).ERR_NETWORK, config, request);
+            // attach the underlying event for consumers who want details
+            err.event = event || null;
+            reject(err);
+            done();
             request = null;
         };
         // Handle timeout
         request.ontimeout = function handleTimeout() {
+            if (!request) return;
             let timeoutErrorMessage = _config.timeout ? 'timeout of ' + _config.timeout + 'ms exceeded' : 'timeout exceeded';
             const transitional = _config.transitional || (0, _transitionalJsDefault.default);
             if (_config.timeoutErrorMessage) timeoutErrorMessage = _config.timeoutErrorMessage;
             reject(new (0, _axiosErrorJsDefault.default)(timeoutErrorMessage, transitional.clarifyTimeoutError ? (0, _axiosErrorJsDefault.default).ETIMEDOUT : (0, _axiosErrorJsDefault.default).ECONNABORTED, config, request));
+            done();
             // Clean up request
             request = null;
         };
         // Remove Content-Type if data is undefined
         requestData === undefined && requestHeaders.setContentType(null);
-        // Add headers to the request
-        if ('setRequestHeader' in request) (0, _utilsJsDefault.default).forEach(requestHeaders.toJSON(), function setRequestHeader(val, key) {
-            request.setRequestHeader(key, val);
-        });
         // Add withCredentials to request if needed
         if (!(0, _utilsJsDefault.default).isUndefined(_config.withCredentials)) request.withCredentials = !!_config.withCredentials;
         // Add responseType to request if needed
         if (responseType && responseType !== 'json') request.responseType = _config.responseType;
         // Handle progress if needed
         if (onDownloadProgress) {
-            [downloadThrottled, flushDownload] = (0, _progressEventReducerJs.progressEventReducer)(onDownloadProgress, true);
+            [downloadThrottled, flushDownload, flushDownloadWithEvent] = (0, _progressEventReducerJs.progressEventReducer)(onDownloadProgress, true);
             request.addEventListener('progress', downloadThrottled);
         }
         // Not all browsers support upload events
@@ -10845,23 +10207,74 @@ exports.default = isXHRAdapterSupported && function(config) {
             onCanceled = (cancel)=>{
                 if (!request) return;
                 reject(!cancel || cancel.type ? new (0, _canceledErrorJsDefault.default)(null, config, request) : cancel);
-                request.abort();
+                const xhr = request;
+                done();
                 request = null;
+                xhr.abort();
             };
             _config.cancelToken && _config.cancelToken.subscribe(onCanceled);
+            if (!request) return;
             if (_config.signal) _config.signal.aborted ? onCanceled() : _config.signal.addEventListener('abort', onCanceled);
         }
+        if (!request) return;
         const protocol = (0, _parseProtocolJsDefault.default)(_config.url);
-        if (protocol && (0, _indexJsDefault.default).protocols.indexOf(protocol) === -1) {
+        if (protocol && !(0, _indexJsDefault.default).protocols.includes(protocol)) {
             reject(new (0, _axiosErrorJsDefault.default)('Unsupported protocol ' + protocol + ':', (0, _axiosErrorJsDefault.default).ERR_BAD_REQUEST, config));
+            done();
             return;
         }
-        // Send the request
-        request.send(requestData || null);
+        const sendRequest = ()=>{
+            if (!request) return;
+            // Apply headers after an asynchronous XSRF read so existing headers are
+            // replaced through AxiosHeaders rather than appended by the native XHR.
+            if ('setRequestHeader' in request) (0, _utilsJsDefault.default).forEach((0, _sanitizeHeaderValueJs.toByteStringHeaderObject)(requestHeaders), function setRequestHeader(val, key) {
+                request.setRequestHeader(key, val);
+            });
+            request.send(requestData || null);
+        };
+        if (xsrfCookieName) {
+            // Native XHR timeout starts at send(). Cover cookie preparation and the
+            // subsequent request with the same budget and existing timeout handler.
+            const now = typeof performance !== 'undefined' && (0, _utilsJsDefault.default).isFunction(performance.now) ? ()=>performance.now() : Date.now;
+            const deadline = request.timeout > 0 ? now() + Number(request.timeout) : undefined;
+            const abortOnTimeout = ()=>{
+                if (!request) return;
+                const xhr = request;
+                xhr.ontimeout();
+                xhr.abort();
+            };
+            if (deadline !== undefined) {
+                const scheduleTimeout = ()=>{
+                    const remaining = deadline - now();
+                    if (remaining > 0) // Browser timers overflow above the signed 32-bit delay limit.
+                    timeoutId = setTimeout(scheduleTimeout, Math.min(remaining, 0x7fffffff));
+                    else abortOnTimeout();
+                };
+                scheduleTimeout();
+            }
+            (0, _cookiesJsDefault.default).readAsync(xsrfCookieName).then((value)=>{
+                if (!request) return;
+                // Promise callbacks may run before an overdue timer after a busy task.
+                if (deadline !== undefined && now() >= deadline) {
+                    abortOnTimeout();
+                    return;
+                }
+                if (value) {
+                    const headerName = (0, _utilsJsDefault.default).hasOwnProp(_config, 'xsrfHeaderName') && _config.xsrfHeaderName;
+                    requestHeaders.set(headerName, value);
+                }
+                sendRequest();
+            }).catch((error)=>{
+                if (!request) return;
+                reject((0, _axiosErrorJsDefault.default).from(error, null, config, request));
+                done();
+                request = null;
+            });
+        } else sendRequest();
     });
 };
 
-},{"./../utils.js":"5By4s","./../core/settle.js":"dD9aC","../defaults/transitional.js":"lM32f","../core/AxiosError.js":"3u8Tl","../cancel/CanceledError.js":"9PwCG","../helpers/parseProtocol.js":"7NfWU","../platform/index.js":"7tDev","../core/AxiosHeaders.js":"cgSSx","../helpers/progressEventReducer.js":"bN9Fp","../helpers/resolveConfig.js":"l0e6d","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"dD9aC":[function(require,module,exports,__globalThis) {
+},{"../utils.js":"5By4s","../core/settle.js":"dD9aC","../defaults/transitional.js":"lM32f","../core/AxiosError.js":"3u8Tl","../cancel/CanceledError.js":"9PwCG","../helpers/normalizeURLForProtocolCheck.js":"h0Skl","../helpers/parseProtocol.js":"7NfWU","../platform/index.js":"7tDev","../core/AxiosHeaders.js":"cgSSx","../helpers/cookies.js":"4WJjt","../helpers/progressEventReducer.js":"bN9Fp","../helpers/resolveConfig.js":"l0e6d","../helpers/sanitizeHeaderValue.js":"fSESK","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"dD9aC":[function(require,module,exports,__globalThis) {
 var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 parcelHelpers.defineInteropFlag(exports);
 parcelHelpers.export(exports, "default", ()=>settle);
@@ -10871,23 +10284,104 @@ var _axiosErrorJsDefault = parcelHelpers.interopDefault(_axiosErrorJs);
 function settle(resolve, reject, response) {
     const validateStatus = response.config.validateStatus;
     if (!response.status || !validateStatus || validateStatus(response.status)) resolve(response);
-    else reject(new (0, _axiosErrorJsDefault.default)('Request failed with status code ' + response.status, [
-        (0, _axiosErrorJsDefault.default).ERR_BAD_REQUEST,
-        (0, _axiosErrorJsDefault.default).ERR_BAD_RESPONSE
-    ][Math.floor(response.status / 100) - 4], response.config, response.request, response));
+    else reject(new (0, _axiosErrorJsDefault.default)('Request failed with status code ' + response.status, response.status >= 400 && response.status < 500 ? (0, _axiosErrorJsDefault.default).ERR_BAD_REQUEST : (0, _axiosErrorJsDefault.default).ERR_BAD_RESPONSE, response.config, response.request, response));
 }
 
-},{"./AxiosError.js":"3u8Tl","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"7NfWU":[function(require,module,exports,__globalThis) {
+},{"./AxiosError.js":"3u8Tl","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"h0Skl":[function(require,module,exports,__globalThis) {
+var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
+parcelHelpers.defineInteropFlag(exports);
+parcelHelpers.export(exports, "default", ()=>normalizeURLForProtocolCheck);
+'use strict';
+const urlParserControlCharacters = /[\t\n\r]/g;
+function normalizeURLForProtocolCheck(url) {
+    if (typeof url !== 'string') return url;
+    let start = 0;
+    while(start < url.length && url.charCodeAt(start) <= 0x20)start++;
+    return url.slice(start).replace(urlParserControlCharacters, '');
+}
+
+},{"@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"7NfWU":[function(require,module,exports,__globalThis) {
 var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 parcelHelpers.defineInteropFlag(exports);
 parcelHelpers.export(exports, "default", ()=>parseProtocol);
 'use strict';
 function parseProtocol(url) {
-    const match = /^([-+\w]{1,25})(:?\/\/|:)/.exec(url);
-    return match && match[1] || '';
+    const match = /^([-+\w]{1,25}):(?:\/\/)?/.exec(url);
+    return match && match[1].toLowerCase() || '';
 }
 
-},{"@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"bN9Fp":[function(require,module,exports,__globalThis) {
+},{"@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"4WJjt":[function(require,module,exports,__globalThis) {
+var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
+parcelHelpers.defineInteropFlag(exports);
+var _utilsJs = require("../utils.js");
+var _utilsJsDefault = parcelHelpers.interopDefault(_utilsJs);
+var _indexJs = require("../platform/index.js");
+var _indexJsDefault = parcelHelpers.interopDefault(_indexJs);
+const decodeCookieValue = (value)=>{
+    try {
+        return decodeURIComponent(value);
+    } catch (e) {
+        return value;
+    }
+};
+exports.default = (0, _indexJsDefault.default).hasStandardBrowserEnv ? {
+    write (name, value, expires, path, domain, secure, sameSite) {
+        if (typeof document === 'undefined') return;
+        const cookie = [
+            `${name}=${encodeURIComponent(value)}`
+        ];
+        if ((0, _utilsJsDefault.default).isNumber(expires)) cookie.push(`expires=${new Date(expires).toUTCString()}`);
+        if ((0, _utilsJsDefault.default).isString(path)) cookie.push(`path=${path}`);
+        if ((0, _utilsJsDefault.default).isString(domain)) cookie.push(`domain=${domain}`);
+        if (secure === true) cookie.push('secure');
+        if ((0, _utilsJsDefault.default).isString(sameSite)) cookie.push(`SameSite=${sameSite}`);
+        document.cookie = cookie.join('; ');
+    },
+    read (name) {
+        if (typeof document === 'undefined') return null;
+        const cookieString = document.cookie;
+        if (!cookieString) return null;
+        // Match name=value by splitting on the semicolon separator instead of building a
+        // RegExp from `name` — interpolating an unescaped string into a RegExp would let
+        // metacharacters (e.g. `.+?` in an attacker-influenced cookie name) cause ReDoS or
+        // match the wrong cookie. Browsers may serialize cookie pairs as either ";" or
+        // "; ", so ignore optional whitespace before each cookie name.
+        const cookies = cookieString.split(';');
+        for(let i = 0; i < cookies.length; i++){
+            const cookie = cookies[i].replace(/^\s+/, '');
+            const eq = cookie.indexOf('=');
+            if (eq !== -1 && cookie.slice(0, eq) === name) return decodeCookieValue(cookie.slice(eq + 1));
+        }
+        return null;
+    },
+    async readAsync (name) {
+        try {
+            const store = typeof window !== 'undefined' && window.cookieStore;
+            if (store && (0, _utilsJsDefault.default).isFunction(store.get)) {
+                const cookie = await store.get(name);
+                // Both APIs expose stored bytes; preserve Axios's existing URI decoding.
+                return cookie ? decodeCookieValue(cookie.value) : null;
+            }
+        } catch (e) {
+        // Restricted or unavailable storage retains the synchronous fallback.
+        }
+        return this.read(name);
+    },
+    remove (name) {
+        this.write(name, '', Date.now() - 86400000, '/');
+    }
+} : {
+    write () {},
+    read () {
+        return null;
+    },
+    async readAsync () {
+        return null;
+    },
+    remove () {}
+};
+
+},{"../utils.js":"5By4s","../platform/index.js":"7tDev","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"bN9Fp":[function(require,module,exports,__globalThis) {
 var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 parcelHelpers.defineInteropFlag(exports);
 parcelHelpers.export(exports, "progressEventReducer", ()=>progressEventReducer);
@@ -10903,19 +10397,20 @@ const progressEventReducer = (listener, isDownloadStream, freq = 3)=>{
     let bytesNotified = 0;
     const _speedometer = (0, _speedometerJsDefault.default)(50, 250);
     return (0, _throttleJsDefault.default)((e)=>{
-        const loaded = e.loaded;
+        if (!e || !(0, _utilsJsDefault.default).isNumber(e.loaded)) return;
+        const rawLoaded = e.loaded;
         const total = e.lengthComputable ? e.total : undefined;
-        const progressBytes = loaded - bytesNotified;
+        const loaded = Math.max(0, total != null ? Math.min(rawLoaded, total) : rawLoaded);
+        const progressBytes = Math.max(0, loaded - bytesNotified);
         const rate = _speedometer(progressBytes);
-        const inRange = loaded <= total;
-        bytesNotified = loaded;
+        bytesNotified = Math.max(bytesNotified, loaded);
         const data = {
             loaded,
             total,
             progress: total ? loaded / total : undefined,
             bytes: progressBytes,
             rate: rate ? rate : undefined,
-            estimated: rate && total && inRange ? (total - loaded) / rate : undefined,
+            estimated: rate && total ? (total - loaded) / rate : undefined,
             event: e,
             lengthComputable: total != null,
             [isDownloadStream ? 'download' : 'upload']: true
@@ -10934,7 +10429,7 @@ const progressEventDecorator = (total, throttled)=>{
         throttled[1]
     ];
 };
-const asyncDecorator = (fn)=>(...args)=>(0, _utilsJsDefault.default).asap(()=>fn(...args));
+const asyncDecorator = (fn, scheduler = (0, _utilsJsDefault.default).asap)=>(...args)=>scheduler(()=>fn(...args));
 
 },{"./speedometer.js":"gQeo1","./throttle.js":"6fmRS","../utils.js":"5By4s","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"gQeo1":[function(require,module,exports,__globalThis) {
 var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
@@ -10979,7 +10474,7 @@ exports.default = speedometer;
  * Throttle decorator
  * @param {Function} fn
  * @param {Number} freq
- * @return {Function}
+ * @return {Array<Function>}
  */ var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 parcelHelpers.defineInteropFlag(exports);
 function throttle(fn, freq) {
@@ -10994,7 +10489,7 @@ function throttle(fn, freq) {
             clearTimeout(timer);
             timer = null;
         }
-        fn.apply(null, args);
+        fn(...args);
     };
     const throttled = (...args)=>{
         const now = Date.now();
@@ -11009,9 +10504,11 @@ function throttle(fn, freq) {
         }
     };
     const flush = ()=>lastArgs && invoke(lastArgs);
+    const flushWith = (...args)=>invoke(args);
     return [
         throttled,
-        flush
+        flush,
+        flushWith
     ];
 }
 exports.default = throttle;
@@ -11023,6 +10520,8 @@ var _indexJs = require("../platform/index.js");
 var _indexJsDefault = parcelHelpers.interopDefault(_indexJs);
 var _utilsJs = require("../utils.js");
 var _utilsJsDefault = parcelHelpers.interopDefault(_utilsJs);
+var _axiosErrorJs = require("../core/AxiosError.js");
+var _axiosErrorJsDefault = parcelHelpers.interopDefault(_axiosErrorJs);
 var _isURLSameOriginJs = require("./isURLSameOrigin.js");
 var _isURLSameOriginJsDefault = parcelHelpers.interopDefault(_isURLSameOriginJs);
 var _cookiesJs = require("./cookies.js");
@@ -11033,101 +10532,135 @@ var _mergeConfigJs = require("../core/mergeConfig.js");
 var _mergeConfigJsDefault = parcelHelpers.interopDefault(_mergeConfigJs);
 var _axiosHeadersJs = require("../core/AxiosHeaders.js");
 var _axiosHeadersJsDefault = parcelHelpers.interopDefault(_axiosHeadersJs);
+var _setFormDataHeadersJs = require("../core/setFormDataHeaders.js");
+var _setFormDataHeadersJsDefault = parcelHelpers.interopDefault(_setFormDataHeadersJs);
 var _buildURLJs = require("./buildURL.js");
 var _buildURLJsDefault = parcelHelpers.interopDefault(_buildURLJs);
-exports.default = (config)=>{
+/**
+ * Encode a UTF-8 string to a Latin-1 byte string for use with btoa().
+ * This is a modern replacement for the deprecated unescape(encodeURIComponent(str)) pattern.
+ *
+ * @param {string} str The string to encode
+ *
+ * @returns {string} UTF-8 bytes as a Latin-1 string
+ */ const encodeUTF8 = (str)=>encodeURIComponent(str).replace(/%([0-9A-F]{2})/gi, (_, hex)=>String.fromCharCode(parseInt(hex, 16)));
+const readCookie = (name)=>(0, _cookiesJsDefault.default).read(name);
+function resolveConfig(config, readXsrfCookie = readCookie) {
     const newConfig = (0, _mergeConfigJsDefault.default)({}, config);
-    let { data, withXSRFToken, xsrfHeaderName, xsrfCookieName, headers, auth } = newConfig;
+    // Read only own properties to prevent prototype pollution gadgets
+    // (e.g. Object.prototype.baseURL = 'https://evil.com').
+    const own = (key)=>(0, _utilsJsDefault.default).hasOwnProp(newConfig, key) ? newConfig[key] : undefined;
+    const data = own('data');
+    let withXSRFToken = own('withXSRFToken');
+    const xsrfHeaderName = own('xsrfHeaderName');
+    const xsrfCookieName = own('xsrfCookieName');
+    let headers = own('headers');
+    const auth = own('auth');
+    const baseURL = own('baseURL');
+    const allowAbsoluteUrls = own('allowAbsoluteUrls');
+    const url = own('url');
     newConfig.headers = headers = (0, _axiosHeadersJsDefault.default).from(headers);
-    newConfig.url = (0, _buildURLJsDefault.default)((0, _buildFullPathJsDefault.default)(newConfig.baseURL, newConfig.url), config.params, config.paramsSerializer);
+    newConfig.url = (0, _buildURLJsDefault.default)((0, _buildFullPathJsDefault.default)(baseURL, url, allowAbsoluteUrls, newConfig), own('params'), own('paramsSerializer'));
     // HTTP basic authentication
-    if (auth) headers.set('Authorization', 'Basic ' + btoa((auth.username || '') + ':' + (auth.password ? unescape(encodeURIComponent(auth.password)) : '')));
-    let contentType;
-    if ((0, _utilsJsDefault.default).isFormData(data)) {
-        if ((0, _indexJsDefault.default).hasStandardBrowserEnv || (0, _indexJsDefault.default).hasStandardBrowserWebWorkerEnv) headers.setContentType(undefined); // Let the browser set it
-        else if ((contentType = headers.getContentType()) !== false) {
-            // fix semicolon duplication issue for ReactNative FormData implementation
-            const [type, ...tokens] = contentType ? contentType.split(';').map((token)=>token.trim()).filter(Boolean) : [];
-            headers.setContentType([
-                type || 'multipart/form-data',
-                ...tokens
-            ].join('; '));
+    if (auth) {
+        const username = (0, _utilsJsDefault.default).getSafeProp(auth, 'username') || '';
+        const password = (0, _utilsJsDefault.default).getSafeProp(auth, 'password') || '';
+        const transitional = own('transitional');
+        const encodeUsername = transitional && (0, _utilsJsDefault.default).hasOwnProp(transitional, 'encodeBasicAuthUsername') && transitional.encodeBasicAuthUsername === true;
+        try {
+            headers.set('Authorization', // Preserve legacy username bytes unless the caller opts in to UTF-8.
+            'Basic ' + btoa((encodeUsername ? encodeUTF8(username) : username) + ':' + (password ? encodeUTF8(password) : '')));
+        } catch (e) {
+            throw (0, _axiosErrorJsDefault.default).from(e, (0, _axiosErrorJsDefault.default).ERR_BAD_OPTION_VALUE, config);
         }
+    }
+    if ((0, _utilsJsDefault.default).isFormData(data)) {
+        const getHeaders = (0, _utilsJsDefault.default).getSafeProp(data, 'getHeaders');
+        if ((0, _indexJsDefault.default).hasStandardBrowserEnv || (0, _indexJsDefault.default).hasStandardBrowserWebWorkerEnv || (0, _utilsJsDefault.default).isReactNative(data)) headers.setContentType(undefined); // browser/web worker/RN handles it
+        else if ((0, _utilsJsDefault.default).isFunction(getHeaders)) // Node.js FormData (like form-data package)
+        (0, _setFormDataHeadersJsDefault.default)(headers, getHeaders.call(data), own('formDataHeaderPolicy'));
     }
     // Add xsrf header
     // This is only done if running in a standard browser environment.
     // Specifically not if we're in a web worker, or react-native.
     if ((0, _indexJsDefault.default).hasStandardBrowserEnv) {
-        withXSRFToken && (0, _utilsJsDefault.default).isFunction(withXSRFToken) && (withXSRFToken = withXSRFToken(newConfig));
-        if (withXSRFToken || withXSRFToken !== false && (0, _isURLSameOriginJsDefault.default)(newConfig.url)) {
-            // Add xsrf header
-            const xsrfValue = xsrfHeaderName && xsrfCookieName && (0, _cookiesJsDefault.default).read(xsrfCookieName);
+        if ((0, _utilsJsDefault.default).isFunction(withXSRFToken)) withXSRFToken = withXSRFToken(newConfig);
+        // Strict boolean check — prevents proto-pollution gadgets (e.g. Object.prototype.withXSRFToken = 1)
+        // and misconfigurations (e.g. "false") from short-circuiting the same-origin check and leaking
+        // the XSRF token cross-origin.
+        const shouldSendXSRF = withXSRFToken === true || withXSRFToken == null && (0, _isURLSameOriginJsDefault.default)(newConfig.url);
+        if (shouldSendXSRF) {
+            const xsrfValue = xsrfHeaderName && xsrfCookieName && readXsrfCookie(xsrfCookieName);
             if (xsrfValue) headers.set(xsrfHeaderName, xsrfValue);
         }
     }
     return newConfig;
-};
+}
+exports.default = resolveConfig;
 
-},{"../platform/index.js":"7tDev","../utils.js":"5By4s","./isURLSameOrigin.js":"lxXtv","./cookies.js":"4WJjt","../core/buildFullPath.js":"1I5TW","../core/mergeConfig.js":"b85oP","../core/AxiosHeaders.js":"cgSSx","./buildURL.js":"3bwC2","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"lxXtv":[function(require,module,exports,__globalThis) {
+},{"../platform/index.js":"7tDev","../utils.js":"5By4s","../core/AxiosError.js":"3u8Tl","./isURLSameOrigin.js":"lxXtv","./cookies.js":"4WJjt","../core/buildFullPath.js":"1I5TW","../core/mergeConfig.js":"b85oP","../core/AxiosHeaders.js":"cgSSx","../core/setFormDataHeaders.js":"J0PdG","./buildURL.js":"3bwC2","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"lxXtv":[function(require,module,exports,__globalThis) {
 var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 parcelHelpers.defineInteropFlag(exports);
 var _indexJs = require("../platform/index.js");
 var _indexJsDefault = parcelHelpers.interopDefault(_indexJs);
-exports.default = (0, _indexJsDefault.default).hasStandardBrowserEnv ? ((origin, isMSIE)=>(url)=>{
-        url = new URL(url, (0, _indexJsDefault.default).origin);
-        return origin.protocol === url.protocol && origin.host === url.host && (isMSIE || origin.port === url.port);
-    })(new URL((0, _indexJsDefault.default).origin), (0, _indexJsDefault.default).navigator && /(msie|trident)/i.test((0, _indexJsDefault.default).navigator.userAgent)) : ()=>true;
+exports.default = (0, _indexJsDefault.default).hasStandardBrowserEnv ? ((origin)=>(url)=>{
+        url = new URL(url, document.baseURI || (0, _indexJsDefault.default).origin);
+        return origin.protocol === url.protocol && origin.host === url.host && origin.port === url.port;
+    })(new URL((0, _indexJsDefault.default).origin)) : ()=>true;
 
-},{"../platform/index.js":"7tDev","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"4WJjt":[function(require,module,exports,__globalThis) {
-var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
-parcelHelpers.defineInteropFlag(exports);
-var _utilsJs = require("./../utils.js");
-var _utilsJsDefault = parcelHelpers.interopDefault(_utilsJs);
-var _indexJs = require("../platform/index.js");
-var _indexJsDefault = parcelHelpers.interopDefault(_indexJs);
-exports.default = (0, _indexJsDefault.default).hasStandardBrowserEnv ? // Standard browser envs support document.cookie
-{
-    write (name, value, expires, path, domain, secure) {
-        const cookie = [
-            name + '=' + encodeURIComponent(value)
-        ];
-        (0, _utilsJsDefault.default).isNumber(expires) && cookie.push('expires=' + new Date(expires).toGMTString());
-        (0, _utilsJsDefault.default).isString(path) && cookie.push('path=' + path);
-        (0, _utilsJsDefault.default).isString(domain) && cookie.push('domain=' + domain);
-        secure === true && cookie.push('secure');
-        document.cookie = cookie.join('; ');
-    },
-    read (name) {
-        const match = document.cookie.match(new RegExp('(^|;\\s*)(' + name + ')=([^;]*)'));
-        return match ? decodeURIComponent(match[3]) : null;
-    },
-    remove (name) {
-        this.write(name, '', Date.now() - 86400000);
-    }
-} : // Non-standard browser env (web workers, react-native) lack needed support.
-{
-    write () {},
-    read () {
-        return null;
-    },
-    remove () {}
-};
-
-},{"./../utils.js":"5By4s","../platform/index.js":"7tDev","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"1I5TW":[function(require,module,exports,__globalThis) {
+},{"../platform/index.js":"7tDev","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"1I5TW":[function(require,module,exports,__globalThis) {
 var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 parcelHelpers.defineInteropFlag(exports);
 parcelHelpers.export(exports, "default", ()=>buildFullPath);
+var _axiosErrorJs = require("./AxiosError.js");
+var _axiosErrorJsDefault = parcelHelpers.interopDefault(_axiosErrorJs);
 var _isAbsoluteURLJs = require("../helpers/isAbsoluteURL.js");
 var _isAbsoluteURLJsDefault = parcelHelpers.interopDefault(_isAbsoluteURLJs);
 var _combineURLsJs = require("../helpers/combineURLs.js");
 var _combineURLsJsDefault = parcelHelpers.interopDefault(_combineURLsJs);
+var _normalizeURLForProtocolCheckJs = require("../helpers/normalizeURLForProtocolCheck.js");
+var _normalizeURLForProtocolCheckJsDefault = parcelHelpers.interopDefault(_normalizeURLForProtocolCheckJs);
 'use strict';
-function buildFullPath(baseURL, requestedURL) {
-    if (baseURL && !(0, _isAbsoluteURLJsDefault.default)(requestedURL)) return (0, _combineURLsJsDefault.default)(baseURL, requestedURL);
+const malformedHttpProtocol = /^https?:(?!\/\/)/i;
+// Redact the parts of a URL that can carry secrets before it is embedded in an
+// error message. AxiosError.toJSON() serializes `message` verbatim and errors
+// are commonly logged, while the opt-in `config.redact` model only cleans
+// config keys — it cannot reach the message. Redact only the genuinely
+// sensitive substrings — userinfo (credentials), query parameter values and
+// fragment contents — with the same REDACTED marker the config redaction uses,
+// while keeping the scheme, host, path and parameter names so the offending
+// request stays accurately identifiable.
+function redactFragment(fragment) {
+    if (!fragment) return fragment;
+    return fragment.replace(/(^|&)([^=&]*=)?[^&]+/g, (match, separator, parameterName = '')=>{
+        return `${separator}${parameterName}${0, _axiosErrorJs.REDACTED}`;
+    });
+}
+function redactSensitiveURLParts(url) {
+    const redactedURL = url.replace(/^(https?:\/{0,2})[^/?#]*@/i, `$1${(0, _axiosErrorJs.REDACTED)}@`);
+    const fragmentIndex = redactedURL.indexOf('#');
+    const urlWithoutFragment = fragmentIndex === -1 ? redactedURL : redactedURL.slice(0, fragmentIndex);
+    const redactedURLWithoutFragment = urlWithoutFragment.replace(/([?&][^=&#]*=)[^&#]*/g, `$1${(0, _axiosErrorJs.REDACTED)}`);
+    if (fragmentIndex === -1) return redactedURLWithoutFragment;
+    return `${redactedURLWithoutFragment}#${redactFragment(redactedURL.slice(fragmentIndex + 1))}`;
+}
+function assertValidHttpProtocolURL(url, config) {
+    if (typeof url === 'string') {
+        const normalizedURL = (0, _normalizeURLForProtocolCheckJsDefault.default)(url);
+        if (malformedHttpProtocol.test(normalizedURL)) throw new (0, _axiosErrorJsDefault.default)(`Invalid URL ${JSON.stringify(redactSensitiveURLParts(normalizedURL))}: missing "//" after protocol`, (0, _axiosErrorJsDefault.default).ERR_INVALID_URL, config);
+    }
+}
+function buildFullPath(baseURL, requestedURL, allowAbsoluteUrls, config) {
+    assertValidHttpProtocolURL(requestedURL, config);
+    let isRelativeUrl = !(0, _isAbsoluteURLJsDefault.default)(requestedURL);
+    if (baseURL && (isRelativeUrl || allowAbsoluteUrls === false)) {
+        assertValidHttpProtocolURL(baseURL, config);
+        return (0, _combineURLsJsDefault.default)(baseURL, requestedURL);
+    }
     return requestedURL;
 }
 
-},{"../helpers/isAbsoluteURL.js":"jD6NM","../helpers/combineURLs.js":"brOWK","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"jD6NM":[function(require,module,exports,__globalThis) {
+},{"./AxiosError.js":"3u8Tl","../helpers/isAbsoluteURL.js":"jD6NM","../helpers/combineURLs.js":"brOWK","../helpers/normalizeURLForProtocolCheck.js":"h0Skl","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"jD6NM":[function(require,module,exports,__globalThis) {
 var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 parcelHelpers.defineInteropFlag(exports);
 parcelHelpers.export(exports, "default", ()=>isAbsoluteURL);
@@ -11136,6 +10669,7 @@ function isAbsoluteURL(url) {
     // A URL is considered absolute if it begins with "<scheme>://" or "//" (protocol-relative URL).
     // RFC 3986 defines scheme name as a sequence of characters beginning with a letter and followed
     // by any combination of letters, digits, plus, period, or hyphen.
+    if (typeof url !== 'string') return false;
     return /^([a-z][a-z\d+\-.]*:)?\/\//i.test(url);
 }
 
@@ -11145,7 +10679,15 @@ parcelHelpers.defineInteropFlag(exports);
 parcelHelpers.export(exports, "default", ()=>combineURLs);
 'use strict';
 function combineURLs(baseURL, relativeURL) {
-    return relativeURL ? baseURL.replace(/\/?\/$/, '') + '/' + relativeURL.replace(/^\/+/, '') : baseURL;
+    if (!relativeURL) return baseURL;
+    let end = baseURL.length;
+    while(end > 0 && baseURL.charCodeAt(end - 1) === 47)end--;
+    if (end === 0) // A base made only of slashes points at the root of the current origin.
+    // Drop leading slashes, backslashes, tabs and newlines from the relative
+    // URL as well: URL parsers ignore tabs and newlines and treat '\\' as '/',
+    // so leaving them would turn the result into a protocol-relative URL.
+    return '/' + relativeURL.replace(/^[/\\\t\n\r]+/, '');
+    return baseURL.slice(0, end) + '/' + relativeURL.replace(/^\/+/, '');
 }
 
 },{"@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"b85oP":[function(require,module,exports,__globalThis) {
@@ -11156,83 +10698,255 @@ var _utilsJs = require("../utils.js");
 var _utilsJsDefault = parcelHelpers.interopDefault(_utilsJs);
 var _axiosHeadersJs = require("./AxiosHeaders.js");
 var _axiosHeadersJsDefault = parcelHelpers.interopDefault(_axiosHeadersJs);
+var _assertParamsAcyclicJs = require("./assertParamsAcyclic.js");
+var _assertParamsAcyclicJsDefault = parcelHelpers.interopDefault(_assertParamsAcyclicJs);
 'use strict';
 const headersToObject = (thing)=>thing instanceof (0, _axiosHeadersJsDefault.default) ? {
         ...thing
     } : thing;
+const ownEnumerableKeys = (thing)=>{
+    if (Object.getOwnPropertySymbols && Object.getOwnPropertyDescriptor) return Object.keys(thing).concat(Object.getOwnPropertySymbols(thing).filter((symbol)=>{
+        const descriptor = Object.getOwnPropertyDescriptor(thing, symbol);
+        return descriptor && descriptor.enumerable;
+    }));
+    return Object.keys(thing);
+};
+// Copy params without recursive merges so the serializer remains responsible
+// for its depth policy. Only visit defaults that contribute to the result.
+function mergeParams(a, b) {
+    const pending = [];
+    const copies = new WeakMap();
+    const empty = {};
+    function copy(target, source) {
+        if (!(0, _utilsJsDefault.default).isPlainObject(source)) return (0, _utilsJsDefault.default).isArray(source) ? source.slice() : source;
+        const base = (0, _utilsJsDefault.default).isPlainObject(target) ? target : empty;
+        let bases = copies.get(source);
+        if (!bases) {
+            bases = new WeakMap();
+            copies.set(source, bases);
+        }
+        if (bases.has(base)) return bases.get(base);
+        const result = {};
+        bases.set(base, result);
+        pending.push({
+            base,
+            source,
+            result
+        });
+        return result;
+    }
+    const result = (0, _utilsJsDefault.default).isUndefined(b) ? copy(undefined, a) : copy(a, b);
+    while(pending.length){
+        const { base, source, result: target } = pending.pop();
+        const baseKeys = new Set(ownEnumerableKeys(base));
+        const sourceKeys = new Set(ownEnumerableKeys(source));
+        const keys = new Set([
+            ...baseKeys,
+            ...sourceKeys
+        ]);
+        keys.forEach((key)=>{
+            if (key === '__proto__' || key === 'constructor' || key === 'prototype') return;
+            const hasSource = sourceKeys.has(key);
+            const value = hasSource ? source[key] : undefined;
+            const previous = (!hasSource || (0, _utilsJsDefault.default).isPlainObject(value)) && baseKeys.has(key) ? base[key] : undefined;
+            target[key] = hasSource ? copy(previous, value) : copy(undefined, previous);
+        });
+    }
+    (0, _assertParamsAcyclicJsDefault.default)(result);
+    return result;
+}
+function getMergedValue(target, source, prop, caseless) {
+    if ((0, _utilsJsDefault.default).isPlainObject(target) && (0, _utilsJsDefault.default).isPlainObject(source)) return (0, _utilsJsDefault.default).merge.call({
+        caseless
+    }, target, source);
+    else if ((0, _utilsJsDefault.default).isPlainObject(source)) return (0, _utilsJsDefault.default).merge({}, source);
+    else if ((0, _utilsJsDefault.default).isArray(source)) return source.slice();
+    return source;
+}
+function mergeDeepProperties(a, b, prop, caseless) {
+    if (!(0, _utilsJsDefault.default).isUndefined(b)) return getMergedValue(a, b, prop, caseless);
+    else if (!(0, _utilsJsDefault.default).isUndefined(a)) return getMergedValue(undefined, a, prop, caseless);
+}
+// eslint-disable-next-line consistent-return
+function valueFromConfig2(a, b) {
+    if (!(0, _utilsJsDefault.default).isUndefined(b)) return getMergedValue(undefined, b);
+}
+// eslint-disable-next-line consistent-return
+function defaultToConfig2(a, b) {
+    if (!(0, _utilsJsDefault.default).isUndefined(b)) return getMergedValue(undefined, b);
+    else if (!(0, _utilsJsDefault.default).isUndefined(a)) return getMergedValue(undefined, a);
+}
+function getMergedTransitionalOption(config1, config2, prop) {
+    const transitional2 = (0, _utilsJsDefault.default).hasOwnProp(config2, 'transitional') ? config2.transitional : undefined;
+    if (!(0, _utilsJsDefault.default).isUndefined(transitional2)) {
+        if ((0, _utilsJsDefault.default).isPlainObject(transitional2)) {
+            if ((0, _utilsJsDefault.default).hasOwnProp(transitional2, prop)) return transitional2[prop];
+        } else return undefined;
+    }
+    const transitional1 = (0, _utilsJsDefault.default).hasOwnProp(config1, 'transitional') ? config1.transitional : undefined;
+    if ((0, _utilsJsDefault.default).isPlainObject(transitional1) && (0, _utilsJsDefault.default).hasOwnProp(transitional1, prop)) return transitional1[prop];
+    return undefined;
+}
+// eslint-disable-next-line consistent-return
+function mergeDirectKeys(a, b, prop, config1, config2) {
+    if ((0, _utilsJsDefault.default).hasOwnProp(config2, prop)) return getMergedValue(a, b);
+    else if ((0, _utilsJsDefault.default).hasOwnProp(config1, prop)) return getMergedValue(undefined, a);
+}
+function mergeHeaders(a, b, prop) {
+    return mergeDeepProperties(headersToObject(a), headersToObject(b), prop, true);
+}
+// Null-proto, frozen descriptor so a polluted Object.prototype.get cannot turn
+// this data descriptor into an accessor descriptor on the way in.
+// defineProperty only reads it, so one shared instance serves every call.
+const hasOwnPropertyDescriptor = Object.freeze({
+    __proto__: null,
+    value: Object.prototype.hasOwnProperty,
+    enumerable: false,
+    writable: true,
+    configurable: true
+});
+// The strategy table and the strategies above are stateless, so they are
+// built once at module load instead of on every call: mergeConfig runs at
+// most twice per request (once from a method alias, once from `_request`).
+const mergeMap = {
+    url: valueFromConfig2,
+    method: valueFromConfig2,
+    data: valueFromConfig2,
+    baseURL: defaultToConfig2,
+    transformRequest: defaultToConfig2,
+    transformResponse: defaultToConfig2,
+    params: mergeParams,
+    paramsSerializer: defaultToConfig2,
+    timeout: defaultToConfig2,
+    timeoutErrorMessage: defaultToConfig2,
+    withCredentials: defaultToConfig2,
+    withXSRFToken: defaultToConfig2,
+    adapter: defaultToConfig2,
+    responseType: defaultToConfig2,
+    xsrfCookieName: defaultToConfig2,
+    xsrfHeaderName: defaultToConfig2,
+    onUploadProgress: defaultToConfig2,
+    onDownloadProgress: defaultToConfig2,
+    decompress: defaultToConfig2,
+    maxContentLength: defaultToConfig2,
+    maxBodyLength: defaultToConfig2,
+    beforeRedirect: defaultToConfig2,
+    transport: defaultToConfig2,
+    httpAgent: defaultToConfig2,
+    httpsAgent: defaultToConfig2,
+    cancelToken: defaultToConfig2,
+    socketPath: defaultToConfig2,
+    allowedSocketPaths: defaultToConfig2,
+    responseEncoding: defaultToConfig2,
+    validateStatus: mergeDirectKeys,
+    headers: mergeHeaders
+};
 function mergeConfig(config1, config2) {
     // eslint-disable-next-line no-param-reassign
+    config1 = config1 || {};
     config2 = config2 || {};
-    const config = {};
-    function getMergedValue(target, source, prop, caseless) {
-        if ((0, _utilsJsDefault.default).isPlainObject(target) && (0, _utilsJsDefault.default).isPlainObject(source)) return (0, _utilsJsDefault.default).merge.call({
-            caseless
-        }, target, source);
-        else if ((0, _utilsJsDefault.default).isPlainObject(source)) return (0, _utilsJsDefault.default).merge({}, source);
-        else if ((0, _utilsJsDefault.default).isArray(source)) return source.slice();
-        return source;
-    }
-    // eslint-disable-next-line consistent-return
-    function mergeDeepProperties(a, b, prop, caseless) {
-        if (!(0, _utilsJsDefault.default).isUndefined(b)) return getMergedValue(a, b, prop, caseless);
-        else if (!(0, _utilsJsDefault.default).isUndefined(a)) return getMergedValue(undefined, a, prop, caseless);
-    }
-    // eslint-disable-next-line consistent-return
-    function valueFromConfig2(a, b) {
-        if (!(0, _utilsJsDefault.default).isUndefined(b)) return getMergedValue(undefined, b);
-    }
-    // eslint-disable-next-line consistent-return
-    function defaultToConfig2(a, b) {
-        if (!(0, _utilsJsDefault.default).isUndefined(b)) return getMergedValue(undefined, b);
-        else if (!(0, _utilsJsDefault.default).isUndefined(a)) return getMergedValue(undefined, a);
-    }
-    // eslint-disable-next-line consistent-return
-    function mergeDirectKeys(a, b, prop) {
-        if (prop in config2) return getMergedValue(a, b);
-        else if (prop in config1) return getMergedValue(undefined, a);
-    }
-    const mergeMap = {
-        url: valueFromConfig2,
-        method: valueFromConfig2,
-        data: valueFromConfig2,
-        baseURL: defaultToConfig2,
-        transformRequest: defaultToConfig2,
-        transformResponse: defaultToConfig2,
-        paramsSerializer: defaultToConfig2,
-        timeout: defaultToConfig2,
-        timeoutMessage: defaultToConfig2,
-        withCredentials: defaultToConfig2,
-        withXSRFToken: defaultToConfig2,
-        adapter: defaultToConfig2,
-        responseType: defaultToConfig2,
-        xsrfCookieName: defaultToConfig2,
-        xsrfHeaderName: defaultToConfig2,
-        onUploadProgress: defaultToConfig2,
-        onDownloadProgress: defaultToConfig2,
-        decompress: defaultToConfig2,
-        maxContentLength: defaultToConfig2,
-        maxBodyLength: defaultToConfig2,
-        beforeRedirect: defaultToConfig2,
-        transport: defaultToConfig2,
-        httpAgent: defaultToConfig2,
-        httpsAgent: defaultToConfig2,
-        cancelToken: defaultToConfig2,
-        socketPath: defaultToConfig2,
-        responseEncoding: defaultToConfig2,
-        validateStatus: mergeDirectKeys,
-        headers: (a, b, prop)=>mergeDeepProperties(headersToObject(a), headersToObject(b), prop, true)
-    };
-    (0, _utilsJsDefault.default).forEach(Object.keys(Object.assign({}, config1, config2)), function computeConfigValue(prop) {
-        const merge = mergeMap[prop] || mergeDeepProperties;
-        const configValue = merge(config1[prop], config2[prop], prop);
-        (0, _utilsJsDefault.default).isUndefined(configValue) && merge !== mergeDirectKeys || (config[prop] = configValue);
+    // Use a null-prototype object so that downstream reads such as `config.auth`
+    // or `config.baseURL` cannot inherit polluted values from Object.prototype.
+    // `hasOwnProperty` is restored as a non-enumerable own slot to preserve
+    // ergonomics for user code that relies on it.
+    const config = Object.create(null);
+    Object.defineProperty(config, 'hasOwnProperty', hasOwnPropertyDescriptor);
+    const keys = ownEnumerableKeys({
+        ...config1,
+        ...config2
     });
+    for(let i = 0, len = keys.length; i < len; i++){
+        const prop = keys[i];
+        if (prop === '__proto__' || prop === 'constructor' || prop === 'prototype') continue;
+        const merge = (0, _utilsJsDefault.default).hasOwnProp(mergeMap, prop) ? mergeMap[prop] : mergeDeepProperties;
+        const a = (0, _utilsJsDefault.default).hasOwnProp(config1, prop) ? config1[prop] : undefined;
+        const b = (0, _utilsJsDefault.default).hasOwnProp(config2, prop) ? config2[prop] : undefined;
+        const configValue = merge === mergeDirectKeys ? merge(a, b, prop, config1, config2) : merge(a, b, prop);
+        (0, _utilsJsDefault.default).isUndefined(configValue) && merge !== mergeDirectKeys || (config[prop] = configValue);
+    }
+    if ((0, _utilsJsDefault.default).hasOwnProp(config2, 'validateStatus') && (0, _utilsJsDefault.default).isUndefined(config2.validateStatus) && getMergedTransitionalOption(config1, config2, 'validateStatusUndefinedResolves') === false) {
+        if ((0, _utilsJsDefault.default).hasOwnProp(config1, 'validateStatus')) config.validateStatus = getMergedValue(undefined, config1.validateStatus);
+        else delete config.validateStatus;
+    }
     return config;
 }
 
-},{"../utils.js":"5By4s","./AxiosHeaders.js":"cgSSx","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"lVBFV":[function(require,module,exports,__globalThis) {
+},{"../utils.js":"5By4s","./AxiosHeaders.js":"cgSSx","./assertParamsAcyclic.js":"9Yj98","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"9Yj98":[function(require,module,exports,__globalThis) {
 var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 parcelHelpers.defineInteropFlag(exports);
+parcelHelpers.export(exports, "default", ()=>assertParamsAcyclic);
+var _utilsJs = require("../utils.js");
+var _utilsJsDefault = parcelHelpers.interopDefault(_utilsJs);
+var _axiosErrorJs = require("./AxiosError.js");
+var _axiosErrorJsDefault = parcelHelpers.interopDefault(_axiosErrorJs);
+'use strict';
+function assertParamsAcyclic(params) {
+    const pending = [
+        {
+            value: params
+        }
+    ];
+    const active = new WeakSet();
+    const visited = new WeakSet();
+    while(pending.length){
+        const { value, done } = pending.pop();
+        if (!(0, _utilsJsDefault.default).isPlainObject(value) && !(0, _utilsJsDefault.default).isArray(value)) continue;
+        if (done) {
+            active.delete(value);
+            continue;
+        }
+        if (active.has(value)) throw new (0, _axiosErrorJsDefault.default)('Circular reference detected in params', (0, _axiosErrorJsDefault.default).ERR_BAD_OPTION_VALUE);
+        if (visited.has(value)) continue;
+        visited.add(value);
+        active.add(value);
+        pending.push({
+            value,
+            done: true
+        });
+        const keys = Object.keys(value);
+        if (Object.getOwnPropertySymbols && Object.getOwnPropertyDescriptor) Object.getOwnPropertySymbols(value).forEach((key)=>{
+            const descriptor = Object.getOwnPropertyDescriptor(value, key);
+            if (descriptor && descriptor.enumerable) keys.push(key);
+        });
+        // Shallow array elements retain fields filtered during plain-object merges.
+        // Inspect reserved data properties without evaluating their accessors.
+        keys.forEach((key)=>{
+            if (key === '__proto__' || key === 'constructor' || key === 'prototype') {
+                const descriptor = Object.getOwnPropertyDescriptor(value, key);
+                if (descriptor && (0, _utilsJsDefault.default).hasOwnProp(descriptor, 'value')) pending.push({
+                    value: descriptor.value
+                });
+            } else pending.push({
+                value: value[key]
+            });
+        });
+    }
+}
+
+},{"../utils.js":"5By4s","./AxiosError.js":"3u8Tl","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"J0PdG":[function(require,module,exports,__globalThis) {
+var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
+parcelHelpers.defineInteropFlag(exports);
+parcelHelpers.export(exports, "default", ()=>setFormDataHeaders);
+'use strict';
+const FORM_DATA_CONTENT_HEADERS = [
+    'content-type',
+    'content-length'
+];
+function setFormDataHeaders(headers, formHeaders, policy) {
+    if (policy !== 'content-only') {
+        headers.set(formHeaders);
+        return;
+    }
+    Object.entries(formHeaders || {}).forEach(([key, val])=>{
+        if (FORM_DATA_CONTENT_HEADERS.includes(key.toLowerCase())) headers.set(key, val);
+    });
+}
+
+},{"@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"lVBFV":[function(require,module,exports,__globalThis) {
+var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
+parcelHelpers.defineInteropFlag(exports);
+parcelHelpers.export(exports, "isFetchAdapter", ()=>isFetchAdapter);
+parcelHelpers.export(exports, "getFetch", ()=>getFetch);
 var _indexJs = require("../platform/index.js");
 var _indexJsDefault = parcelHelpers.interopDefault(_indexJs);
 var _utilsJs = require("../utils.js");
@@ -11242,6 +10956,8 @@ var _axiosErrorJsDefault = parcelHelpers.interopDefault(_axiosErrorJs);
 var _composeSignalsJs = require("../helpers/composeSignals.js");
 var _composeSignalsJsDefault = parcelHelpers.interopDefault(_composeSignalsJs);
 var _trackStreamJs = require("../helpers/trackStream.js");
+var _createMultipartBodyJs = require("../core/createMultipartBody.js");
+var _createMultipartBodyJsDefault = parcelHelpers.interopDefault(_createMultipartBodyJs);
 var _axiosHeadersJs = require("../core/AxiosHeaders.js");
 var _axiosHeadersJsDefault = parcelHelpers.interopDefault(_axiosHeadersJs);
 var _progressEventReducerJs = require("../helpers/progressEventReducer.js");
@@ -11249,10 +10965,43 @@ var _resolveConfigJs = require("../helpers/resolveConfig.js");
 var _resolveConfigJsDefault = parcelHelpers.interopDefault(_resolveConfigJs);
 var _settleJs = require("../core/settle.js");
 var _settleJsDefault = parcelHelpers.interopDefault(_settleJs);
-const isFetchSupported = typeof fetch === 'function' && typeof Request === 'function' && typeof Response === 'function';
-const isReadableStreamSupported = isFetchSupported && typeof ReadableStream === 'function';
-// used only inside the fetch adapter
-const encodeText = isFetchSupported && (typeof TextEncoder === 'function' ? ((encoder)=>(str)=>encoder.encode(str))(new TextEncoder()) : async (str)=>new Uint8Array(await new Response(str).arrayBuffer()));
+var _estimateDataURLDecodedBytesJs = require("../helpers/estimateDataURLDecodedBytes.js");
+var _estimateDataURLDecodedBytesJsDefault = parcelHelpers.interopDefault(_estimateDataURLDecodedBytesJs);
+var _dataJs = require("../env/data.js");
+var _sanitizeHeaderValueJs = require("../helpers/sanitizeHeaderValue.js");
+const DEFAULT_CHUNK_SIZE = 65536;
+const DEFAULT_REQUEST_OPTIONS = {
+    cache: 'default',
+    redirect: 'follow',
+    referrer: 'about:client',
+    referrerPolicy: '',
+    mode: 'cors',
+    integrity: '',
+    keepalive: false,
+    priority: 'auto',
+    window: null
+};
+const { isFunction } = (0, _utilsJsDefault.default);
+/**
+ * Encode a UTF-8 string to a Latin-1 byte string for use with btoa().
+ * This is a modern replacement for the deprecated unescape(encodeURIComponent(str)) pattern.
+ *
+ * @param {string} str The string to encode
+ *
+ * @returns {string} UTF-8 bytes as a Latin-1 string
+ */ const encodeUTF8 = (str)=>encodeURIComponent(str).replace(/%([0-9A-F]{2})/gi, (_, hex)=>String.fromCharCode(parseInt(hex, 16)));
+// Node's WHATWG URL parser returns `username` and `password` percent-encoded.
+// Decode before composing the `auth` option so credentials such as
+// `my%40email.com:pass` are sent as `my@email.com:pass`. Falls back to the
+// original value for malformed input so a bad encoding never throws.
+const decodeURIComponentSafe = (value)=>{
+    if (!(0, _utilsJsDefault.default).isString(value)) return value;
+    try {
+        return decodeURIComponent(value);
+    } catch (error) {
+        return value;
+    }
+};
 const test = (fn, ...args)=>{
     try {
         return !!fn(...args);
@@ -11260,134 +11009,428 @@ const test = (fn, ...args)=>{
         return false;
     }
 };
-const supportsRequestStream = isReadableStreamSupported && test(()=>{
-    let duplexAccessed = false;
-    const hasContentType = new Request((0, _indexJsDefault.default).origin, {
-        body: new ReadableStream(),
-        method: 'POST',
-        get duplex () {
-            duplexAccessed = true;
-            return 'half';
-        }
-    }).headers.has('Content-Type');
-    return duplexAccessed && !hasContentType;
-});
-const DEFAULT_CHUNK_SIZE = 65536;
-const supportsResponseStream = isReadableStreamSupported && test(()=>(0, _utilsJsDefault.default).isReadableStream(new Response('').body));
-const resolvers = {
-    stream: supportsResponseStream && ((res)=>res.body)
-};
-isFetchSupported && ((res)=>{
-    [
-        'text',
-        'arrayBuffer',
-        'blob',
-        'formData',
-        'stream'
-    ].forEach((type)=>{
-        !resolvers[type] && (resolvers[type] = (0, _utilsJsDefault.default).isFunction(res[type]) ? (res)=>res[type]() : (_, config)=>{
-            throw new (0, _axiosErrorJsDefault.default)(`Response type '${type}' is not supported`, (0, _axiosErrorJsDefault.default).ERR_NOT_SUPPORT, config);
-        });
-    });
-})(new Response);
-const getBodyLength = async (body)=>{
-    if (body == null) return 0;
-    if ((0, _utilsJsDefault.default).isBlob(body)) return body.size;
-    if ((0, _utilsJsDefault.default).isSpecCompliantForm(body)) {
-        const _request = new Request((0, _indexJsDefault.default).origin, {
-            method: 'POST',
-            body
-        });
-        return (await _request.arrayBuffer()).byteLength;
-    }
-    if ((0, _utilsJsDefault.default).isArrayBufferView(body) || (0, _utilsJsDefault.default).isArrayBuffer(body)) return body.byteLength;
-    if ((0, _utilsJsDefault.default).isURLSearchParams(body)) body = body + '';
-    if ((0, _utilsJsDefault.default).isString(body)) return (await encodeText(body)).byteLength;
-};
-const resolveBodyLength = async (headers, body)=>{
-    const length = (0, _utilsJsDefault.default).toFiniteNumber(headers.getContentLength());
-    return length == null ? getBodyLength(body) : length;
-};
-exports.default = isFetchSupported && (async (config)=>{
-    let { url, method, data, signal, cancelToken, timeout, onDownloadProgress, onUploadProgress, responseType, headers, withCredentials = 'same-origin', fetchOptions } = (0, _resolveConfigJsDefault.default)(config);
-    responseType = responseType ? (responseType + '').toLowerCase() : 'text';
-    let composedSignal = (0, _composeSignalsJsDefault.default)([
-        signal,
-        cancelToken && cancelToken.toAbortSignal()
-    ], timeout);
-    let request;
-    const unsubscribe = composedSignal && composedSignal.unsubscribe && (()=>{
-        composedSignal.unsubscribe();
-    });
-    let requestContentLength;
+// Marks a probe body's cancellation result as handled. Reads `then` once and
+// does not go through the global Promise or `Promise.prototype.catch`, so a
+// rejected cancellation from a custom body cannot surface as an unhandled
+// rejection.
+const ignoreRejection = (result)=>{
     try {
-        if (onUploadProgress && supportsRequestStream && method !== 'get' && method !== 'head' && (requestContentLength = await resolveBodyLength(headers, data)) !== 0) {
-            let _request = new Request(url, {
-                method: 'POST',
-                body: data,
-                duplex: "half"
-            });
-            let contentTypeHeader;
-            if ((0, _utilsJsDefault.default).isFormData(data) && (contentTypeHeader = _request.headers.get('content-type'))) headers.setContentType(contentTypeHeader);
-            if (_request.body) {
-                const [onProgress, flush] = (0, _progressEventReducerJs.progressEventDecorator)(requestContentLength, (0, _progressEventReducerJs.progressEventReducer)((0, _progressEventReducerJs.asyncDecorator)(onUploadProgress)));
-                data = (0, _trackStreamJs.trackStream)(_request.body, DEFAULT_CHUNK_SIZE, onProgress, flush);
-            }
+        if (result !== null && (typeof result === 'object' || typeof result === 'function')) {
+            const then = result.then;
+            if (isFunction(then)) then.call(result, undefined, (0, _utilsJsDefault.default).noop);
         }
-        if (!(0, _utilsJsDefault.default).isString(withCredentials)) withCredentials = withCredentials ? 'include' : 'omit';
-        // Cloudflare Workers throws when credentials are defined
-        // see https://github.com/cloudflare/workerd/issues/902
-        const isCredentialsSupported = "credentials" in Request.prototype;
-        request = new Request(url, {
-            ...fetchOptions,
-            signal: composedSignal,
-            method: method.toUpperCase(),
-            headers: headers.normalize().toJSON(),
-            body: data,
-            duplex: "half",
-            credentials: isCredentialsSupported ? withCredentials : undefined
-        });
-        let response = await fetch(request);
-        const isStreamResponse = supportsResponseStream && (responseType === 'stream' || responseType === 'response');
-        if (supportsResponseStream && (onDownloadProgress || isStreamResponse && unsubscribe)) {
-            const options = {};
-            [
-                'status',
-                'statusText',
-                'headers'
-            ].forEach((prop)=>{
-                options[prop] = response[prop];
-            });
-            const responseContentLength = (0, _utilsJsDefault.default).toFiniteNumber(response.headers.get('content-length'));
-            const [onProgress, flush] = onDownloadProgress && (0, _progressEventReducerJs.progressEventDecorator)(responseContentLength, (0, _progressEventReducerJs.progressEventReducer)((0, _progressEventReducerJs.asyncDecorator)(onDownloadProgress), true)) || [];
-            response = new Response((0, _trackStreamJs.trackStream)(response.body, DEFAULT_CHUNK_SIZE, onProgress, ()=>{
-                flush && flush();
-                unsubscribe && unsubscribe();
-            }), options);
-        }
-        responseType = responseType || 'text';
-        let responseData = await resolvers[(0, _utilsJsDefault.default).findKey(resolvers, responseType) || 'text'](response, config);
-        !isStreamResponse && unsubscribe && unsubscribe();
-        return await new Promise((resolve, reject)=>{
-            (0, _settleJsDefault.default)(resolve, reject, {
-                data: responseData,
-                headers: (0, _axiosHeadersJsDefault.default).from(response.headers),
-                status: response.status,
-                statusText: response.statusText,
-                config,
-                request
-            });
-        });
-    } catch (err) {
-        unsubscribe && unsubscribe();
-        if (err && err.name === 'TypeError' && /fetch/i.test(err.message)) throw Object.assign(new (0, _axiosErrorJsDefault.default)('Network Error', (0, _axiosErrorJsDefault.default).ERR_NETWORK, config, request), {
-            cause: err.cause || err
-        });
-        throw (0, _axiosErrorJsDefault.default).from(err, err && err.code, config, request);
+    } catch (e) {
+    // Ignored: the cancellation has already been requested.
     }
-});
+};
+// On Node.js 22 and older, the body of the throwaway `new Response('')` used by
+// the response-stream probe leaves its stream's internal closed promise pending
+// until the stream is cancelled, which async-leak detectors report for every
+// realm that loads axios. This cleanup runs in `finally`, whether the check
+// returned or threw, and is best-effort so it never affects the probe result.
+const cancelProbeBody = (body)=>{
+    if (body == null) return;
+    try {
+        const cancel = body.cancel;
+        if (isFunction(cancel)) ignoreRejection(cancel.call(body));
+    } catch (e) {
+    // Ignored: an uncancellable probe body is still a valid probe result.
+    }
+};
+const maybeWithAuthCredentials = (url)=>{
+    const protocolIndex = url.indexOf('://');
+    let urlToCheck = url;
+    if (protocolIndex !== -1) urlToCheck = urlToCheck.slice(protocolIndex + 3);
+    return urlToCheck.includes('@') || urlToCheck.includes(':');
+};
+const factory = (env)=>{
+    const globalObject = (0, _utilsJsDefault.default).global !== undefined && (0, _utilsJsDefault.default).global !== null ? (0, _utilsJsDefault.default).global : globalThis;
+    const { ReadableStream, TextEncoder } = globalObject;
+    env = (0, _utilsJsDefault.default).merge.call({
+        skipUndefined: true
+    }, {
+        Request: globalObject.Request,
+        Response: globalObject.Response,
+        Blob: globalObject.Blob
+    }, env);
+    const envFetch = (0, _utilsJsDefault.default).hasOwnProp(env, 'fetch') ? env.fetch : undefined;
+    const { Request, Response, Blob } = env;
+    const isFetchSupported = envFetch ? isFunction(envFetch) : typeof fetch === 'function';
+    const isRequestSupported = isFunction(Request);
+    const isResponseSupported = isFunction(Response);
+    if (!isFetchSupported) return false;
+    const isReadableStreamSupported = isFetchSupported && isFunction(ReadableStream);
+    const encodeText = isFetchSupported && (typeof TextEncoder === 'function' ? ((encoder)=>(str)=>encoder.encode(str))(new TextEncoder()) : async (str)=>new Uint8Array(await new Request(str).arrayBuffer()));
+    const supportsRequestStream = isRequestSupported && isReadableStreamSupported && test(()=>{
+        let duplexAccessed = false;
+        const request = new Request((0, _indexJsDefault.default).origin, {
+            body: new ReadableStream(),
+            method: 'POST',
+            get duplex () {
+                duplexAccessed = true;
+                return 'half';
+            }
+        });
+        const hasContentType = request.headers.has('Content-Type');
+        if (request.body != null) ignoreRejection(request.body.cancel());
+        return duplexAccessed && !hasContentType;
+    });
+    const supportsResponseStream = isResponseSupported && isReadableStreamSupported && test(()=>{
+        const probeBody = new Response('').body;
+        try {
+            return (0, _utilsJsDefault.default).isReadableStream(probeBody);
+        } finally{
+            cancelProbeBody(probeBody);
+        }
+    });
+    // Some runtimes reject every explicit cache mode. Use own defaults for both
+    // probes so unrelated polluted options cannot affect cache-mode detection.
+    const requestDefaults = Object.assign(Object.create(null), DEFAULT_REQUEST_OPTIONS);
+    if (isRequestSupported && !test(()=>new Request((0, _indexJsDefault.default).origin, requestDefaults))) {
+        delete requestDefaults.cache;
+        // Only omit cache when that makes Request construction succeed. Otherwise
+        // retain the explicit default that protects supporting runtimes from pollution.
+        if (!test(()=>new Request((0, _indexJsDefault.default).origin, requestDefaults))) requestDefaults.cache = DEFAULT_REQUEST_OPTIONS.cache;
+    }
+    const resolvers = {
+        stream: supportsResponseStream && ((res)=>res.body)
+    };
+    isFetchSupported && (()=>{
+        [
+            'text',
+            'arrayBuffer',
+            'blob',
+            'formData',
+            'stream'
+        ].forEach((type)=>{
+            !resolvers[type] && (resolvers[type] = (res, config)=>{
+                let method = res && res[type];
+                if (method) return method.call(res);
+                throw new (0, _axiosErrorJsDefault.default)(`Response type '${type}' is not supported`, (0, _axiosErrorJsDefault.default).ERR_NOT_SUPPORT, config);
+            });
+        });
+    })();
+    const getBodyLength = async (body)=>{
+        if (body == null) return 0;
+        if ((0, _utilsJsDefault.default).isBlob(body)) return body.size;
+        if ((0, _utilsJsDefault.default).isArrayBufferView(body) || (0, _utilsJsDefault.default).isArrayBuffer(body)) return body.byteLength;
+        if ((0, _utilsJsDefault.default).isURLSearchParams(body)) body = body + '';
+        if ((0, _utilsJsDefault.default).isString(body)) return (await encodeText(body)).byteLength;
+    };
+    const resolveBodyLength = async (headers, body)=>{
+        const length = (0, _utilsJsDefault.default).toFiniteNumber(headers.getContentLength());
+        return length == null ? getBodyLength(body) : length;
+    };
+    return async (config)=>{
+        let { url, method, data, signal, cancelToken, timeout, onDownloadProgress, onUploadProgress, responseType, headers, withCredentials = 'same-origin', fetchOptions, maxContentLength, maxBodyLength, maxRedirects } = (0, _resolveConfigJsDefault.default)(config);
+        const hasMaxContentLength = (0, _utilsJsDefault.default).isNumber(maxContentLength) && maxContentLength > -1;
+        const hasMaxBodyLength = (0, _utilsJsDefault.default).isNumber(maxBodyLength) && maxBodyLength > -1;
+        const own = (key)=>(0, _utilsJsDefault.default).hasOwnProp(config, key) ? config[key] : undefined;
+        let _fetch = envFetch || fetch;
+        responseType = responseType ? (responseType + '').toLowerCase() : 'text';
+        let composedSignal = (0, _composeSignalsJsDefault.default)([
+            signal,
+            cancelToken && cancelToken.toAbortSignal()
+        ], timeout);
+        let request = null;
+        const unsubscribe = composedSignal && composedSignal.unsubscribe && (()=>{
+            composedSignal.unsubscribe();
+        });
+        let requestContentLength;
+        // AxiosErrors we raise while request or response bodies are being streamed. Captured
+        // by identity so the catch block can surface it directly, regardless of
+        // how the runtime wraps the resulting fetch rejection (undici exposes it
+        // as `err.cause`; some browsers drop the original error entirely).
+        let pendingBodyError = null;
+        let pendingResponseError = null;
+        const maxBodyLengthError = ()=>new (0, _axiosErrorJsDefault.default)('Request body larger than maxBodyLength limit', (0, _axiosErrorJsDefault.default).ERR_BAD_REQUEST, config, request);
+        try {
+            // HTTP basic authentication
+            let auth = undefined;
+            const configAuth = own('auth');
+            if (configAuth) {
+                const username = (0, _utilsJsDefault.default).getSafeProp(configAuth, 'username') || '';
+                const password = (0, _utilsJsDefault.default).getSafeProp(configAuth, 'password') || '';
+                auth = {
+                    username,
+                    password
+                };
+            }
+            let parsedURL;
+            if (maybeWithAuthCredentials(url)) {
+                parsedURL = new URL(url, (0, _indexJsDefault.default).origin);
+                if (!auth && (parsedURL.username || parsedURL.password)) {
+                    const urlUsername = decodeURIComponentSafe(parsedURL.username);
+                    const urlPassword = decodeURIComponentSafe(parsedURL.password);
+                    auth = {
+                        username: urlUsername,
+                        password: urlPassword
+                    };
+                }
+                if (parsedURL.username || parsedURL.password) {
+                    parsedURL.username = '';
+                    parsedURL.password = '';
+                    url = parsedURL.href;
+                }
+            }
+            if (auth) {
+                headers.delete('authorization');
+                headers.set('Authorization', 'Basic ' + btoa(encodeUTF8((auth.username || '') + ':' + (auth.password || ''))));
+            }
+            // Enforce maxContentLength for data: URLs up-front so we never materialize
+            // an oversized payload. The HTTP adapter applies the same check (see http.js
+            // "if (protocol === 'data:')" branch).
+            if (hasMaxContentLength && parsedURL && parsedURL.protocol === 'data:') {
+                const estimated = (0, _estimateDataURLDecodedBytesJsDefault.default)(parsedURL.href);
+                if (estimated > maxContentLength) throw new (0, _axiosErrorJsDefault.default)('maxContentLength size of ' + maxContentLength + ' exceeded', (0, _axiosErrorJsDefault.default).ERR_BAD_RESPONSE, config, request);
+            }
+            const formContentType = (0, _utilsJsDefault.default).isSpecCompliantForm(data) && (0, _axiosHeadersJsDefault.default).from(own('headers')).getContentType();
+            let formBoundary;
+            if ((0, _utilsJsDefault.default).isString(formContentType) && /^multipart\/form-data(?:\s*;|$)/i.test(formContentType.trim())) {
+                const parameters = (0, _axiosHeadersJsDefault.default).parseParameters(formContentType);
+                if ((0, _utilsJsDefault.default).hasOwnProp(parameters, 'boundary')) formBoundary = parameters.boundary;
+            }
+            if ((0, _utilsJsDefault.default).isSpecCompliantForm(data) && method !== 'get' && method !== 'head' && (hasMaxBodyLength || onUploadProgress && supportsRequestStream || formBoundary !== undefined)) {
+                data = (0, _createMultipartBodyJsDefault.default)(data, Blob, hasMaxBodyLength ? maxBodyLength : Infinity, maxBodyLengthError, formBoundary);
+                // Blob.type lowercases its value, including a case-sensitive boundary.
+                // Retain the caller's header when an explicit boundary was serialized.
+                headers.setContentType(formBoundary === undefined ? data.type : formContentType);
+                requestContentLength = data.size;
+            }
+            // Enforce maxBodyLength against known-size bodies before dispatch using
+            // the body's *actual* size — never a caller-declared Content-Length,
+            // which could under-report to slip an oversized body past the check.
+            // Unknown-size streams return undefined here and are counted per-chunk
+            // below as fetch consumes them.
+            if (hasMaxBodyLength && method !== 'get' && method !== 'head') {
+                const outboundLength = await getBodyLength(data);
+                if (typeof outboundLength === 'number' && isFinite(outboundLength)) {
+                    requestContentLength = outboundLength;
+                    if (outboundLength > maxBodyLength) throw maxBodyLengthError();
+                }
+            }
+            // A streamed body under maxBodyLength must be counted as fetch consumes
+            // it; its size is never trusted from a caller-declared Content-Length.
+            const mustEnforceStreamBody = hasMaxBodyLength && ((0, _utilsJsDefault.default).isReadableStream(data) || (0, _utilsJsDefault.default).isStream(data));
+            const trackRequestStream = (stream, onProgress, flush)=>(0, _trackStreamJs.trackStream)(stream, DEFAULT_CHUNK_SIZE, (loadedBytes)=>{
+                    if (hasMaxBodyLength && loadedBytes > maxBodyLength) throw pendingBodyError = maxBodyLengthError();
+                    onProgress && onProgress(loadedBytes);
+                }, flush);
+            if (supportsRequestStream && method !== 'get' && method !== 'head' && (onUploadProgress || mustEnforceStreamBody)) {
+                requestContentLength = requestContentLength == null ? await resolveBodyLength(headers, data) : requestContentLength;
+                // A declared length of 0 is only trusted to skip the wrap when we are
+                // not enforcing a stream limit (which must not rely on that header).
+                if (requestContentLength !== 0 || mustEnforceStreamBody) {
+                    let _request = new Request(url, {
+                        method: 'POST',
+                        body: data,
+                        duplex: 'half'
+                    });
+                    let contentTypeHeader;
+                    if ((0, _utilsJsDefault.default).isFormData(data) && (contentTypeHeader = _request.headers.get('content-type'))) headers.setContentType(contentTypeHeader);
+                    if (_request.body) {
+                        const [onProgress, flush] = onUploadProgress && (0, _progressEventReducerJs.progressEventDecorator)(requestContentLength, (0, _progressEventReducerJs.progressEventReducer)((0, _progressEventReducerJs.asyncDecorator)(onUploadProgress))) || [];
+                        data = trackRequestStream(_request.body, onProgress, flush);
+                    }
+                }
+            } else if (mustEnforceStreamBody && !isRequestSupported && isReadableStreamSupported && method !== 'get' && method !== 'head') data = trackRequestStream(data);
+            else if (mustEnforceStreamBody && isRequestSupported && !supportsRequestStream && method !== 'get' && method !== 'head') throw new (0, _axiosErrorJsDefault.default)('Stream request bodies are not supported by the current fetch implementation', (0, _axiosErrorJsDefault.default).ERR_NOT_SUPPORT, config, request);
+            if (!(0, _utilsJsDefault.default).isString(withCredentials)) withCredentials = withCredentials ? 'include' : 'omit';
+            // Cloudflare Workers throws when credentials are defined
+            // see https://github.com/cloudflare/workerd/issues/902
+            const isCredentialsSupported = isRequestSupported && 'credentials' in Request.prototype;
+            // If data is FormData and Content-Type is multipart/form-data without boundary,
+            // delete it so fetch can set it correctly with the boundary
+            if ((0, _utilsJsDefault.default).isFormData(data)) {
+                const contentType = headers.getContentType();
+                if (contentType && /^multipart\/form-data/i.test(contentType) && !/boundary=/i.test(contentType)) headers.delete('content-type');
+            }
+            // Set User-Agent header if not already set (fetch defaults to 'node' in Node.js)
+            headers.set('User-Agent', 'axios/' + (0, _dataJs.VERSION), false);
+            const safeFetchOptions = fetchOptions == null ? fetchOptions : Object.assign(Object.create(null), fetchOptions);
+            if (safeFetchOptions) {
+                // These options are owned by Axios and are already reflected in the
+                // resolved Request passed to fetch.
+                delete safeFetchOptions.body;
+                delete safeFetchOptions.headers;
+                delete safeFetchOptions.method;
+                delete safeFetchOptions.signal;
+                delete safeFetchOptions.duplex;
+                delete safeFetchOptions.credentials;
+            }
+            const resolvedOptions = Object.assign(Object.create(null), safeFetchOptions, {
+                signal: composedSignal,
+                method: method.toUpperCase(),
+                headers: (0, _sanitizeHeaderValueJs.toByteStringHeaderObject)(headers.normalize()),
+                body: data,
+                duplex: 'half',
+                credentials: isCredentialsSupported ? withCredentials : undefined
+            });
+            if (isRequestSupported) {
+                (0, _utilsJsDefault.default).forEach(requestDefaults, (value, key)=>{
+                    if (resolvedOptions[key] === undefined) resolvedOptions[key] = value;
+                });
+                if (resolvedOptions.signal === undefined) resolvedOptions.signal = null;
+                if (resolvedOptions.body === undefined) resolvedOptions.body = null;
+            }
+            if (maxRedirects === 0) {
+                resolvedOptions.redirect = 'manual';
+                if (safeFetchOptions) safeFetchOptions.redirect = 'manual';
+            }
+            request = isRequestSupported && new Request(url, resolvedOptions);
+            let response = await (isRequestSupported ? _fetch(request, safeFetchOptions) : _fetch(url, resolvedOptions));
+            const responseHeaders = (0, _axiosHeadersJsDefault.default).from(response.headers);
+            // Cheap pre-check: if the server honestly declares a content-length that
+            // already exceeds the cap, reject before we start streaming.
+            if (hasMaxContentLength) {
+                const declaredLength = (0, _utilsJsDefault.default).toFiniteNumber(responseHeaders.getContentLength());
+                if (declaredLength != null && declaredLength > maxContentLength) throw new (0, _axiosErrorJsDefault.default)('maxContentLength size of ' + maxContentLength + ' exceeded', (0, _axiosErrorJsDefault.default).ERR_BAD_RESPONSE, config, request);
+            }
+            const isStreamResponse = supportsResponseStream && (responseType === 'stream' || responseType === 'response');
+            if (supportsResponseStream && response.body && (onDownloadProgress || hasMaxContentLength || isStreamResponse && unsubscribe)) {
+                const options = {};
+                [
+                    'status',
+                    'statusText',
+                    'headers'
+                ].forEach((prop)=>{
+                    options[prop] = response[prop];
+                });
+                const responseContentLength = (0, _utilsJsDefault.default).toFiniteNumber(responseHeaders.getContentLength());
+                const [onProgress, flush] = onDownloadProgress && (0, _progressEventReducerJs.progressEventDecorator)(responseContentLength, (0, _progressEventReducerJs.progressEventReducer)((0, _progressEventReducerJs.asyncDecorator)(onDownloadProgress), true)) || [];
+                let bytesRead = 0;
+                const onChunkProgress = (loadedBytes)=>{
+                    if (hasMaxContentLength) {
+                        bytesRead = loadedBytes;
+                        if (bytesRead > maxContentLength) throw pendingResponseError = new (0, _axiosErrorJsDefault.default)('maxContentLength size of ' + maxContentLength + ' exceeded', (0, _axiosErrorJsDefault.default).ERR_BAD_RESPONSE, config, request);
+                    }
+                    onProgress && onProgress(loadedBytes);
+                };
+                response = new Response((0, _trackStreamJs.trackStream)(response.body, DEFAULT_CHUNK_SIZE, onChunkProgress, ()=>{
+                    flush && flush();
+                    unsubscribe && unsubscribe();
+                }), options);
+            }
+            responseType = responseType || 'text';
+            let responseData = await resolvers[(0, _utilsJsDefault.default).findKey(resolvers, responseType) || 'text'](response, config);
+            // Fallback enforcement for environments without ReadableStream support
+            // (legacy runtimes). Detect materialized size from typed output; skip
+            // streams/Response passthrough since the user will read those themselves.
+            if (hasMaxContentLength && !supportsResponseStream && !isStreamResponse) {
+                let materializedSize;
+                if (responseData != null) {
+                    if (typeof responseData.byteLength === 'number') materializedSize = responseData.byteLength;
+                    else if (typeof responseData.size === 'number') materializedSize = responseData.size;
+                    else if (typeof responseData === 'string') materializedSize = typeof TextEncoder === 'function' ? new TextEncoder().encode(responseData).byteLength : responseData.length;
+                }
+                if (typeof materializedSize === 'number' && materializedSize > maxContentLength) throw new (0, _axiosErrorJsDefault.default)('maxContentLength size of ' + maxContentLength + ' exceeded', (0, _axiosErrorJsDefault.default).ERR_BAD_RESPONSE, config, request);
+            }
+            !isStreamResponse && unsubscribe && unsubscribe();
+            return await new Promise((resolve, reject)=>{
+                (0, _settleJsDefault.default)(resolve, reject, {
+                    data: responseData,
+                    headers: (0, _axiosHeadersJsDefault.default).from(response.headers),
+                    status: response.status,
+                    statusText: response.statusText,
+                    config,
+                    request
+                });
+            });
+        } catch (err) {
+            unsubscribe && unsubscribe();
+            // Safari can surface fetch aborts as a DOMException-like object whose
+            // branded getters throw. Prefer our composed signal reason before reading
+            // the caught error, preserving timeout vs cancellation semantics.
+            if (composedSignal && composedSignal.aborted && composedSignal.reason instanceof (0, _axiosErrorJsDefault.default)) {
+                const canceledError = composedSignal.reason;
+                canceledError.config = config;
+                request && (canceledError.request = request);
+                if (err !== canceledError) // Non-enumerable to match native Error `cause` semantics so loggers
+                // don't recurse into circular fetch internals (see #7205).
+                Object.defineProperty(canceledError, 'cause', {
+                    __proto__: null,
+                    value: err,
+                    writable: true,
+                    enumerable: false,
+                    configurable: true
+                });
+                throw canceledError;
+            }
+            // Surface a maxBodyLength violation we raised while the request body was
+            // being streamed. Keeping the original error (rather than reading
+            // `err.cause.isAxiosError`) keeps the error deterministic across runtimes
+            // and avoids both prototype-pollution reads and mis-attributing a foreign
+            // AxiosError that merely happened to land in `err.cause`.
+            if (pendingBodyError) {
+                request && !pendingBodyError.request && (pendingBodyError.request = request);
+                throw pendingBodyError;
+            }
+            if (pendingResponseError) throw pendingResponseError;
+            // Re-throw AxiosErrors we raised synchronously (data: URL / content-length
+            // pre-checks, response size enforcement) without re-wrapping them.
+            if (err instanceof (0, _axiosErrorJsDefault.default)) {
+                request && !err.request && (err.request = request);
+                throw err;
+            }
+            if (err && err.name === 'TypeError' && /Load failed|fetch/i.test(err.message)) {
+                const networkError = new (0, _axiosErrorJsDefault.default)('Network Error', (0, _axiosErrorJsDefault.default).ERR_NETWORK, config, request, err && err.response);
+                // Non-enumerable to match native Error `cause` semantics so loggers
+                // don't recurse into circular fetch internals (see #7205).
+                Object.defineProperty(networkError, 'cause', {
+                    __proto__: null,
+                    value: err.cause || err,
+                    writable: true,
+                    enumerable: false,
+                    configurable: true
+                });
+                throw networkError;
+            }
+            throw (0, _axiosErrorJsDefault.default).from(err, err && err.code, config, request, err && err.response);
+        }
+    };
+};
+const seedCache = new Map();
+// Every adapter the factory has created. The adapter is cached per
+// environment, so one created for another environment, such as by
+// `axios.getAdapter('fetch')` without a config, is still recognized.
+const createdAdapters = new WeakSet();
+const createAdapter = (env)=>{
+    const adapter = factory(env);
+    adapter && createdAdapters.add(adapter);
+    return adapter;
+};
+const isFetchAdapter = (adapter)=>createdAdapters.has(adapter);
+const getFetch = (config)=>{
+    const env = Object.create(null);
+    const configuredEnv = config && (0, _utilsJsDefault.default).hasOwnProp(config, 'env') && config.env;
+    [
+        'fetch',
+        'Request',
+        'Response',
+        'Blob'
+    ].forEach((key)=>{
+        if (configuredEnv && (0, _utilsJsDefault.default).hasOwnProp(configuredEnv, key)) env[key] = configuredEnv[key];
+    });
+    const { fetch: fetch1, Request, Response, Blob } = env;
+    const seeds = [
+        Request,
+        Response,
+        fetch1,
+        Blob
+    ];
+    let len = seeds.length, i = len, seed, target, map = seedCache;
+    while(i--){
+        seed = seeds[i];
+        target = map.get(seed);
+        target === undefined && map.set(seed, target = i ? new Map() : createAdapter(env));
+        map = target;
+    }
+    return target;
+};
+const adapter = getFetch();
+exports.default = adapter;
 
-},{"../platform/index.js":"7tDev","../utils.js":"5By4s","../core/AxiosError.js":"3u8Tl","../helpers/composeSignals.js":"3xrUR","../helpers/trackStream.js":"kIZVF","../core/AxiosHeaders.js":"cgSSx","../helpers/progressEventReducer.js":"bN9Fp","../helpers/resolveConfig.js":"l0e6d","../core/settle.js":"dD9aC","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"3xrUR":[function(require,module,exports,__globalThis) {
+},{"../platform/index.js":"7tDev","../utils.js":"5By4s","../core/AxiosError.js":"3u8Tl","../helpers/composeSignals.js":"3xrUR","../helpers/trackStream.js":"kIZVF","../core/createMultipartBody.js":"3LG5f","../core/AxiosHeaders.js":"cgSSx","../helpers/progressEventReducer.js":"bN9Fp","../helpers/resolveConfig.js":"l0e6d","../core/settle.js":"dD9aC","../helpers/estimateDataURLDecodedBytes.js":"dzlhN","../env/data.js":"h29L9","../helpers/sanitizeHeaderValue.js":"fSESK","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"3xrUR":[function(require,module,exports,__globalThis) {
 var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 parcelHelpers.defineInteropFlag(exports);
 var _canceledErrorJs = require("../cancel/CanceledError.js");
@@ -11397,37 +11440,45 @@ var _axiosErrorJsDefault = parcelHelpers.interopDefault(_axiosErrorJs);
 var _utilsJs = require("../utils.js");
 var _utilsJsDefault = parcelHelpers.interopDefault(_utilsJs);
 const composeSignals = (signals, timeout)=>{
-    const { length } = signals = signals ? signals.filter(Boolean) : [];
-    if (timeout || length) {
-        let controller = new AbortController();
-        let aborted;
-        const onabort = function(reason) {
-            if (!aborted) {
-                aborted = true;
-                unsubscribe();
-                const err = reason instanceof Error ? reason : this.reason;
-                controller.abort(err instanceof (0, _axiosErrorJsDefault.default) ? err : new (0, _canceledErrorJsDefault.default)(err instanceof Error ? err.message : err));
-            }
-        };
-        let timer = timeout && setTimeout(()=>{
-            timer = null;
-            onabort(new (0, _axiosErrorJsDefault.default)(`timeout ${timeout} of ms exceeded`, (0, _axiosErrorJsDefault.default).ETIMEDOUT));
-        }, timeout);
-        const unsubscribe = ()=>{
-            if (signals) {
-                timer && clearTimeout(timer);
-                timer = null;
-                signals.forEach((signal)=>{
-                    signal.unsubscribe ? signal.unsubscribe(onabort) : signal.removeEventListener('abort', onabort);
-                });
-                signals = null;
-            }
-        };
-        signals.forEach((signal)=>signal.addEventListener('abort', onabort));
-        const { signal } = controller;
-        signal.unsubscribe = ()=>(0, _utilsJsDefault.default).asap(unsubscribe);
-        return signal;
-    }
+    signals = signals ? signals.filter(Boolean) : [];
+    if (!timeout && !signals.length) return;
+    const controller = new AbortController();
+    let aborted = false;
+    const onabort = function(reason) {
+        if (!aborted) {
+            aborted = true;
+            unsubscribe();
+            const err = reason instanceof Error ? reason : this.reason;
+            controller.abort(err instanceof (0, _axiosErrorJsDefault.default) ? err : new (0, _canceledErrorJsDefault.default)(err instanceof Error ? err.message : err));
+        }
+    };
+    let timer = timeout && setTimeout(()=>{
+        timer = null;
+        onabort(new (0, _axiosErrorJsDefault.default)(`timeout of ${timeout}ms exceeded`, (0, _axiosErrorJsDefault.default).ETIMEDOUT));
+    }, timeout);
+    const unsubscribe = ()=>{
+        if (!signals) return;
+        timer && clearTimeout(timer);
+        timer = null;
+        signals.forEach((signal)=>{
+            const unsubscribeSignal = (0, _utilsJsDefault.default).getSafeProp(signal, 'unsubscribe');
+            (0, _utilsJsDefault.default).isFunction(unsubscribeSignal) ? unsubscribeSignal.call(signal, onabort) : signal.removeEventListener('abort', onabort);
+        });
+        signals = null;
+    };
+    signals.forEach((signal)=>{
+        if (aborted) return;
+        if (signal.aborted) {
+            onabort.call(signal);
+            return;
+        }
+        signal.addEventListener('abort', onabort, {
+            once: true
+        });
+    });
+    const { signal } = controller;
+    signal.unsubscribe = ()=>(0, _utilsJsDefault.default).asap(unsubscribe);
+    return signal;
 };
 exports.default = composeSignals;
 
@@ -11496,6 +11547,11 @@ const trackStream = (stream, chunkSize, onProgress, onFinish)=>{
                 }
                 controller.enqueue(new Uint8Array(value));
             } catch (err) {
+                // A progress callback can fail while the source iterator is suspended at
+                // a yield. Close it without delaying or replacing the original error.
+                // This return() call has no cancellation reason, so the source's cancel()
+                // receives undefined, as it does from the cancel() hook below.
+                iterator.return().catch(()=>{});
                 _onFinish(err);
                 throw err;
             }
@@ -11509,7 +11565,276 @@ const trackStream = (stream, chunkSize, onProgress, onFinish)=>{
     });
 };
 
-},{"@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"9vgkY":[function(require,module,exports,__globalThis) {
+},{"@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"3LG5f":[function(require,module,exports,__globalThis) {
+var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
+parcelHelpers.defineInteropFlag(exports);
+parcelHelpers.export(exports, "default", ()=>createMultipartBody);
+var _utilsJs = require("../utils.js");
+var _utilsJsDefault = parcelHelpers.interopDefault(_utilsJs);
+var _indexJs = require("../platform/index.js");
+var _indexJsDefault = parcelHelpers.interopDefault(_indexJs);
+var _axiosErrorJs = require("./AxiosError.js");
+var _axiosErrorJsDefault = parcelHelpers.interopDefault(_axiosErrorJs);
+var _formDataToBlobJs = require("../helpers/formDataToBlob.js");
+var _formDataToBlobJsDefault = parcelHelpers.interopDefault(_formDataToBlobJs);
+function createMultipartBody(form, Blob, limit, limitError, boundary) {
+    // Report missing Blob support before trying to select a random source.
+    if (!(0, _utilsJsDefault.default).isFunction(Blob)) throw new (0, _axiosErrorJsDefault.default)('Blob is not supported', (0, _axiosErrorJsDefault.default).ERR_NOT_SUPPORT);
+    if (boundary === undefined) {
+        if ((0, _utilsJsDefault.default).isFunction((0, _indexJsDefault.default).generateString)) boundary = 'axios-' + (0, _indexJsDefault.default).generateString(36, '0123456789abcdef');
+        else {
+            const crypto = (0, _utilsJsDefault.default).global.crypto;
+            if (!crypto || !(0, _utilsJsDefault.default).isFunction(crypto.getRandomValues)) throw new (0, _axiosErrorJsDefault.default)('Random byte generation is not supported', (0, _axiosErrorJsDefault.default).ERR_NOT_SUPPORT);
+            const random = new Uint8Array(18);
+            crypto.getRandomValues(random);
+            boundary = 'axios-' + Array.from(random, (value)=>('0' + value.toString(16)).slice(-2)).join('');
+        }
+    }
+    try {
+        return (0, _formDataToBlobJsDefault.default)(form, Blob, limit, limitError, boundary);
+    } catch (error) {
+        if (error instanceof (0, _formDataToBlobJs.FormDataError)) {
+            const code = error.reason === 'boundary' ? (0, _axiosErrorJsDefault.default).ERR_BAD_OPTION_VALUE : (0, _axiosErrorJsDefault.default).ERR_BAD_REQUEST;
+            throw new (0, _axiosErrorJsDefault.default)(error.message, code);
+        }
+        throw error;
+    }
+}
+
+},{"../utils.js":"5By4s","../platform/index.js":"7tDev","./AxiosError.js":"3u8Tl","../helpers/formDataToBlob.js":"jELXx","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"jELXx":[function(require,module,exports,__globalThis) {
+var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
+parcelHelpers.defineInteropFlag(exports);
+// Describe serialization failures independently of any request library.
+parcelHelpers.export(exports, "FormDataError", ()=>FormDataError);
+parcelHelpers.export(exports, "default", ()=>formDataToBlob);
+var _utilsJs = require("../utils.js");
+var _utilsJsDefault = parcelHelpers.interopDefault(_utilsJs);
+const CRLF = '\r\n';
+const normalizeLines = (value)=>String(value).replace(/\r\n|\r|\n/g, CRLF);
+const escapeName = (value)=>String(value).replace(/[\r\n"]/g, (char)=>char === '\r' ? '%0D' : char === '\n' ? '%0A' : '%22');
+// Count UTF-8 bytes without allocating an encoded copy of a field. FormData
+// string values normalize line endings; Blob/File contents remain unchanged.
+const stringBytes = (value, normalize)=>{
+    let length = 0;
+    for(let i = 0; i < value.length; i++){
+        const code = value.charCodeAt(i);
+        if (normalize && (code === 13 || code === 10)) {
+            if (code === 13 && value.charCodeAt(i + 1) === 10) i++;
+            length += 2;
+        } else if (code < 0x80) length++;
+        else if (code < 0x800) length += 2;
+        else if (code >= 0xd800 && code <= 0xdbff && value.charCodeAt(i + 1) >= 0xdc00 && value.charCodeAt(i + 1) <= 0xdfff) {
+            length += 4;
+            i++;
+        } else length += 3;
+    }
+    return length;
+};
+class FormDataError extends TypeError {
+    constructor(message, reason){
+        super(message);
+        this.name = 'FormDataError';
+        this.reason = reason;
+    }
+}
+function formDataToBlob(form, Blob, limit, limitError, boundary) {
+    if (!(0, _utilsJsDefault.default).isFunction(Blob)) throw new FormDataError('Blob is not supported', 'blob');
+    if (!(0, _utilsJsDefault.default).isString(boundary) || !/^[A-Za-z0-9'()+_,./:=? -]{1,70}$/.test(boundary) || / $/.test(boundary)) throw new FormDataError('Invalid multipart boundary', 'boundary');
+    const footer = '--' + boundary + '--' + CRLF;
+    let length = footer.length;
+    const parts = [];
+    const checkLength = (extra)=>{
+        if (length + extra > limit) throw limitError();
+    };
+    checkLength(0);
+    for (const [name, value] of form){
+        const isString = (0, _utilsJsDefault.default).isString(value);
+        const valueLength = isString ? stringBytes(value, true) : value.size;
+        if (!Number.isFinite(valueLength) || valueLength < 0) throw new FormDataError('Unsupported FormData part size', 'part');
+        // Reject large values and names before building normalized header strings.
+        checkLength(valueLength + stringBytes(name, true) + (!isString && value.name ? stringBytes(value.name, false) : 0) + (!isString && value.type ? stringBytes(value.type, false) : 0));
+        let header = '--' + boundary + CRLF + 'Content-Disposition: form-data; name="' + escapeName(normalizeLines(name)) + '"';
+        if (!isString) header += '; filename="' + escapeName((0, _utilsJsDefault.default).isString(value.name) ? value.name : 'blob') + '"' + CRLF + 'Content-Type: ' + String(value.type || 'application/octet-stream').replace(/[\r\n]/g, '');
+        header += CRLF + CRLF;
+        const partLength = stringBytes(header, false) + valueLength + CRLF.length;
+        checkLength(partLength);
+        length += partLength;
+        parts.push({
+            header,
+            value,
+            isString
+        });
+    }
+    // Native Blob composition retains existing Blob/File data. No file is read
+    // and no complete multipart ArrayBuffer is created to determine its length.
+    const blobParts = [];
+    for (const part of parts)blobParts.push(part.header, part.isString ? normalizeLines(part.value) : part.value, CRLF);
+    blobParts.push(footer);
+    return new Blob(blobParts, {
+        type: 'multipart/form-data; boundary=' + boundary
+    });
+}
+
+},{"../utils.js":"5By4s","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"dzlhN":[function(require,module,exports,__globalThis) {
+/**
+ * Estimate data: URL byte lengths *without* allocating large buffers.
+ * - Fetch percent-decodes a base64 body before decoding it.
+ * - Node's Buffer.from(body, 'base64') sizes its backing allocation from the
+ *   percent-decoded body, including ignored characters and content after padding.
+ * - Non-base64 data is percent-decoded and then encoded as UTF-8.
+ */ var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
+parcelHelpers.defineInteropFlag(exports);
+parcelHelpers.export(exports, "default", ()=>estimateDataURLDecodedBytes);
+/**
+ * Estimate the Buffer backing allocation used after Node's percent-decoding step.
+ *
+ * @param {string} url
+ * @returns {number}
+ */ parcelHelpers.export(exports, "estimateDataURLBufferAllocation", ()=>estimateDataURLBufferAllocation);
+const isHexDigit = (charCode)=>charCode >= 48 && charCode <= 57 || charCode >= 65 && charCode <= 70 || charCode >= 97 && charCode <= 102;
+const isPercentEncodedByte = (str, i, len)=>i + 2 < len && isHexDigit(str.charCodeAt(i + 1)) && isHexDigit(str.charCodeAt(i + 2));
+const hexValue = (charCode)=>charCode <= 57 ? charCode - 48 : (charCode & 0xdf) - 55;
+const isBase64Char = (charCode)=>charCode >= 65 && charCode <= 90 || // A-Z
+    charCode >= 97 && charCode <= 122 || // a-z
+    charCode >= 48 && charCode <= 57 || // 0-9
+    charCode === 43 || // +
+    charCode === 47 || // /
+    charCode === 45 || // - (base64url)
+    charCode === 95; // _ (base64url)
+const isBase64Whitespace = (charCode)=>charCode === 9 || charCode === 10 || charCode === 12 || charCode === 13 || charCode === 32;
+const base64Bytes = (significant)=>{
+    const groups = Math.floor(significant / 4);
+    const remainder = significant % 4;
+    return groups * 3 + (remainder === 2 ? 1 : remainder === 3 ? 2 : 0);
+};
+// Buffer.byteLength(body, 'base64') uses the raw string length as an allocation
+// upper bound even when Buffer.from later ignores characters or stops at '='.
+const estimateBase64BufferAllocation = (body)=>{
+    const len = body.length;
+    let padding = 0;
+    if (len > 0 && body.charCodeAt(len - 1) === 61 /* '=' */ ) {
+        padding++;
+        if (len > 1 && body.charCodeAt(len - 2) === 61 /* '=' */ ) padding++;
+    }
+    return Math.floor((len - padding) * 3 / 4);
+};
+const estimatePercentDecodedBase64BufferAllocation = (body)=>{
+    // Ordinary Base64 needs only its length and trailing padding.
+    if (body.indexOf('%') === -1) return estimateBase64BufferAllocation(body);
+    let length = 0;
+    let previous = 0;
+    let last = 0;
+    for(let i = 0, len = body.length; i < len; i++){
+        let code = body.charCodeAt(i);
+        if (code === 37 /* '%' */  && isPercentEncodedByte(body, i, len)) {
+            code = hexValue(body.charCodeAt(i + 1)) * 16 + hexValue(body.charCodeAt(i + 2));
+            i += 2;
+        }
+        length++;
+        previous = last;
+        last = code;
+    }
+    const padding = last === 61 ? previous === 61 ? 2 : 1 : 0;
+    return Math.floor((length - padding) * 3 / 4);
+};
+const estimatePercentDecodedBase64Bytes = (body)=>{
+    const len = body.length;
+    let significant = 0;
+    let padding = 0;
+    let invalid = false;
+    for(let i = 0; i < len; i++){
+        let code = body.charCodeAt(i);
+        if (code === 37 /* '%' */  && isPercentEncodedByte(body, i, len)) {
+            code = hexValue(body.charCodeAt(i + 1)) * 16 + hexValue(body.charCodeAt(i + 2));
+            i += 2;
+        }
+        if (isBase64Whitespace(code)) continue;
+        if (code === 61 /* '=' */ ) {
+            padding++;
+            continue;
+        }
+        if (!isBase64Char(code) || padding > 0) {
+            invalid = true;
+            continue;
+        }
+        significant++;
+    }
+    // Fetch rejects malformed forgiving-base64 input. Returning the raw-size
+    // allocation bound keeps that invalid input from becoming a pre-check bypass.
+    if (invalid || padding > 2 || padding > 0 && (significant + padding) % 4 !== 0 || significant % 4 === 1) return estimateBase64BufferAllocation(body);
+    return base64Bytes(significant);
+};
+const estimateDataURLBytes = (url, estimateBase64, base64Pattern)=>{
+    if (!url || typeof url !== 'string') return 0;
+    if (!/^data:/i.test(url)) return 0;
+    const comma = url.indexOf(',');
+    if (comma < 0) return 0;
+    const meta = url.slice(5, comma);
+    const body = url.slice(comma + 1);
+    const isBase64 = base64Pattern.test(meta);
+    if (isBase64) return estimateBase64(body);
+    // Compute UTF-8 byte length directly from UTF-16 code units without allocating
+    // a byte buffer (TextEncoder.encode would defeat the DoS guard on large bodies).
+    // Valid %XX triplets count as one decoded byte; this matches the bytes that
+    // decodeURIComponent(body) would produce before Buffer re-encodes the string.
+    let bytes = 0;
+    for(let i = 0, len = body.length; i < len; i++){
+        const c = body.charCodeAt(i);
+        if (c === 37 /* '%' */  && isPercentEncodedByte(body, i, len)) {
+            bytes += 1;
+            i += 2;
+        } else if (c < 0x80) bytes += 1;
+        else if (c < 0x800) bytes += 2;
+        else if (c >= 0xd800 && c <= 0xdbff && i + 1 < len) {
+            const next = body.charCodeAt(i + 1);
+            if (next >= 0xdc00 && next <= 0xdfff) {
+                bytes += 4;
+                i++;
+            } else bytes += 3;
+        } else bytes += 3;
+    }
+    return bytes;
+};
+function estimateDataURLDecodedBytes(url) {
+    // Fetch removes URL fragments before processing a data: URL.
+    const fragmentIndex = typeof url === 'string' ? url.indexOf('#') : -1;
+    return estimateDataURLBytes(fragmentIndex === -1 ? url : url.slice(0, fragmentIndex), estimatePercentDecodedBase64Bytes, /; *base64[\t\n\f\r ]*$/i);
+}
+function estimateDataURLBufferAllocation(url) {
+    // Match fromDataURI's case-insensitive protocol and encoding suffix.
+    return estimateDataURLBytes(url, estimatePercentDecodedBase64BufferAllocation, /;base64$/i);
+}
+
+},{"@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"h29L9":[function(require,module,exports,__globalThis) {
+var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
+parcelHelpers.defineInteropFlag(exports);
+parcelHelpers.export(exports, "VERSION", ()=>VERSION);
+const VERSION = "1.22.0";
+
+},{"@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"1ik4g":[function(require,module,exports,__globalThis) {
+var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
+parcelHelpers.defineInteropFlag(exports);
+parcelHelpers.export(exports, "default", ()=>assertValidRequestUrl);
+var _axiosErrorJs = require("./AxiosError.js");
+var _axiosErrorJsDefault = parcelHelpers.interopDefault(_axiosErrorJs);
+var _adaptersJs = require("../adapters/adapters.js");
+var _adaptersJsDefault = parcelHelpers.interopDefault(_adaptersJs);
+var _utilsJs = require("../utils.js");
+var _utilsJsDefault = parcelHelpers.interopDefault(_utilsJs);
+'use strict';
+function assertValidRequestUrl(config, resolveAdapter) {
+    const url = (0, _utilsJsDefault.default).getSafeProp(config, 'url');
+    if (url !== null && url !== undefined) return;
+    if ((0, _utilsJsDefault.default).getSafeProp(config, 'baseURL')) return;
+    const adapter = resolveAdapter();
+    // Only the Node HTTP adapter reads socketPath; XHR and fetch ignore it.
+    const httpAdapter = (0, _adaptersJsDefault.default).adapters.http;
+    if (httpAdapter && adapter === httpAdapter && (0, _utilsJsDefault.default).getSafeProp(config, 'socketPath')) return;
+    if (!(0, _adaptersJsDefault.default).isBuiltinAdapter(adapter)) return;
+    throw new (0, _axiosErrorJsDefault.default)(`Invalid URL: url cannot be ${url === null ? 'null' : 'undefined'} when baseURL is not set`, (0, _axiosErrorJsDefault.default).ERR_INVALID_URL, config);
+}
+
+},{"./AxiosError.js":"3u8Tl","../adapters/adapters.js":"d7JxI","../utils.js":"5By4s","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"9vgkY":[function(require,module,exports,__globalThis) {
 var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 parcelHelpers.defineInteropFlag(exports);
 var _dataJs = require("../env/data.js");
@@ -11541,7 +11866,7 @@ const deprecatedWarnings = {};
  * @returns {function}
  */ validators.transitional = function transitional(validator, version, message) {
     function formatMessage(opt, desc) {
-        return '[Axios v' + (0, _dataJs.VERSION) + '] Transitional option \'' + opt + '\'' + desc + (message ? '. ' + message : '');
+        return '[Axios v' + (0, _dataJs.VERSION) + "] Transitional option '" + opt + "'" + desc + (message ? '. ' + message : '');
     }
     // eslint-disable-next-line func-names
     return (value, opt, opts)=>{
@@ -11570,12 +11895,14 @@ validators.spelling = function spelling(correctSpelling) {
  *
  * @returns {object}
  */ function assertOptions(options, schema, allowUnknown) {
-    if (typeof options !== 'object') throw new (0, _axiosErrorJsDefault.default)('options must be an object', (0, _axiosErrorJsDefault.default).ERR_BAD_OPTION_VALUE);
+    if (typeof options !== 'object' || options === null) throw new (0, _axiosErrorJsDefault.default)('options must be an object', (0, _axiosErrorJsDefault.default).ERR_BAD_OPTION_VALUE);
     const keys = Object.keys(options);
     let i = keys.length;
     while(i-- > 0){
         const opt = keys[i];
-        const validator = schema[opt];
+        // Use hasOwnProperty so a polluted Object.prototype.<opt> cannot supply
+        // a non-function validator and cause a TypeError.
+        const validator = Object.prototype.hasOwnProperty.call(schema, opt) ? schema[opt] : undefined;
         if (validator) {
             const value = options[opt];
             const result = value === undefined || validator(value, opt, options);
@@ -11590,13 +11917,7 @@ exports.default = {
     validators
 };
 
-},{"../env/data.js":"h29L9","../core/AxiosError.js":"3u8Tl","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"h29L9":[function(require,module,exports,__globalThis) {
-var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
-parcelHelpers.defineInteropFlag(exports);
-parcelHelpers.export(exports, "VERSION", ()=>VERSION);
-const VERSION = "1.7.9";
-
-},{"@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"45wzn":[function(require,module,exports,__globalThis) {
+},{"../env/data.js":"h29L9","../core/AxiosError.js":"3u8Tl","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"45wzn":[function(require,module,exports,__globalThis) {
 var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 parcelHelpers.defineInteropFlag(exports);
 var _canceledErrorJs = require("./CanceledError.js");
@@ -11707,14 +12028,14 @@ function spread(callback) {
 var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 parcelHelpers.defineInteropFlag(exports);
 parcelHelpers.export(exports, "default", ()=>isAxiosError);
-var _utilsJs = require("./../utils.js");
+var _utilsJs = require("../utils.js");
 var _utilsJsDefault = parcelHelpers.interopDefault(_utilsJs);
 'use strict';
 function isAxiosError(payload) {
     return (0, _utilsJsDefault.default).isObject(payload) && payload.isAxiosError === true;
 }
 
-},{"./../utils.js":"5By4s","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"fdR61":[function(require,module,exports,__globalThis) {
+},{"../utils.js":"5By4s","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"fdR61":[function(require,module,exports,__globalThis) {
 var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 parcelHelpers.defineInteropFlag(exports);
 const HttpStatusCode = {
@@ -11754,14 +12075,20 @@ const HttpStatusCode = {
     Gone: 410,
     LengthRequired: 411,
     PreconditionFailed: 412,
-    PayloadTooLarge: 413,
+    /**
+   * @deprecated Use `ContentTooLarge` instead.
+   */ PayloadTooLarge: 413,
+    ContentTooLarge: 413,
     UriTooLong: 414,
     UnsupportedMediaType: 415,
     RangeNotSatisfiable: 416,
     ExpectationFailed: 417,
     ImATeapot: 418,
     MisdirectedRequest: 421,
-    UnprocessableEntity: 422,
+    /**
+   * @deprecated Use `UnprocessableContent` instead.
+   */ UnprocessableEntity: 422,
+    UnprocessableContent: 422,
     Locked: 423,
     FailedDependency: 424,
     TooEarly: 425,
@@ -11780,10 +12107,17 @@ const HttpStatusCode = {
     InsufficientStorage: 507,
     LoopDetected: 508,
     NotExtended: 510,
-    NetworkAuthenticationRequired: 511
+    NetworkAuthenticationRequired: 511,
+    WebServerReturnsAnUnknownError: 520,
+    WebServerIsDown: 521,
+    ConnectionTimedOut: 522,
+    OriginIsUnreachable: 523,
+    TimeoutOccurred: 524,
+    SslHandshakeFailed: 525,
+    InvalidSslCertificate: 526
 };
 Object.entries(HttpStatusCode).forEach(([key, value])=>{
-    HttpStatusCode[value] = key;
+    if (HttpStatusCode[value] === undefined) HttpStatusCode[value] = key;
 });
 exports.default = HttpStatusCode;
 
@@ -17124,6 +17458,16 @@ const SpinalNode_1 = require("afcc7089e763b94b");
      */ getChildrenInContext(context = this) {
         return super.getChildrenInContext(context);
     }
+    /**
+     * Checks if the context is the same as the current one or if it is a parent context.
+     * @override
+     * @param {SpinalContext<any>} context
+     * @return {*}  {boolean}
+     * @memberof SpinalContext
+     */ belongsToContext(context) {
+        if (this === context) return true;
+        return super.belongsToContext(context);
+    }
 }
 exports.SpinalContext = SpinalContext;
 spinal_core_connectorjs_1.spinalCore.register_models([
@@ -18012,7 +18356,9 @@ var EventConnectorJS;
         this._axiosInst = axios_1["default"].create({
             headers: {
                 authorization: this._accessToken
-            }
+            },
+            maxBodyLength: Infinity,
+            maxContentLength: Infinity
         });
         this.make_channel_loop();
     }
@@ -18706,7 +19052,7 @@ var EventConnectorJS;
      * @memberof FileSystem
      */ FileSystem._tmp_id_to_real = function(tmp_id, res) {
         return __awaiter(this, void 0, void 0, function() {
-            var tmp, ptr, fs, path, error_6;
+            var tmp, ptr, p, fs, path, contentType, error_6;
             return __generator(this, function(_a) {
                 switch(_a.label){
                     case 0:
@@ -18724,9 +19070,10 @@ var EventConnectorJS;
                             3 /*break*/ ,
                             4
                         ];
+                        p = FileSystem._files_to_upload[tmp_id];
                         delete FileSystem._files_to_upload[tmp_id];
                         fs = FileSystem.get_inst();
-                        path = (0, getUrlPath_1.getUrlPath)(fs._protocol, fs._url, fs._port, "?s=".concat(fs._session_num, "&p=").concat(tmp._server_id));
+                        path = (0, getUrlPath_1.getUrlPath)(fs._protocol, fs._url, fs._port, "?s=".concat(fs._session_num, "&p=").concat(p._server_id));
                         _a.label = 1;
                     case 1:
                         _a.trys.push([
@@ -18735,9 +19082,14 @@ var EventConnectorJS;
                             ,
                             4
                         ]);
+                        contentType = p.mimeType ? p.mimeType : 'application/octet-stream';
                         return [
                             4 /*yield*/ ,
-                            fs._axiosInst.put(path, tmp.file)
+                            fs._axiosInst.put(path, tmp.file, {
+                                headers: {
+                                    'X-Content-Type': contentType
+                                }
+                            })
                         ];
                     case 2:
                         _a.sent();
@@ -19285,7 +19637,7 @@ var ModelProcessManager = /** @class */ function() {
     ModelProcessManager._force_m = false;
     ModelProcessManager._def = {};
     ModelProcessManager.spinal = {
-        version: '2.5.18'
+        version: '2.5.22'
     };
     return ModelProcessManager;
 }();
@@ -21361,7 +21713,8 @@ var Obj_1 = require("4781075c7d59902e");
             n = Number(value);
             if (isNaN(n)) console.log("Don't know how to transform ".concat(value, " to a Val"));
         } else if (value instanceof Val) n = value._data;
-        else n = value;
+        else if (typeof value === 'number') n = value;
+        else throw new Error("Don't know how to transform ".concat(value, " to a Val"));
         if (this._data !== n) {
             this._data = n;
             return true;
@@ -22754,9 +23107,10 @@ var FileSystem_1 = require("f066dd94f216682d");
      * Creates an instance of Path.
      * @param {(File | Buffer)} [file]
      * @memberof Path
-     */ function Path(file) {
+     */ function Path(file, mimeType) {
         var _this = _super.call(this) || this;
         _this.file = file;
+        _this.mimeType = mimeType;
         // @ts-ignore
         var size = file === null || file === void 0 ? void 0 : file.fileSize;
         if (file && typeof Buffer !== 'undefined' && file instanceof Buffer) size = file.length;
@@ -22791,7 +23145,1603 @@ var FileSystem_1 = require("f066dd94f216682d");
 }(Model_1.Model);
 exports.Path = Path;
 
-},{"9acb87e006e14e8a":"fCgem","da4ef2d0126e9be3":"8GVPJ","f066dd94f216682d":"Fv1fa"}],"4dvRr":[function(require,module,exports,__globalThis) {
+},{"9acb87e006e14e8a":"fCgem","da4ef2d0126e9be3":"8GVPJ","f066dd94f216682d":"Fv1fa"}],"fCgem":[function(require,module,exports,__globalThis) {
+/*!
+ * The buffer module from node.js, for the browser.
+ *
+ * @author   Feross Aboukhadijeh <https://feross.org>
+ * @license  MIT
+ */ /* eslint-disable no-proto */ 'use strict';
+const base64 = require("9c62938f1dccc73c");
+const ieee754 = require("aceacb6a4531a9d2");
+const customInspectSymbol = typeof Symbol === 'function' && typeof Symbol['for'] === 'function' // eslint-disable-line dot-notation
+ ? Symbol['for']('nodejs.util.inspect.custom') // eslint-disable-line dot-notation
+ : null;
+exports.Buffer = Buffer;
+exports.SlowBuffer = SlowBuffer;
+exports.INSPECT_MAX_BYTES = 50;
+const K_MAX_LENGTH = 0x7fffffff;
+exports.kMaxLength = K_MAX_LENGTH;
+/**
+ * If `Buffer.TYPED_ARRAY_SUPPORT`:
+ *   === true    Use Uint8Array implementation (fastest)
+ *   === false   Print warning and recommend using `buffer` v4.x which has an Object
+ *               implementation (most compatible, even IE6)
+ *
+ * Browsers that support typed arrays are IE 10+, Firefox 4+, Chrome 7+, Safari 5.1+,
+ * Opera 11.6+, iOS 4.2+.
+ *
+ * We report that the browser does not support typed arrays if the are not subclassable
+ * using __proto__. Firefox 4-29 lacks support for adding new properties to `Uint8Array`
+ * (See: https://bugzilla.mozilla.org/show_bug.cgi?id=695438). IE 10 lacks support
+ * for __proto__ and has a buggy typed array implementation.
+ */ Buffer.TYPED_ARRAY_SUPPORT = typedArraySupport();
+if (!Buffer.TYPED_ARRAY_SUPPORT && typeof console !== 'undefined' && typeof console.error === 'function') console.error("This browser lacks typed array (Uint8Array) support which is required by `buffer` v5.x. Use `buffer` v4.x if you require old browser support.");
+function typedArraySupport() {
+    // Can typed array instances can be augmented?
+    try {
+        const arr = new Uint8Array(1);
+        const proto = {
+            foo: function() {
+                return 42;
+            }
+        };
+        Object.setPrototypeOf(proto, Uint8Array.prototype);
+        Object.setPrototypeOf(arr, proto);
+        return arr.foo() === 42;
+    } catch (e) {
+        return false;
+    }
+}
+Object.defineProperty(Buffer.prototype, 'parent', {
+    enumerable: true,
+    get: function() {
+        if (!Buffer.isBuffer(this)) return undefined;
+        return this.buffer;
+    }
+});
+Object.defineProperty(Buffer.prototype, 'offset', {
+    enumerable: true,
+    get: function() {
+        if (!Buffer.isBuffer(this)) return undefined;
+        return this.byteOffset;
+    }
+});
+function createBuffer(length) {
+    if (length > K_MAX_LENGTH) throw new RangeError('The value "' + length + '" is invalid for option "size"');
+    // Return an augmented `Uint8Array` instance
+    const buf = new Uint8Array(length);
+    Object.setPrototypeOf(buf, Buffer.prototype);
+    return buf;
+}
+/**
+ * The Buffer constructor returns instances of `Uint8Array` that have their
+ * prototype changed to `Buffer.prototype`. Furthermore, `Buffer` is a subclass of
+ * `Uint8Array`, so the returned instances will have all the node `Buffer` methods
+ * and the `Uint8Array` methods. Square bracket notation works as expected -- it
+ * returns a single octet.
+ *
+ * The `Uint8Array` prototype remains unmodified.
+ */ function Buffer(arg, encodingOrOffset, length) {
+    // Common case.
+    if (typeof arg === 'number') {
+        if (typeof encodingOrOffset === 'string') throw new TypeError('The "string" argument must be of type string. Received type number');
+        return allocUnsafe(arg);
+    }
+    return from(arg, encodingOrOffset, length);
+}
+Buffer.poolSize = 8192 // not used by this implementation
+;
+function from(value, encodingOrOffset, length) {
+    if (typeof value === 'string') return fromString(value, encodingOrOffset);
+    if (ArrayBuffer.isView(value)) return fromArrayView(value);
+    if (value == null) throw new TypeError("The first argument must be one of type string, Buffer, ArrayBuffer, Array, or Array-like Object. Received type " + typeof value);
+    if (isInstance(value, ArrayBuffer) || value && isInstance(value.buffer, ArrayBuffer)) return fromArrayBuffer(value, encodingOrOffset, length);
+    if (typeof SharedArrayBuffer !== 'undefined' && (isInstance(value, SharedArrayBuffer) || value && isInstance(value.buffer, SharedArrayBuffer))) return fromArrayBuffer(value, encodingOrOffset, length);
+    if (typeof value === 'number') throw new TypeError('The "value" argument must not be of type number. Received type number');
+    const valueOf = value.valueOf && value.valueOf();
+    if (valueOf != null && valueOf !== value) return Buffer.from(valueOf, encodingOrOffset, length);
+    const b = fromObject(value);
+    if (b) return b;
+    if (typeof Symbol !== 'undefined' && Symbol.toPrimitive != null && typeof value[Symbol.toPrimitive] === 'function') return Buffer.from(value[Symbol.toPrimitive]('string'), encodingOrOffset, length);
+    throw new TypeError("The first argument must be one of type string, Buffer, ArrayBuffer, Array, or Array-like Object. Received type " + typeof value);
+}
+/**
+ * Functionally equivalent to Buffer(arg, encoding) but throws a TypeError
+ * if value is a number.
+ * Buffer.from(str[, encoding])
+ * Buffer.from(array)
+ * Buffer.from(buffer)
+ * Buffer.from(arrayBuffer[, byteOffset[, length]])
+ **/ Buffer.from = function(value, encodingOrOffset, length) {
+    return from(value, encodingOrOffset, length);
+};
+// Note: Change prototype *after* Buffer.from is defined to workaround Chrome bug:
+// https://github.com/feross/buffer/pull/148
+Object.setPrototypeOf(Buffer.prototype, Uint8Array.prototype);
+Object.setPrototypeOf(Buffer, Uint8Array);
+function assertSize(size) {
+    if (typeof size !== 'number') throw new TypeError('"size" argument must be of type number');
+    else if (size < 0) throw new RangeError('The value "' + size + '" is invalid for option "size"');
+}
+function alloc(size, fill, encoding) {
+    assertSize(size);
+    if (size <= 0) return createBuffer(size);
+    if (fill !== undefined) // Only pay attention to encoding if it's a string. This
+    // prevents accidentally sending in a number that would
+    // be interpreted as a start offset.
+    return typeof encoding === 'string' ? createBuffer(size).fill(fill, encoding) : createBuffer(size).fill(fill);
+    return createBuffer(size);
+}
+/**
+ * Creates a new filled Buffer instance.
+ * alloc(size[, fill[, encoding]])
+ **/ Buffer.alloc = function(size, fill, encoding) {
+    return alloc(size, fill, encoding);
+};
+function allocUnsafe(size) {
+    assertSize(size);
+    return createBuffer(size < 0 ? 0 : checked(size) | 0);
+}
+/**
+ * Equivalent to Buffer(num), by default creates a non-zero-filled Buffer instance.
+ * */ Buffer.allocUnsafe = function(size) {
+    return allocUnsafe(size);
+};
+/**
+ * Equivalent to SlowBuffer(num), by default creates a non-zero-filled Buffer instance.
+ */ Buffer.allocUnsafeSlow = function(size) {
+    return allocUnsafe(size);
+};
+function fromString(string, encoding) {
+    if (typeof encoding !== 'string' || encoding === '') encoding = 'utf8';
+    if (!Buffer.isEncoding(encoding)) throw new TypeError('Unknown encoding: ' + encoding);
+    const length = byteLength(string, encoding) | 0;
+    let buf = createBuffer(length);
+    const actual = buf.write(string, encoding);
+    if (actual !== length) // Writing a hex string, for example, that contains invalid characters will
+    // cause everything after the first invalid character to be ignored. (e.g.
+    // 'abxxcd' will be treated as 'ab')
+    buf = buf.slice(0, actual);
+    return buf;
+}
+function fromArrayLike(array) {
+    const length = array.length < 0 ? 0 : checked(array.length) | 0;
+    const buf = createBuffer(length);
+    for(let i = 0; i < length; i += 1)buf[i] = array[i] & 255;
+    return buf;
+}
+function fromArrayView(arrayView) {
+    if (isInstance(arrayView, Uint8Array)) {
+        const copy = new Uint8Array(arrayView);
+        return fromArrayBuffer(copy.buffer, copy.byteOffset, copy.byteLength);
+    }
+    return fromArrayLike(arrayView);
+}
+function fromArrayBuffer(array, byteOffset, length) {
+    if (byteOffset < 0 || array.byteLength < byteOffset) throw new RangeError('"offset" is outside of buffer bounds');
+    if (array.byteLength < byteOffset + (length || 0)) throw new RangeError('"length" is outside of buffer bounds');
+    let buf;
+    if (byteOffset === undefined && length === undefined) buf = new Uint8Array(array);
+    else if (length === undefined) buf = new Uint8Array(array, byteOffset);
+    else buf = new Uint8Array(array, byteOffset, length);
+    // Return an augmented `Uint8Array` instance
+    Object.setPrototypeOf(buf, Buffer.prototype);
+    return buf;
+}
+function fromObject(obj) {
+    if (Buffer.isBuffer(obj)) {
+        const len = checked(obj.length) | 0;
+        const buf = createBuffer(len);
+        if (buf.length === 0) return buf;
+        obj.copy(buf, 0, 0, len);
+        return buf;
+    }
+    if (obj.length !== undefined) {
+        if (typeof obj.length !== 'number' || numberIsNaN(obj.length)) return createBuffer(0);
+        return fromArrayLike(obj);
+    }
+    if (obj.type === 'Buffer' && Array.isArray(obj.data)) return fromArrayLike(obj.data);
+}
+function checked(length) {
+    // Note: cannot use `length < K_MAX_LENGTH` here because that fails when
+    // length is NaN (which is otherwise coerced to zero.)
+    if (length >= K_MAX_LENGTH) throw new RangeError("Attempt to allocate Buffer larger than maximum size: 0x" + K_MAX_LENGTH.toString(16) + ' bytes');
+    return length | 0;
+}
+function SlowBuffer(length) {
+    if (+length != length) length = 0;
+    return Buffer.alloc(+length);
+}
+Buffer.isBuffer = function isBuffer(b) {
+    return b != null && b._isBuffer === true && b !== Buffer.prototype // so Buffer.isBuffer(Buffer.prototype) will be false
+    ;
+};
+Buffer.compare = function compare(a, b) {
+    if (isInstance(a, Uint8Array)) a = Buffer.from(a, a.offset, a.byteLength);
+    if (isInstance(b, Uint8Array)) b = Buffer.from(b, b.offset, b.byteLength);
+    if (!Buffer.isBuffer(a) || !Buffer.isBuffer(b)) throw new TypeError('The "buf1", "buf2" arguments must be one of type Buffer or Uint8Array');
+    if (a === b) return 0;
+    let x = a.length;
+    let y = b.length;
+    for(let i = 0, len = Math.min(x, y); i < len; ++i)if (a[i] !== b[i]) {
+        x = a[i];
+        y = b[i];
+        break;
+    }
+    if (x < y) return -1;
+    if (y < x) return 1;
+    return 0;
+};
+Buffer.isEncoding = function isEncoding(encoding) {
+    switch(String(encoding).toLowerCase()){
+        case 'hex':
+        case 'utf8':
+        case 'utf-8':
+        case 'ascii':
+        case 'latin1':
+        case 'binary':
+        case 'base64':
+        case 'ucs2':
+        case 'ucs-2':
+        case 'utf16le':
+        case 'utf-16le':
+            return true;
+        default:
+            return false;
+    }
+};
+Buffer.concat = function concat(list, length) {
+    if (!Array.isArray(list)) throw new TypeError('"list" argument must be an Array of Buffers');
+    if (list.length === 0) return Buffer.alloc(0);
+    let i;
+    if (length === undefined) {
+        length = 0;
+        for(i = 0; i < list.length; ++i)length += list[i].length;
+    }
+    const buffer = Buffer.allocUnsafe(length);
+    let pos = 0;
+    for(i = 0; i < list.length; ++i){
+        let buf = list[i];
+        if (isInstance(buf, Uint8Array)) {
+            if (pos + buf.length > buffer.length) {
+                if (!Buffer.isBuffer(buf)) buf = Buffer.from(buf);
+                buf.copy(buffer, pos);
+            } else Uint8Array.prototype.set.call(buffer, buf, pos);
+        } else if (!Buffer.isBuffer(buf)) throw new TypeError('"list" argument must be an Array of Buffers');
+        else buf.copy(buffer, pos);
+        pos += buf.length;
+    }
+    return buffer;
+};
+function byteLength(string, encoding) {
+    if (Buffer.isBuffer(string)) return string.length;
+    if (ArrayBuffer.isView(string) || isInstance(string, ArrayBuffer)) return string.byteLength;
+    if (typeof string !== 'string') throw new TypeError('The "string" argument must be one of type string, Buffer, or ArrayBuffer. Received type ' + typeof string);
+    const len = string.length;
+    const mustMatch = arguments.length > 2 && arguments[2] === true;
+    if (!mustMatch && len === 0) return 0;
+    // Use a for loop to avoid recursion
+    let loweredCase = false;
+    for(;;)switch(encoding){
+        case 'ascii':
+        case 'latin1':
+        case 'binary':
+            return len;
+        case 'utf8':
+        case 'utf-8':
+            return utf8ToBytes(string).length;
+        case 'ucs2':
+        case 'ucs-2':
+        case 'utf16le':
+        case 'utf-16le':
+            return len * 2;
+        case 'hex':
+            return len >>> 1;
+        case 'base64':
+            return base64ToBytes(string).length;
+        default:
+            if (loweredCase) return mustMatch ? -1 : utf8ToBytes(string).length // assume utf8
+            ;
+            encoding = ('' + encoding).toLowerCase();
+            loweredCase = true;
+    }
+}
+Buffer.byteLength = byteLength;
+function slowToString(encoding, start, end) {
+    let loweredCase = false;
+    // No need to verify that "this.length <= MAX_UINT32" since it's a read-only
+    // property of a typed array.
+    // This behaves neither like String nor Uint8Array in that we set start/end
+    // to their upper/lower bounds if the value passed is out of range.
+    // undefined is handled specially as per ECMA-262 6th Edition,
+    // Section 13.3.3.7 Runtime Semantics: KeyedBindingInitialization.
+    if (start === undefined || start < 0) start = 0;
+    // Return early if start > this.length. Done here to prevent potential uint32
+    // coercion fail below.
+    if (start > this.length) return '';
+    if (end === undefined || end > this.length) end = this.length;
+    if (end <= 0) return '';
+    // Force coercion to uint32. This will also coerce falsey/NaN values to 0.
+    end >>>= 0;
+    start >>>= 0;
+    if (end <= start) return '';
+    if (!encoding) encoding = 'utf8';
+    while(true)switch(encoding){
+        case 'hex':
+            return hexSlice(this, start, end);
+        case 'utf8':
+        case 'utf-8':
+            return utf8Slice(this, start, end);
+        case 'ascii':
+            return asciiSlice(this, start, end);
+        case 'latin1':
+        case 'binary':
+            return latin1Slice(this, start, end);
+        case 'base64':
+            return base64Slice(this, start, end);
+        case 'ucs2':
+        case 'ucs-2':
+        case 'utf16le':
+        case 'utf-16le':
+            return utf16leSlice(this, start, end);
+        default:
+            if (loweredCase) throw new TypeError('Unknown encoding: ' + encoding);
+            encoding = (encoding + '').toLowerCase();
+            loweredCase = true;
+    }
+}
+// This property is used by `Buffer.isBuffer` (and the `is-buffer` npm package)
+// to detect a Buffer instance. It's not possible to use `instanceof Buffer`
+// reliably in a browserify context because there could be multiple different
+// copies of the 'buffer' package in use. This method works even for Buffer
+// instances that were created from another copy of the `buffer` package.
+// See: https://github.com/feross/buffer/issues/154
+Buffer.prototype._isBuffer = true;
+function swap(b, n, m) {
+    const i = b[n];
+    b[n] = b[m];
+    b[m] = i;
+}
+Buffer.prototype.swap16 = function swap16() {
+    const len = this.length;
+    if (len % 2 !== 0) throw new RangeError('Buffer size must be a multiple of 16-bits');
+    for(let i = 0; i < len; i += 2)swap(this, i, i + 1);
+    return this;
+};
+Buffer.prototype.swap32 = function swap32() {
+    const len = this.length;
+    if (len % 4 !== 0) throw new RangeError('Buffer size must be a multiple of 32-bits');
+    for(let i = 0; i < len; i += 4){
+        swap(this, i, i + 3);
+        swap(this, i + 1, i + 2);
+    }
+    return this;
+};
+Buffer.prototype.swap64 = function swap64() {
+    const len = this.length;
+    if (len % 8 !== 0) throw new RangeError('Buffer size must be a multiple of 64-bits');
+    for(let i = 0; i < len; i += 8){
+        swap(this, i, i + 7);
+        swap(this, i + 1, i + 6);
+        swap(this, i + 2, i + 5);
+        swap(this, i + 3, i + 4);
+    }
+    return this;
+};
+Buffer.prototype.toString = function toString() {
+    const length = this.length;
+    if (length === 0) return '';
+    if (arguments.length === 0) return utf8Slice(this, 0, length);
+    return slowToString.apply(this, arguments);
+};
+Buffer.prototype.toLocaleString = Buffer.prototype.toString;
+Buffer.prototype.equals = function equals(b) {
+    if (!Buffer.isBuffer(b)) throw new TypeError('Argument must be a Buffer');
+    if (this === b) return true;
+    return Buffer.compare(this, b) === 0;
+};
+Buffer.prototype.inspect = function inspect() {
+    let str = '';
+    const max = exports.INSPECT_MAX_BYTES;
+    str = this.toString('hex', 0, max).replace(/(.{2})/g, '$1 ').trim();
+    if (this.length > max) str += ' ... ';
+    return '<Buffer ' + str + '>';
+};
+if (customInspectSymbol) Buffer.prototype[customInspectSymbol] = Buffer.prototype.inspect;
+Buffer.prototype.compare = function compare(target, start, end, thisStart, thisEnd) {
+    if (isInstance(target, Uint8Array)) target = Buffer.from(target, target.offset, target.byteLength);
+    if (!Buffer.isBuffer(target)) throw new TypeError('The "target" argument must be one of type Buffer or Uint8Array. Received type ' + typeof target);
+    if (start === undefined) start = 0;
+    if (end === undefined) end = target ? target.length : 0;
+    if (thisStart === undefined) thisStart = 0;
+    if (thisEnd === undefined) thisEnd = this.length;
+    if (start < 0 || end > target.length || thisStart < 0 || thisEnd > this.length) throw new RangeError('out of range index');
+    if (thisStart >= thisEnd && start >= end) return 0;
+    if (thisStart >= thisEnd) return -1;
+    if (start >= end) return 1;
+    start >>>= 0;
+    end >>>= 0;
+    thisStart >>>= 0;
+    thisEnd >>>= 0;
+    if (this === target) return 0;
+    let x = thisEnd - thisStart;
+    let y = end - start;
+    const len = Math.min(x, y);
+    const thisCopy = this.slice(thisStart, thisEnd);
+    const targetCopy = target.slice(start, end);
+    for(let i = 0; i < len; ++i)if (thisCopy[i] !== targetCopy[i]) {
+        x = thisCopy[i];
+        y = targetCopy[i];
+        break;
+    }
+    if (x < y) return -1;
+    if (y < x) return 1;
+    return 0;
+};
+// Finds either the first index of `val` in `buffer` at offset >= `byteOffset`,
+// OR the last index of `val` in `buffer` at offset <= `byteOffset`.
+//
+// Arguments:
+// - buffer - a Buffer to search
+// - val - a string, Buffer, or number
+// - byteOffset - an index into `buffer`; will be clamped to an int32
+// - encoding - an optional encoding, relevant is val is a string
+// - dir - true for indexOf, false for lastIndexOf
+function bidirectionalIndexOf(buffer, val, byteOffset, encoding, dir) {
+    // Empty buffer means no match
+    if (buffer.length === 0) return -1;
+    // Normalize byteOffset
+    if (typeof byteOffset === 'string') {
+        encoding = byteOffset;
+        byteOffset = 0;
+    } else if (byteOffset > 0x7fffffff) byteOffset = 0x7fffffff;
+    else if (byteOffset < -2147483648) byteOffset = -2147483648;
+    byteOffset = +byteOffset // Coerce to Number.
+    ;
+    if (numberIsNaN(byteOffset)) // byteOffset: it it's undefined, null, NaN, "foo", etc, search whole buffer
+    byteOffset = dir ? 0 : buffer.length - 1;
+    // Normalize byteOffset: negative offsets start from the end of the buffer
+    if (byteOffset < 0) byteOffset = buffer.length + byteOffset;
+    if (byteOffset >= buffer.length) {
+        if (dir) return -1;
+        else byteOffset = buffer.length - 1;
+    } else if (byteOffset < 0) {
+        if (dir) byteOffset = 0;
+        else return -1;
+    }
+    // Normalize val
+    if (typeof val === 'string') val = Buffer.from(val, encoding);
+    // Finally, search either indexOf (if dir is true) or lastIndexOf
+    if (Buffer.isBuffer(val)) {
+        // Special case: looking for empty string/buffer always fails
+        if (val.length === 0) return -1;
+        return arrayIndexOf(buffer, val, byteOffset, encoding, dir);
+    } else if (typeof val === 'number') {
+        val = val & 0xFF // Search for a byte value [0-255]
+        ;
+        if (typeof Uint8Array.prototype.indexOf === 'function') {
+            if (dir) return Uint8Array.prototype.indexOf.call(buffer, val, byteOffset);
+            else return Uint8Array.prototype.lastIndexOf.call(buffer, val, byteOffset);
+        }
+        return arrayIndexOf(buffer, [
+            val
+        ], byteOffset, encoding, dir);
+    }
+    throw new TypeError('val must be string, number or Buffer');
+}
+function arrayIndexOf(arr, val, byteOffset, encoding, dir) {
+    let indexSize = 1;
+    let arrLength = arr.length;
+    let valLength = val.length;
+    if (encoding !== undefined) {
+        encoding = String(encoding).toLowerCase();
+        if (encoding === 'ucs2' || encoding === 'ucs-2' || encoding === 'utf16le' || encoding === 'utf-16le') {
+            if (arr.length < 2 || val.length < 2) return -1;
+            indexSize = 2;
+            arrLength /= 2;
+            valLength /= 2;
+            byteOffset /= 2;
+        }
+    }
+    function read(buf, i) {
+        if (indexSize === 1) return buf[i];
+        else return buf.readUInt16BE(i * indexSize);
+    }
+    let i;
+    if (dir) {
+        let foundIndex = -1;
+        for(i = byteOffset; i < arrLength; i++)if (read(arr, i) === read(val, foundIndex === -1 ? 0 : i - foundIndex)) {
+            if (foundIndex === -1) foundIndex = i;
+            if (i - foundIndex + 1 === valLength) return foundIndex * indexSize;
+        } else {
+            if (foundIndex !== -1) i -= i - foundIndex;
+            foundIndex = -1;
+        }
+    } else {
+        if (byteOffset + valLength > arrLength) byteOffset = arrLength - valLength;
+        for(i = byteOffset; i >= 0; i--){
+            let found = true;
+            for(let j = 0; j < valLength; j++)if (read(arr, i + j) !== read(val, j)) {
+                found = false;
+                break;
+            }
+            if (found) return i;
+        }
+    }
+    return -1;
+}
+Buffer.prototype.includes = function includes(val, byteOffset, encoding) {
+    return this.indexOf(val, byteOffset, encoding) !== -1;
+};
+Buffer.prototype.indexOf = function indexOf(val, byteOffset, encoding) {
+    return bidirectionalIndexOf(this, val, byteOffset, encoding, true);
+};
+Buffer.prototype.lastIndexOf = function lastIndexOf(val, byteOffset, encoding) {
+    return bidirectionalIndexOf(this, val, byteOffset, encoding, false);
+};
+function hexWrite(buf, string, offset, length) {
+    offset = Number(offset) || 0;
+    const remaining = buf.length - offset;
+    if (!length) length = remaining;
+    else {
+        length = Number(length);
+        if (length > remaining) length = remaining;
+    }
+    const strLen = string.length;
+    if (length > strLen / 2) length = strLen / 2;
+    let i;
+    for(i = 0; i < length; ++i){
+        const parsed = parseInt(string.substr(i * 2, 2), 16);
+        if (numberIsNaN(parsed)) return i;
+        buf[offset + i] = parsed;
+    }
+    return i;
+}
+function utf8Write(buf, string, offset, length) {
+    return blitBuffer(utf8ToBytes(string, buf.length - offset), buf, offset, length);
+}
+function asciiWrite(buf, string, offset, length) {
+    return blitBuffer(asciiToBytes(string), buf, offset, length);
+}
+function base64Write(buf, string, offset, length) {
+    return blitBuffer(base64ToBytes(string), buf, offset, length);
+}
+function ucs2Write(buf, string, offset, length) {
+    return blitBuffer(utf16leToBytes(string, buf.length - offset), buf, offset, length);
+}
+Buffer.prototype.write = function write(string, offset, length, encoding) {
+    // Buffer#write(string)
+    if (offset === undefined) {
+        encoding = 'utf8';
+        length = this.length;
+        offset = 0;
+    // Buffer#write(string, encoding)
+    } else if (length === undefined && typeof offset === 'string') {
+        encoding = offset;
+        length = this.length;
+        offset = 0;
+    // Buffer#write(string, offset[, length][, encoding])
+    } else if (isFinite(offset)) {
+        offset = offset >>> 0;
+        if (isFinite(length)) {
+            length = length >>> 0;
+            if (encoding === undefined) encoding = 'utf8';
+        } else {
+            encoding = length;
+            length = undefined;
+        }
+    } else throw new Error('Buffer.write(string, encoding, offset[, length]) is no longer supported');
+    const remaining = this.length - offset;
+    if (length === undefined || length > remaining) length = remaining;
+    if (string.length > 0 && (length < 0 || offset < 0) || offset > this.length) throw new RangeError('Attempt to write outside buffer bounds');
+    if (!encoding) encoding = 'utf8';
+    let loweredCase = false;
+    for(;;)switch(encoding){
+        case 'hex':
+            return hexWrite(this, string, offset, length);
+        case 'utf8':
+        case 'utf-8':
+            return utf8Write(this, string, offset, length);
+        case 'ascii':
+        case 'latin1':
+        case 'binary':
+            return asciiWrite(this, string, offset, length);
+        case 'base64':
+            // Warning: maxLength not taken into account in base64Write
+            return base64Write(this, string, offset, length);
+        case 'ucs2':
+        case 'ucs-2':
+        case 'utf16le':
+        case 'utf-16le':
+            return ucs2Write(this, string, offset, length);
+        default:
+            if (loweredCase) throw new TypeError('Unknown encoding: ' + encoding);
+            encoding = ('' + encoding).toLowerCase();
+            loweredCase = true;
+    }
+};
+Buffer.prototype.toJSON = function toJSON() {
+    return {
+        type: 'Buffer',
+        data: Array.prototype.slice.call(this._arr || this, 0)
+    };
+};
+function base64Slice(buf, start, end) {
+    if (start === 0 && end === buf.length) return base64.fromByteArray(buf);
+    else return base64.fromByteArray(buf.slice(start, end));
+}
+function utf8Slice(buf, start, end) {
+    end = Math.min(buf.length, end);
+    const res = [];
+    let i = start;
+    while(i < end){
+        const firstByte = buf[i];
+        let codePoint = null;
+        let bytesPerSequence = firstByte > 0xEF ? 4 : firstByte > 0xDF ? 3 : firstByte > 0xBF ? 2 : 1;
+        if (i + bytesPerSequence <= end) {
+            let secondByte, thirdByte, fourthByte, tempCodePoint;
+            switch(bytesPerSequence){
+                case 1:
+                    if (firstByte < 0x80) codePoint = firstByte;
+                    break;
+                case 2:
+                    secondByte = buf[i + 1];
+                    if ((secondByte & 0xC0) === 0x80) {
+                        tempCodePoint = (firstByte & 0x1F) << 0x6 | secondByte & 0x3F;
+                        if (tempCodePoint > 0x7F) codePoint = tempCodePoint;
+                    }
+                    break;
+                case 3:
+                    secondByte = buf[i + 1];
+                    thirdByte = buf[i + 2];
+                    if ((secondByte & 0xC0) === 0x80 && (thirdByte & 0xC0) === 0x80) {
+                        tempCodePoint = (firstByte & 0xF) << 0xC | (secondByte & 0x3F) << 0x6 | thirdByte & 0x3F;
+                        if (tempCodePoint > 0x7FF && (tempCodePoint < 0xD800 || tempCodePoint > 0xDFFF)) codePoint = tempCodePoint;
+                    }
+                    break;
+                case 4:
+                    secondByte = buf[i + 1];
+                    thirdByte = buf[i + 2];
+                    fourthByte = buf[i + 3];
+                    if ((secondByte & 0xC0) === 0x80 && (thirdByte & 0xC0) === 0x80 && (fourthByte & 0xC0) === 0x80) {
+                        tempCodePoint = (firstByte & 0xF) << 0x12 | (secondByte & 0x3F) << 0xC | (thirdByte & 0x3F) << 0x6 | fourthByte & 0x3F;
+                        if (tempCodePoint > 0xFFFF && tempCodePoint < 0x110000) codePoint = tempCodePoint;
+                    }
+            }
+        }
+        if (codePoint === null) {
+            // we did not generate a valid codePoint so insert a
+            // replacement char (U+FFFD) and advance only 1 byte
+            codePoint = 0xFFFD;
+            bytesPerSequence = 1;
+        } else if (codePoint > 0xFFFF) {
+            // encode to utf16 (surrogate pair dance)
+            codePoint -= 0x10000;
+            res.push(codePoint >>> 10 & 0x3FF | 0xD800);
+            codePoint = 0xDC00 | codePoint & 0x3FF;
+        }
+        res.push(codePoint);
+        i += bytesPerSequence;
+    }
+    return decodeCodePointsArray(res);
+}
+// Based on http://stackoverflow.com/a/22747272/680742, the browser with
+// the lowest limit is Chrome, with 0x10000 args.
+// We go 1 magnitude less, for safety
+const MAX_ARGUMENTS_LENGTH = 0x1000;
+function decodeCodePointsArray(codePoints) {
+    const len = codePoints.length;
+    if (len <= MAX_ARGUMENTS_LENGTH) return String.fromCharCode.apply(String, codePoints) // avoid extra slice()
+    ;
+    // Decode in chunks to avoid "call stack size exceeded".
+    let res = '';
+    let i = 0;
+    while(i < len)res += String.fromCharCode.apply(String, codePoints.slice(i, i += MAX_ARGUMENTS_LENGTH));
+    return res;
+}
+function asciiSlice(buf, start, end) {
+    let ret = '';
+    end = Math.min(buf.length, end);
+    for(let i = start; i < end; ++i)ret += String.fromCharCode(buf[i] & 0x7F);
+    return ret;
+}
+function latin1Slice(buf, start, end) {
+    let ret = '';
+    end = Math.min(buf.length, end);
+    for(let i = start; i < end; ++i)ret += String.fromCharCode(buf[i]);
+    return ret;
+}
+function hexSlice(buf, start, end) {
+    const len = buf.length;
+    if (!start || start < 0) start = 0;
+    if (!end || end < 0 || end > len) end = len;
+    let out = '';
+    for(let i = start; i < end; ++i)out += hexSliceLookupTable[buf[i]];
+    return out;
+}
+function utf16leSlice(buf, start, end) {
+    const bytes = buf.slice(start, end);
+    let res = '';
+    // If bytes.length is odd, the last 8 bits must be ignored (same as node.js)
+    for(let i = 0; i < bytes.length - 1; i += 2)res += String.fromCharCode(bytes[i] + bytes[i + 1] * 256);
+    return res;
+}
+Buffer.prototype.slice = function slice(start, end) {
+    const len = this.length;
+    start = ~~start;
+    end = end === undefined ? len : ~~end;
+    if (start < 0) {
+        start += len;
+        if (start < 0) start = 0;
+    } else if (start > len) start = len;
+    if (end < 0) {
+        end += len;
+        if (end < 0) end = 0;
+    } else if (end > len) end = len;
+    if (end < start) end = start;
+    const newBuf = this.subarray(start, end);
+    // Return an augmented `Uint8Array` instance
+    Object.setPrototypeOf(newBuf, Buffer.prototype);
+    return newBuf;
+};
+/*
+ * Need to make sure that buffer isn't trying to write out of bounds.
+ */ function checkOffset(offset, ext, length) {
+    if (offset % 1 !== 0 || offset < 0) throw new RangeError('offset is not uint');
+    if (offset + ext > length) throw new RangeError('Trying to access beyond buffer length');
+}
+Buffer.prototype.readUintLE = Buffer.prototype.readUIntLE = function readUIntLE(offset, byteLength, noAssert) {
+    offset = offset >>> 0;
+    byteLength = byteLength >>> 0;
+    if (!noAssert) checkOffset(offset, byteLength, this.length);
+    let val = this[offset];
+    let mul = 1;
+    let i = 0;
+    while(++i < byteLength && (mul *= 0x100))val += this[offset + i] * mul;
+    return val;
+};
+Buffer.prototype.readUintBE = Buffer.prototype.readUIntBE = function readUIntBE(offset, byteLength, noAssert) {
+    offset = offset >>> 0;
+    byteLength = byteLength >>> 0;
+    if (!noAssert) checkOffset(offset, byteLength, this.length);
+    let val = this[offset + --byteLength];
+    let mul = 1;
+    while(byteLength > 0 && (mul *= 0x100))val += this[offset + --byteLength] * mul;
+    return val;
+};
+Buffer.prototype.readUint8 = Buffer.prototype.readUInt8 = function readUInt8(offset, noAssert) {
+    offset = offset >>> 0;
+    if (!noAssert) checkOffset(offset, 1, this.length);
+    return this[offset];
+};
+Buffer.prototype.readUint16LE = Buffer.prototype.readUInt16LE = function readUInt16LE(offset, noAssert) {
+    offset = offset >>> 0;
+    if (!noAssert) checkOffset(offset, 2, this.length);
+    return this[offset] | this[offset + 1] << 8;
+};
+Buffer.prototype.readUint16BE = Buffer.prototype.readUInt16BE = function readUInt16BE(offset, noAssert) {
+    offset = offset >>> 0;
+    if (!noAssert) checkOffset(offset, 2, this.length);
+    return this[offset] << 8 | this[offset + 1];
+};
+Buffer.prototype.readUint32LE = Buffer.prototype.readUInt32LE = function readUInt32LE(offset, noAssert) {
+    offset = offset >>> 0;
+    if (!noAssert) checkOffset(offset, 4, this.length);
+    return (this[offset] | this[offset + 1] << 8 | this[offset + 2] << 16) + this[offset + 3] * 0x1000000;
+};
+Buffer.prototype.readUint32BE = Buffer.prototype.readUInt32BE = function readUInt32BE(offset, noAssert) {
+    offset = offset >>> 0;
+    if (!noAssert) checkOffset(offset, 4, this.length);
+    return this[offset] * 0x1000000 + (this[offset + 1] << 16 | this[offset + 2] << 8 | this[offset + 3]);
+};
+Buffer.prototype.readBigUInt64LE = defineBigIntMethod(function readBigUInt64LE(offset) {
+    offset = offset >>> 0;
+    validateNumber(offset, 'offset');
+    const first = this[offset];
+    const last = this[offset + 7];
+    if (first === undefined || last === undefined) boundsError(offset, this.length - 8);
+    const lo = first + this[++offset] * 256 + this[++offset] * 2 ** 16 + this[++offset] * 2 ** 24;
+    const hi = this[++offset] + this[++offset] * 256 + this[++offset] * 2 ** 16 + last * 2 ** 24;
+    return BigInt(lo) + (BigInt(hi) << BigInt(32));
+});
+Buffer.prototype.readBigUInt64BE = defineBigIntMethod(function readBigUInt64BE(offset) {
+    offset = offset >>> 0;
+    validateNumber(offset, 'offset');
+    const first = this[offset];
+    const last = this[offset + 7];
+    if (first === undefined || last === undefined) boundsError(offset, this.length - 8);
+    const hi = first * 2 ** 24 + this[++offset] * 2 ** 16 + this[++offset] * 256 + this[++offset];
+    const lo = this[++offset] * 2 ** 24 + this[++offset] * 2 ** 16 + this[++offset] * 256 + last;
+    return (BigInt(hi) << BigInt(32)) + BigInt(lo);
+});
+Buffer.prototype.readIntLE = function readIntLE(offset, byteLength, noAssert) {
+    offset = offset >>> 0;
+    byteLength = byteLength >>> 0;
+    if (!noAssert) checkOffset(offset, byteLength, this.length);
+    let val = this[offset];
+    let mul = 1;
+    let i = 0;
+    while(++i < byteLength && (mul *= 0x100))val += this[offset + i] * mul;
+    mul *= 0x80;
+    if (val >= mul) val -= Math.pow(2, 8 * byteLength);
+    return val;
+};
+Buffer.prototype.readIntBE = function readIntBE(offset, byteLength, noAssert) {
+    offset = offset >>> 0;
+    byteLength = byteLength >>> 0;
+    if (!noAssert) checkOffset(offset, byteLength, this.length);
+    let i = byteLength;
+    let mul = 1;
+    let val = this[offset + --i];
+    while(i > 0 && (mul *= 0x100))val += this[offset + --i] * mul;
+    mul *= 0x80;
+    if (val >= mul) val -= Math.pow(2, 8 * byteLength);
+    return val;
+};
+Buffer.prototype.readInt8 = function readInt8(offset, noAssert) {
+    offset = offset >>> 0;
+    if (!noAssert) checkOffset(offset, 1, this.length);
+    if (!(this[offset] & 0x80)) return this[offset];
+    return (0xff - this[offset] + 1) * -1;
+};
+Buffer.prototype.readInt16LE = function readInt16LE(offset, noAssert) {
+    offset = offset >>> 0;
+    if (!noAssert) checkOffset(offset, 2, this.length);
+    const val = this[offset] | this[offset + 1] << 8;
+    return val & 0x8000 ? val | 0xFFFF0000 : val;
+};
+Buffer.prototype.readInt16BE = function readInt16BE(offset, noAssert) {
+    offset = offset >>> 0;
+    if (!noAssert) checkOffset(offset, 2, this.length);
+    const val = this[offset + 1] | this[offset] << 8;
+    return val & 0x8000 ? val | 0xFFFF0000 : val;
+};
+Buffer.prototype.readInt32LE = function readInt32LE(offset, noAssert) {
+    offset = offset >>> 0;
+    if (!noAssert) checkOffset(offset, 4, this.length);
+    return this[offset] | this[offset + 1] << 8 | this[offset + 2] << 16 | this[offset + 3] << 24;
+};
+Buffer.prototype.readInt32BE = function readInt32BE(offset, noAssert) {
+    offset = offset >>> 0;
+    if (!noAssert) checkOffset(offset, 4, this.length);
+    return this[offset] << 24 | this[offset + 1] << 16 | this[offset + 2] << 8 | this[offset + 3];
+};
+Buffer.prototype.readBigInt64LE = defineBigIntMethod(function readBigInt64LE(offset) {
+    offset = offset >>> 0;
+    validateNumber(offset, 'offset');
+    const first = this[offset];
+    const last = this[offset + 7];
+    if (first === undefined || last === undefined) boundsError(offset, this.length - 8);
+    const val = this[offset + 4] + this[offset + 5] * 256 + this[offset + 6] * 2 ** 16 + (last << 24 // Overflow
+    );
+    return (BigInt(val) << BigInt(32)) + BigInt(first + this[++offset] * 256 + this[++offset] * 2 ** 16 + this[++offset] * 2 ** 24);
+});
+Buffer.prototype.readBigInt64BE = defineBigIntMethod(function readBigInt64BE(offset) {
+    offset = offset >>> 0;
+    validateNumber(offset, 'offset');
+    const first = this[offset];
+    const last = this[offset + 7];
+    if (first === undefined || last === undefined) boundsError(offset, this.length - 8);
+    const val = (first << 24) + // Overflow
+    this[++offset] * 2 ** 16 + this[++offset] * 256 + this[++offset];
+    return (BigInt(val) << BigInt(32)) + BigInt(this[++offset] * 2 ** 24 + this[++offset] * 2 ** 16 + this[++offset] * 256 + last);
+});
+Buffer.prototype.readFloatLE = function readFloatLE(offset, noAssert) {
+    offset = offset >>> 0;
+    if (!noAssert) checkOffset(offset, 4, this.length);
+    return ieee754.read(this, offset, true, 23, 4);
+};
+Buffer.prototype.readFloatBE = function readFloatBE(offset, noAssert) {
+    offset = offset >>> 0;
+    if (!noAssert) checkOffset(offset, 4, this.length);
+    return ieee754.read(this, offset, false, 23, 4);
+};
+Buffer.prototype.readDoubleLE = function readDoubleLE(offset, noAssert) {
+    offset = offset >>> 0;
+    if (!noAssert) checkOffset(offset, 8, this.length);
+    return ieee754.read(this, offset, true, 52, 8);
+};
+Buffer.prototype.readDoubleBE = function readDoubleBE(offset, noAssert) {
+    offset = offset >>> 0;
+    if (!noAssert) checkOffset(offset, 8, this.length);
+    return ieee754.read(this, offset, false, 52, 8);
+};
+function checkInt(buf, value, offset, ext, max, min) {
+    if (!Buffer.isBuffer(buf)) throw new TypeError('"buffer" argument must be a Buffer instance');
+    if (value > max || value < min) throw new RangeError('"value" argument is out of bounds');
+    if (offset + ext > buf.length) throw new RangeError('Index out of range');
+}
+Buffer.prototype.writeUintLE = Buffer.prototype.writeUIntLE = function writeUIntLE(value, offset, byteLength, noAssert) {
+    value = +value;
+    offset = offset >>> 0;
+    byteLength = byteLength >>> 0;
+    if (!noAssert) {
+        const maxBytes = Math.pow(2, 8 * byteLength) - 1;
+        checkInt(this, value, offset, byteLength, maxBytes, 0);
+    }
+    let mul = 1;
+    let i = 0;
+    this[offset] = value & 0xFF;
+    while(++i < byteLength && (mul *= 0x100))this[offset + i] = value / mul & 0xFF;
+    return offset + byteLength;
+};
+Buffer.prototype.writeUintBE = Buffer.prototype.writeUIntBE = function writeUIntBE(value, offset, byteLength, noAssert) {
+    value = +value;
+    offset = offset >>> 0;
+    byteLength = byteLength >>> 0;
+    if (!noAssert) {
+        const maxBytes = Math.pow(2, 8 * byteLength) - 1;
+        checkInt(this, value, offset, byteLength, maxBytes, 0);
+    }
+    let i = byteLength - 1;
+    let mul = 1;
+    this[offset + i] = value & 0xFF;
+    while(--i >= 0 && (mul *= 0x100))this[offset + i] = value / mul & 0xFF;
+    return offset + byteLength;
+};
+Buffer.prototype.writeUint8 = Buffer.prototype.writeUInt8 = function writeUInt8(value, offset, noAssert) {
+    value = +value;
+    offset = offset >>> 0;
+    if (!noAssert) checkInt(this, value, offset, 1, 0xff, 0);
+    this[offset] = value & 0xff;
+    return offset + 1;
+};
+Buffer.prototype.writeUint16LE = Buffer.prototype.writeUInt16LE = function writeUInt16LE(value, offset, noAssert) {
+    value = +value;
+    offset = offset >>> 0;
+    if (!noAssert) checkInt(this, value, offset, 2, 0xffff, 0);
+    this[offset] = value & 0xff;
+    this[offset + 1] = value >>> 8;
+    return offset + 2;
+};
+Buffer.prototype.writeUint16BE = Buffer.prototype.writeUInt16BE = function writeUInt16BE(value, offset, noAssert) {
+    value = +value;
+    offset = offset >>> 0;
+    if (!noAssert) checkInt(this, value, offset, 2, 0xffff, 0);
+    this[offset] = value >>> 8;
+    this[offset + 1] = value & 0xff;
+    return offset + 2;
+};
+Buffer.prototype.writeUint32LE = Buffer.prototype.writeUInt32LE = function writeUInt32LE(value, offset, noAssert) {
+    value = +value;
+    offset = offset >>> 0;
+    if (!noAssert) checkInt(this, value, offset, 4, 0xffffffff, 0);
+    this[offset + 3] = value >>> 24;
+    this[offset + 2] = value >>> 16;
+    this[offset + 1] = value >>> 8;
+    this[offset] = value & 0xff;
+    return offset + 4;
+};
+Buffer.prototype.writeUint32BE = Buffer.prototype.writeUInt32BE = function writeUInt32BE(value, offset, noAssert) {
+    value = +value;
+    offset = offset >>> 0;
+    if (!noAssert) checkInt(this, value, offset, 4, 0xffffffff, 0);
+    this[offset] = value >>> 24;
+    this[offset + 1] = value >>> 16;
+    this[offset + 2] = value >>> 8;
+    this[offset + 3] = value & 0xff;
+    return offset + 4;
+};
+function wrtBigUInt64LE(buf, value, offset, min, max) {
+    checkIntBI(value, min, max, buf, offset, 7);
+    let lo = Number(value & BigInt(0xffffffff));
+    buf[offset++] = lo;
+    lo = lo >> 8;
+    buf[offset++] = lo;
+    lo = lo >> 8;
+    buf[offset++] = lo;
+    lo = lo >> 8;
+    buf[offset++] = lo;
+    let hi = Number(value >> BigInt(32) & BigInt(0xffffffff));
+    buf[offset++] = hi;
+    hi = hi >> 8;
+    buf[offset++] = hi;
+    hi = hi >> 8;
+    buf[offset++] = hi;
+    hi = hi >> 8;
+    buf[offset++] = hi;
+    return offset;
+}
+function wrtBigUInt64BE(buf, value, offset, min, max) {
+    checkIntBI(value, min, max, buf, offset, 7);
+    let lo = Number(value & BigInt(0xffffffff));
+    buf[offset + 7] = lo;
+    lo = lo >> 8;
+    buf[offset + 6] = lo;
+    lo = lo >> 8;
+    buf[offset + 5] = lo;
+    lo = lo >> 8;
+    buf[offset + 4] = lo;
+    let hi = Number(value >> BigInt(32) & BigInt(0xffffffff));
+    buf[offset + 3] = hi;
+    hi = hi >> 8;
+    buf[offset + 2] = hi;
+    hi = hi >> 8;
+    buf[offset + 1] = hi;
+    hi = hi >> 8;
+    buf[offset] = hi;
+    return offset + 8;
+}
+Buffer.prototype.writeBigUInt64LE = defineBigIntMethod(function writeBigUInt64LE(value, offset = 0) {
+    return wrtBigUInt64LE(this, value, offset, BigInt(0), BigInt('0xffffffffffffffff'));
+});
+Buffer.prototype.writeBigUInt64BE = defineBigIntMethod(function writeBigUInt64BE(value, offset = 0) {
+    return wrtBigUInt64BE(this, value, offset, BigInt(0), BigInt('0xffffffffffffffff'));
+});
+Buffer.prototype.writeIntLE = function writeIntLE(value, offset, byteLength, noAssert) {
+    value = +value;
+    offset = offset >>> 0;
+    if (!noAssert) {
+        const limit = Math.pow(2, 8 * byteLength - 1);
+        checkInt(this, value, offset, byteLength, limit - 1, -limit);
+    }
+    let i = 0;
+    let mul = 1;
+    let sub = 0;
+    this[offset] = value & 0xFF;
+    while(++i < byteLength && (mul *= 0x100)){
+        if (value < 0 && sub === 0 && this[offset + i - 1] !== 0) sub = 1;
+        this[offset + i] = (value / mul >> 0) - sub & 0xFF;
+    }
+    return offset + byteLength;
+};
+Buffer.prototype.writeIntBE = function writeIntBE(value, offset, byteLength, noAssert) {
+    value = +value;
+    offset = offset >>> 0;
+    if (!noAssert) {
+        const limit = Math.pow(2, 8 * byteLength - 1);
+        checkInt(this, value, offset, byteLength, limit - 1, -limit);
+    }
+    let i = byteLength - 1;
+    let mul = 1;
+    let sub = 0;
+    this[offset + i] = value & 0xFF;
+    while(--i >= 0 && (mul *= 0x100)){
+        if (value < 0 && sub === 0 && this[offset + i + 1] !== 0) sub = 1;
+        this[offset + i] = (value / mul >> 0) - sub & 0xFF;
+    }
+    return offset + byteLength;
+};
+Buffer.prototype.writeInt8 = function writeInt8(value, offset, noAssert) {
+    value = +value;
+    offset = offset >>> 0;
+    if (!noAssert) checkInt(this, value, offset, 1, 0x7f, -128);
+    if (value < 0) value = 0xff + value + 1;
+    this[offset] = value & 0xff;
+    return offset + 1;
+};
+Buffer.prototype.writeInt16LE = function writeInt16LE(value, offset, noAssert) {
+    value = +value;
+    offset = offset >>> 0;
+    if (!noAssert) checkInt(this, value, offset, 2, 0x7fff, -32768);
+    this[offset] = value & 0xff;
+    this[offset + 1] = value >>> 8;
+    return offset + 2;
+};
+Buffer.prototype.writeInt16BE = function writeInt16BE(value, offset, noAssert) {
+    value = +value;
+    offset = offset >>> 0;
+    if (!noAssert) checkInt(this, value, offset, 2, 0x7fff, -32768);
+    this[offset] = value >>> 8;
+    this[offset + 1] = value & 0xff;
+    return offset + 2;
+};
+Buffer.prototype.writeInt32LE = function writeInt32LE(value, offset, noAssert) {
+    value = +value;
+    offset = offset >>> 0;
+    if (!noAssert) checkInt(this, value, offset, 4, 0x7fffffff, -2147483648);
+    this[offset] = value & 0xff;
+    this[offset + 1] = value >>> 8;
+    this[offset + 2] = value >>> 16;
+    this[offset + 3] = value >>> 24;
+    return offset + 4;
+};
+Buffer.prototype.writeInt32BE = function writeInt32BE(value, offset, noAssert) {
+    value = +value;
+    offset = offset >>> 0;
+    if (!noAssert) checkInt(this, value, offset, 4, 0x7fffffff, -2147483648);
+    if (value < 0) value = 0xffffffff + value + 1;
+    this[offset] = value >>> 24;
+    this[offset + 1] = value >>> 16;
+    this[offset + 2] = value >>> 8;
+    this[offset + 3] = value & 0xff;
+    return offset + 4;
+};
+Buffer.prototype.writeBigInt64LE = defineBigIntMethod(function writeBigInt64LE(value, offset = 0) {
+    return wrtBigUInt64LE(this, value, offset, -BigInt('0x8000000000000000'), BigInt('0x7fffffffffffffff'));
+});
+Buffer.prototype.writeBigInt64BE = defineBigIntMethod(function writeBigInt64BE(value, offset = 0) {
+    return wrtBigUInt64BE(this, value, offset, -BigInt('0x8000000000000000'), BigInt('0x7fffffffffffffff'));
+});
+function checkIEEE754(buf, value, offset, ext, max, min) {
+    if (offset + ext > buf.length) throw new RangeError('Index out of range');
+    if (offset < 0) throw new RangeError('Index out of range');
+}
+function writeFloat(buf, value, offset, littleEndian, noAssert) {
+    value = +value;
+    offset = offset >>> 0;
+    if (!noAssert) checkIEEE754(buf, value, offset, 4, 3.4028234663852886e+38, -340282346638528860000000000000000000000);
+    ieee754.write(buf, value, offset, littleEndian, 23, 4);
+    return offset + 4;
+}
+Buffer.prototype.writeFloatLE = function writeFloatLE(value, offset, noAssert) {
+    return writeFloat(this, value, offset, true, noAssert);
+};
+Buffer.prototype.writeFloatBE = function writeFloatBE(value, offset, noAssert) {
+    return writeFloat(this, value, offset, false, noAssert);
+};
+function writeDouble(buf, value, offset, littleEndian, noAssert) {
+    value = +value;
+    offset = offset >>> 0;
+    if (!noAssert) checkIEEE754(buf, value, offset, 8, 1.7976931348623157E+308, -179769313486231570000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000);
+    ieee754.write(buf, value, offset, littleEndian, 52, 8);
+    return offset + 8;
+}
+Buffer.prototype.writeDoubleLE = function writeDoubleLE(value, offset, noAssert) {
+    return writeDouble(this, value, offset, true, noAssert);
+};
+Buffer.prototype.writeDoubleBE = function writeDoubleBE(value, offset, noAssert) {
+    return writeDouble(this, value, offset, false, noAssert);
+};
+// copy(targetBuffer, targetStart=0, sourceStart=0, sourceEnd=buffer.length)
+Buffer.prototype.copy = function copy(target, targetStart, start, end) {
+    if (!Buffer.isBuffer(target)) throw new TypeError('argument should be a Buffer');
+    if (!start) start = 0;
+    if (!end && end !== 0) end = this.length;
+    if (targetStart >= target.length) targetStart = target.length;
+    if (!targetStart) targetStart = 0;
+    if (end > 0 && end < start) end = start;
+    // Copy 0 bytes; we're done
+    if (end === start) return 0;
+    if (target.length === 0 || this.length === 0) return 0;
+    // Fatal error conditions
+    if (targetStart < 0) throw new RangeError('targetStart out of bounds');
+    if (start < 0 || start >= this.length) throw new RangeError('Index out of range');
+    if (end < 0) throw new RangeError('sourceEnd out of bounds');
+    // Are we oob?
+    if (end > this.length) end = this.length;
+    if (target.length - targetStart < end - start) end = target.length - targetStart + start;
+    const len = end - start;
+    if (this === target && typeof Uint8Array.prototype.copyWithin === 'function') // Use built-in when available, missing from IE11
+    this.copyWithin(targetStart, start, end);
+    else Uint8Array.prototype.set.call(target, this.subarray(start, end), targetStart);
+    return len;
+};
+// Usage:
+//    buffer.fill(number[, offset[, end]])
+//    buffer.fill(buffer[, offset[, end]])
+//    buffer.fill(string[, offset[, end]][, encoding])
+Buffer.prototype.fill = function fill(val, start, end, encoding) {
+    // Handle string cases:
+    if (typeof val === 'string') {
+        if (typeof start === 'string') {
+            encoding = start;
+            start = 0;
+            end = this.length;
+        } else if (typeof end === 'string') {
+            encoding = end;
+            end = this.length;
+        }
+        if (encoding !== undefined && typeof encoding !== 'string') throw new TypeError('encoding must be a string');
+        if (typeof encoding === 'string' && !Buffer.isEncoding(encoding)) throw new TypeError('Unknown encoding: ' + encoding);
+        if (val.length === 1) {
+            const code = val.charCodeAt(0);
+            if (encoding === 'utf8' && code < 128 || encoding === 'latin1') // Fast path: If `val` fits into a single byte, use that numeric value.
+            val = code;
+        }
+    } else if (typeof val === 'number') val = val & 255;
+    else if (typeof val === 'boolean') val = Number(val);
+    // Invalid ranges are not set to a default, so can range check early.
+    if (start < 0 || this.length < start || this.length < end) throw new RangeError('Out of range index');
+    if (end <= start) return this;
+    start = start >>> 0;
+    end = end === undefined ? this.length : end >>> 0;
+    if (!val) val = 0;
+    let i;
+    if (typeof val === 'number') for(i = start; i < end; ++i)this[i] = val;
+    else {
+        const bytes = Buffer.isBuffer(val) ? val : Buffer.from(val, encoding);
+        const len = bytes.length;
+        if (len === 0) throw new TypeError('The value "' + val + '" is invalid for argument "value"');
+        for(i = 0; i < end - start; ++i)this[i + start] = bytes[i % len];
+    }
+    return this;
+};
+// CUSTOM ERRORS
+// =============
+// Simplified versions from Node, changed for Buffer-only usage
+const errors = {};
+function E(sym, getMessage, Base) {
+    errors[sym] = class NodeError extends Base {
+        constructor(){
+            super();
+            Object.defineProperty(this, 'message', {
+                value: getMessage.apply(this, arguments),
+                writable: true,
+                configurable: true
+            });
+            // Add the error code to the name to include it in the stack trace.
+            this.name = `${this.name} [${sym}]`;
+            // Access the stack to generate the error message including the error code
+            // from the name.
+            this.stack // eslint-disable-line no-unused-expressions
+            ;
+            // Reset the name to the actual name.
+            delete this.name;
+        }
+        get code() {
+            return sym;
+        }
+        set code(value) {
+            Object.defineProperty(this, 'code', {
+                configurable: true,
+                enumerable: true,
+                value,
+                writable: true
+            });
+        }
+        toString() {
+            return `${this.name} [${sym}]: ${this.message}`;
+        }
+    };
+}
+E('ERR_BUFFER_OUT_OF_BOUNDS', function(name) {
+    if (name) return `${name} is outside of buffer bounds`;
+    return 'Attempt to access memory outside buffer bounds';
+}, RangeError);
+E('ERR_INVALID_ARG_TYPE', function(name, actual) {
+    return `The "${name}" argument must be of type number. Received type ${typeof actual}`;
+}, TypeError);
+E('ERR_OUT_OF_RANGE', function(str, range, input) {
+    let msg = `The value of "${str}" is out of range.`;
+    let received = input;
+    if (Number.isInteger(input) && Math.abs(input) > 2 ** 32) received = addNumericalSeparator(String(input));
+    else if (typeof input === 'bigint') {
+        received = String(input);
+        if (input > BigInt(2) ** BigInt(32) || input < -(BigInt(2) ** BigInt(32))) received = addNumericalSeparator(received);
+        received += 'n';
+    }
+    msg += ` It must be ${range}. Received ${received}`;
+    return msg;
+}, RangeError);
+function addNumericalSeparator(val) {
+    let res = '';
+    let i = val.length;
+    const start = val[0] === '-' ? 1 : 0;
+    for(; i >= start + 4; i -= 3)res = `_${val.slice(i - 3, i)}${res}`;
+    return `${val.slice(0, i)}${res}`;
+}
+// CHECK FUNCTIONS
+// ===============
+function checkBounds(buf, offset, byteLength) {
+    validateNumber(offset, 'offset');
+    if (buf[offset] === undefined || buf[offset + byteLength] === undefined) boundsError(offset, buf.length - (byteLength + 1));
+}
+function checkIntBI(value, min, max, buf, offset, byteLength) {
+    if (value > max || value < min) {
+        const n = typeof min === 'bigint' ? 'n' : '';
+        let range;
+        if (byteLength > 3) {
+            if (min === 0 || min === BigInt(0)) range = `>= 0${n} and < 2${n} ** ${(byteLength + 1) * 8}${n}`;
+            else range = `>= -(2${n} ** ${(byteLength + 1) * 8 - 1}${n}) and < 2 ** ` + `${(byteLength + 1) * 8 - 1}${n}`;
+        } else range = `>= ${min}${n} and <= ${max}${n}`;
+        throw new errors.ERR_OUT_OF_RANGE('value', range, value);
+    }
+    checkBounds(buf, offset, byteLength);
+}
+function validateNumber(value, name) {
+    if (typeof value !== 'number') throw new errors.ERR_INVALID_ARG_TYPE(name, 'number', value);
+}
+function boundsError(value, length, type) {
+    if (Math.floor(value) !== value) {
+        validateNumber(value, type);
+        throw new errors.ERR_OUT_OF_RANGE(type || 'offset', 'an integer', value);
+    }
+    if (length < 0) throw new errors.ERR_BUFFER_OUT_OF_BOUNDS();
+    throw new errors.ERR_OUT_OF_RANGE(type || 'offset', `>= ${type ? 1 : 0} and <= ${length}`, value);
+}
+// HELPER FUNCTIONS
+// ================
+const INVALID_BASE64_RE = /[^+/0-9A-Za-z-_]/g;
+function base64clean(str) {
+    // Node takes equal signs as end of the Base64 encoding
+    str = str.split('=')[0];
+    // Node strips out invalid characters like \n and \t from the string, base64-js does not
+    str = str.trim().replace(INVALID_BASE64_RE, '');
+    // Node converts strings with length < 2 to ''
+    if (str.length < 2) return '';
+    // Node allows for non-padded base64 strings (missing trailing ===), base64-js does not
+    while(str.length % 4 !== 0)str = str + '=';
+    return str;
+}
+function utf8ToBytes(string, units) {
+    units = units || Infinity;
+    let codePoint;
+    const length = string.length;
+    let leadSurrogate = null;
+    const bytes = [];
+    for(let i = 0; i < length; ++i){
+        codePoint = string.charCodeAt(i);
+        // is surrogate component
+        if (codePoint > 0xD7FF && codePoint < 0xE000) {
+            // last char was a lead
+            if (!leadSurrogate) {
+                // no lead yet
+                if (codePoint > 0xDBFF) {
+                    // unexpected trail
+                    if ((units -= 3) > -1) bytes.push(0xEF, 0xBF, 0xBD);
+                    continue;
+                } else if (i + 1 === length) {
+                    // unpaired lead
+                    if ((units -= 3) > -1) bytes.push(0xEF, 0xBF, 0xBD);
+                    continue;
+                }
+                // valid lead
+                leadSurrogate = codePoint;
+                continue;
+            }
+            // 2 leads in a row
+            if (codePoint < 0xDC00) {
+                if ((units -= 3) > -1) bytes.push(0xEF, 0xBF, 0xBD);
+                leadSurrogate = codePoint;
+                continue;
+            }
+            // valid surrogate pair
+            codePoint = (leadSurrogate - 0xD800 << 10 | codePoint - 0xDC00) + 0x10000;
+        } else if (leadSurrogate) // valid bmp char, but last char was a lead
+        {
+            if ((units -= 3) > -1) bytes.push(0xEF, 0xBF, 0xBD);
+        }
+        leadSurrogate = null;
+        // encode utf8
+        if (codePoint < 0x80) {
+            if ((units -= 1) < 0) break;
+            bytes.push(codePoint);
+        } else if (codePoint < 0x800) {
+            if ((units -= 2) < 0) break;
+            bytes.push(codePoint >> 0x6 | 0xC0, codePoint & 0x3F | 0x80);
+        } else if (codePoint < 0x10000) {
+            if ((units -= 3) < 0) break;
+            bytes.push(codePoint >> 0xC | 0xE0, codePoint >> 0x6 & 0x3F | 0x80, codePoint & 0x3F | 0x80);
+        } else if (codePoint < 0x110000) {
+            if ((units -= 4) < 0) break;
+            bytes.push(codePoint >> 0x12 | 0xF0, codePoint >> 0xC & 0x3F | 0x80, codePoint >> 0x6 & 0x3F | 0x80, codePoint & 0x3F | 0x80);
+        } else throw new Error('Invalid code point');
+    }
+    return bytes;
+}
+function asciiToBytes(str) {
+    const byteArray = [];
+    for(let i = 0; i < str.length; ++i)// Node's code seems to be doing this and not & 0x7F..
+    byteArray.push(str.charCodeAt(i) & 0xFF);
+    return byteArray;
+}
+function utf16leToBytes(str, units) {
+    let c, hi, lo;
+    const byteArray = [];
+    for(let i = 0; i < str.length; ++i){
+        if ((units -= 2) < 0) break;
+        c = str.charCodeAt(i);
+        hi = c >> 8;
+        lo = c % 256;
+        byteArray.push(lo);
+        byteArray.push(hi);
+    }
+    return byteArray;
+}
+function base64ToBytes(str) {
+    return base64.toByteArray(base64clean(str));
+}
+function blitBuffer(src, dst, offset, length) {
+    let i;
+    for(i = 0; i < length; ++i){
+        if (i + offset >= dst.length || i >= src.length) break;
+        dst[i + offset] = src[i];
+    }
+    return i;
+}
+// ArrayBuffer or Uint8Array objects from other contexts (i.e. iframes) do not pass
+// the `instanceof` check but they should be treated as of that type.
+// See: https://github.com/feross/buffer/issues/166
+function isInstance(obj, type) {
+    return obj instanceof type || obj != null && obj.constructor != null && obj.constructor.name != null && obj.constructor.name === type.name;
+}
+function numberIsNaN(obj) {
+    // For IE11 support
+    return obj !== obj // eslint-disable-line no-self-compare
+    ;
+}
+// Create lookup table for `toString('hex')`
+// See: https://github.com/feross/buffer/issues/219
+const hexSliceLookupTable = function() {
+    const alphabet = '0123456789abcdef';
+    const table = new Array(256);
+    for(let i = 0; i < 16; ++i){
+        const i16 = i * 16;
+        for(let j = 0; j < 16; ++j)table[i16 + j] = alphabet[i] + alphabet[j];
+    }
+    return table;
+}();
+// Return not function with Error if BigInt not supported
+function defineBigIntMethod(fn) {
+    return typeof BigInt === 'undefined' ? BufferBigIntNotDefined : fn;
+}
+function BufferBigIntNotDefined() {
+    throw new Error('BigInt not supported');
+}
+
+},{"9c62938f1dccc73c":"eIiSV","aceacb6a4531a9d2":"cO95r"}],"eIiSV":[function(require,module,exports,__globalThis) {
+'use strict';
+exports.byteLength = byteLength;
+exports.toByteArray = toByteArray;
+exports.fromByteArray = fromByteArray;
+var lookup = [];
+var revLookup = [];
+var Arr = typeof Uint8Array !== 'undefined' ? Uint8Array : Array;
+var code = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';
+for(var i = 0, len = code.length; i < len; ++i){
+    lookup[i] = code[i];
+    revLookup[code.charCodeAt(i)] = i;
+}
+// Support decoding URL-safe base64 strings, as Node.js does.
+// See: https://en.wikipedia.org/wiki/Base64#URL_applications
+revLookup['-'.charCodeAt(0)] = 62;
+revLookup['_'.charCodeAt(0)] = 63;
+function getLens(b64) {
+    var len = b64.length;
+    if (len % 4 > 0) throw new Error('Invalid string. Length must be a multiple of 4');
+    // Trim off extra bytes after placeholder bytes are found
+    // See: https://github.com/beatgammit/base64-js/issues/42
+    var validLen = b64.indexOf('=');
+    if (validLen === -1) validLen = len;
+    var placeHoldersLen = validLen === len ? 0 : 4 - validLen % 4;
+    return [
+        validLen,
+        placeHoldersLen
+    ];
+}
+// base64 is 4/3 + up to two characters of the original data
+function byteLength(b64) {
+    var lens = getLens(b64);
+    var validLen = lens[0];
+    var placeHoldersLen = lens[1];
+    return (validLen + placeHoldersLen) * 3 / 4 - placeHoldersLen;
+}
+function _byteLength(b64, validLen, placeHoldersLen) {
+    return (validLen + placeHoldersLen) * 3 / 4 - placeHoldersLen;
+}
+function toByteArray(b64) {
+    var tmp;
+    var lens = getLens(b64);
+    var validLen = lens[0];
+    var placeHoldersLen = lens[1];
+    var arr = new Arr(_byteLength(b64, validLen, placeHoldersLen));
+    var curByte = 0;
+    // if there are placeholders, only get up to the last complete 4 chars
+    var len = placeHoldersLen > 0 ? validLen - 4 : validLen;
+    var i;
+    for(i = 0; i < len; i += 4){
+        tmp = revLookup[b64.charCodeAt(i)] << 18 | revLookup[b64.charCodeAt(i + 1)] << 12 | revLookup[b64.charCodeAt(i + 2)] << 6 | revLookup[b64.charCodeAt(i + 3)];
+        arr[curByte++] = tmp >> 16 & 0xFF;
+        arr[curByte++] = tmp >> 8 & 0xFF;
+        arr[curByte++] = tmp & 0xFF;
+    }
+    if (placeHoldersLen === 2) {
+        tmp = revLookup[b64.charCodeAt(i)] << 2 | revLookup[b64.charCodeAt(i + 1)] >> 4;
+        arr[curByte++] = tmp & 0xFF;
+    }
+    if (placeHoldersLen === 1) {
+        tmp = revLookup[b64.charCodeAt(i)] << 10 | revLookup[b64.charCodeAt(i + 1)] << 4 | revLookup[b64.charCodeAt(i + 2)] >> 2;
+        arr[curByte++] = tmp >> 8 & 0xFF;
+        arr[curByte++] = tmp & 0xFF;
+    }
+    return arr;
+}
+function tripletToBase64(num) {
+    return lookup[num >> 18 & 0x3F] + lookup[num >> 12 & 0x3F] + lookup[num >> 6 & 0x3F] + lookup[num & 0x3F];
+}
+function encodeChunk(uint8, start, end) {
+    var tmp;
+    var output = [];
+    for(var i = start; i < end; i += 3){
+        tmp = (uint8[i] << 16 & 0xFF0000) + (uint8[i + 1] << 8 & 0xFF00) + (uint8[i + 2] & 0xFF);
+        output.push(tripletToBase64(tmp));
+    }
+    return output.join('');
+}
+function fromByteArray(uint8) {
+    var tmp;
+    var len = uint8.length;
+    var extraBytes = len % 3 // if we have 1 byte left, pad 2 bytes
+    ;
+    var parts = [];
+    var maxChunkLength = 16383 // must be multiple of 3
+    ;
+    // go through the array every three bytes, we'll deal with trailing stuff later
+    for(var i = 0, len2 = len - extraBytes; i < len2; i += maxChunkLength)parts.push(encodeChunk(uint8, i, i + maxChunkLength > len2 ? len2 : i + maxChunkLength));
+    // pad the end with zeros, but make sure to not forget the extra bytes
+    if (extraBytes === 1) {
+        tmp = uint8[len - 1];
+        parts.push(lookup[tmp >> 2] + lookup[tmp << 4 & 0x3F] + '==');
+    } else if (extraBytes === 2) {
+        tmp = (uint8[len - 2] << 8) + uint8[len - 1];
+        parts.push(lookup[tmp >> 10] + lookup[tmp >> 4 & 0x3F] + lookup[tmp << 2 & 0x3F] + '=');
+    }
+    return parts.join('');
+}
+
+},{}],"cO95r":[function(require,module,exports,__globalThis) {
+/*! ieee754. BSD-3-Clause License. Feross Aboukhadijeh <https://feross.org/opensource> */ exports.read = function(buffer, offset, isLE, mLen, nBytes) {
+    var e, m;
+    var eLen = nBytes * 8 - mLen - 1;
+    var eMax = (1 << eLen) - 1;
+    var eBias = eMax >> 1;
+    var nBits = -7;
+    var i = isLE ? nBytes - 1 : 0;
+    var d = isLE ? -1 : 1;
+    var s = buffer[offset + i];
+    i += d;
+    e = s & (1 << -nBits) - 1;
+    s >>= -nBits;
+    nBits += eLen;
+    for(; nBits > 0; e = e * 256 + buffer[offset + i], i += d, nBits -= 8);
+    m = e & (1 << -nBits) - 1;
+    e >>= -nBits;
+    nBits += mLen;
+    for(; nBits > 0; m = m * 256 + buffer[offset + i], i += d, nBits -= 8);
+    if (e === 0) e = 1 - eBias;
+    else if (e === eMax) return m ? NaN : (s ? -1 : 1) * Infinity;
+    else {
+        m = m + Math.pow(2, mLen);
+        e = e - eBias;
+    }
+    return (s ? -1 : 1) * m * Math.pow(2, e - mLen);
+};
+exports.write = function(buffer, value, offset, isLE, mLen, nBytes) {
+    var e, m, c;
+    var eLen = nBytes * 8 - mLen - 1;
+    var eMax = (1 << eLen) - 1;
+    var eBias = eMax >> 1;
+    var rt = mLen === 23 ? Math.pow(2, -24) - Math.pow(2, -77) : 0;
+    var i = isLE ? 0 : nBytes - 1;
+    var d = isLE ? 1 : -1;
+    var s = value < 0 || value === 0 && 1 / value < 0 ? 1 : 0;
+    value = Math.abs(value);
+    if (isNaN(value) || value === Infinity) {
+        m = isNaN(value) ? 1 : 0;
+        e = eMax;
+    } else {
+        e = Math.floor(Math.log(value) / Math.LN2);
+        if (value * (c = Math.pow(2, -e)) < 1) {
+            e--;
+            c *= 2;
+        }
+        if (e + eBias >= 1) value += rt / c;
+        else value += rt * Math.pow(2, 1 - eBias);
+        if (value * c >= 2) {
+            e++;
+            c /= 2;
+        }
+        if (e + eBias >= eMax) {
+            m = 0;
+            e = eMax;
+        } else if (e + eBias >= 1) {
+            m = (value * c - 1) * Math.pow(2, mLen);
+            e = e + eBias;
+        } else {
+            m = value * Math.pow(2, eBias - 1) * Math.pow(2, mLen);
+            e = 0;
+        }
+    }
+    for(; mLen >= 8; buffer[offset + i] = m & 0xff, i += d, m /= 256, mLen -= 8);
+    e = e << mLen | m;
+    eLen += mLen;
+    for(; eLen > 0; buffer[offset + i] = e & 0xff, i += d, e /= 256, eLen -= 8);
+    buffer[offset + i - d] |= s * 128;
+};
+
+},{}],"4dvRr":[function(require,module,exports,__globalThis) {
 "use strict";
 /*
  * Copyright 2022 SpinalCom - www.spinalcom.com
@@ -26046,14 +27996,21 @@ exports.DEFAULT_FIND_PREDICATE = DEFAULT_FIND_PREDICATE;
     /**
      * Return the children of the node that are registered in the context
      * @param {SpinalContext} context Context to use for the search
+     * @param {(string | RegExp | (string | RegExp)[])} [relationNames=[new RegExp('.*')]] Relation names to filter the children. If empty or undefined all the relations will be used
      * @returns {Promise<SpinalNode[]>} The children that were found
      * @throws {TypeError} If the context is not a SpinalContext
-     */ getChildrenInContext(context) {
+     */ getChildrenInContext(context, relationNames = [
+        new RegExp('.*')
+    ]) {
         return __awaiter(this, void 0, void 0, function*() {
             if (!(context instanceof SpinalContext_1.SpinalContext)) throw TypeError('context must be a SpinalContext');
+            if (Array.isArray(relationNames) && relationNames.length === 0) relationNames = [
+                new RegExp('.*')
+            ];
+            const regex = (0, Utilities_1.toRegex)(relationNames);
             const promises = [];
             for (const [, relationMap] of this.children){
-                for (const [, relation] of relationMap)if (relation.belongsToContext(context)) promises.push(relation.getChildrenInContext(context));
+                for (const [name, relation] of relationMap)if (relation.belongsToContext(context) && regex.test(name)) promises.push(relation.getChildrenInContext(context));
             }
             const childrenLst = yield Promise.all(promises);
             const res = [];
@@ -26079,10 +28036,20 @@ exports.DEFAULT_FIND_PREDICATE = DEFAULT_FIND_PREDICATE;
             return res.filter((e)=>e !== undefined);
         });
     }
-    getParentsInContext(context) {
+    getParentsInContext(context, relationNames = [
+        new RegExp('.*')
+    ]) {
         return __awaiter(this, void 0, void 0, function*() {
+            if (!(context instanceof SpinalContext_1.SpinalContext)) throw TypeError('context must be a SpinalContext');
+            if (Array.isArray(relationNames) && relationNames.length === 0) relationNames = [
+                new RegExp('.*')
+            ];
+            const regex = (0, Utilities_1.toRegex)(relationNames);
             const prom = [];
-            for (const [, nodeRelationLst] of this.parents)for(let idx = 0; idx < nodeRelationLst.length; idx++)prom.push((0, Utilities_1.loadParentRelation)(nodeRelationLst[idx], context));
+            for (const [name, nodeRelationLst] of this.parents){
+                if (!regex.test(name)) continue;
+                for(let idx = 0; idx < nodeRelationLst.length; idx++)prom.push((0, Utilities_1.loadParentRelation)(nodeRelationLst[idx], context));
+            }
             const res = yield Promise.all(prom);
             return res.filter((e)=>e !== undefined);
         });
@@ -26548,7 +28515,9 @@ exports.DEFAULT_FIND_PREDICATE = DEFAULT_FIND_PREDICATE;
      * @param {SpinalContext<any>} context
      * @return {*}  {AsyncGenerator<SpinalNode<any>, void, void>}
      * @memberof SpinalNode
-     */ visitParentsInContext(context) {
+     */ visitParentsInContext(context, relationNames = [
+        new RegExp('.*')
+    ]) {
         return __asyncGenerator(this, arguments, function* visitParentsInContext_1() {
             const seen = new Set([
                 this
@@ -26564,7 +28533,7 @@ exports.DEFAULT_FIND_PREDICATE = DEFAULT_FIND_PREDICATE;
                 nextGen = [];
                 for (const node of currentGen){
                     yield yield __await(node);
-                    promises.push(node.getParentsInContext(context));
+                    promises.push(node.getParentsInContext(context, relationNames));
                 }
                 // eslint-disable-next-line no-await-in-loop
                 const childrenArrays = yield __await(Promise.all(promises));
@@ -26613,7 +28582,9 @@ exports.DEFAULT_FIND_PREDICATE = DEFAULT_FIND_PREDICATE;
      * @param {SpinalContext<any>} context
      * @return {*}  {AsyncGenerator<SpinalNode<any>, void, void>}
      * @memberof SpinalNode
-     */ visitChildrenInContext(context) {
+     */ visitChildrenInContext(context, relationNames = [
+        new RegExp('.*')
+    ]) {
         return __asyncGenerator(this, arguments, function* visitChildrenInContext_1() {
             const seen = new Set([
                 this
@@ -26629,7 +28600,7 @@ exports.DEFAULT_FIND_PREDICATE = DEFAULT_FIND_PREDICATE;
                 nextGen = [];
                 for (const node of currentGen){
                     yield yield __await(node);
-                    promises.push(()=>node.getChildrenInContext(context));
+                    promises.push(()=>node.getChildrenInContext(context, relationNames));
                 }
                 const childrenArrays = yield __await((0, Utilities_1.consumeBatch)(promises, 30));
                 for (const children of childrenArrays){
@@ -27727,7 +29698,7 @@ exports.default = BaseSpinalRelation;
 Object.defineProperty(exports, "__esModule", {
     value: true
 });
-exports.consumeBatch = exports.loadParentRelation = exports.guid = void 0;
+exports.toRegex = exports.consumeBatch = exports.loadParentRelation = exports.guid = void 0;
 /**
  * Generates a random number and returns in a string.
  * @returns {String} Random number in a string
@@ -27776,7 +29747,25 @@ function consumeBatch(promises, batchSize = 10) {
         return result;
     });
 }
-exports.consumeBatch = consumeBatch; // export function sendEventFunc(eventName: string, parentNode: SpinalNode<any>, childNode: SpinalNode<any>, contextNode: SpinalContext<any>) {
+exports.consumeBatch = consumeBatch;
+/**
+ * Converts a string, regex or an array of strings/regex to a single regex ( big Regex joining array elements with OR ).
+ *
+ * @param {(string | RegExp | (string | RegExp)[])} relationNames
+ * @return {*}  {RegExp}
+ */ function toRegex(relationNames) {
+    const arr = Array.isArray(relationNames) ? relationNames : [
+        relationNames
+    ];
+    const sources = arr.map((item)=>{
+        if (item instanceof RegExp) return item.source;
+        // Escape regex special characters in strings
+        return item.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    });
+    // Combine into one big regex
+    return new RegExp(`^(?:${sources.join('|')})$`);
+}
+exports.toRegex = toRegex; // export function sendEventFunc(eventName: string, parentNode: SpinalNode<any>, childNode: SpinalNode<any>, contextNode: SpinalContext<any>) {
  //   spinalEventEmitter.emit(eventName,);
  // }
 
@@ -33138,37 +35127,7 @@ function getParameterByName(name, url) {
  * You should have received a copy of the license along
  * with this file. If not, see
  * <http://resources.spinalcom.com/licenses.pdf>.
- */ var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
-parcelHelpers.defineInteropFlag(exports);
-parcelHelpers.export(exports, "loadPlugins", ()=>loadPlugins);
-var __awaiter = undefined && undefined.__awaiter || function(thisArg, _arguments, P, generator) {
-    function adopt(value) {
-        return value instanceof P ? value : new P(function(resolve) {
-            resolve(value);
-        });
-    }
-    return new (P || (P = Promise))(function(resolve, reject) {
-        function fulfilled(value) {
-            try {
-                step(generator.next(value));
-            } catch (e) {
-                reject(e);
-            }
-        }
-        function rejected(value) {
-            try {
-                step(generator["throw"](value));
-            } catch (e) {
-                reject(e);
-            }
-        }
-        function step(result) {
-            result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected);
-        }
-        step((generator = generator.apply(thisArg, _arguments || [])).next());
-    });
-};
-// // for dev
+ */ // // for dev
 // import 'spinal-env-viewer-context-geographic';
 // import 'spinal-env-viewer-plugin-circular-menu';
 // // import 'spinal-env-viewer-plugin-dashboard-standard';
@@ -33205,14 +35164,15 @@ var __awaiter = undefined && undefined.__awaiter || function(thisArg, _arguments
 // import './plugins/spinal-env-viewer-plugin-generate-spatial-reference';
 // // import 'spinal-env-viewer-plugin-attribute-manager';
 // // import 'spinal-env-viewer-plugin-organ_ticket_mission';
-function safeImport(promise) {
-    return __awaiter(this, void 0, void 0, function*() {
-        try {
-            return yield promise;
-        } catch (error) {
-            console.error(error);
-        }
-    });
+var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
+parcelHelpers.defineInteropFlag(exports);
+parcelHelpers.export(exports, "loadPlugins", ()=>loadPlugins);
+async function safeImport(promise) {
+    try {
+        return await promise;
+    } catch (error) {
+        console.error(error);
+    }
 }
 function loadPlugins() {
     const plugins = [
@@ -33258,12 +35218,12 @@ function loadPlugins() {
         safeImport(require("82d6c2774fae243f")),
         safeImport(require("779248971d4ee820")),
         safeImport(require("ef8fc96d66c126e6")),
-        safeImport(require("956867987b54c8ad"))
+        safeImport(require("5469d7d18905b206"))
     ];
     return Promise.all(plugins);
 }
 
-},{"ea68c71bce484b63":"16UFm","bb7100ef7768402e":"3VYiB","c8a599eab9003e7f":"4CPgb","ee396b67347df231":"68zTD","5f6cbb2944012b0f":"9OOvi","b84dd777bb325cf1":"74r4C","c2ba6b18b8151d21":"4Uy9r","d64d2a7528d44624":"ooWeR","9f5512dc0596184a":"fEL5U","4b5adcfbfc855b74":"aHLnD","5c301518a9c26313":"9z5eZ","d816ae225c2ab1ad":"gM9Xe","53ddbaae0002dcfb":"9HJaU","fc52d4c8c36bc18d":"7idAd","47fb03a6b741f67f":"l72uU","4a4c341d5c7ed426":"aT2gQ","7b01b5a572917b38":"8PueZ","1612af2b62f4c0a3":"8swVA","beed4ed04c1cab89":"hviHT","4d6ed4021b396bd3":"iynqX","7913f673e6d53237":"eDLuS","4098dfb20490fb50":"ggfzT","22f854ac869f52eb":"bjlfc","1ad3675196a5c8f3":"7c6ur","a955497571196aa4":"8ZKS8","a3e770e2afc86c98":"cspuZ","e6304bb85d6a6d90":"c9X0j","3bba9dfa8074586b":"6iW7Z","7d0023d01aab58c8":"47Rmg","37c4d9afaa8b4a52":"8bUtz","5abbe4913e45efb3":"gFYKR","8175efe9b73ee4f7":"ocA8l","82d0938a4a0d09eb":"1ViIf","eec411b0f30748fb":"eiwcG","43374e17a0ef3fea":"snKDX","95cbfda1dacb984e":"3o1Sv","4406a412e631b4c2":"18MBG","4336b6b2011a3943":"2SCsO","a5d24965e4527bfc":"gTBI3","82d6c2774fae243f":"fTSJC","779248971d4ee820":"7oMvx","ef8fc96d66c126e6":"4VFoS","956867987b54c8ad":"9KYZv","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"16UFm":[function(require,module,exports,__globalThis) {
+},{"ea68c71bce484b63":"16UFm","bb7100ef7768402e":"3VYiB","c8a599eab9003e7f":"4CPgb","ee396b67347df231":"bK5WD","5f6cbb2944012b0f":"9OOvi","b84dd777bb325cf1":"74r4C","c2ba6b18b8151d21":"4Uy9r","d64d2a7528d44624":"ooWeR","9f5512dc0596184a":"fEL5U","4b5adcfbfc855b74":"aHLnD","5c301518a9c26313":"9z5eZ","d816ae225c2ab1ad":"i2P0E","53ddbaae0002dcfb":"c7Syn","fc52d4c8c36bc18d":"7idAd","47fb03a6b741f67f":"l72uU","4a4c341d5c7ed426":"aT2gQ","7b01b5a572917b38":"8PueZ","1612af2b62f4c0a3":"i5y6b","beed4ed04c1cab89":"hviHT","4d6ed4021b396bd3":"8ERw0","7913f673e6d53237":"eDLuS","4098dfb20490fb50":"ggfzT","22f854ac869f52eb":"6t289","1ad3675196a5c8f3":"3cCdz","a955497571196aa4":"8ZKS8","a3e770e2afc86c98":"cspuZ","e6304bb85d6a6d90":"4LpdD","3bba9dfa8074586b":"6iW7Z","7d0023d01aab58c8":"iXgT9","37c4d9afaa8b4a52":"8bUtz","5abbe4913e45efb3":"8XN5G","8175efe9b73ee4f7":"bnf8f","82d0938a4a0d09eb":"1ViIf","eec411b0f30748fb":"eiwcG","43374e17a0ef3fea":"snKDX","95cbfda1dacb984e":"3o1Sv","4406a412e631b4c2":"18MBG","4336b6b2011a3943":"9bQ0m","a5d24965e4527bfc":"gTBI3","82d6c2774fae243f":"fTSJC","779248971d4ee820":"58P1L","ef8fc96d66c126e6":"4VFoS","5469d7d18905b206":"5bKwF","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"16UFm":[function(require,module,exports,__globalThis) {
 module.exports = Promise.all([
     require("d1fa5cf605b732dd")(require("a1ea543dcf0d2fb2").resolve("aSRO5")),
     require("d1fa5cf605b732dd")(require("a1ea543dcf0d2fb2").resolve("g7eVr")),
@@ -33377,20 +35337,20 @@ module.exports = Promise.all([
     require("d7ffee8d52647730")(require("d9af2bc6675c14c4").resolve("iI6OK"))
 ]).then(()=>module.bundle.root('gFC3c'));
 
-},{"bbb4673edf5aa035":"1MWPE","d9af2bc6675c14c4":"gS3k4","d7ffee8d52647730":"61B45"}],"68zTD":[function(require,module,exports,__globalThis) {
+},{"bbb4673edf5aa035":"1MWPE","d9af2bc6675c14c4":"gS3k4","d7ffee8d52647730":"61B45"}],"bK5WD":[function(require,module,exports,__globalThis) {
 module.exports = Promise.all([
-    require("6e6d31ec811e96b5")(require("25948f803a7b6ffe").resolve("7d3yk")),
-    require("90551e1c9d352462")(require("25948f803a7b6ffe").resolve("s4leD")),
-    require("90551e1c9d352462")(require("25948f803a7b6ffe").resolve("bg1FH")),
-    require("90551e1c9d352462")(require("25948f803a7b6ffe").resolve("lAVtw")),
-    require("90551e1c9d352462")(require("25948f803a7b6ffe").resolve("aSRO5")),
-    require("90551e1c9d352462")(require("25948f803a7b6ffe").resolve("dqfTF")),
-    require("90551e1c9d352462")(require("25948f803a7b6ffe").resolve("3UKN1")),
-    require("90551e1c9d352462")(require("25948f803a7b6ffe").resolve("g7eVr")),
-    require("90551e1c9d352462")(require("25948f803a7b6ffe").resolve("8EHzY"))
+    require("b1af6572261f1d61")(require("4c97e8037f982293").resolve("7d3yk")),
+    require("6023a5876f200bc6")(require("4c97e8037f982293").resolve("s4leD")),
+    require("6023a5876f200bc6")(require("4c97e8037f982293").resolve("bg1FH")),
+    require("6023a5876f200bc6")(require("4c97e8037f982293").resolve("3DOD6")),
+    require("6023a5876f200bc6")(require("4c97e8037f982293").resolve("aSRO5")),
+    require("6023a5876f200bc6")(require("4c97e8037f982293").resolve("dqfTF")),
+    require("6023a5876f200bc6")(require("4c97e8037f982293").resolve("3UKN1")),
+    require("6023a5876f200bc6")(require("4c97e8037f982293").resolve("g7eVr")),
+    require("6023a5876f200bc6")(require("4c97e8037f982293").resolve("8EHzY"))
 ]).then(()=>module.bundle.root('Y9jK3'));
 
-},{"6e6d31ec811e96b5":"1MWPE","25948f803a7b6ffe":"gS3k4","90551e1c9d352462":"61B45"}],"9OOvi":[function(require,module,exports,__globalThis) {
+},{"b1af6572261f1d61":"1MWPE","4c97e8037f982293":"gS3k4","6023a5876f200bc6":"61B45"}],"9OOvi":[function(require,module,exports,__globalThis) {
 module.exports = Promise.all([
     require("daf722426dd84fa6")(require("a8063f1e78bf5645").resolve("gJ7QG")),
     require("ff8ac02e999b3086")(require("a8063f1e78bf5645").resolve("aSRO5")),
@@ -33443,28 +35403,27 @@ module.exports = Promise.all([
     require("af7addde19cb26dd")(require("9d16f897613984b7").resolve("9DGaa"))
 ]).then(()=>module.bundle.root('iQHFW'));
 
-},{"95d03c8ab23bf1ea":"1MWPE","9d16f897613984b7":"gS3k4","af7addde19cb26dd":"61B45"}],"gM9Xe":[function(require,module,exports,__globalThis) {
+},{"95d03c8ab23bf1ea":"1MWPE","9d16f897613984b7":"gS3k4","af7addde19cb26dd":"61B45"}],"i2P0E":[function(require,module,exports,__globalThis) {
 module.exports = Promise.all([
-    require("d37875bdc0861721")(require("f3511fca11bccf1f").resolve("izPZE")),
-    require("6c5a0e66de7c2abb")(require("f3511fca11bccf1f").resolve("laILJ")),
-    require("6c5a0e66de7c2abb")(require("f3511fca11bccf1f").resolve("aSRO5")),
-    require("6c5a0e66de7c2abb")(require("f3511fca11bccf1f").resolve("kP5i0"))
+    require("de02d30dd1d46eed")(require("35efe59d37779645").resolve("izPZE")),
+    require("cad4856a7b2c51c1")(require("35efe59d37779645").resolve("aSRO5")),
+    require("cad4856a7b2c51c1")(require("35efe59d37779645").resolve("kP5i0"))
 ]).then(()=>module.bundle.root('jnvPn'));
 
-},{"d37875bdc0861721":"1MWPE","f3511fca11bccf1f":"gS3k4","6c5a0e66de7c2abb":"61B45"}],"9HJaU":[function(require,module,exports,__globalThis) {
+},{"de02d30dd1d46eed":"1MWPE","35efe59d37779645":"gS3k4","cad4856a7b2c51c1":"61B45"}],"c7Syn":[function(require,module,exports,__globalThis) {
 module.exports = Promise.all([
-    require("7239bd5ebab020e0")(require("e51e3b1878f1ca55").resolve("gKw0D")),
-    require("ea38c330de3bcdfd")(require("e51e3b1878f1ca55").resolve("2IXdV")),
-    require("7239bd5ebab020e0")(require("e51e3b1878f1ca55").resolve("bg1FH")),
-    require("7239bd5ebab020e0")(require("e51e3b1878f1ca55").resolve("lAVtw")),
-    require("7239bd5ebab020e0")(require("e51e3b1878f1ca55").resolve("aSRO5")),
-    require("7239bd5ebab020e0")(require("e51e3b1878f1ca55").resolve("dqfTF")),
-    require("7239bd5ebab020e0")(require("e51e3b1878f1ca55").resolve("3UKN1")),
-    require("7239bd5ebab020e0")(require("e51e3b1878f1ca55").resolve("g7eVr")),
-    require("7239bd5ebab020e0")(require("e51e3b1878f1ca55").resolve("jHWka"))
+    require("ccd27fef5a981fe7")(require("5540412bd1f25f91").resolve("gKw0D")),
+    require("d31a7ef6494f8c4")(require("5540412bd1f25f91").resolve("2IXdV")),
+    require("ccd27fef5a981fe7")(require("5540412bd1f25f91").resolve("bg1FH")),
+    require("ccd27fef5a981fe7")(require("5540412bd1f25f91").resolve("3DOD6")),
+    require("ccd27fef5a981fe7")(require("5540412bd1f25f91").resolve("aSRO5")),
+    require("ccd27fef5a981fe7")(require("5540412bd1f25f91").resolve("dqfTF")),
+    require("ccd27fef5a981fe7")(require("5540412bd1f25f91").resolve("3UKN1")),
+    require("ccd27fef5a981fe7")(require("5540412bd1f25f91").resolve("g7eVr")),
+    require("ccd27fef5a981fe7")(require("5540412bd1f25f91").resolve("jHWka"))
 ]).then(()=>module.bundle.root('bXst4'));
 
-},{"7239bd5ebab020e0":"61B45","e51e3b1878f1ca55":"gS3k4","ea38c330de3bcdfd":"1MWPE"}],"7idAd":[function(require,module,exports,__globalThis) {
+},{"ccd27fef5a981fe7":"61B45","5540412bd1f25f91":"gS3k4","d31a7ef6494f8c4":"1MWPE"}],"7idAd":[function(require,module,exports,__globalThis) {
 module.exports = Promise.all([
     require("b6859b966110f6dc")(require("9c1007d388e0808").resolve("l4g5Y")),
     require("75e4f9e3dd83c45")(require("9c1007d388e0808").resolve("7DrDv")),
@@ -33494,43 +35453,44 @@ module.exports = Promise.all([
     require("22ad33c47be3bd4b")(require("bee5b9e89f97f77f").resolve("3Qckv"))
 ]).then(()=>module.bundle.root('3i4Q6'));
 
-},{"22ad33c47be3bd4b":"61B45","bee5b9e89f97f77f":"gS3k4"}],"8swVA":[function(require,module,exports,__globalThis) {
+},{"22ad33c47be3bd4b":"61B45","bee5b9e89f97f77f":"gS3k4"}],"i5y6b":[function(require,module,exports,__globalThis) {
 module.exports = Promise.all([
-    require("332e11232b2c0114")(require("4502907b20effc3a").resolve("9tHWY")),
-    require("f287a67bd9d7d567")(require("4502907b20effc3a").resolve("s4leD")),
-    require("f287a67bd9d7d567")(require("4502907b20effc3a").resolve("aSRO5")),
-    require("f287a67bd9d7d567")(require("4502907b20effc3a").resolve("bg1FH")),
-    require("f287a67bd9d7d567")(require("4502907b20effc3a").resolve("lAVtw")),
-    require("f287a67bd9d7d567")(require("4502907b20effc3a").resolve("8GwKQ")),
-    require("f287a67bd9d7d567")(require("4502907b20effc3a").resolve("bgmq4")),
-    require("f287a67bd9d7d567")(require("4502907b20effc3a").resolve("dqfTF")),
-    require("f287a67bd9d7d567")(require("4502907b20effc3a").resolve("3UKN1")),
-    require("f287a67bd9d7d567")(require("4502907b20effc3a").resolve("g7eVr")),
-    require("f287a67bd9d7d567")(require("4502907b20effc3a").resolve("cGCKR"))
+    require("7150772066fd791f")(require("a6ac5f8003e86c82").resolve("9tHWY")),
+    require("971b84742332b66a")(require("a6ac5f8003e86c82").resolve("s4leD")),
+    require("971b84742332b66a")(require("a6ac5f8003e86c82").resolve("aSRO5")),
+    require("971b84742332b66a")(require("a6ac5f8003e86c82").resolve("bg1FH")),
+    require("971b84742332b66a")(require("a6ac5f8003e86c82").resolve("3DOD6")),
+    require("971b84742332b66a")(require("a6ac5f8003e86c82").resolve("8GwKQ")),
+    require("971b84742332b66a")(require("a6ac5f8003e86c82").resolve("bgmq4")),
+    require("971b84742332b66a")(require("a6ac5f8003e86c82").resolve("dqfTF")),
+    require("971b84742332b66a")(require("a6ac5f8003e86c82").resolve("3UKN1")),
+    require("971b84742332b66a")(require("a6ac5f8003e86c82").resolve("g7eVr")),
+    require("971b84742332b66a")(require("a6ac5f8003e86c82").resolve("cGCKR"))
 ]).then(()=>module.bundle.root('1jv1j'));
 
-},{"332e11232b2c0114":"1MWPE","4502907b20effc3a":"gS3k4","f287a67bd9d7d567":"61B45"}],"hviHT":[function(require,module,exports,__globalThis) {
+},{"7150772066fd791f":"1MWPE","a6ac5f8003e86c82":"gS3k4","971b84742332b66a":"61B45"}],"hviHT":[function(require,module,exports,__globalThis) {
 module.exports = Promise.all([
     require("65a7b328461765")(require("9e1cad5888716b11").resolve("aSRO5")),
     require("65a7b328461765")(require("9e1cad5888716b11").resolve("4QBSt"))
 ]).then(()=>module.bundle.root('hmxzM'));
 
-},{"65a7b328461765":"61B45","9e1cad5888716b11":"gS3k4"}],"iynqX":[function(require,module,exports,__globalThis) {
+},{"65a7b328461765":"61B45","9e1cad5888716b11":"gS3k4"}],"8ERw0":[function(require,module,exports,__globalThis) {
 module.exports = Promise.all([
-    require("98bad92f2c894ffb")(require("8cebc4a7e21db3ec").resolve("6m9C3")),
-    require("98bad92f2c894ffb")(require("8cebc4a7e21db3ec").resolve("9zwmk")),
-    require("ce5abeebd0998aa4")(require("8cebc4a7e21db3ec").resolve("kFsvN")),
-    require("98bad92f2c894ffb")(require("8cebc4a7e21db3ec").resolve("gCpdZ")),
-    require("98bad92f2c894ffb")(require("8cebc4a7e21db3ec").resolve("bg1FH")),
-    require("98bad92f2c894ffb")(require("8cebc4a7e21db3ec").resolve("lAVtw")),
-    require("98bad92f2c894ffb")(require("8cebc4a7e21db3ec").resolve("aSRO5")),
-    require("98bad92f2c894ffb")(require("8cebc4a7e21db3ec").resolve("dqfTF")),
-    require("98bad92f2c894ffb")(require("8cebc4a7e21db3ec").resolve("3UKN1")),
-    require("98bad92f2c894ffb")(require("8cebc4a7e21db3ec").resolve("g7eVr")),
-    require("98bad92f2c894ffb")(require("8cebc4a7e21db3ec").resolve("f4stD"))
+    require("628cb26c6c288939")(require("7219084d782b38fb").resolve("ka7fO")),
+    require("628cb26c6c288939")(require("7219084d782b38fb").resolve("8wSXJ")),
+    require("628cb26c6c288939")(require("7219084d782b38fb").resolve("44Kuw")),
+    require("3a62d911f8d45166")(require("7219084d782b38fb").resolve("kFsvN")),
+    require("628cb26c6c288939")(require("7219084d782b38fb").resolve("gCpdZ")),
+    require("628cb26c6c288939")(require("7219084d782b38fb").resolve("bg1FH")),
+    require("628cb26c6c288939")(require("7219084d782b38fb").resolve("3DOD6")),
+    require("628cb26c6c288939")(require("7219084d782b38fb").resolve("aSRO5")),
+    require("628cb26c6c288939")(require("7219084d782b38fb").resolve("dqfTF")),
+    require("628cb26c6c288939")(require("7219084d782b38fb").resolve("3UKN1")),
+    require("628cb26c6c288939")(require("7219084d782b38fb").resolve("g7eVr")),
+    require("628cb26c6c288939")(require("7219084d782b38fb").resolve("f4stD"))
 ]).then(()=>module.bundle.root('dM5jw'));
 
-},{"98bad92f2c894ffb":"61B45","8cebc4a7e21db3ec":"gS3k4","ce5abeebd0998aa4":"1MWPE"}],"eDLuS":[function(require,module,exports,__globalThis) {
+},{"628cb26c6c288939":"61B45","7219084d782b38fb":"gS3k4","3a62d911f8d45166":"1MWPE"}],"eDLuS":[function(require,module,exports,__globalThis) {
 module.exports = Promise.all([
     require("fcb32c5c50ebe347")(require("eaab3c3644a42846").resolve("dNwoI")),
     require("4b4d16133452a3e0")(require("eaab3c3644a42846").resolve("luuQM")),
@@ -33552,37 +35512,40 @@ module.exports = Promise.all([
     require("eca3163ade0fe932")(require("6df47bb5752d05a3").resolve("fdCK4"))
 ]).then(()=>module.bundle.root('4EGcp'));
 
-},{"c79d71d9f3231aff":"1MWPE","6df47bb5752d05a3":"gS3k4","eca3163ade0fe932":"61B45"}],"bjlfc":[function(require,module,exports,__globalThis) {
+},{"c79d71d9f3231aff":"1MWPE","6df47bb5752d05a3":"gS3k4","eca3163ade0fe932":"61B45"}],"6t289":[function(require,module,exports,__globalThis) {
 module.exports = Promise.all([
-    require("51a646c24e81c20f")(require("f7e1d105f1afcea7").resolve("loL5V")),
-    require("c01070377371283b")(require("f7e1d105f1afcea7").resolve("1k0T9")),
-    require("51a646c24e81c20f")(require("f7e1d105f1afcea7").resolve("6m9C3")),
-    require("51a646c24e81c20f")(require("f7e1d105f1afcea7").resolve("gCpdZ")),
-    require("51a646c24e81c20f")(require("f7e1d105f1afcea7").resolve("bg1FH")),
-    require("51a646c24e81c20f")(require("f7e1d105f1afcea7").resolve("lAVtw")),
-    require("51a646c24e81c20f")(require("f7e1d105f1afcea7").resolve("aSRO5")),
-    require("51a646c24e81c20f")(require("f7e1d105f1afcea7").resolve("dqfTF")),
-    require("51a646c24e81c20f")(require("f7e1d105f1afcea7").resolve("3UKN1")),
-    require("51a646c24e81c20f")(require("f7e1d105f1afcea7").resolve("g7eVr")),
-    require("51a646c24e81c20f")(require("f7e1d105f1afcea7").resolve("kdcfB"))
+    require("ef6524023fc84af1")(require("a2b6157f8edd951e").resolve("cn9fi")),
+    require("ef6524023fc84af1")(require("a2b6157f8edd951e").resolve("hjDAt")),
+    require("4961a9126e3cf7dc")(require("a2b6157f8edd951e").resolve("1k0T9")),
+    require("ef6524023fc84af1")(require("a2b6157f8edd951e").resolve("ka7fO")),
+    require("ef6524023fc84af1")(require("a2b6157f8edd951e").resolve("8wSXJ")),
+    require("ef6524023fc84af1")(require("a2b6157f8edd951e").resolve("44Kuw")),
+    require("ef6524023fc84af1")(require("a2b6157f8edd951e").resolve("gCpdZ")),
+    require("ef6524023fc84af1")(require("a2b6157f8edd951e").resolve("bg1FH")),
+    require("ef6524023fc84af1")(require("a2b6157f8edd951e").resolve("3DOD6")),
+    require("ef6524023fc84af1")(require("a2b6157f8edd951e").resolve("aSRO5")),
+    require("ef6524023fc84af1")(require("a2b6157f8edd951e").resolve("dqfTF")),
+    require("ef6524023fc84af1")(require("a2b6157f8edd951e").resolve("3UKN1")),
+    require("ef6524023fc84af1")(require("a2b6157f8edd951e").resolve("g7eVr")),
+    require("ef6524023fc84af1")(require("a2b6157f8edd951e").resolve("kdcfB"))
 ]).then(()=>module.bundle.root('65cWI'));
 
-},{"51a646c24e81c20f":"61B45","f7e1d105f1afcea7":"gS3k4","c01070377371283b":"1MWPE"}],"7c6ur":[function(require,module,exports,__globalThis) {
+},{"ef6524023fc84af1":"61B45","a2b6157f8edd951e":"gS3k4","4961a9126e3cf7dc":"1MWPE"}],"3cCdz":[function(require,module,exports,__globalThis) {
 module.exports = Promise.all([
-    require("321b91ef1da0fb59")(require("696bf51729868f0b").resolve("kCgG9")),
-    require("edbf1c6fd6290572")(require("696bf51729868f0b").resolve("6m9C3")),
-    require("edbf1c6fd6290572")(require("696bf51729868f0b").resolve("9zwmk")),
-    require("edbf1c6fd6290572")(require("696bf51729868f0b").resolve("7DrDv")),
-    require("edbf1c6fd6290572")(require("696bf51729868f0b").resolve("bg1FH")),
-    require("edbf1c6fd6290572")(require("696bf51729868f0b").resolve("lAVtw")),
-    require("edbf1c6fd6290572")(require("696bf51729868f0b").resolve("aSRO5")),
-    require("edbf1c6fd6290572")(require("696bf51729868f0b").resolve("dqfTF")),
-    require("edbf1c6fd6290572")(require("696bf51729868f0b").resolve("3UKN1")),
-    require("edbf1c6fd6290572")(require("696bf51729868f0b").resolve("g7eVr")),
-    require("edbf1c6fd6290572")(require("696bf51729868f0b").resolve("jZDRs"))
+    require("fe5af4b39b9c82d")(require("4dad372ddbbacf77").resolve("kCgG9")),
+    require("70d0645f67245c07")(require("4dad372ddbbacf77").resolve("ka7fO")),
+    require("70d0645f67245c07")(require("4dad372ddbbacf77").resolve("8wSXJ")),
+    require("70d0645f67245c07")(require("4dad372ddbbacf77").resolve("44Kuw")),
+    require("70d0645f67245c07")(require("4dad372ddbbacf77").resolve("7DrDv")),
+    require("70d0645f67245c07")(require("4dad372ddbbacf77").resolve("bg1FH")),
+    require("70d0645f67245c07")(require("4dad372ddbbacf77").resolve("aSRO5")),
+    require("70d0645f67245c07")(require("4dad372ddbbacf77").resolve("dqfTF")),
+    require("70d0645f67245c07")(require("4dad372ddbbacf77").resolve("3UKN1")),
+    require("70d0645f67245c07")(require("4dad372ddbbacf77").resolve("g7eVr")),
+    require("70d0645f67245c07")(require("4dad372ddbbacf77").resolve("jZDRs"))
 ]).then(()=>module.bundle.root('au7wA'));
 
-},{"321b91ef1da0fb59":"1MWPE","696bf51729868f0b":"gS3k4","edbf1c6fd6290572":"61B45"}],"8ZKS8":[function(require,module,exports,__globalThis) {
+},{"fe5af4b39b9c82d":"1MWPE","4dad372ddbbacf77":"gS3k4","70d0645f67245c07":"61B45"}],"8ZKS8":[function(require,module,exports,__globalThis) {
 module.exports = Promise.all([
     require("252760ac9550bf5a")(require("64fe93d4d64244f6").resolve("3UKN1")),
     require("252760ac9550bf5a")(require("64fe93d4d64244f6").resolve("g7eVr")),
@@ -33592,18 +35555,18 @@ module.exports = Promise.all([
 },{"252760ac9550bf5a":"61B45","64fe93d4d64244f6":"gS3k4"}],"cspuZ":[function(require,module,exports,__globalThis) {
 module.exports = Promise.resolve(module.bundle.root("8hvTd"));
 
-},{}],"c9X0j":[function(require,module,exports,__globalThis) {
+},{}],"4LpdD":[function(require,module,exports,__globalThis) {
 module.exports = Promise.all([
-    require("3714ec3109d82324")(require("183f3f1b0ad684f5").resolve("lRHG8")),
-    require("3714ec3109d82324")(require("183f3f1b0ad684f5").resolve("7DrDv")),
-    require("3714ec3109d82324")(require("183f3f1b0ad684f5").resolve("aSRO5")),
-    require("3714ec3109d82324")(require("183f3f1b0ad684f5").resolve("dqfTF")),
-    require("3714ec3109d82324")(require("183f3f1b0ad684f5").resolve("3UKN1")),
-    require("3714ec3109d82324")(require("183f3f1b0ad684f5").resolve("g7eVr")),
-    require("3714ec3109d82324")(require("183f3f1b0ad684f5").resolve("fFA7l"))
+    require("311e7b1d6c038af2")(require("73ea95a9cf871133").resolve("94b2b")),
+    require("311e7b1d6c038af2")(require("73ea95a9cf871133").resolve("7DrDv")),
+    require("311e7b1d6c038af2")(require("73ea95a9cf871133").resolve("aSRO5")),
+    require("311e7b1d6c038af2")(require("73ea95a9cf871133").resolve("dqfTF")),
+    require("311e7b1d6c038af2")(require("73ea95a9cf871133").resolve("3UKN1")),
+    require("311e7b1d6c038af2")(require("73ea95a9cf871133").resolve("g7eVr")),
+    require("311e7b1d6c038af2")(require("73ea95a9cf871133").resolve("fFA7l"))
 ]).then(()=>module.bundle.root('l6U96'));
 
-},{"3714ec3109d82324":"61B45","183f3f1b0ad684f5":"gS3k4"}],"6iW7Z":[function(require,module,exports,__globalThis) {
+},{"311e7b1d6c038af2":"61B45","73ea95a9cf871133":"gS3k4"}],"6iW7Z":[function(require,module,exports,__globalThis) {
 module.exports = Promise.all([
     require("3453f5bf5fb636bb")(require("b971e3bdcca7117b").resolve("aSRO5")),
     require("3453f5bf5fb636bb")(require("b971e3bdcca7117b").resolve("3UKN1")),
@@ -33611,19 +35574,23 @@ module.exports = Promise.all([
     require("3453f5bf5fb636bb")(require("b971e3bdcca7117b").resolve("baVAZ"))
 ]).then(()=>module.bundle.root('a0azn'));
 
-},{"3453f5bf5fb636bb":"61B45","b971e3bdcca7117b":"gS3k4"}],"47Rmg":[function(require,module,exports,__globalThis) {
+},{"3453f5bf5fb636bb":"61B45","b971e3bdcca7117b":"gS3k4"}],"iXgT9":[function(require,module,exports,__globalThis) {
 module.exports = Promise.all([
-    require("81f9793e4237a697")(require("3e8778a39fea36aa").resolve("8pTeP")),
-    require("ade94d64c120b09c")(require("3e8778a39fea36aa").resolve("loL5V")),
-    require("ade94d64c120b09c")(require("3e8778a39fea36aa").resolve("6m9C3")),
-    require("ade94d64c120b09c")(require("3e8778a39fea36aa").resolve("luuQM")),
-    require("ade94d64c120b09c")(require("3e8778a39fea36aa").resolve("aSRO5")),
-    require("ade94d64c120b09c")(require("3e8778a39fea36aa").resolve("3UKN1")),
-    require("ade94d64c120b09c")(require("3e8778a39fea36aa").resolve("g7eVr")),
-    require("ade94d64c120b09c")(require("3e8778a39fea36aa").resolve("5akQs"))
+    require("72f000d240ea1d2c")(require("f020a95877454251").resolve("8pTeP")),
+    require("2d2114272dd1d4c0")(require("f020a95877454251").resolve("cn9fi")),
+    require("2d2114272dd1d4c0")(require("f020a95877454251").resolve("hjDAt")),
+    require("2d2114272dd1d4c0")(require("f020a95877454251").resolve("ka7fO")),
+    require("2d2114272dd1d4c0")(require("f020a95877454251").resolve("8wSXJ")),
+    require("2d2114272dd1d4c0")(require("f020a95877454251").resolve("44Kuw")),
+    require("2d2114272dd1d4c0")(require("f020a95877454251").resolve("luuQM")),
+    require("2d2114272dd1d4c0")(require("f020a95877454251").resolve("bg1FH")),
+    require("2d2114272dd1d4c0")(require("f020a95877454251").resolve("aSRO5")),
+    require("2d2114272dd1d4c0")(require("f020a95877454251").resolve("3UKN1")),
+    require("2d2114272dd1d4c0")(require("f020a95877454251").resolve("g7eVr")),
+    require("2d2114272dd1d4c0")(require("f020a95877454251").resolve("5akQs"))
 ]).then(()=>module.bundle.root('ppOKF'));
 
-},{"81f9793e4237a697":"1MWPE","3e8778a39fea36aa":"gS3k4","ade94d64c120b09c":"61B45"}],"8bUtz":[function(require,module,exports,__globalThis) {
+},{"72f000d240ea1d2c":"1MWPE","f020a95877454251":"gS3k4","2d2114272dd1d4c0":"61B45"}],"8bUtz":[function(require,module,exports,__globalThis) {
 module.exports = Promise.all([
     require("abe7eace66895b12")(require("5ace960174eb2464").resolve("6elT5")),
     require("d8bf3c114c6a5fab")(require("5ace960174eb2464").resolve("3UKN1")),
@@ -33631,35 +35598,37 @@ module.exports = Promise.all([
     require("d8bf3c114c6a5fab")(require("5ace960174eb2464").resolve("9Di3k"))
 ]).then(()=>module.bundle.root('hUZAr'));
 
-},{"abe7eace66895b12":"1MWPE","5ace960174eb2464":"gS3k4","d8bf3c114c6a5fab":"61B45"}],"gFYKR":[function(require,module,exports,__globalThis) {
+},{"abe7eace66895b12":"1MWPE","5ace960174eb2464":"gS3k4","d8bf3c114c6a5fab":"61B45"}],"8XN5G":[function(require,module,exports,__globalThis) {
 module.exports = Promise.all([
-    require("62d5619f524d22d8")(require("b13f47e1de08686a").resolve("4Mnel")),
-    require("30c45875dbc4a8c5")(require("b13f47e1de08686a").resolve("kduNZ")),
-    require("30c45875dbc4a8c5")(require("b13f47e1de08686a").resolve("eGmQR")),
-    require("30c45875dbc4a8c5")(require("b13f47e1de08686a").resolve("gKw0D")),
-    require("30c45875dbc4a8c5")(require("b13f47e1de08686a").resolve("s4leD")),
-    require("30c45875dbc4a8c5")(require("b13f47e1de08686a").resolve("bg1FH")),
-    require("30c45875dbc4a8c5")(require("b13f47e1de08686a").resolve("lAVtw")),
-    require("30c45875dbc4a8c5")(require("b13f47e1de08686a").resolve("aSRO5")),
-    require("30c45875dbc4a8c5")(require("b13f47e1de08686a").resolve("dqfTF")),
-    require("30c45875dbc4a8c5")(require("b13f47e1de08686a").resolve("3UKN1")),
-    require("30c45875dbc4a8c5")(require("b13f47e1de08686a").resolve("g7eVr")),
-    require("30c45875dbc4a8c5")(require("b13f47e1de08686a").resolve("hZSNQ"))
+    require("37a932fd62258755")(require("273ec19914238190").resolve("4Mnel")),
+    require("375526bd55066dd2")(require("273ec19914238190").resolve("flw7l")),
+    require("375526bd55066dd2")(require("273ec19914238190").resolve("eGmQR")),
+    require("375526bd55066dd2")(require("273ec19914238190").resolve("gKw0D")),
+    require("375526bd55066dd2")(require("273ec19914238190").resolve("s4leD")),
+    require("375526bd55066dd2")(require("273ec19914238190").resolve("bg1FH")),
+    require("375526bd55066dd2")(require("273ec19914238190").resolve("3DOD6")),
+    require("375526bd55066dd2")(require("273ec19914238190").resolve("aSRO5")),
+    require("375526bd55066dd2")(require("273ec19914238190").resolve("dqfTF")),
+    require("375526bd55066dd2")(require("273ec19914238190").resolve("3UKN1")),
+    require("375526bd55066dd2")(require("273ec19914238190").resolve("g7eVr")),
+    require("375526bd55066dd2")(require("273ec19914238190").resolve("hZSNQ"))
 ]).then(()=>module.bundle.root('bDQsW'));
 
-},{"62d5619f524d22d8":"1MWPE","b13f47e1de08686a":"gS3k4","30c45875dbc4a8c5":"61B45"}],"ocA8l":[function(require,module,exports,__globalThis) {
+},{"37a932fd62258755":"1MWPE","273ec19914238190":"gS3k4","375526bd55066dd2":"61B45"}],"bnf8f":[function(require,module,exports,__globalThis) {
 module.exports = Promise.all([
-    require("b6e58c605a9b91fe")(require("9073ac61635feea5").resolve("jxMEs")),
-    require("a50bbdb97a07b6ef")(require("9073ac61635feea5").resolve("lRHG8")),
-    require("a50bbdb97a07b6ef")(require("9073ac61635feea5").resolve("7DrDv")),
-    require("a50bbdb97a07b6ef")(require("9073ac61635feea5").resolve("bg1FH")),
-    require("a50bbdb97a07b6ef")(require("9073ac61635feea5").resolve("aSRO5")),
-    require("a50bbdb97a07b6ef")(require("9073ac61635feea5").resolve("3UKN1")),
-    require("a50bbdb97a07b6ef")(require("9073ac61635feea5").resolve("g7eVr")),
-    require("a50bbdb97a07b6ef")(require("9073ac61635feea5").resolve("dhjCb"))
+    require("1041cf09e5c1e0e5")(require("f14f51ba8fd8205d").resolve("jxMEs")),
+    require("caad0fe6c6eddb13")(require("f14f51ba8fd8205d").resolve("94b2b")),
+    require("caad0fe6c6eddb13")(require("f14f51ba8fd8205d").resolve("7DrDv")),
+    require("caad0fe6c6eddb13")(require("f14f51ba8fd8205d").resolve("bg1FH")),
+    require("caad0fe6c6eddb13")(require("f14f51ba8fd8205d").resolve("3DOD6")),
+    require("caad0fe6c6eddb13")(require("f14f51ba8fd8205d").resolve("aSRO5")),
+    require("caad0fe6c6eddb13")(require("f14f51ba8fd8205d").resolve("dqfTF")),
+    require("caad0fe6c6eddb13")(require("f14f51ba8fd8205d").resolve("3UKN1")),
+    require("caad0fe6c6eddb13")(require("f14f51ba8fd8205d").resolve("g7eVr")),
+    require("caad0fe6c6eddb13")(require("f14f51ba8fd8205d").resolve("dhjCb"))
 ]).then(()=>module.bundle.root('4RZ1K'));
 
-},{"b6e58c605a9b91fe":"1MWPE","9073ac61635feea5":"gS3k4","a50bbdb97a07b6ef":"61B45"}],"1ViIf":[function(require,module,exports,__globalThis) {
+},{"1041cf09e5c1e0e5":"1MWPE","f14f51ba8fd8205d":"gS3k4","caad0fe6c6eddb13":"61B45"}],"1ViIf":[function(require,module,exports,__globalThis) {
 module.exports = Promise.all([
     require("ec9448702a80106f")(require("43571b8d56c642aa").resolve("4f6YB")),
     require("86b95f20df5a64bb")(require("43571b8d56c642aa").resolve("eGmQR")),
@@ -33691,17 +35660,17 @@ module.exports = Promise.all([
 },{"11907e031ac61e7f":"61B45","a9e42989f6756505":"gS3k4"}],"18MBG":[function(require,module,exports,__globalThis) {
 module.exports = require("794e86051174bfe3")(require("20c4b23ba4544cbd").resolve("gCpdZ")).then(()=>module.bundle.root('d1IEa'));
 
-},{"794e86051174bfe3":"61B45","20c4b23ba4544cbd":"gS3k4"}],"2SCsO":[function(require,module,exports,__globalThis) {
+},{"794e86051174bfe3":"61B45","20c4b23ba4544cbd":"gS3k4"}],"9bQ0m":[function(require,module,exports,__globalThis) {
 module.exports = Promise.all([
-    require("f4547997f552aa5c")(require("52d57ddb3b92194a").resolve("bg1FH")),
-    require("f4547997f552aa5c")(require("52d57ddb3b92194a").resolve("lAVtw")),
-    require("f4547997f552aa5c")(require("52d57ddb3b92194a").resolve("dqfTF")),
-    require("f4547997f552aa5c")(require("52d57ddb3b92194a").resolve("3UKN1")),
-    require("f4547997f552aa5c")(require("52d57ddb3b92194a").resolve("g7eVr")),
-    require("f4547997f552aa5c")(require("52d57ddb3b92194a").resolve("8GwKQ"))
+    require("531a837cbabba1da")(require("31f80739f54dc4cb").resolve("bg1FH")),
+    require("531a837cbabba1da")(require("31f80739f54dc4cb").resolve("3DOD6")),
+    require("531a837cbabba1da")(require("31f80739f54dc4cb").resolve("dqfTF")),
+    require("531a837cbabba1da")(require("31f80739f54dc4cb").resolve("3UKN1")),
+    require("531a837cbabba1da")(require("31f80739f54dc4cb").resolve("g7eVr")),
+    require("531a837cbabba1da")(require("31f80739f54dc4cb").resolve("8GwKQ"))
 ]).then(()=>module.bundle.root('9JoRD'));
 
-},{"f4547997f552aa5c":"61B45","52d57ddb3b92194a":"gS3k4"}],"gTBI3":[function(require,module,exports,__globalThis) {
+},{"531a837cbabba1da":"61B45","31f80739f54dc4cb":"gS3k4"}],"gTBI3":[function(require,module,exports,__globalThis) {
 module.exports = Promise.all([
     require("9c050a75e59d4e33")(require("312526899204eceb").resolve("3UKN1")),
     require("9c050a75e59d4e33")(require("312526899204eceb").resolve("g7eVr")),
@@ -33711,17 +35680,18 @@ module.exports = Promise.all([
 },{"9c050a75e59d4e33":"61B45","312526899204eceb":"gS3k4"}],"fTSJC":[function(require,module,exports,__globalThis) {
 module.exports = require("8e013f6deb3099ea")(require("44d654d9166b282e").resolve("g7eVr")).then(()=>module.bundle.root('5QjJf'));
 
-},{"8e013f6deb3099ea":"61B45","44d654d9166b282e":"gS3k4"}],"7oMvx":[function(require,module,exports,__globalThis) {
+},{"8e013f6deb3099ea":"61B45","44d654d9166b282e":"gS3k4"}],"58P1L":[function(require,module,exports,__globalThis) {
 module.exports = Promise.all([
-    require("c73a0dee2ece31c")(require("34fc3b07476d0754").resolve("hPecM")),
-    require("a8f6d0578cccaae0")(require("34fc3b07476d0754").resolve("kduNZ")),
-    require("a8f6d0578cccaae0")(require("34fc3b07476d0754").resolve("aSRO5")),
-    require("a8f6d0578cccaae0")(require("34fc3b07476d0754").resolve("3UKN1")),
-    require("a8f6d0578cccaae0")(require("34fc3b07476d0754").resolve("g7eVr")),
-    require("a8f6d0578cccaae0")(require("34fc3b07476d0754").resolve("jeldx"))
+    require("73227b8827e5ef81")(require("1a523354a0d7604a").resolve("hPecM")),
+    require("32d933af0ac0519b")(require("1a523354a0d7604a").resolve("flw7l")),
+    require("32d933af0ac0519b")(require("1a523354a0d7604a").resolve("ka7fO")),
+    require("32d933af0ac0519b")(require("1a523354a0d7604a").resolve("aSRO5")),
+    require("32d933af0ac0519b")(require("1a523354a0d7604a").resolve("3UKN1")),
+    require("32d933af0ac0519b")(require("1a523354a0d7604a").resolve("g7eVr")),
+    require("32d933af0ac0519b")(require("1a523354a0d7604a").resolve("jeldx"))
 ]).then(()=>module.bundle.root('4FK6p'));
 
-},{"c73a0dee2ece31c":"1MWPE","34fc3b07476d0754":"gS3k4","a8f6d0578cccaae0":"61B45"}],"4VFoS":[function(require,module,exports,__globalThis) {
+},{"73227b8827e5ef81":"1MWPE","1a523354a0d7604a":"gS3k4","32d933af0ac0519b":"61B45"}],"4VFoS":[function(require,module,exports,__globalThis) {
 module.exports = Promise.all([
     require("fe24a4ec0f7c264f")(require("d1d5579b96959da8").resolve("5oThY")),
     require("5e53a2be1f6e369f")(require("d1d5579b96959da8").resolve("aSRO5")),
@@ -33730,19 +35700,21 @@ module.exports = Promise.all([
     require("5e53a2be1f6e369f")(require("d1d5579b96959da8").resolve("IL6JA"))
 ]).then(()=>module.bundle.root('8oOJG'));
 
-},{"fe24a4ec0f7c264f":"1MWPE","d1d5579b96959da8":"gS3k4","5e53a2be1f6e369f":"61B45"}],"9KYZv":[function(require,module,exports,__globalThis) {
+},{"fe24a4ec0f7c264f":"1MWPE","d1d5579b96959da8":"gS3k4","5e53a2be1f6e369f":"61B45"}],"5bKwF":[function(require,module,exports,__globalThis) {
 module.exports = Promise.all([
-    require("92982aeb24936bbe")(require("9931992a02099cc3").resolve("WsZaA")),
-    require("9ba71c9685c94540")(require("9931992a02099cc3").resolve("loL5V")),
-    require("9ba71c9685c94540")(require("9931992a02099cc3").resolve("gCpdZ")),
-    require("9ba71c9685c94540")(require("9931992a02099cc3").resolve("bg1FH")),
-    require("9ba71c9685c94540")(require("9931992a02099cc3").resolve("aSRO5")),
-    require("9ba71c9685c94540")(require("9931992a02099cc3").resolve("3UKN1")),
-    require("9ba71c9685c94540")(require("9931992a02099cc3").resolve("g7eVr")),
-    require("9ba71c9685c94540")(require("9931992a02099cc3").resolve("dwPF5"))
-]).then(()=>module.bundle.root('4SRyB'));
+    require("80b4a7f40902b088")(require("bdb11813f866fb50").resolve("gxaXV")),
+    require("dbee79459fca358d")(require("bdb11813f866fb50").resolve("hjDAt")),
+    require("dbee79459fca358d")(require("bdb11813f866fb50").resolve("ka7fO")),
+    require("dbee79459fca358d")(require("bdb11813f866fb50").resolve("8wSXJ")),
+    require("dbee79459fca358d")(require("bdb11813f866fb50").resolve("gCpdZ")),
+    require("dbee79459fca358d")(require("bdb11813f866fb50").resolve("bg1FH")),
+    require("dbee79459fca358d")(require("bdb11813f866fb50").resolve("aSRO5")),
+    require("dbee79459fca358d")(require("bdb11813f866fb50").resolve("3UKN1")),
+    require("dbee79459fca358d")(require("bdb11813f866fb50").resolve("g7eVr")),
+    require("dbee79459fca358d")(require("bdb11813f866fb50").resolve("7PSmP"))
+]).then(()=>module.bundle.root('9BQJ1'));
 
-},{"92982aeb24936bbe":"1MWPE","9931992a02099cc3":"gS3k4","9ba71c9685c94540":"61B45"}],"9ssQ5":[function(require,module,exports,__globalThis) {
+},{"80b4a7f40902b088":"1MWPE","bdb11813f866fb50":"gS3k4","dbee79459fca358d":"61B45"}],"9ssQ5":[function(require,module,exports,__globalThis) {
 /*
  * Copyright 2023 SpinalCom - www.spinalcom.com
  * 
@@ -33861,10 +35833,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("916fa259fe30666e").render;
     script.staticRenderFns = require("916fa259fe30666e").staticRenderFns;
-    script._scopeId = "data-v-506db6";
+    script._scopeId = "data-v-b0138e";
     script.__cssModules = require("56eb4e284f8b3894").default;
     require("beb4c03649748572").default(script);
-    script.__scopeId = 'data-v-506db6';
+    script.__scopeId = 'data-v-b0138e';
     script.__file = "SpinalRightSideBar.vue";
 };
 initialize();
@@ -34001,10 +35973,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("26c913c77b0247bb").render;
     script.staticRenderFns = require("26c913c77b0247bb").staticRenderFns;
-    script._scopeId = "data-v-cd1d3d";
+    script._scopeId = "data-v-4b4a1f";
     script.__cssModules = require("a72a18810bdcf0e8").default;
     require("e798b9c6491834ed").default(script);
-    script.__scopeId = 'data-v-cd1d3d';
+    script.__scopeId = 'data-v-4b4a1f';
     script.__file = "MainContent.vue";
 };
 initialize();
@@ -34079,10 +36051,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("2fe5242471f6f2a8").render;
     script.staticRenderFns = require("2fe5242471f6f2a8").staticRenderFns;
-    script._scopeId = "data-v-3a44ae";
+    script._scopeId = "data-v-a261a5";
     script.__cssModules = require("114ea14a046320d0").default;
     require("441825600126f0a0").default(script);
-    script.__scopeId = 'data-v-3a44ae';
+    script.__scopeId = 'data-v-a261a5';
     script.__file = "SpinalForgeViewerVue.vue";
 };
 initialize();
@@ -91059,15 +93031,15 @@ module.exports = toPropertyKey, module.exports.__esModule = true, module.exports
 
 },{"a14bd529aa4ac1cd":"jgQjt","2713647ce51d8c75":"eJCHQ"}],"eJCHQ":[function(require,module,exports,__globalThis) {
 var _typeof = require("e0211298897b2d31")["default"];
-function toPrimitive(t, r) {
+function toPrimitive(t, e) {
     if ("object" != _typeof(t) || !t) return t;
-    var e = t[Symbol.toPrimitive];
-    if (void 0 !== e) {
-        var i = e.call(t, r || "default");
+    var r;
+    if ("undefined" != typeof Symbol && void 0 !== (r = t[Symbol.toPrimitive])) {
+        var i = r.call(t, e || "default");
         if ("object" != _typeof(i)) return i;
         throw new TypeError("@@toPrimitive must return a primitive value.");
     }
-    return ("string" === r ? String : Number)(t);
+    return ("string" === e ? String : Number)(t);
 }
 module.exports = toPrimitive, module.exports.__esModule = true, module.exports["default"] = module.exports;
 
@@ -94135,7 +96107,7 @@ module.exports = setCacheAdd;
  * @name has
  * @memberOf SetCache
  * @param {*} value The value to search for.
- * @returns {number} Returns `true` if `value` is found, else `false`.
+ * @returns {boolean} Returns `true` if `value` is found, else `false`.
  */ function setCacheHas(value) {
     return this.__data__.has(value);
 }
@@ -95960,10 +97932,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("bd101fdfcf8b51b7").render;
     script.staticRenderFns = require("bd101fdfcf8b51b7").staticRenderFns;
-    script._scopeId = "data-v-1f54c3";
+    script._scopeId = "data-v-652a68";
     script.__cssModules = require("5a85c2fafdd976b0").default;
     require("8fc68798d40df9d6").default(script);
-    script.__scopeId = 'data-v-1f54c3';
+    script.__scopeId = 'data-v-652a68';
     script.__file = "index.vue";
 };
 initialize();
@@ -96232,7 +98204,7 @@ exports.default = options; // parcel transformer vue2 compiler hack
 
 },{"moment":"jwcsj","v-click-outside":"2GDcZ","./_subs/CustomInput":"ieizn","./_subs/PickersContainer":"gyQ9R","./props":"hCKXo","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"jwcsj":[function(require,module,exports,__globalThis) {
 //! moment.js
-//! version : 2.30.1
+//! version : 2.31.0
 //! authors : Tim Wood, Iskren Chernev, Moment.js contributors
 //! license : MIT
 //! momentjs.com
@@ -96304,6 +98276,7 @@ exports.default = options; // parcel transformer vue2 compiler hack
             nullInput: false,
             invalidEra: null,
             invalidMonth: null,
+            invalidOffset: null,
             invalidFormat: false,
             userInvalidated: false,
             iso: false,
@@ -96327,21 +98300,21 @@ exports.default = options; // parcel transformer vue2 compiler hack
         }
         return false;
     };
-    function isValid(m) {
+    function isValid$2(m) {
         var flags = null, parsedParts = false, isNowValid = m._d && !isNaN(m._d.getTime());
         if (isNowValid) {
             flags = getParsingFlags(m);
             parsedParts = some.call(flags.parsedDateParts, function(i) {
                 return i != null;
             });
-            isNowValid = flags.overflow < 0 && !flags.empty && !flags.invalidEra && !flags.invalidMonth && !flags.invalidWeekday && !flags.weekdayMismatch && !flags.nullInput && !flags.invalidFormat && !flags.userInvalidated && (!flags.meridiem || flags.meridiem && parsedParts);
+            isNowValid = flags.overflow < 0 && !flags.empty && !flags.invalidEra && !flags.invalidMonth && !flags.invalidOffset && !flags.invalidWeekday && !flags.weekdayMismatch && !flags.nullInput && !flags.invalidFormat && !flags.userInvalidated && (!flags.meridiem || flags.meridiem && parsedParts);
             if (m._strict) isNowValid = isNowValid && flags.charsLeftOver === 0 && flags.unusedTokens.length === 0 && flags.bigHour === undefined;
         }
         if (Object.isFrozen == null || !Object.isFrozen(m)) m._isValid = isNowValid;
         else return isNowValid;
         return m._isValid;
     }
-    function createInvalid(flags) {
+    function createInvalid$1(flags) {
         var m = createUTC(NaN);
         if (flags != null) extend(getParsingFlags(m), flags);
         else getParsingFlags(m).userInvalidated = true;
@@ -96413,7 +98386,7 @@ exports.default = options; // parcel transformer vue2 compiler hack
     function deprecateSimple(name, msg) {
         if (hooks.deprecationHandler != null) hooks.deprecationHandler(name, msg);
         if (!deprecations[name]) {
-            warn(msg);
+            warn(msg + '\n' + new Error().stack);
             deprecations[name] = true;
         }
     }
@@ -96421,162 +98394,6 @@ exports.default = options; // parcel transformer vue2 compiler hack
     hooks.deprecationHandler = null;
     function isFunction(input) {
         return typeof Function !== 'undefined' && input instanceof Function || Object.prototype.toString.call(input) === '[object Function]';
-    }
-    function set(config) {
-        var prop, i;
-        for(i in config)if (hasOwnProp(config, i)) {
-            prop = config[i];
-            if (isFunction(prop)) this[i] = prop;
-            else this['_' + i] = prop;
-        }
-        this._config = config;
-        // Lenient ordinal parsing accepts just a number in addition to
-        // number + (possibly) stuff coming from _dayOfMonthOrdinalParse.
-        // TODO: Remove "ordinalParse" fallback in next major release.
-        this._dayOfMonthOrdinalParseLenient = new RegExp((this._dayOfMonthOrdinalParse.source || this._ordinalParse.source) + '|' + /\d{1,2}/.source);
-    }
-    function mergeConfigs(parentConfig, childConfig) {
-        var res = extend({}, parentConfig), prop;
-        for(prop in childConfig)if (hasOwnProp(childConfig, prop)) {
-            if (isObject(parentConfig[prop]) && isObject(childConfig[prop])) {
-                res[prop] = {};
-                extend(res[prop], parentConfig[prop]);
-                extend(res[prop], childConfig[prop]);
-            } else if (childConfig[prop] != null) res[prop] = childConfig[prop];
-            else delete res[prop];
-        }
-        for(prop in parentConfig)if (hasOwnProp(parentConfig, prop) && !hasOwnProp(childConfig, prop) && isObject(parentConfig[prop])) // make sure changes to properties don't modify parent config
-        res[prop] = extend({}, res[prop]);
-        return res;
-    }
-    function Locale(config) {
-        if (config != null) this.set(config);
-    }
-    var keys;
-    if (Object.keys) keys = Object.keys;
-    else keys = function(obj) {
-        var i, res = [];
-        for(i in obj)if (hasOwnProp(obj, i)) res.push(i);
-        return res;
-    };
-    var defaultCalendar = {
-        sameDay: '[Today at] LT',
-        nextDay: '[Tomorrow at] LT',
-        nextWeek: 'dddd [at] LT',
-        lastDay: '[Yesterday at] LT',
-        lastWeek: '[Last] dddd [at] LT',
-        sameElse: 'L'
-    };
-    function calendar(key, mom, now) {
-        var output = this._calendar[key] || this._calendar['sameElse'];
-        return isFunction(output) ? output.call(mom, now) : output;
-    }
-    function zeroFill(number, targetLength, forceSign) {
-        var absNumber = '' + Math.abs(number), zerosToFill = targetLength - absNumber.length, sign = number >= 0;
-        return (sign ? forceSign ? '+' : '' : '-') + Math.pow(10, Math.max(0, zerosToFill)).toString().substr(1) + absNumber;
-    }
-    var formattingTokens = /(\[[^\[]*\])|(\\)?([Hh]mm(ss)?|Mo|MM?M?M?|Do|DDDo|DD?D?D?|ddd?d?|do?|w[o|w]?|W[o|W]?|Qo?|N{1,5}|YYYYYY|YYYYY|YYYY|YY|y{2,4}|yo?|gg(ggg?)?|GG(GGG?)?|e|E|a|A|hh?|HH?|kk?|mm?|ss?|S{1,9}|x|X|zz?|ZZ?|.)/g, localFormattingTokens = /(\[[^\[]*\])|(\\)?(LTS|LT|LL?L?L?|l{1,4})/g, formatFunctions = {}, formatTokenFunctions = {};
-    // token:    'M'
-    // padded:   ['MM', 2]
-    // ordinal:  'Mo'
-    // callback: function () { this.month() + 1 }
-    function addFormatToken(token, padded, ordinal, callback) {
-        var func = callback;
-        if (typeof callback === 'string') func = function() {
-            return this[callback]();
-        };
-        if (token) formatTokenFunctions[token] = func;
-        if (padded) formatTokenFunctions[padded[0]] = function() {
-            return zeroFill(func.apply(this, arguments), padded[1], padded[2]);
-        };
-        if (ordinal) formatTokenFunctions[ordinal] = function() {
-            return this.localeData().ordinal(func.apply(this, arguments), token);
-        };
-    }
-    function removeFormattingTokens(input) {
-        if (input.match(/\[[\s\S]/)) return input.replace(/^\[|\]$/g, '');
-        return input.replace(/\\/g, '');
-    }
-    function makeFormatFunction(format) {
-        var array = format.match(formattingTokens), i, length;
-        for(i = 0, length = array.length; i < length; i++)if (formatTokenFunctions[array[i]]) array[i] = formatTokenFunctions[array[i]];
-        else array[i] = removeFormattingTokens(array[i]);
-        return function(mom) {
-            var output = '', i;
-            for(i = 0; i < length; i++)output += isFunction(array[i]) ? array[i].call(mom, format) : array[i];
-            return output;
-        };
-    }
-    // format date using native date object
-    function formatMoment(m, format) {
-        if (!m.isValid()) return m.localeData().invalidDate();
-        format = expandFormat(format, m.localeData());
-        formatFunctions[format] = formatFunctions[format] || makeFormatFunction(format);
-        return formatFunctions[format](m);
-    }
-    function expandFormat(format, locale) {
-        var i = 5;
-        function replaceLongDateFormatTokens(input) {
-            return locale.longDateFormat(input) || input;
-        }
-        localFormattingTokens.lastIndex = 0;
-        while(i >= 0 && localFormattingTokens.test(format)){
-            format = format.replace(localFormattingTokens, replaceLongDateFormatTokens);
-            localFormattingTokens.lastIndex = 0;
-            i -= 1;
-        }
-        return format;
-    }
-    var defaultLongDateFormat = {
-        LTS: 'h:mm:ss A',
-        LT: 'h:mm A',
-        L: 'MM/DD/YYYY',
-        LL: 'MMMM D, YYYY',
-        LLL: 'MMMM D, YYYY h:mm A',
-        LLLL: 'dddd, MMMM D, YYYY h:mm A'
-    };
-    function longDateFormat(key) {
-        var format = this._longDateFormat[key], formatUpper = this._longDateFormat[key.toUpperCase()];
-        if (format || !formatUpper) return format;
-        this._longDateFormat[key] = formatUpper.match(formattingTokens).map(function(tok) {
-            if (tok === 'MMMM' || tok === 'MM' || tok === 'DD' || tok === 'dddd') return tok.slice(1);
-            return tok;
-        }).join('');
-        return this._longDateFormat[key];
-    }
-    var defaultInvalidDate = 'Invalid date';
-    function invalidDate() {
-        return this._invalidDate;
-    }
-    var defaultOrdinal = '%d', defaultDayOfMonthOrdinalParse = /\d{1,2}/;
-    function ordinal(number) {
-        return this._ordinal.replace('%d', number);
-    }
-    var defaultRelativeTime = {
-        future: 'in %s',
-        past: '%s ago',
-        s: 'a few seconds',
-        ss: '%d seconds',
-        m: 'a minute',
-        mm: '%d minutes',
-        h: 'an hour',
-        hh: '%d hours',
-        d: 'a day',
-        dd: '%d days',
-        w: 'a week',
-        ww: '%d weeks',
-        M: 'a month',
-        MM: '%d months',
-        y: 'a year',
-        yy: '%d years'
-    };
-    function relativeTime(number, withoutSuffix, string, isFuture) {
-        var output = this._relativeTime[string];
-        return isFunction(output) ? output(number, withoutSuffix, string, isFuture) : output.replace(/%d/i, number);
-    }
-    function pastFuture(diff, output) {
-        var format = this._relativeTime[diff > 0 ? 'future' : 'past'];
-        return isFunction(format) ? format(output) : format.replace(/%s/i, output);
     }
     var aliases = {
         D: 'date',
@@ -96667,6 +98484,63 @@ exports.default = options; // parcel transformer vue2 compiler hack
             return a.priority - b.priority;
         });
         return units;
+    }
+    function zeroFill(number, targetLength, forceSign) {
+        var absNumber = '' + Math.abs(number), zerosToFill = targetLength - absNumber.length, sign = number >= 0;
+        return (sign ? forceSign ? '+' : '' : '-') + Math.pow(10, Math.max(0, zerosToFill)).toString().substr(1) + absNumber;
+    }
+    var formattingTokens = /(\[[^\[]*\])|(\\e)|(\\)?(eHHmm|[Hh]mm(ss)?|Mo|MM?M?M?|Do|DDDo|DD?D?D?|ddd?d?|do?|w[o|w]?|W[o|W]?|Qo?|N{1,5}|YYYYYY|YYYYY|YYYY|YY|y{2,4}|yo?|gg(ggg?)?|GG(GGG?)?|e|E|a|A|hh?|HH?|kk?|mm?|ss?|S{1,9}|x|X|zz?|ZZ?|.)/g, localFormattingTokens = /(\[[^\[]*\])|(\\)?(LTS|LT|LL?L?L?|l{1,4})/g, formatFunctions = {}, formatTokenFunctions = {};
+    // token:    'M'
+    // padded:   ['MM', 2]
+    // ordinal:  'Mo'
+    // callback: function () { this.month() + 1 }
+    function addFormatToken(token, padded, ordinal, callback) {
+        var func = callback;
+        if (typeof callback === 'string') func = function() {
+            return this[callback]();
+        };
+        if (token) formatTokenFunctions[token] = func;
+        if (padded) formatTokenFunctions[padded[0]] = function() {
+            return zeroFill(func.apply(this, arguments), padded[1], padded[2]);
+        };
+        if (ordinal) formatTokenFunctions[ordinal] = function() {
+            return this.localeData().ordinal(func.apply(this, arguments), token);
+        };
+    }
+    function removeFormattingTokens(input) {
+        if (input.match(/\[[\s\S]/)) return input.replace(/^\[|\]$/g, '');
+        return input.replace(/\\/g, '');
+    }
+    function makeFormatFunction(format) {
+        var array = format.match(formattingTokens), i, length;
+        for(i = 0, length = array.length; i < length; i++)if (formatTokenFunctions[array[i]]) array[i] = formatTokenFunctions[array[i]];
+        else array[i] = removeFormattingTokens(array[i]);
+        return function(mom) {
+            var output = '', i;
+            for(i = 0; i < length; i++)output += isFunction(array[i]) ? array[i].call(mom, format) : array[i];
+            return output;
+        };
+    }
+    // format date using native date object
+    function formatMoment(m, format) {
+        if (!m.isValid()) return m.localeData().invalidDate();
+        format = expandFormat(format, m.localeData());
+        var cacheKey = '$' + format;
+        if (!hasOwnProp(formatFunctions, cacheKey)) formatFunctions[cacheKey] = makeFormatFunction(format);
+        return formatFunctions[cacheKey](m);
+    }
+    function expandFormat(format, locale) {
+        var i = 5;
+        function replaceLongDateFormatTokens(input) {
+            return locale.longDateFormat(input) || input;
+        }
+        localFormattingTokens.lastIndex = 0;
+        while(i >= 0 && localFormattingTokens.test(format)){
+            format = format.replace(localFormattingTokens, replaceLongDateFormatTokens);
+            localFormattingTokens.lastIndex = 0;
+            i -= 1;
+        }
+        return format;
     }
     var match1 = /\d/, match2 = /\d\d/, match3 = /\d{3}/, match4 = /\d{4}/, match6 = /[+-]?\d{6}/, match1to2 = /\d\d?/, match3to4 = /\d\d\d\d?/, match5to6 = /\d\d\d\d\d\d?/, match1to3 = /\d{1,3}/, match1to4 = /\d{1,4}/, match1to6 = /[+-]?\d{1,6}/, matchUnsigned = /\d+/, matchSigned = /[+-]?\d+/, matchOffset = /Z|[+-]\d\d:?\d\d/gi, matchShortOffset = /Z|[+-]\d\d(?::?\d\d)?/gi, matchTimestamp = /[+-]?\d+(\.\d{1,3})?/, // any word (or two) characters or numbers including two/three word month in arabic.
     // includes scottish gaelic two word and hyphenated months
@@ -96787,10 +98661,10 @@ exports.default = options; // parcel transformer vue2 compiler hack
                 set$1(this, unit, value);
                 hooks.updateOffset(this, keepTime);
                 return this;
-            } else return get(this, unit);
+            } else return get$2(this, unit);
         };
     }
-    function get(mom, unit) {
+    function get$2(mom, unit) {
         if (!mom.isValid()) return NaN;
         var d = mom._d, isUTC = mom._isUTC;
         switch(unit){
@@ -96862,7 +98736,7 @@ exports.default = options; // parcel transformer vue2 compiler hack
         }
         return this;
     }
-    function mod(n, x) {
+    function mod$1(n, x) {
         return (n % x + x) % x;
     }
     var indexOf;
@@ -96877,7 +98751,7 @@ exports.default = options; // parcel transformer vue2 compiler hack
     };
     function daysInMonth(year, month) {
         if (isNaN(year) || isNaN(month)) return NaN;
-        var modMonth = mod(month, 12);
+        var modMonth = mod$1(month, 12);
         year += (month - modMonth) / 12;
         return modMonth === 1 ? isLeapYear(year) ? 29 : 28 : 31 - modMonth % 7 % 2;
     }
@@ -96919,7 +98793,22 @@ exports.default = options; // parcel transformer vue2 compiler hack
         else getParsingFlags(config).invalidMonth = input;
     });
     // LOCALES
-    var defaultLocaleMonths = 'January_February_March_April_May_June_July_August_September_October_November_December'.split('_'), defaultLocaleMonthsShort = 'Jan_Feb_Mar_Apr_May_Jun_Jul_Aug_Sep_Oct_Nov_Dec'.split('_'), MONTHS_IN_FORMAT = /D[oD]?(\[[^\[\]]*\]|\s)+MMMM?/, defaultMonthsShortRegex = matchWord, defaultMonthsRegex = matchWord;
+    var defaultLocaleMonths = 'January_February_March_April_May_June_July_August_September_October_November_December'.split('_'), defaultLocaleMonthsShort = 'Jan_Feb_Mar_Apr_May_Jun_Jul_Aug_Sep_Oct_Nov_Dec'.split('_'), MONTHS_IN_FORMAT = /D[oD]?(\[[^\[\]]*\]|\s)+MMMM?/, defaultMonthsShortRegex = matchWord, defaultMonthsRegex = matchWord, monthsParseProperties = [
+        'monthsParse',
+        'longMonthsParse',
+        'shortMonthsParse',
+        'monthsRegex',
+        'monthsShortRegex',
+        'monthsStrictRegex',
+        'monthsShortStrictRegex'
+    ];
+    function clearMonthsParseCache(locale, config) {
+        var i, prop;
+        for(i = 0; i < monthsParseProperties.length; i++){
+            prop = monthsParseProperties[i];
+            if (!hasOwnProp(config, prop)) delete locale['_' + prop];
+        }
+    }
     function localeMonths(m, format) {
         if (!m) return isArray(this._months) ? this._months : this._months['standalone'];
         return isArray(this._months) ? this._months[m.month()] : this._months[(this._months.isFormat || MONTHS_IN_FORMAT).test(format) ? 'format' : 'standalone'][m.month()];
@@ -96928,7 +98817,7 @@ exports.default = options; // parcel transformer vue2 compiler hack
         if (!m) return isArray(this._monthsShort) ? this._monthsShort : this._monthsShort['standalone'];
         return isArray(this._monthsShort) ? this._monthsShort[m.month()] : this._monthsShort[MONTHS_IN_FORMAT.test(format) ? 'format' : 'standalone'][m.month()];
     }
-    function handleStrictParse(monthName, format, strict) {
+    function handleStrictParse$1(monthName, format, strict) {
         var i, ii, mom, llc = monthName.toLocaleLowerCase();
         if (!this._monthsParse) {
             // this is not used
@@ -96966,7 +98855,7 @@ exports.default = options; // parcel transformer vue2 compiler hack
     }
     function localeMonthsParse(monthName, format, strict) {
         var i, mom, regex;
-        if (this._monthsParseExact) return handleStrictParse.call(this, monthName, format, strict);
+        if (this._monthsParseExact) return handleStrictParse$1.call(this, monthName, format, strict);
         if (!this._monthsParse) {
             this._monthsParse = [];
             this._longMonthsParse = [];
@@ -97017,7 +98906,7 @@ exports.default = options; // parcel transformer vue2 compiler hack
             setMonth(this, value);
             hooks.updateOffset(this, true);
             return this;
-        } else return get(this, 'Month');
+        } else return get$2(this, 'Month');
     }
     function getDaysInMonth() {
         return daysInMonth(this.year(), this.month());
@@ -97070,121 +98959,6 @@ exports.default = options; // parcel transformer vue2 compiler hack
         this._monthsStrictRegex = new RegExp('^(' + longPieces.join('|') + ')', 'i');
         this._monthsShortStrictRegex = new RegExp('^(' + shortPieces.join('|') + ')', 'i');
     }
-    function createDate(y, m, d, h, M, s, ms) {
-        // can't just apply() to create a date:
-        // https://stackoverflow.com/q/181348
-        var date;
-        // the date constructor remaps years 0-99 to 1900-1999
-        if (y < 100 && y >= 0) {
-            // preserve leap years using a full 400 year cycle, then reset
-            date = new Date(y + 400, m, d, h, M, s, ms);
-            if (isFinite(date.getFullYear())) date.setFullYear(y);
-        } else date = new Date(y, m, d, h, M, s, ms);
-        return date;
-    }
-    function createUTCDate(y) {
-        var date, args;
-        // the Date.UTC function remaps years 0-99 to 1900-1999
-        if (y < 100 && y >= 0) {
-            args = Array.prototype.slice.call(arguments);
-            // preserve leap years using a full 400 year cycle, then reset
-            args[0] = y + 400;
-            date = new Date(Date.UTC.apply(null, args));
-            if (isFinite(date.getUTCFullYear())) date.setUTCFullYear(y);
-        } else date = new Date(Date.UTC.apply(null, arguments));
-        return date;
-    }
-    // start-of-first-week - start-of-year
-    function firstWeekOffset(year, dow, doy) {
-        var fwd = 7 + dow - doy, // first-week day local weekday -- which local weekday is fwd
-        fwdlw = (7 + createUTCDate(year, 0, fwd).getUTCDay() - dow) % 7;
-        return -fwdlw + fwd - 1;
-    }
-    // https://en.wikipedia.org/wiki/ISO_week_date#Calculating_a_date_given_the_year.2C_week_number_and_weekday
-    function dayOfYearFromWeeks(year, week, weekday, dow, doy) {
-        var localWeekday = (7 + weekday - dow) % 7, weekOffset = firstWeekOffset(year, dow, doy), dayOfYear = 1 + 7 * (week - 1) + localWeekday + weekOffset, resYear, resDayOfYear;
-        if (dayOfYear <= 0) {
-            resYear = year - 1;
-            resDayOfYear = daysInYear(resYear) + dayOfYear;
-        } else if (dayOfYear > daysInYear(year)) {
-            resYear = year + 1;
-            resDayOfYear = dayOfYear - daysInYear(year);
-        } else {
-            resYear = year;
-            resDayOfYear = dayOfYear;
-        }
-        return {
-            year: resYear,
-            dayOfYear: resDayOfYear
-        };
-    }
-    function weekOfYear(mom, dow, doy) {
-        var weekOffset = firstWeekOffset(mom.year(), dow, doy), week = Math.floor((mom.dayOfYear() - weekOffset - 1) / 7) + 1, resWeek, resYear;
-        if (week < 1) {
-            resYear = mom.year() - 1;
-            resWeek = week + weeksInYear(resYear, dow, doy);
-        } else if (week > weeksInYear(mom.year(), dow, doy)) {
-            resWeek = week - weeksInYear(mom.year(), dow, doy);
-            resYear = mom.year() + 1;
-        } else {
-            resYear = mom.year();
-            resWeek = week;
-        }
-        return {
-            week: resWeek,
-            year: resYear
-        };
-    }
-    function weeksInYear(year, dow, doy) {
-        var weekOffset = firstWeekOffset(year, dow, doy), weekOffsetNext = firstWeekOffset(year + 1, dow, doy);
-        return (daysInYear(year) - weekOffset + weekOffsetNext) / 7;
-    }
-    // FORMATTING
-    addFormatToken('w', [
-        'ww',
-        2
-    ], 'wo', 'week');
-    addFormatToken('W', [
-        'WW',
-        2
-    ], 'Wo', 'isoWeek');
-    // PARSING
-    addRegexToken('w', match1to2, match1to2NoLeadingZero);
-    addRegexToken('ww', match1to2, match2);
-    addRegexToken('W', match1to2, match1to2NoLeadingZero);
-    addRegexToken('WW', match1to2, match2);
-    addWeekParseToken([
-        'w',
-        'ww',
-        'W',
-        'WW'
-    ], function(input, week, config, token) {
-        week[token.substr(0, 1)] = toInt(input);
-    });
-    // HELPERS
-    // LOCALES
-    function localeWeek(mom) {
-        return weekOfYear(mom, this._week.dow, this._week.doy).week;
-    }
-    var defaultLocaleWeek = {
-        dow: 0,
-        doy: 6
-    };
-    function localeFirstDayOfWeek() {
-        return this._week.dow;
-    }
-    function localeFirstDayOfYear() {
-        return this._week.doy;
-    }
-    // MOMENTS
-    function getSetWeek(input) {
-        var week = this.localeData().week(this);
-        return input == null ? week : this.add((input - week) * 7, 'd');
-    }
-    function getSetISOWeek(input) {
-        var week = weekOfYear(this, 1, 4).week;
-        return input == null ? week : this.add((input - week) * 7, 'd');
-    }
     // FORMATTING
     addFormatToken('d', 0, 'do', 'day');
     addFormatToken('dd', 0, 0, function(format) {
@@ -97198,10 +98972,14 @@ exports.default = options; // parcel transformer vue2 compiler hack
     });
     addFormatToken('e', 0, 0, 'weekday');
     addFormatToken('E', 0, 0, 'isoWeekday');
+    addFormatToken('eHHmm', 0, 0, function() {
+        return '' + this.weekday() + zeroFill(this.hours(), 2) + zeroFill(this.minutes(), 2);
+    });
     // PARSING
     addRegexToken('d', match1to2);
     addRegexToken('e', match1to2);
     addRegexToken('E', match1to2);
+    addRegexToken('eHHmm', match5to6);
     addRegexToken('dd', function(isStrict, locale) {
         return locale.weekdaysMinRegex(isStrict);
     });
@@ -97228,6 +99006,12 @@ exports.default = options; // parcel transformer vue2 compiler hack
     ], function(input, week, config, token) {
         week[token] = toInt(input);
     });
+    addWeekParseToken('eHHmm', function(input, week, config) {
+        var weekdayEnd = input.length - 4;
+        week.e = toInt(input.substr(0, weekdayEnd));
+        config._a[HOUR] = toInt(input.substr(weekdayEnd, 2));
+        config._a[MINUTE] = toInt(input.substr(weekdayEnd + 2));
+    });
     // HELPERS
     function parseWeekday(input, locale) {
         if (typeof input !== 'string') return input;
@@ -97244,7 +99028,25 @@ exports.default = options; // parcel transformer vue2 compiler hack
     function shiftWeekdays(ws, n) {
         return ws.slice(n, 7).concat(ws.slice(0, n));
     }
-    var defaultLocaleWeekdays = 'Sunday_Monday_Tuesday_Wednesday_Thursday_Friday_Saturday'.split('_'), defaultLocaleWeekdaysShort = 'Sun_Mon_Tue_Wed_Thu_Fri_Sat'.split('_'), defaultLocaleWeekdaysMin = 'Su_Mo_Tu_We_Th_Fr_Sa'.split('_'), defaultWeekdaysRegex = matchWord, defaultWeekdaysShortRegex = matchWord, defaultWeekdaysMinRegex = matchWord;
+    var defaultLocaleWeekdays = 'Sunday_Monday_Tuesday_Wednesday_Thursday_Friday_Saturday'.split('_'), defaultLocaleWeekdaysShort = 'Sun_Mon_Tue_Wed_Thu_Fri_Sat'.split('_'), defaultLocaleWeekdaysMin = 'Su_Mo_Tu_We_Th_Fr_Sa'.split('_'), defaultWeekdaysRegex = matchWord, defaultWeekdaysShortRegex = matchWord, defaultWeekdaysMinRegex = matchWord, weekdaysParseProperties = [
+        'weekdaysParse',
+        'fullWeekdaysParse',
+        'shortWeekdaysParse',
+        'minWeekdaysParse',
+        'weekdaysRegex',
+        'weekdaysShortRegex',
+        'weekdaysMinRegex',
+        'weekdaysStrictRegex',
+        'weekdaysShortStrictRegex',
+        'weekdaysMinStrictRegex'
+    ];
+    function clearWeekdaysParseCache(locale, config) {
+        var i, prop;
+        for(i = 0; i < weekdaysParseProperties.length; i++){
+            prop = weekdaysParseProperties[i];
+            if (!hasOwnProp(config, prop)) delete locale['_' + prop];
+        }
+    }
     function localeWeekdays(m, format) {
         var weekdays = isArray(this._weekdays) ? this._weekdays : this._weekdays[m && m !== true && this._weekdays.isFormat.test(format) ? 'format' : 'standalone'];
         return m === true ? shiftWeekdays(weekdays, this._week.dow) : m ? weekdays[m.day()] : weekdays;
@@ -97255,7 +99057,7 @@ exports.default = options; // parcel transformer vue2 compiler hack
     function localeWeekdaysMin(m) {
         return m === true ? shiftWeekdays(this._weekdaysMin, this._week.dow) : m ? this._weekdaysMin[m.day()] : this._weekdaysMin;
     }
-    function handleStrictParse$1(weekdayName, format, strict) {
+    function handleStrictParse(weekdayName, format, strict) {
         var i, ii, mom, llc = weekdayName.toLocaleLowerCase();
         if (!this._weekdaysParse) {
             this._weekdaysParse = [];
@@ -97309,7 +99111,7 @@ exports.default = options; // parcel transformer vue2 compiler hack
     }
     function localeWeekdaysParse(weekdayName, format, strict) {
         var i, mom, regex;
-        if (this._weekdaysParseExact) return handleStrictParse$1.call(this, weekdayName, format, strict);
+        if (this._weekdaysParseExact) return handleStrictParse.call(this, weekdayName, format, strict);
         if (!this._weekdaysParse) {
             this._weekdaysParse = [];
             this._minWeekdaysParse = [];
@@ -97341,7 +99143,7 @@ exports.default = options; // parcel transformer vue2 compiler hack
     // MOMENTS
     function getSetDayOfWeek(input) {
         if (!this.isValid()) return input != null ? this : NaN;
-        var day = get(this, 'Day');
+        var day = get$2(this, 'Day');
         if (input != null) {
             input = parseWeekday(input, this.localeData());
             return this.add(input - day, 'd');
@@ -97425,6 +99227,242 @@ exports.default = options; // parcel transformer vue2 compiler hack
         this._weekdaysStrictRegex = new RegExp('^(' + longPieces.join('|') + ')', 'i');
         this._weekdaysShortStrictRegex = new RegExp('^(' + shortPieces.join('|') + ')', 'i');
         this._weekdaysMinStrictRegex = new RegExp('^(' + minPieces.join('|') + ')', 'i');
+    }
+    function set(config) {
+        var prop, i;
+        clearMonthsParseCache(this, config);
+        clearWeekdaysParseCache(this, config);
+        for(i in config)if (hasOwnProp(config, i)) {
+            prop = config[i];
+            if (isFunction(prop)) this[i] = prop;
+            else this['_' + i] = prop;
+        }
+        this._config = config;
+        // Lenient ordinal parsing accepts just a number in addition to
+        // number + (possibly) stuff coming from _dayOfMonthOrdinalParse.
+        // TODO: Remove "ordinalParse" fallback in next major release.
+        this._dayOfMonthOrdinalParseLenient = new RegExp((this._dayOfMonthOrdinalParse.source || this._ordinalParse.source) + '|' + /\d{1,2}/.source);
+    }
+    function mergeConfigs(parentConfig, childConfig) {
+        var res = extend({}, parentConfig), prop;
+        for(prop in childConfig)if (hasOwnProp(childConfig, prop)) {
+            if (isObject(parentConfig[prop]) && isObject(childConfig[prop])) {
+                res[prop] = {};
+                extend(res[prop], parentConfig[prop]);
+                extend(res[prop], childConfig[prop]);
+            } else if (childConfig[prop] != null) res[prop] = childConfig[prop];
+            else delete res[prop];
+        }
+        for(prop in parentConfig)if (hasOwnProp(parentConfig, prop) && !hasOwnProp(childConfig, prop) && isObject(parentConfig[prop])) // make sure changes to properties don't modify parent config
+        res[prop] = extend({}, res[prop]);
+        return res;
+    }
+    function Locale(config) {
+        if (config != null) this.set(config);
+    }
+    var keys;
+    if (Object.keys) keys = Object.keys;
+    else keys = function(obj) {
+        var i, res = [];
+        for(i in obj)if (hasOwnProp(obj, i)) res.push(i);
+        return res;
+    };
+    var defaultCalendar = {
+        sameDay: '[Today at] LT',
+        nextDay: '[Tomorrow at] LT',
+        nextWeek: 'dddd [at] LT',
+        lastDay: '[Yesterday at] LT',
+        lastWeek: '[Last] dddd [at] LT',
+        sameElse: 'L'
+    };
+    function calendar$1(key, mom, now) {
+        var output = this._calendar[key] || this._calendar['sameElse'];
+        return isFunction(output) ? output.call(mom, now) : output;
+    }
+    var defaultLongDateFormat = {
+        LTS: 'h:mm:ss A',
+        LT: 'h:mm A',
+        L: 'MM/DD/YYYY',
+        LL: 'MMMM D, YYYY',
+        LLL: 'MMMM D, YYYY h:mm A',
+        LLLL: 'dddd, MMMM D, YYYY h:mm A'
+    };
+    function longDateFormat(key) {
+        var format = this._longDateFormat[key], formatUpper = this._longDateFormat[key.toUpperCase()], formatCache = this._longDateFormatCache;
+        if (format || !formatUpper) return format;
+        if (formatCache && formatCache[key] && formatCache[key].formatUpper === formatUpper) return formatCache[key].format;
+        format = formatUpper.match(formattingTokens).map(function(tok) {
+            if (tok === 'MMMM' || tok === 'MM' || tok === 'DD' || tok === 'dddd') return tok.slice(1);
+            return tok;
+        }).join('');
+        if (!formatCache) formatCache = this._longDateFormatCache = {};
+        formatCache[key] = {
+            formatUpper: formatUpper,
+            format: format
+        };
+        return format;
+    }
+    var defaultInvalidDate = 'Invalid date';
+    function invalidDate() {
+        return this._invalidDate;
+    }
+    var defaultOrdinal = '%d', defaultDayOfMonthOrdinalParse = /\d{1,2}/;
+    function ordinal(number) {
+        return this._ordinal.replace('%d', number);
+    }
+    var defaultRelativeTime = {
+        future: 'in %s',
+        past: '%s ago',
+        s: 'a few seconds',
+        ss: '%d seconds',
+        m: 'a minute',
+        mm: '%d minutes',
+        h: 'an hour',
+        hh: '%d hours',
+        d: 'a day',
+        dd: '%d days',
+        w: 'a week',
+        ww: '%d weeks',
+        M: 'a month',
+        MM: '%d months',
+        y: 'a year',
+        yy: '%d years'
+    };
+    function relativeTimeWithoutPostformat(number, withoutSuffix, string, isFuture) {
+        var output = this._relativeTime[string];
+        return isFunction(output) ? output(number, withoutSuffix, string, isFuture) : output.replace(/%d/i, number);
+    }
+    function relativeTime$1(number, withoutSuffix, string, isFuture) {
+        return this.postformat(relativeTimeWithoutPostformat.call(this, number, withoutSuffix, string, isFuture));
+    }
+    function pastFutureWithoutPostformat(diff, output) {
+        var format = this._relativeTime[diff > 0 ? 'future' : 'past'];
+        return isFunction(format) ? format(output) : format.replace(/%s/i, output);
+    }
+    function pastFuture(diff, output) {
+        return this.postformat(pastFutureWithoutPostformat.call(this, diff, output));
+    }
+    function createDate(y, m, d, h, M, s, ms) {
+        // can't just apply() to create a date:
+        // https://stackoverflow.com/q/181348
+        var date;
+        // the date constructor remaps years 0-99 to 1900-1999
+        if (y < 100 && y >= 0) {
+            // preserve leap years using a full 400 year cycle, then reset
+            date = new Date(y + 400, m, d, h, M, s, ms);
+            if (isFinite(date.getFullYear())) date.setFullYear(y);
+        } else date = new Date(y, m, d, h, M, s, ms);
+        return date;
+    }
+    function createUTCDate(y) {
+        var date, args;
+        // the Date.UTC function remaps years 0-99 to 1900-1999
+        if (y < 100 && y >= 0) {
+            args = Array.prototype.slice.call(arguments);
+            // preserve leap years using a full 400 year cycle, then reset
+            args[0] = y + 400;
+            date = new Date(Date.UTC.apply(null, args));
+            if (isFinite(date.getUTCFullYear())) date.setUTCFullYear(y);
+        } else date = new Date(Date.UTC.apply(null, arguments));
+        return date;
+    }
+    // start-of-first-week - start-of-year
+    function firstWeekOffset(year, dow, doy) {
+        var fwd = 7 + dow - doy, // first-week day local weekday -- which local weekday is fwd
+        fwdlw = (7 + createUTCDate(year, 0, fwd).getUTCDay() - dow) % 7;
+        return -fwdlw + fwd - 1;
+    }
+    // https://en.wikipedia.org/wiki/ISO_week_date#Calculating_a_date_given_the_year.2C_week_number_and_weekday
+    function dayOfYearFromWeeks(year, week, weekday, dow, doy) {
+        var localWeekday = (7 + weekday - dow) % 7, weekOffset = firstWeekOffset(year, dow, doy), dayOfYear = 1 + 7 * (week - 1) + localWeekday + weekOffset, resYear, resDayOfYear;
+        if (dayOfYear <= 0) {
+            resYear = year - 1;
+            resDayOfYear = daysInYear(resYear) + dayOfYear;
+        } else if (dayOfYear > daysInYear(year)) {
+            resYear = year + 1;
+            resDayOfYear = dayOfYear - daysInYear(year);
+        } else {
+            resYear = year;
+            resDayOfYear = dayOfYear;
+        }
+        return {
+            year: resYear,
+            dayOfYear: resDayOfYear
+        };
+    }
+    function weekOfYearFromDayOfYear(year, dayOfYear, dow, doy) {
+        var weekOffset = firstWeekOffset(year, dow, doy), week = Math.floor((dayOfYear - weekOffset - 1) / 7) + 1, resWeek, resYear;
+        if (week < 1) {
+            resYear = year - 1;
+            resWeek = week + weeksInYear(resYear, dow, doy);
+        } else if (week > weeksInYear(year, dow, doy)) {
+            resWeek = week - weeksInYear(year, dow, doy);
+            resYear = year + 1;
+        } else {
+            resYear = year;
+            resWeek = week;
+        }
+        return {
+            week: resWeek,
+            year: resYear
+        };
+    }
+    function weekOfYear(mom, dow, doy) {
+        return weekOfYearFromDayOfYear(mom.year(), mom.dayOfYear(), dow, doy);
+    }
+    function weekOfYearFromDate(year, month, date, dow, doy) {
+        var dayOfYear = Math.round((createUTCDate(year, month, date) - createUTCDate(year, 0, 1)) / 864e5) + 1;
+        return weekOfYearFromDayOfYear(year, dayOfYear, dow, doy);
+    }
+    function weeksInYear(year, dow, doy) {
+        var weekOffset = firstWeekOffset(year, dow, doy), weekOffsetNext = firstWeekOffset(year + 1, dow, doy);
+        return (daysInYear(year) - weekOffset + weekOffsetNext) / 7;
+    }
+    // FORMATTING
+    addFormatToken('w', [
+        'ww',
+        2
+    ], 'wo', 'week');
+    addFormatToken('W', [
+        'WW',
+        2
+    ], 'Wo', 'isoWeek');
+    // PARSING
+    addRegexToken('w', match1to2, match1to2NoLeadingZero);
+    addRegexToken('ww', match1to2, match2);
+    addRegexToken('W', match1to2, match1to2NoLeadingZero);
+    addRegexToken('WW', match1to2, match2);
+    addWeekParseToken([
+        'w',
+        'ww',
+        'W',
+        'WW'
+    ], function(input, week, config, token) {
+        week[token.substr(0, 1)] = toInt(input);
+    });
+    // HELPERS
+    // LOCALES
+    function localeWeek(mom) {
+        return weekOfYear(mom, this._week.dow, this._week.doy).week;
+    }
+    var defaultLocaleWeek = {
+        dow: 0,
+        doy: 6
+    };
+    function localeFirstDayOfWeek() {
+        return this._week.dow;
+    }
+    function localeFirstDayOfYear() {
+        return this._week.doy;
+    }
+    // MOMENTS
+    function getSetWeek(input) {
+        var week = this.localeData().week(this);
+        return input == null ? week : this.add((input - week) * 7, 'd');
+    }
+    function getSetISOWeek(input) {
+        var week = weekOfYear(this, 1, 4).week;
+        return input == null ? week : this.add((input - week) * 7, 'd');
     }
     // FORMATTING
     function hFormat() {
@@ -97592,24 +99630,30 @@ exports.default = options; // parcel transformer vue2 compiler hack
         return globalLocale;
     }
     function isLocaleNameSane(name) {
-        // Prevent names that look like filesystem paths, i.e contain '/' or '\'
-        // Ensure name is available and function returns boolean
-        return !!(name && name.match('^[^/\\\\]*$'));
+        // Only canonical locale module names are safe to append to the require path.
+        return typeof name === 'string' && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(name);
     }
     function loadLocale(name) {
-        var oldLocale = null, aliasedRequire;
+        var oldLocale = null, aliasedRequire, normalizedName;
+        // Preserve exact custom locale names before trying the canonical built-in name.
+        // Use hasOwnProp rather than a plain lookup so that names like "__proto__",
+        // "constructor", or "prototype" can't resolve to an inherited Object.prototype
+        // property instead of a real (or missing) locale entry.
+        if (hasOwnProp(locales, name)) return locales[name];
+        normalizedName = normalizeLocale(name);
+        if (hasOwnProp(locales, normalizedName)) return locales[normalizedName];
         // TODO: Find a better way to register and load all the locales in Node
-        if (locales[name] === undefined && true && module && module.exports && isLocaleNameSane(name)) try {
+        if (module && module.exports && isLocaleNameSane(normalizedName)) try {
             oldLocale = globalLocale._abbr;
             aliasedRequire = undefined;
-            aliasedRequire('./locale/' + name);
+            aliasedRequire('./locale/' + normalizedName);
             getSetGlobalLocale(oldLocale);
         } catch (e) {
             // mark as not found to avoid repeating expensive file require call causing high CPU
             // when trying to find en-US, en_US, en-us for every format call
-            locales[name] = null; // null means not found
+            locales[normalizedName] = null; // null means not found
         }
-        return locales[name];
+        if (hasOwnProp(locales, normalizedName)) return locales[normalizedName];
     }
     // This function will load locale and then set the global locale.  If
     // no arguments are passed in, it will simply return the current global
@@ -97664,13 +99708,13 @@ exports.default = options; // parcel transformer vue2 compiler hack
         }
     }
     function updateLocale(name, config) {
+        var locale, tmpLocale = loadLocale(name), parentConfig = baseConfig;
+        if (tmpLocale != null) name = tmpLocale._abbr;
         if (config != null) {
-            var locale, tmpLocale, parentConfig = baseConfig;
             if (locales[name] != null && locales[name].parentLocale != null) // Update existing child locale in-place to avoid memory-leaks
             locales[name].set(mergeConfigs(locales[name]._config, config));
             else {
                 // MERGE
-                tmpLocale = loadLocale(name);
                 if (tmpLocale != null) parentConfig = tmpLocale._config;
                 config = mergeConfigs(parentConfig, config);
                 if (tmpLocale == null) // updateLocale is called for creating a new locale
@@ -97953,9 +99997,34 @@ exports.default = options; // parcel transformer vue2 compiler hack
         if (b != null) return b;
         return c;
     }
-    function currentDateArray(config) {
+    function currentDateArray(config, now, forWeek) {
+        var hadWeekContext = Object.prototype.hasOwnProperty.call(config, '_isDefaultDatePartsForWeek'), weekContext = config._isDefaultDatePartsForWeek;
         // hooks is actually the exported moment object
-        var nowValue = new Date(hooks.now());
+        config._isDefaultDatePartsForWeek = !!forWeek;
+        try {
+            return hooks._getDefaultDateParts(config, now, forWeek);
+        } finally{
+            if (hadWeekContext) config._isDefaultDatePartsForWeek = weekContext;
+            else delete config._isDefaultDatePartsForWeek;
+        }
+    }
+    function currentDateNow(config) {
+        var now = config._defaultDatePartsNow;
+        if (!now) return hooks.now();
+        if (!now.hasValue) {
+            now.value = hooks.now();
+            now.hasValue = true;
+        }
+        return now.value;
+    }
+    // Internal hook for extensions that supply omitted calendar fields.
+    function getDefaultDateParts(config, now, forWeek) {
+        var useWeekDefaults = forWeek || config._isDefaultDatePartsForWeek, nowValue = useWeekDefaults ? createLocal(now) : new Date(now);
+        if (useWeekDefaults) return [
+            nowValue.year(),
+            nowValue.month(),
+            nowValue.date()
+        ];
         if (config._useUTC) return [
             nowValue.getUTCFullYear(),
             nowValue.getUTCMonth(),
@@ -97967,24 +100036,29 @@ exports.default = options; // parcel transformer vue2 compiler hack
             nowValue.getDate()
         ];
     }
+    hooks._getDefaultDateParts = getDefaultDateParts;
     // convert an array to a date.
     // the array should mirror the parameters below
     // note: all values past the year are optional and will default to the lowest possible value.
     // [year, month, day , hour, minute, second, millisecond]
     function configFromArray(config) {
-        var i, date, input = [], currentDate, expectedWeekday, yearToUse;
+        var i, date, input = [], now, currentDate, expectedWeekday, yearToUse, dateIsDefaulted;
         if (config._d) return;
-        currentDate = currentDateArray(config);
+        if (config._a[YEAR] == null || config._a[MONTH] == null || config._a[DATE] == null) {
+            now = currentDateNow(config);
+            currentDate = currentDateArray(config, now);
+        }
         //compute day of the year from weeks and weekdays
-        if (config._w && config._a[DATE] == null && config._a[MONTH] == null) dayOfYearFromWeekInfo(config);
+        if (config._w && config._a[DATE] == null && config._a[MONTH] == null) dayOfYearFromWeekInfo(config, currentDateArray(config, now, true));
         //if the day of the year is set, figure out what it is
         if (config._dayOfYear != null) {
-            yearToUse = defaults(config._a[YEAR], currentDate[YEAR]);
+            yearToUse = config._a[YEAR] != null ? config._a[YEAR] : currentDate[YEAR];
             if (config._dayOfYear > daysInYear(yearToUse) || config._dayOfYear === 0) getParsingFlags(config)._overflowDayOfYear = true;
             date = createUTCDate(yearToUse, 0, config._dayOfYear);
             config._a[MONTH] = date.getUTCMonth();
             config._a[DATE] = date.getUTCDate();
         }
+        dateIsDefaulted = config._a[YEAR] == null || config._a[MONTH] == null || config._a[DATE] == null;
         // Default to current date.
         // * if no year, month, day of month are given, default to today
         // * if day of month is given, default month and year
@@ -98005,9 +100079,9 @@ exports.default = options; // parcel transformer vue2 compiler hack
         if (config._tzm != null) config._d.setUTCMinutes(config._d.getUTCMinutes() - config._tzm);
         if (config._nextDay) config._a[HOUR] = 24;
         // check for mismatching day of week
-        if (config._w && typeof config._w.d !== 'undefined' && config._w.d !== expectedWeekday) getParsingFlags(config).weekdayMismatch = true;
+        if (config._w && typeof config._w.d !== 'undefined' && !dateIsDefaulted && config._w.d !== expectedWeekday) getParsingFlags(config).weekdayMismatch = true;
     }
-    function dayOfYearFromWeekInfo(config) {
+    function dayOfYearFromWeekInfo(config, currentDate) {
         var w, weekYear, week, weekday, dow, doy, temp, weekdayOverflow, curWeek;
         w = config._w;
         if (w.GG != null || w.W != null || w.E != null) {
@@ -98017,14 +100091,14 @@ exports.default = options; // parcel transformer vue2 compiler hack
             // how we interpret now (local, utc, fixed offset). So create
             // a now version of current config (take local/utc/offset flags, and
             // create now).
-            weekYear = defaults(w.GG, config._a[YEAR], weekOfYear(createLocal(), 1, 4).year);
+            weekYear = defaults(w.GG, config._a[YEAR], weekOfYearFromDate(currentDate[YEAR], currentDate[MONTH], currentDate[DATE], 1, 4).year);
             week = defaults(w.W, 1);
             weekday = defaults(w.E, 1);
             if (weekday < 1 || weekday > 7) weekdayOverflow = true;
         } else {
             dow = config._locale._week.dow;
             doy = config._locale._week.doy;
-            curWeek = weekOfYear(createLocal(), dow, doy);
+            curWeek = weekOfYearFromDate(currentDate[YEAR], currentDate[MONTH], currentDate[DATE], dow, doy);
             weekYear = defaults(w.gg, config._a[YEAR], curWeek.year);
             // Default to current week.
             week = defaults(w.w, curWeek.week);
@@ -98115,7 +100189,7 @@ exports.default = options; // parcel transformer vue2 compiler hack
     }
     // date from string and array of format strings
     function configFromStringAndArray(config) {
-        var tempConfig, bestMoment, scoreToBeat, i, currentScore, validFormatFound, bestFormatIsValid = false, configfLen = config._f.length;
+        var tempConfig, bestMoment, scoreToBeat, i, currentScore, validFormatFound, bestFormatIsValid = false, defaultDatePartsNow = {}, configfLen = config._f.length;
         if (configfLen === 0) {
             getParsingFlags(config).invalidFormat = true;
             config._d = new Date(NaN);
@@ -98126,9 +100200,10 @@ exports.default = options; // parcel transformer vue2 compiler hack
             validFormatFound = false;
             tempConfig = copyConfig({}, config);
             if (config._useUTC != null) tempConfig._useUTC = config._useUTC;
+            tempConfig._defaultDatePartsNow = defaultDatePartsNow;
             tempConfig._f = config._f[i];
             configFromStringAndFormat(tempConfig);
-            if (isValid(tempConfig)) validFormatFound = true;
+            if (isValid$2(tempConfig)) validFormatFound = true;
             // if there is any input that was not parsed add a penalty for that format
             currentScore += getParsingFlags(tempConfig).charsLeftOver;
             //or tokens
@@ -98175,7 +100250,7 @@ exports.default = options; // parcel transformer vue2 compiler hack
     function prepareConfig(config) {
         var input = config._i, format = config._f;
         config._locale = config._locale || getLocale(config._l);
-        if (input === null || format === undefined && input === '') return createInvalid({
+        if (input === null || format === undefined && input === '') return createInvalid$1({
             nullInput: true
         });
         if (typeof input === 'string') config._i = input = config._locale.preparse(input);
@@ -98184,7 +100259,7 @@ exports.default = options; // parcel transformer vue2 compiler hack
         else if (isArray(format)) configFromStringAndArray(config);
         else if (format) configFromStringAndFormat(config);
         else configFromInput(config);
-        if (!isValid(config)) config._d = null;
+        if (!isValid$2(config)) config._d = null;
         return config;
     }
     function configFromInput(config) {
@@ -98229,11 +100304,11 @@ exports.default = options; // parcel transformer vue2 compiler hack
     var prototypeMin = deprecate('moment().min is deprecated, use moment.max instead. http://momentjs.com/guides/#/warnings/min-max/', function() {
         var other = createLocal.apply(null, arguments);
         if (this.isValid() && other.isValid()) return other < this ? this : other;
-        else return createInvalid();
+        else return createInvalid$1();
     }), prototypeMax = deprecate('moment().max is deprecated, use moment.min instead. http://momentjs.com/guides/#/warnings/min-max/', function() {
         var other = createLocal.apply(null, arguments);
         if (this.isValid() && other.isValid()) return other > this ? this : other;
-        else return createInvalid();
+        else return createInvalid$1();
     });
     // Pick a moment m from moments so that m[fn](other) is true for all
     // other. This relies on the function fn to be transitive.
@@ -98244,8 +100319,12 @@ exports.default = options; // parcel transformer vue2 compiler hack
         var res, i;
         if (moments.length === 1 && isArray(moments[0])) moments = moments[0];
         if (!moments.length) return createLocal();
-        res = moments[0];
-        for(i = 1; i < moments.length; ++i)if (!moments[i].isValid() || moments[i][fn](res)) res = moments[i];
+        for(i = 0; i < moments.length; ++i)if (isMoment(moments[i])) {
+            res = moments[i];
+            break;
+        }
+        if (!res) return createInvalid$1();
+        for(++i; i < moments.length; ++i)if (isMoment(moments[i]) && (!moments[i].isValid() || moments[i][fn](res))) res = moments[i];
         return res;
     }
     // TODO: Use [].sort instead?
@@ -98285,7 +100364,7 @@ exports.default = options; // parcel transformer vue2 compiler hack
     function isValid$1() {
         return this._isValid;
     }
-    function createInvalid$1() {
+    function createInvalid() {
         return createDuration(NaN);
     }
     function Duration(duration) {
@@ -98316,7 +100395,7 @@ exports.default = options; // parcel transformer vue2 compiler hack
     // compare two arrays, return the number of differences
     function compareArrays(array1, array2, dontConvert) {
         var len = Math.min(array1.length, array2.length), lengthDiff = Math.abs(array1.length - array2.length), diffs = 0, i;
-        for(i = 0; i < len; i++)if (dontConvert && array1[i] !== array2[i] || !dontConvert && toInt(array1[i]) !== toInt(array2[i])) diffs++;
+        for(i = 0; i < len; i++)if (toInt(array1[i]) !== toInt(array2[i])) diffs++;
         return diffs + lengthDiff;
     }
     // FORMATTING
@@ -98339,8 +100418,10 @@ exports.default = options; // parcel transformer vue2 compiler hack
         'Z',
         'ZZ'
     ], function(input, array, config) {
+        var offset = offsetFromString(matchShortOffset, input);
         config._useUTC = true;
-        config._tzm = offsetFromString(matchShortOffset, input);
+        config._tzm = offset;
+        if (offset === null) getParsingFlags(config).invalidOffset = input;
     });
     // HELPERS
     // timezone chunker
@@ -98357,6 +100438,7 @@ exports.default = options; // parcel transformer vue2 compiler hack
             0
         ];
         minutes = +(parts[1] * 60) + toInt(parts[2]);
+        if (toInt(parts[2]) > 59 || (parts[0] === '+' ? minutes > 840 : minutes > 720)) return null;
         return minutes === 0 ? 0 : parts[0] === '+' ? minutes : -minutes;
     }
     // Return a moment from input, that is local/utc/zone equivalent to model.
@@ -98404,7 +100486,7 @@ exports.default = options; // parcel transformer vue2 compiler hack
             this._isUTC = true;
             if (localAdjust != null) this.add(localAdjust, 'm');
             if (offset !== input) {
-                if (!keepLocalTime || this._changeInProgress) addSubtract(this, createDuration(input - offset, 'm'), 1, false);
+                if (!keepLocalTime || this._changeInProgress) addSubtract$1(this, createDuration(input - offset, 'm'), 1, false);
                 else if (!this._changeInProgress) {
                     this._changeInProgress = true;
                     hooks.updateOffset(this, true);
@@ -98521,7 +100603,7 @@ exports.default = options; // parcel transformer vue2 compiler hack
         return ret;
     }
     createDuration.fn = Duration.prototype;
-    createDuration.invalid = createInvalid$1;
+    createDuration.invalid = createInvalid;
     function parseIso(inp, sign) {
         // We'd normally use ~~inp for this, but unfortunately it also
         // converts floats to ints.
@@ -98564,21 +100646,21 @@ exports.default = options; // parcel transformer vue2 compiler hack
                 period = tmp;
             }
             dur = createDuration(val, period);
-            addSubtract(this, dur, direction);
+            addSubtract$1(this, dur, direction);
             return this;
         };
     }
-    function addSubtract(mom, duration, isAdding, updateOffset) {
+    function addSubtract$1(mom, duration, isAdding, updateOffset) {
         var milliseconds = duration._milliseconds, days = absRound(duration._days), months = absRound(duration._months);
         if (!mom.isValid()) // No op
         return;
         updateOffset = updateOffset == null ? true : updateOffset;
-        if (months) setMonth(mom, get(mom, 'Month') + months * isAdding);
-        if (days) set$1(mom, 'Date', get(mom, 'Date') + days * isAdding);
+        if (months) setMonth(mom, get$2(mom, 'Month') + months * isAdding);
+        if (days) set$1(mom, 'Date', get$2(mom, 'Date') + days * isAdding);
         if (milliseconds) mom._d.setTime(mom._d.valueOf() + milliseconds * isAdding);
         if (updateOffset) hooks.updateOffset(mom, days || months);
     }
-    var add = createAdder(1, 'add'), subtract = createAdder(-1, 'subtract');
+    var add$1 = createAdder(1, 'add'), subtract$1 = createAdder(-1, 'subtract');
     function isString(input) {
         return typeof input === 'string' || input instanceof String;
     }
@@ -98645,7 +100727,7 @@ exports.default = options; // parcel transformer vue2 compiler hack
         var diff = myMoment.diff(now, 'days', true);
         return diff < -6 ? 'sameElse' : diff < -1 ? 'lastWeek' : diff < 0 ? 'lastDay' : diff < 1 ? 'sameDay' : diff < 2 ? 'nextDay' : diff < 7 ? 'nextWeek' : 'sameElse';
     }
-    function calendar$1(time, formats) {
+    function calendar(time, formats) {
         // Support for single parameter, formats only overload to the calendar function
         if (arguments.length === 1) {
             if (!arguments[0]) {
@@ -98664,7 +100746,7 @@ exports.default = options; // parcel transformer vue2 compiler hack
         var now = time || createLocal(), sod = cloneWithOffset(now, this).startOf('day'), format = hooks.calendarFormat(this, sod) || 'sameElse', output = formats && (isFunction(formats[format]) ? formats[format].call(this, now) : formats[format]);
         return this.format(output || this.localeData().calendar(format, this, createLocal(now)));
     }
-    function clone() {
+    function clone$1() {
         return new Moment(this);
     }
     function isAfter(input, units) {
@@ -98764,7 +100846,7 @@ exports.default = options; // parcel transformer vue2 compiler hack
     function toString() {
         return this.clone().locale('en').format('ddd MMM DD YYYY HH:mm:ss [GMT]ZZ');
     }
-    function toISOString(keepOffset) {
+    function toISOString$1(keepOffset) {
         if (!this.isValid()) return null;
         var utc = keepOffset !== true, m = utc ? this.clone().utc() : this;
         if (m.year() < 0 || m.year() > 9999) return formatMoment(m, utc ? 'YYYYYY-MM-DD[T]HH:mm:ss.SSS[Z]' : 'YYYYYY-MM-DD[T]HH:mm:ss.SSSZ');
@@ -98839,7 +100921,7 @@ exports.default = options; // parcel transformer vue2 compiler hack
     }
     var MS_PER_SECOND = 1000, MS_PER_MINUTE = 60 * MS_PER_SECOND, MS_PER_HOUR = 60 * MS_PER_MINUTE, MS_PER_400_YEARS = 3506328 * MS_PER_HOUR;
     // actual modulo - handles negative numbers (for dates before 1970):
-    function mod$1(dividend, divisor) {
+    function mod(dividend, divisor) {
         return (dividend % divisor + divisor) % divisor;
     }
     function localStartOfDate(y, m, d) {
@@ -98881,15 +100963,15 @@ exports.default = options; // parcel transformer vue2 compiler hack
                 break;
             case 'hour':
                 time = this._d.valueOf();
-                time -= mod$1(time + (this._isUTC ? 0 : this.utcOffset() * MS_PER_MINUTE), MS_PER_HOUR);
+                time -= mod(time + (this._isUTC ? 0 : this.utcOffset() * MS_PER_MINUTE), MS_PER_HOUR);
                 break;
             case 'minute':
                 time = this._d.valueOf();
-                time -= mod$1(time, MS_PER_MINUTE);
+                time -= mod(time, MS_PER_MINUTE);
                 break;
             case 'second':
                 time = this._d.valueOf();
-                time -= mod$1(time, MS_PER_SECOND);
+                time -= mod(time, MS_PER_SECOND);
                 break;
         }
         this._d.setTime(time);
@@ -98923,22 +101005,22 @@ exports.default = options; // parcel transformer vue2 compiler hack
                 break;
             case 'hour':
                 time = this._d.valueOf();
-                time += MS_PER_HOUR - mod$1(time + (this._isUTC ? 0 : this.utcOffset() * MS_PER_MINUTE), MS_PER_HOUR) - 1;
+                time += MS_PER_HOUR - mod(time + (this._isUTC ? 0 : this.utcOffset() * MS_PER_MINUTE), MS_PER_HOUR) - 1;
                 break;
             case 'minute':
                 time = this._d.valueOf();
-                time += MS_PER_MINUTE - mod$1(time, MS_PER_MINUTE) - 1;
+                time += MS_PER_MINUTE - mod(time, MS_PER_MINUTE) - 1;
                 break;
             case 'second':
                 time = this._d.valueOf();
-                time += MS_PER_SECOND - mod$1(time, MS_PER_SECOND) - 1;
+                time += MS_PER_SECOND - mod(time, MS_PER_SECOND) - 1;
                 break;
         }
         this._d.setTime(time);
         hooks.updateOffset(this, true);
         return this;
     }
-    function valueOf() {
+    function valueOf$1() {
         return this._d.valueOf() - (this._offset || 0) * 60000;
     }
     function unix() {
@@ -98975,8 +101057,8 @@ exports.default = options; // parcel transformer vue2 compiler hack
         // new Date(NaN).toJSON() === null
         return this.isValid() ? this.toISOString() : null;
     }
-    function isValid$2() {
-        return isValid(this);
+    function isValid() {
+        return isValid$2(this);
     }
     function parsingFlags() {
         return extend({}, getParsingFlags(this));
@@ -99421,91 +101503,91 @@ exports.default = options; // parcel transformer vue2 compiler hack
     function getZoneName() {
         return this._isUTC ? 'Coordinated Universal Time' : '';
     }
-    var proto = Moment.prototype;
-    proto.add = add;
-    proto.calendar = calendar$1;
-    proto.clone = clone;
-    proto.diff = diff;
-    proto.endOf = endOf;
-    proto.format = format;
-    proto.from = from;
-    proto.fromNow = fromNow;
-    proto.to = to;
-    proto.toNow = toNow;
-    proto.get = stringGet;
-    proto.invalidAt = invalidAt;
-    proto.isAfter = isAfter;
-    proto.isBefore = isBefore;
-    proto.isBetween = isBetween;
-    proto.isSame = isSame;
-    proto.isSameOrAfter = isSameOrAfter;
-    proto.isSameOrBefore = isSameOrBefore;
-    proto.isValid = isValid$2;
-    proto.lang = lang;
-    proto.locale = locale;
-    proto.localeData = localeData;
-    proto.max = prototypeMax;
-    proto.min = prototypeMin;
-    proto.parsingFlags = parsingFlags;
-    proto.set = stringSet;
-    proto.startOf = startOf;
-    proto.subtract = subtract;
-    proto.toArray = toArray;
-    proto.toObject = toObject;
-    proto.toDate = toDate;
-    proto.toISOString = toISOString;
-    proto.inspect = inspect;
-    if (typeof Symbol !== 'undefined' && Symbol.for != null) proto[Symbol.for('nodejs.util.inspect.custom')] = function() {
+    var proto$2 = Moment.prototype;
+    proto$2.add = add$1;
+    proto$2.calendar = calendar;
+    proto$2.clone = clone$1;
+    proto$2.diff = diff;
+    proto$2.endOf = endOf;
+    proto$2.format = format;
+    proto$2.from = from;
+    proto$2.fromNow = fromNow;
+    proto$2.to = to;
+    proto$2.toNow = toNow;
+    proto$2.get = stringGet;
+    proto$2.invalidAt = invalidAt;
+    proto$2.isAfter = isAfter;
+    proto$2.isBefore = isBefore;
+    proto$2.isBetween = isBetween;
+    proto$2.isSame = isSame;
+    proto$2.isSameOrAfter = isSameOrAfter;
+    proto$2.isSameOrBefore = isSameOrBefore;
+    proto$2.isValid = isValid;
+    proto$2.lang = lang;
+    proto$2.locale = locale;
+    proto$2.localeData = localeData;
+    proto$2.max = prototypeMax;
+    proto$2.min = prototypeMin;
+    proto$2.parsingFlags = parsingFlags;
+    proto$2.set = stringSet;
+    proto$2.startOf = startOf;
+    proto$2.subtract = subtract$1;
+    proto$2.toArray = toArray;
+    proto$2.toObject = toObject;
+    proto$2.toDate = toDate;
+    proto$2.toISOString = toISOString$1;
+    proto$2.inspect = inspect;
+    if (typeof Symbol !== 'undefined' && Symbol.for != null) proto$2[Symbol.for('nodejs.util.inspect.custom')] = function() {
         return 'Moment<' + this.format() + '>';
     };
-    proto.toJSON = toJSON;
-    proto.toString = toString;
-    proto.unix = unix;
-    proto.valueOf = valueOf;
-    proto.creationData = creationData;
-    proto.eraName = getEraName;
-    proto.eraNarrow = getEraNarrow;
-    proto.eraAbbr = getEraAbbr;
-    proto.eraYear = getEraYear;
-    proto.year = getSetYear;
-    proto.isLeapYear = getIsLeapYear;
-    proto.weekYear = getSetWeekYear;
-    proto.isoWeekYear = getSetISOWeekYear;
-    proto.quarter = proto.quarters = getSetQuarter;
-    proto.month = getSetMonth;
-    proto.daysInMonth = getDaysInMonth;
-    proto.week = proto.weeks = getSetWeek;
-    proto.isoWeek = proto.isoWeeks = getSetISOWeek;
-    proto.weeksInYear = getWeeksInYear;
-    proto.weeksInWeekYear = getWeeksInWeekYear;
-    proto.isoWeeksInYear = getISOWeeksInYear;
-    proto.isoWeeksInISOWeekYear = getISOWeeksInISOWeekYear;
-    proto.date = getSetDayOfMonth;
-    proto.day = proto.days = getSetDayOfWeek;
-    proto.weekday = getSetLocaleDayOfWeek;
-    proto.isoWeekday = getSetISODayOfWeek;
-    proto.dayOfYear = getSetDayOfYear;
-    proto.hour = proto.hours = getSetHour;
-    proto.minute = proto.minutes = getSetMinute;
-    proto.second = proto.seconds = getSetSecond;
-    proto.millisecond = proto.milliseconds = getSetMillisecond;
-    proto.utcOffset = getSetOffset;
-    proto.utc = setOffsetToUTC;
-    proto.local = setOffsetToLocal;
-    proto.parseZone = setOffsetToParsedOffset;
-    proto.hasAlignedHourOffset = hasAlignedHourOffset;
-    proto.isDST = isDaylightSavingTime;
-    proto.isLocal = isLocal;
-    proto.isUtcOffset = isUtcOffset;
-    proto.isUtc = isUtc;
-    proto.isUTC = isUtc;
-    proto.zoneAbbr = getZoneAbbr;
-    proto.zoneName = getZoneName;
-    proto.dates = deprecate('dates accessor is deprecated. Use date instead.', getSetDayOfMonth);
-    proto.months = deprecate('months accessor is deprecated. Use month instead', getSetMonth);
-    proto.years = deprecate('years accessor is deprecated. Use year instead', getSetYear);
-    proto.zone = deprecate('moment().zone is deprecated, use moment().utcOffset instead. http://momentjs.com/guides/#/warnings/zone/', getSetZone);
-    proto.isDSTShifted = deprecate('isDSTShifted is deprecated. See http://momentjs.com/guides/#/warnings/dst-shifted/ for more information', isDaylightSavingTimeShifted);
+    proto$2.toJSON = toJSON;
+    proto$2.toString = toString;
+    proto$2.unix = unix;
+    proto$2.valueOf = valueOf$1;
+    proto$2.creationData = creationData;
+    proto$2.eraName = getEraName;
+    proto$2.eraNarrow = getEraNarrow;
+    proto$2.eraAbbr = getEraAbbr;
+    proto$2.eraYear = getEraYear;
+    proto$2.year = getSetYear;
+    proto$2.isLeapYear = getIsLeapYear;
+    proto$2.weekYear = getSetWeekYear;
+    proto$2.isoWeekYear = getSetISOWeekYear;
+    proto$2.quarter = proto$2.quarters = getSetQuarter;
+    proto$2.month = getSetMonth;
+    proto$2.daysInMonth = getDaysInMonth;
+    proto$2.week = proto$2.weeks = getSetWeek;
+    proto$2.isoWeek = proto$2.isoWeeks = getSetISOWeek;
+    proto$2.weeksInYear = getWeeksInYear;
+    proto$2.weeksInWeekYear = getWeeksInWeekYear;
+    proto$2.isoWeeksInYear = getISOWeeksInYear;
+    proto$2.isoWeeksInISOWeekYear = getISOWeeksInISOWeekYear;
+    proto$2.date = getSetDayOfMonth;
+    proto$2.day = proto$2.days = getSetDayOfWeek;
+    proto$2.weekday = getSetLocaleDayOfWeek;
+    proto$2.isoWeekday = getSetISODayOfWeek;
+    proto$2.dayOfYear = getSetDayOfYear;
+    proto$2.hour = proto$2.hours = getSetHour;
+    proto$2.minute = proto$2.minutes = getSetMinute;
+    proto$2.second = proto$2.seconds = getSetSecond;
+    proto$2.millisecond = proto$2.milliseconds = getSetMillisecond;
+    proto$2.utcOffset = getSetOffset;
+    proto$2.utc = setOffsetToUTC;
+    proto$2.local = setOffsetToLocal;
+    proto$2.parseZone = setOffsetToParsedOffset;
+    proto$2.hasAlignedHourOffset = hasAlignedHourOffset;
+    proto$2.isDST = isDaylightSavingTime;
+    proto$2.isLocal = isLocal;
+    proto$2.isUtcOffset = isUtcOffset;
+    proto$2.isUtc = isUtc;
+    proto$2.isUTC = isUtc;
+    proto$2.zoneAbbr = getZoneAbbr;
+    proto$2.zoneName = getZoneName;
+    proto$2.dates = deprecate('dates accessor is deprecated. Use date instead.', getSetDayOfMonth);
+    proto$2.months = deprecate('months accessor is deprecated. Use month instead', getSetMonth);
+    proto$2.years = deprecate('years accessor is deprecated. Use year instead', getSetYear);
+    proto$2.zone = deprecate('moment().zone is deprecated, use moment().utcOffset instead. http://momentjs.com/guides/#/warnings/zone/', getSetZone);
+    proto$2.isDSTShifted = deprecate('isDSTShifted is deprecated. See http://momentjs.com/guides/#/warnings/dst-shifted/ for more information', isDaylightSavingTimeShifted);
     function createUnix(input) {
         return createLocal(input * 1000);
     }
@@ -99516,13 +101598,13 @@ exports.default = options; // parcel transformer vue2 compiler hack
         return string;
     }
     var proto$1 = Locale.prototype;
-    proto$1.calendar = calendar;
+    proto$1.calendar = calendar$1;
     proto$1.longDateFormat = longDateFormat;
     proto$1.invalidDate = invalidDate;
     proto$1.ordinal = ordinal;
     proto$1.preparse = preParsePostFormat;
     proto$1.postformat = preParsePostFormat;
-    proto$1.relativeTime = relativeTime;
+    proto$1.relativeTime = relativeTime$1;
     proto$1.pastFuture = pastFuture;
     proto$1.set = set;
     proto$1.eras = localeEras;
@@ -99637,7 +101719,7 @@ exports.default = options; // parcel transformer vue2 compiler hack
     hooks.lang = deprecate('moment.lang is deprecated. Use moment.locale instead.', getSetGlobalLocale);
     hooks.langData = deprecate('moment.langData is deprecated. Use moment.localeData instead.', getLocale);
     var mathAbs = Math.abs;
-    function abs() {
+    function abs$1() {
         var data = this._data;
         this._milliseconds = mathAbs(this._milliseconds);
         this._days = mathAbs(this._days);
@@ -99650,7 +101732,7 @@ exports.default = options; // parcel transformer vue2 compiler hack
         data.years = mathAbs(data.years);
         return this;
     }
-    function addSubtract$1(duration, input, value, direction) {
+    function addSubtract(duration, input, value, direction) {
         var other = createDuration(input, value);
         duration._milliseconds += direction * other._milliseconds;
         duration._days += direction * other._days;
@@ -99658,12 +101740,12 @@ exports.default = options; // parcel transformer vue2 compiler hack
         return duration._bubble();
     }
     // supports only 2.0-style add(1, 's') or add(duration)
-    function add$1(input, value) {
-        return addSubtract$1(this, input, value, 1);
+    function add(input, value) {
+        return addSubtract(this, input, value, 1);
     }
     // supports only 2.0-style subtract(1, 's') or subtract(duration)
-    function subtract$1(input, value) {
-        return addSubtract$1(this, input, value, -1);
+    function subtract(input, value) {
+        return addSubtract(this, input, value, -1);
     }
     function absCeil(number) {
         if (number < 0) return Math.floor(number);
@@ -99751,11 +101833,11 @@ exports.default = options; // parcel transformer vue2 compiler hack
             return this.as(alias);
         };
     }
-    var asMilliseconds = makeAs('ms'), asSeconds = makeAs('s'), asMinutes = makeAs('m'), asHours = makeAs('h'), asDays = makeAs('d'), asWeeks = makeAs('w'), asMonths = makeAs('M'), asQuarters = makeAs('Q'), asYears = makeAs('y'), valueOf$1 = asMilliseconds;
-    function clone$1() {
+    var asMilliseconds = makeAs('ms'), asSeconds = makeAs('s'), asMinutes = makeAs('m'), asHours = makeAs('h'), asDays = makeAs('d'), asWeeks = makeAs('w'), asMonths = makeAs('M'), asQuarters = makeAs('Q'), asYears = makeAs('y'), valueOf = asMilliseconds;
+    function clone() {
         return createDuration(this);
     }
-    function get$2(units) {
+    function get(units) {
         units = normalizeUnits(units);
         return this.isValid() ? this[units + 's']() : NaN;
     }
@@ -99779,9 +101861,9 @@ exports.default = options; // parcel transformer vue2 compiler hack
     };
     // helper function for moment.fn.from, moment.fn.fromNow, and moment.duration.fn.humanize
     function substituteTimeAgo(string, number, withoutSuffix, isFuture, locale) {
-        return locale.relativeTime(number || 1, !!withoutSuffix, string, isFuture);
+        return relativeTimeWithoutPostformat.call(locale, number || 1, !!withoutSuffix, string, isFuture);
     }
-    function relativeTime$1(posNegDuration, withoutSuffix, thresholds, locale) {
+    function relativeTime(posNegDuration, withoutSuffix, thresholds, locale) {
         var duration = createDuration(posNegDuration).abs(), seconds = round(duration.as('s')), minutes = round(duration.as('m')), hours = round(duration.as('h')), days = round(duration.as('d')), months = round(duration.as('M')), weeks = round(duration.as('w')), years = round(duration.as('y')), a = seconds <= thresholds.ss && [
             's',
             seconds
@@ -99852,19 +101934,19 @@ exports.default = options; // parcel transformer vue2 compiler hack
         }
         if (typeof argWithSuffix === 'boolean') withSuffix = argWithSuffix;
         if (typeof argThresholds === 'object') {
-            th = Object.assign({}, thresholds, argThresholds);
+            th = extend(extend({}, thresholds), argThresholds || {});
             if (argThresholds.s != null && argThresholds.ss == null) th.ss = argThresholds.s - 1;
         }
         locale = this.localeData();
-        output = relativeTime$1(this, !withSuffix, th, locale);
-        if (withSuffix) output = locale.pastFuture(+this, output);
+        output = relativeTime(this, !withSuffix, th, locale);
+        if (withSuffix) output = pastFutureWithoutPostformat.call(locale, +this, output);
         return locale.postformat(output);
     }
-    var abs$1 = Math.abs;
+    var abs = Math.abs;
     function sign(x) {
         return (x > 0) - (x < 0) || +x;
     }
-    function toISOString$1() {
+    function toISOString() {
         // for ISO strings we do not use the normal bubbling rules:
         //  * milliseconds bubble up until they become hours
         //  * days do not bubble at all
@@ -99873,7 +101955,7 @@ exports.default = options; // parcel transformer vue2 compiler hack
         // (think of clock changes)
         // and also not between days and months (28-31 days per month)
         if (!this.isValid()) return this.localeData().invalidDate();
-        var seconds = abs$1(this._milliseconds) / 1000, days = abs$1(this._days), months = abs$1(this._months), minutes, hours, years, s, total = this.asSeconds(), totalSign, ymSign, daysSign, hmsSign;
+        var seconds = abs(this._milliseconds) / 1000, days = abs(this._days), months = abs(this._months), minutes, hours, years, s, total = this.asSeconds(), totalSign, ymSign, daysSign, hmsSign;
         if (!total) // this is the same as C#'s (Noda) and python (isodate)...
         // but not other JS (goog.date)
         return 'P0D';
@@ -99893,41 +101975,41 @@ exports.default = options; // parcel transformer vue2 compiler hack
         hmsSign = sign(this._milliseconds) !== sign(total) ? '-' : '';
         return totalSign + 'P' + (years ? ymSign + years + 'Y' : '') + (months ? ymSign + months + 'M' : '') + (days ? daysSign + days + 'D' : '') + (hours || minutes || seconds ? 'T' : '') + (hours ? hmsSign + hours + 'H' : '') + (minutes ? hmsSign + minutes + 'M' : '') + (seconds ? hmsSign + s + 'S' : '');
     }
-    var proto$2 = Duration.prototype;
-    proto$2.isValid = isValid$1;
-    proto$2.abs = abs;
-    proto$2.add = add$1;
-    proto$2.subtract = subtract$1;
-    proto$2.as = as;
-    proto$2.asMilliseconds = asMilliseconds;
-    proto$2.asSeconds = asSeconds;
-    proto$2.asMinutes = asMinutes;
-    proto$2.asHours = asHours;
-    proto$2.asDays = asDays;
-    proto$2.asWeeks = asWeeks;
-    proto$2.asMonths = asMonths;
-    proto$2.asQuarters = asQuarters;
-    proto$2.asYears = asYears;
-    proto$2.valueOf = valueOf$1;
-    proto$2._bubble = bubble;
-    proto$2.clone = clone$1;
-    proto$2.get = get$2;
-    proto$2.milliseconds = milliseconds;
-    proto$2.seconds = seconds;
-    proto$2.minutes = minutes;
-    proto$2.hours = hours;
-    proto$2.days = days;
-    proto$2.weeks = weeks;
-    proto$2.months = months;
-    proto$2.years = years;
-    proto$2.humanize = humanize;
-    proto$2.toISOString = toISOString$1;
-    proto$2.toString = toISOString$1;
-    proto$2.toJSON = toISOString$1;
-    proto$2.locale = locale;
-    proto$2.localeData = localeData;
-    proto$2.toIsoString = deprecate('toIsoString() is deprecated. Please use toISOString() instead (notice the capitals)', toISOString$1);
-    proto$2.lang = lang;
+    var proto = Duration.prototype;
+    proto.isValid = isValid$1;
+    proto.abs = abs$1;
+    proto.add = add;
+    proto.subtract = subtract;
+    proto.as = as;
+    proto.asMilliseconds = asMilliseconds;
+    proto.asSeconds = asSeconds;
+    proto.asMinutes = asMinutes;
+    proto.asHours = asHours;
+    proto.asDays = asDays;
+    proto.asWeeks = asWeeks;
+    proto.asMonths = asMonths;
+    proto.asQuarters = asQuarters;
+    proto.asYears = asYears;
+    proto.valueOf = valueOf;
+    proto._bubble = bubble;
+    proto.clone = clone;
+    proto.get = get;
+    proto.milliseconds = milliseconds;
+    proto.seconds = seconds;
+    proto.minutes = minutes;
+    proto.hours = hours;
+    proto.days = days;
+    proto.weeks = weeks;
+    proto.months = months;
+    proto.years = years;
+    proto.humanize = humanize;
+    proto.toISOString = toISOString;
+    proto.toString = toISOString;
+    proto.toJSON = toISOString;
+    proto.locale = locale;
+    proto.localeData = localeData;
+    proto.toIsoString = deprecate('toIsoString() is deprecated. Please use toISOString() instead (notice the capitals)', toISOString);
+    proto.lang = lang;
     // FORMATTING
     addFormatToken('X', 0, 0, 'unix');
     addFormatToken('x', 0, 0, 'valueOf');
@@ -99941,9 +102023,9 @@ exports.default = options; // parcel transformer vue2 compiler hack
         config._d = new Date(toInt(input));
     });
     //! moment.js
-    hooks.version = '2.30.1';
+    hooks.version = '2.31.0';
     setHookCallback(createLocal);
-    hooks.fn = proto;
+    hooks.fn = proto$2;
     hooks.min = min;
     hooks.max = max;
     hooks.now = now;
@@ -99952,7 +102034,7 @@ exports.default = options; // parcel transformer vue2 compiler hack
     hooks.months = listMonths;
     hooks.isDate = isDate;
     hooks.locale = getSetGlobalLocale;
-    hooks.invalid = createInvalid;
+    hooks.invalid = createInvalid$1;
     hooks.duration = createDuration;
     hooks.isMoment = isMoment;
     hooks.weekdays = listWeekdays;
@@ -99969,7 +102051,7 @@ exports.default = options; // parcel transformer vue2 compiler hack
     hooks.relativeTimeRounding = getSetRelativeTimeRounding;
     hooks.relativeTimeThreshold = getSetRelativeTimeThreshold;
     hooks.calendarFormat = getCalendarFormat;
-    hooks.prototype = proto;
+    hooks.prototype = proto$2;
     // currently HTML5 input type only supports 24-hour formats
     hooks.HTML5_FMT = {
         DATETIME_LOCAL: 'YYYY-MM-DDTHH:mm',
@@ -99994,10 +102076,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("272043accf9dbab4").render;
     script.staticRenderFns = require("272043accf9dbab4").staticRenderFns;
-    script._scopeId = "data-v-b047a5";
+    script._scopeId = "data-v-9f9004";
     script.__cssModules = require("ff3b138ad3d0ce8b").default;
     require("87f58cbb546e25cc").default(script);
-    script.__scopeId = 'data-v-b047a5';
+    script.__scopeId = 'data-v-9f9004';
     script.__file = "index.vue";
 };
 initialize();
@@ -100103,10 +102185,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("b102bd0c122f01be").render;
     script.staticRenderFns = require("b102bd0c122f01be").staticRenderFns;
-    script._scopeId = "data-v-d73b5c";
+    script._scopeId = "data-v-be6c09";
     script.__cssModules = require("5d5d7825bfe94295").default;
     require("7bbd150dcbefdb40").default(script);
-    script.__scopeId = 'data-v-d73b5c';
+    script.__scopeId = 'data-v-be6c09';
     script.__file = "index.vue";
 };
 initialize();
@@ -100336,10 +102418,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("87c356fe0a95691d").render;
     script.staticRenderFns = require("87c356fe0a95691d").staticRenderFns;
-    script._scopeId = "data-v-4f9234";
+    script._scopeId = "data-v-182d0c";
     script.__cssModules = require("5dac050640d6e3d2").default;
     require("5c76aecf15b28e60").default(script);
-    script.__scopeId = 'data-v-4f9234';
+    script.__scopeId = 'data-v-182d0c';
     script.__file = "index.vue";
 };
 initialize();
@@ -100654,10 +102736,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("c11508286ecdc7f9").render;
     script.staticRenderFns = require("c11508286ecdc7f9").staticRenderFns;
-    script._scopeId = "data-v-b3d13c";
+    script._scopeId = "data-v-7585a8";
     script.__cssModules = require("8559e5b9d2959314").default;
     require("d742ed1bf67287e").default(script);
-    script.__scopeId = 'data-v-b3d13c';
+    script.__scopeId = 'data-v-7585a8';
     script.__file = "index.vue";
 };
 initialize();
@@ -101557,10 +103639,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("ea32684f08b557c2").render;
     script.staticRenderFns = require("ea32684f08b557c2").staticRenderFns;
-    script._scopeId = "data-v-286d4d";
+    script._scopeId = "data-v-634564";
     script.__cssModules = require("9c850144cb82f45").default;
     require("5e3539a93558a705").default(script);
-    script.__scopeId = 'data-v-286d4d';
+    script.__scopeId = 'data-v-634564';
     script.__file = "RangeShortcuts.vue";
 };
 initialize();
@@ -101815,10 +103897,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("424be3aa1ee5adee").render;
     script.staticRenderFns = require("424be3aa1ee5adee").staticRenderFns;
-    script._scopeId = "data-v-094db2";
+    script._scopeId = "data-v-be21c0";
     script.__cssModules = require("2f2c16a4dd2846ae").default;
     require("9bd7b542c538f936").default(script);
-    script.__scopeId = 'data-v-094db2';
+    script.__scopeId = 'data-v-be21c0';
     script.__file = "YearMonthSelector.vue";
 };
 initialize();
@@ -102007,10 +104089,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("937e71b61efbebe").render;
     script.staticRenderFns = require("937e71b61efbebe").staticRenderFns;
-    script._scopeId = "data-v-978f30";
+    script._scopeId = "data-v-0184ca";
     script.__cssModules = require("17b25bdefd5c75be").default;
     require("ddb482ec6966599").default(script);
-    script.__scopeId = 'data-v-978f30';
+    script.__scopeId = 'data-v-0184ca';
     script.__file = "WeekDays.vue";
 };
 initialize();
@@ -102475,10 +104557,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("a47c400461da77bb").render;
     script.staticRenderFns = require("a47c400461da77bb").staticRenderFns;
-    script._scopeId = "data-v-1ae5a6";
+    script._scopeId = "data-v-109fb6";
     script.__cssModules = require("4324b2dee77e19b").default;
     require("751fe44336a7c3e7").default(script);
-    script.__scopeId = 'data-v-1ae5a6';
+    script.__scopeId = 'data-v-109fb6';
     script.__file = "TimePicker.vue";
 };
 initialize();
@@ -102956,10 +105038,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("77bc5911373e968").render;
     script.staticRenderFns = require("77bc5911373e968").staticRenderFns;
-    script._scopeId = "data-v-22d95c";
+    script._scopeId = "data-v-2d46db";
     script.__cssModules = require("1c0bd8dbeab9fe40").default;
     require("2bc0772985a81dfe").default(script);
-    script.__scopeId = 'data-v-22d95c';
+    script.__scopeId = 'data-v-2d46db';
     script.__file = "HeaderPicker.vue";
 };
 initialize();
@@ -103220,10 +105302,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("1d782928a3ec2b42").render;
     script.staticRenderFns = require("1d782928a3ec2b42").staticRenderFns;
-    script._scopeId = "data-v-ed4232";
+    script._scopeId = "data-v-79464a";
     script.__cssModules = require("e382118ef92455d3").default;
     require("bdabea3bbbc84f94").default(script);
-    script.__scopeId = 'data-v-ed4232';
+    script.__scopeId = 'data-v-79464a';
     script.__file = "ButtonValidate.vue";
 };
 initialize();
@@ -103923,6 +106005,6 @@ parcelHelpers.defineInteropFlag(exports);
 let NOOP = ()=>{};
 exports.default = (script)=>{};
 
-},{"@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"5d8d2":[function() {},{}],"j7YWT":[function() {},{}]},["fu8ak","jeorp"], "jeorp", "parcelRequire94c2")
+},{"@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"5d8d2":[function() {},{}],"j7YWT":[function() {},{}]},["dCKnQ","jeorp"], "jeorp", "parcelRequire94c2")
 
 //# sourceMappingURL=index.cbc01cb8.js.map

@@ -456,7 +456,7 @@ function getDialog() {
 Object.defineProperty(exports, "__esModule", {
     value: true
 });
-exports.ALGORITHMS = exports.algos = exports.isGChatOrganCardResult = exports.isGChatMessageResult = exports.isResultSuccess = exports.CONSTANTS = exports.TrackingMethodModel = exports.AnalyticModel = exports.spinalAnalyticOutputManagerService = exports.spinalAnalyticInputManagerService = exports.spinalAnalyticNodeManagerService = exports.spinalAnalyticExecutionService = void 0;
+exports.VERSION = exports.ALGORITHMS = exports.algos = exports.isGChatOrganCardResult = exports.isGChatMessageResult = exports.isResultSuccess = exports.CONSTANTS = exports.TrackingMethodModel = exports.AnalyticModel = exports.spinalAnalyticOutputManagerService = exports.spinalAnalyticInputManagerService = exports.spinalAnalyticNodeManagerService = exports.spinalAnalyticExecutionService = void 0;
 const AnalyticModel_1 = require("bd4f04811876fe06");
 Object.defineProperty(exports, "AnalyticModel", {
     enumerable: true,
@@ -469,6 +469,13 @@ Object.defineProperty(exports, "TrackingMethodModel", {
     enumerable: true,
     get: function() {
         return TrackingMethodModel_1.TrackingMethodModel;
+    }
+});
+const version_1 = require("50bd3ece572be55d");
+Object.defineProperty(exports, "VERSION", {
+    enumerable: true,
+    get: function() {
+        return version_1.VERSION;
     }
 });
 const IAnalyticResult_1 = require("75545a2a14e5f4c1");
@@ -515,7 +522,7 @@ const spinalAnalyticExecutionService = new AnalyticExecutionManagerService_1.def
 exports.spinalAnalyticExecutionService = spinalAnalyticExecutionService;
 exports.default = spinalAnalyticExecutionService;
 
-},{"bd4f04811876fe06":"9ovXf","346b732d03dffb52":"4rJ3F","75545a2a14e5f4c1":"5On9c","15091bfe302456c3":"2CVgx","b5cbb7d75b37f0f9":"a1B4H","1b7c8aae456a9e13":"lvmoz","a9537eec833b1ee7":"5w9Yd","7650e6cdfbebff7a":"3iXbQ","42b8c086105a42c":"8Is1I"}],"9ovXf":[function(require,module,exports,__globalThis) {
+},{"bd4f04811876fe06":"9ovXf","346b732d03dffb52":"4rJ3F","50bd3ece572be55d":"iXi3e","75545a2a14e5f4c1":"5On9c","15091bfe302456c3":"2CVgx","b5cbb7d75b37f0f9":"a1B4H","1b7c8aae456a9e13":"lvmoz","a9537eec833b1ee7":"5w9Yd","7650e6cdfbebff7a":"3iXbQ","42b8c086105a42c":"8Is1I"}],"9ovXf":[function(require,module,exports,__globalThis) {
 "use strict";
 Object.defineProperty(exports, "__esModule", {
     value: true
@@ -549,7 +556,15 @@ exports.TrackingMethodModel = TrackingMethodModel;
 spinal_core_connectorjs_type_1.spinalCore.register_models(TrackingMethodModel);
 exports.default = TrackingMethodModel;
 
-},{"1b149d1bd23ef12c":"fRH70"}],"5On9c":[function(require,module,exports,__globalThis) {
+},{"1b149d1bd23ef12c":"fRH70"}],"iXi3e":[function(require,module,exports,__globalThis) {
+"use strict";
+Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+exports.VERSION = void 0;
+exports.VERSION = '3.3.0';
+
+},{}],"5On9c":[function(require,module,exports,__globalThis) {
 "use strict";
 Object.defineProperty(exports, "__esModule", {
     value: true
@@ -596,8 +611,8 @@ exports.isGChatOrganCardResult = isGChatOrganCardResult;
  */ Object.defineProperty(exports, "__esModule", {
     value: true
 });
-exports.ATTRIBUTE_CREATE_ENDPOINT_MAX_DAYS = exports.ATTRIBUTE_CREATE_ENDPOINT_IF_NOT_EXIST = exports.ATTRIBUTE_ALARM_PRIORITY = exports.ATTRIBUTE_TICKET_PROCESS_ID = exports.ATTRIBUTE_TICKET_CONTEXT_ID = exports.ATTRIBUTE_GCHAT_MESSAGE = exports.ATTRIBUTE_GCHAT_SPACE = exports.ATTRIBUTE_PHONE_MESSAGE = exports.ATTRIBUTE_PHONE_NUMBER = exports.ATTRIBUTE_RESULT_NAME = exports.ATTRIBUTE_RESULT_TYPE = exports.ATTRIBUTE_MULTIPLE_MODELS = exports.ATTRIBUTE_AGGREGATE_EXECUTION_TIME = exports.ATTRIBUTE_TIMESERIES_VALUE_AT_START = exports.ATTRIBUTE_SEARCH_RELATIONS = exports.ATTRIBUTE_STRICT_DEPTH = exports.ATTRIBUTE_SEARCH_DEPTH = exports.ATTRIBUTE_TIMESERIES = exports.ATTRIBUTE_FILTER_VALUE = exports.ATTRIBUTE_TRACKING_METHOD = exports.ATTRIBUTE_LAST_EXECUTION_TIME = exports.ATTRIBUTE_VALUE_SEPARATOR = exports.ATTRIBUTE_SEPARATOR = exports.CATEGORY_ATTRIBUTE_ALGORITHM_INDEX_MAPPING = exports.CATEGORY_ATTRIBUTE_ANALYTIC_PARAMETERS = exports.CATEGORY_ATTRIBUTE_IO_DEPENDENCIES = exports.CATEGORY_ATTRIBUTE_TRIGGER_PARAMETERS = exports.CATEGORY_ATTRIBUTE_ENDPOINT_PARAMETERS = exports.CATEGORY_ATTRIBUTE_GCHAT_PARAMETERS = exports.CATEGORY_ATTRIBUTE_TWILIO_PARAMETERS = exports.CATEGORY_ATTRIBUTE_TRACKING_METHOD_PARAMETERS = exports.CATEGORY_ATTRIBUTE_RESULT_PARAMETERS = exports.CATEGORY_ATTRIBUTE_TICKET_LOCALIZATION_PARAMETERS = exports.CATEGORY_ATTRIBUTE_ALGORTHM_PARAMETERS = exports.TARGET_NODE_TYPES = exports.GROUP_RELATION_PREFIX = exports.ANALYTIC_INPUTS_TO_TRACKING_METHOD_RELATION = exports.ANALYTIC_INPUTS_TO_FOLLOWED_ENTITY_RELATION = exports.ANALYTIC_TO_CONFIG_RELATION = exports.ANALYTIC_TO_OUTPUTS_RELATION = exports.ANALYTIC_TO_INPUTS_RELATION = exports.ENTITY_TO_ANALYTIC_RELATION = exports.CONTEXT_TO_ENTITY_RELATION = exports.CONFIG_TYPE = exports.OUTPUTS_TYPE = exports.INPUTS_TYPE = exports.TRACKING_METHOD_TYPE = exports.ANALYTIC_TYPE = exports.ENTITY_TYPE = exports.CONTEXT_TYPE = void 0;
-exports.ENTITY_TYPES = exports.ANALYTIC_STATUS = exports.TRIGGER_TYPE = exports.TRACK_METHOD = exports.ANALYTIC_RESULT_TYPE = exports.ENDPOINT_NODE_TYPE = exports.CONTROL_ENDPOINT_RELATIONS = exports.ENDPOINT_RELATIONS = exports.ATTRIBUTE_ANALYTIC_PAST_EXECUTIONS = exports.ATTRIBUTE_TRIGGER_AT_START = exports.ATTRIBUTE_ANALYTIC_DESCRIPTION = exports.ATTRIBUTE_ANALYTIC_STATUS = exports.ATTRIBUTE_CREATE_ENDPOINT_UNIT = void 0;
+exports.ATTRIBUTE_CREATE_ENDPOINT_IF_NOT_EXIST = exports.ATTRIBUTE_MODIFY_ATTR_INSTEAD = exports.ATTRIBUTE_ALARM_PRIORITY = exports.ATTRIBUTE_TICKET_PROCESS_ID = exports.ATTRIBUTE_TICKET_CONTEXT_ID = exports.ATTRIBUTE_GCHAT_MESSAGE = exports.ATTRIBUTE_GCHAT_SPACE = exports.ATTRIBUTE_PHONE_MESSAGE = exports.ATTRIBUTE_PHONE_NUMBER = exports.ATTRIBUTE_RESULT_NAME = exports.ATTRIBUTE_RESULT_TYPE = exports.ATTRIBUTE_MULTIPLE_MODELS = exports.ATTRIBUTE_AGGREGATE_EXECUTION_TIME = exports.ATTRIBUTE_TIMESERIES_VALUE_AT_START = exports.ATTRIBUTE_SEARCH_RELATIONS = exports.ATTRIBUTE_STRICT_DEPTH = exports.ATTRIBUTE_SEARCH_DEPTH = exports.ATTRIBUTE_TIMESERIES = exports.ATTRIBUTE_FILTER_VALUE = exports.ATTRIBUTE_TRACKING_METHOD = exports.ATTRIBUTE_LAST_EXECUTION_TIME = exports.ATTRIBUTE_VALUE_SEPARATOR = exports.ATTRIBUTE_SEPARATOR = exports.CATEGORY_ATTRIBUTE_ALGORITHM_INDEX_MAPPING = exports.CATEGORY_ATTRIBUTE_ANALYTIC_PARAMETERS = exports.CATEGORY_ATTRIBUTE_IO_DEPENDENCIES = exports.CATEGORY_ATTRIBUTE_TRIGGER_PARAMETERS = exports.CATEGORY_ATTRIBUTE_ENDPOINT_PARAMETERS = exports.CATEGORY_ATTRIBUTE_GCHAT_PARAMETERS = exports.CATEGORY_ATTRIBUTE_TWILIO_PARAMETERS = exports.CATEGORY_ATTRIBUTE_TRACKING_METHOD_PARAMETERS = exports.CATEGORY_ATTRIBUTE_RESULT_PARAMETERS = exports.CATEGORY_ATTRIBUTE_TICKET_LOCALIZATION_PARAMETERS = exports.CATEGORY_ATTRIBUTE_ALGORTHM_PARAMETERS = exports.TARGET_NODE_TYPES = exports.GROUP_RELATION_PREFIX = exports.ANALYTIC_INPUTS_TO_TRACKING_METHOD_RELATION = exports.ANALYTIC_INPUTS_TO_FOLLOWED_ENTITY_RELATION = exports.ANALYTIC_TO_CONFIG_RELATION = exports.ANALYTIC_TO_OUTPUTS_RELATION = exports.ANALYTIC_TO_INPUTS_RELATION = exports.ENTITY_TO_ANALYTIC_RELATION = exports.CONTEXT_TO_ENTITY_RELATION = exports.CONFIG_TYPE = exports.OUTPUTS_TYPE = exports.INPUTS_TYPE = exports.TRACKING_METHOD_TYPE = exports.ANALYTIC_TYPE = exports.ENTITY_TYPE = exports.CONTEXT_TYPE = void 0;
+exports.ENTITY_TYPES = exports.ANALYTIC_STATUS = exports.TRIGGER_TYPE = exports.TRACK_METHOD = exports.ANALYTIC_RESULT_TYPE = exports.ENDPOINT_NODE_TYPE = exports.CONTROL_ENDPOINT_RELATIONS = exports.ENDPOINT_RELATIONS = exports.ATTRIBUTE_ANALYTIC_PAST_EXECUTIONS = exports.ATTRIBUTE_TRIGGER_AT_START = exports.ATTRIBUTE_ANALYTIC_DESCRIPTION = exports.ATTRIBUTE_ANALYTIC_STATUS = exports.ATTRIBUTE_RESULT_CREATE_ATTRIBUTE_IF_NOT_EXIST = exports.ATTRIBUTE_RESULT_CATEGORY_NAME = exports.ATTRIBUTE_CREATE_ENDPOINT_UNIT = exports.ATTRIBUTE_CREATE_ENDPOINT_MAX_DAYS = void 0;
 exports.CONTEXT_TYPE = 'analysisContext';
 exports.ENTITY_TYPE = 'entity';
 exports.ANALYTIC_TYPE = 'analytic';
@@ -656,9 +671,12 @@ exports.ATTRIBUTE_GCHAT_MESSAGE = 'Google chat message';
 exports.ATTRIBUTE_TICKET_CONTEXT_ID = 'Ticket context id';
 exports.ATTRIBUTE_TICKET_PROCESS_ID = 'Ticket category id';
 exports.ATTRIBUTE_ALARM_PRIORITY = 'Alarm priority';
+exports.ATTRIBUTE_MODIFY_ATTR_INSTEAD = 'Modify attribute instead of current value';
 exports.ATTRIBUTE_CREATE_ENDPOINT_IF_NOT_EXIST = 'Create endpoint if not exist';
 exports.ATTRIBUTE_CREATE_ENDPOINT_MAX_DAYS = 'Number of days the timeseries are stored';
 exports.ATTRIBUTE_CREATE_ENDPOINT_UNIT = 'Unit of the endpoint';
+exports.ATTRIBUTE_RESULT_CATEGORY_NAME = 'Category name';
+exports.ATTRIBUTE_RESULT_CREATE_ATTRIBUTE_IF_NOT_EXIST = 'Create attribute if not exist';
 exports.ATTRIBUTE_ANALYTIC_STATUS = 'Status';
 exports.ATTRIBUTE_ANALYTIC_DESCRIPTION = 'Description';
 exports.ATTRIBUTE_TRIGGER_AT_START = 'Trigger at start';
@@ -697,6 +715,7 @@ exports.ENDPOINT_NODE_TYPE = 'BmsEndpoint';
     ANALYTIC_RESULT_TYPE["GCHAT_MESSAGE"] = "gChatMessage";
     ANALYTIC_RESULT_TYPE["GCHAT_ORGAN_CARD"] = "gChatOrganCard";
     ANALYTIC_RESULT_TYPE["GCHAT_PLATFORM_CARD"] = "gChatPlatformCard";
+    ANALYTIC_RESULT_TYPE["ATTRIBUTE_CREATE_OR_MOD"] = "attributeCreateOrModification";
 })(ANALYTIC_RESULT_TYPE = exports.ANALYTIC_RESULT_TYPE || (exports.ANALYTIC_RESULT_TYPE = {}));
 var TRACK_METHOD;
 (function(TRACK_METHOD) {
@@ -734,7 +753,7 @@ var ENTITY_TYPES;
 Object.defineProperty(exports, "__esModule", {
     value: true
 });
-exports.ALGORITHMS = exports.EXIT = exports.RANDOM_BOOLEAN = exports.RANDOM_BOOLEAN_NUMBER = exports.RANDOM_INTEGER = exports.RANDOM_NUMBER = exports.SUBTRACT_BY = exports.SUM = exports.SUBTRACT = exports.CURRENT_EPOCH_TIME = exports.CONV_NUMBER_TO_BOOLEAN = exports.CONV_BOOLEAN_TO_NUMBER = exports.IS_EMPTY = exports.EQUAL_TO = exports.STANDARD_DEVIATION = exports.DIFFERENCE_THRESHOLD = exports.NOT = exports.OR = exports.AND = exports.TIMESERIES_EDGE_SUBSTRACT = exports.TIMESERIES_SUM = exports.TIMESERIES_IS_EMPTY = exports.TIMESERIES_BOOLEAN_RATE = exports.TIMESERIES_TIME_WEIGHTED_AVERAGE = exports.TIMESERIES_AVERAGE = exports.TIMESERIES_THRESHOLD_ZSCORE = exports.AVERAGE = exports.THRESHOLD_BETWEEN_OUT = exports.THRESHOLD_BETWEEN_IN = exports.THRESHOLD_BELOW = exports.THRESHOLD_ABOVE = exports.MULTIPLY = exports.MULTIPLY_BY = exports.DIVIDE_BY = exports.DIVIDE = exports.COPY = exports.PUTVALUE = void 0;
+exports.ALGORITHMS = exports.ROUND_NUMBER = exports.CEIL_NUMBER = exports.FLOOR_NUMBER = exports.EXIT = exports.RANDOM_BOOLEAN = exports.RANDOM_BOOLEAN_NUMBER = exports.RANDOM_INTEGER = exports.RANDOM_NUMBER = exports.SUBTRACT_BY = exports.SUM = exports.SUBTRACT = exports.CURRENT_EPOCH_TIME = exports.CONV_NUMBER_TO_BOOLEAN = exports.CONV_BOOLEAN_TO_NUMBER = exports.IS_EMPTY = exports.EQUAL_TO = exports.STANDARD_DEVIATION = exports.DIFFERENCE_THRESHOLD = exports.NOT = exports.OR = exports.AND = exports.TIMESERIES_EDGE_SUBSTRACT = exports.TIMESERIES_SUM = exports.TIMESERIES_IS_EMPTY = exports.TIMESERIES_BOOLEAN_RATE = exports.TIMESERIES_TIME_WEIGHTED_AVERAGE = exports.TIMESERIES_MIN_VALUE = exports.TIMESERIES_MAX_VALUE = exports.TIMESERIES_AVERAGE = exports.TIMESERIES_THRESHOLD_ZSCORE = exports.AVERAGE = exports.THRESHOLD_BETWEEN_OUT = exports.THRESHOLD_BETWEEN_IN = exports.THRESHOLD_BELOW = exports.THRESHOLD_ABOVE = exports.MULTIPLY = exports.MULTIPLY_BY = exports.DIVIDE_BY = exports.DIVIDE = exports.COPY = exports.PUTVALUE = void 0;
 class Algorithm {
     constructor(name, description, inputTypes, outputType, requiredParams, run){
         this.name = name;
@@ -761,14 +780,18 @@ exports.PUTVALUE = new Algorithm('PUTVALUE', 'This algorithm returns the value s
 exports.COPY = new Algorithm('COPY', 'This algorithm returns the value of first input', [
     'number'
 ], 'number', [], (input)=>{
-    return input[0];
+    const flat = input.flat(Infinity);
+    if (flat.length === 0) throw new Error('No input provided');
+    return flat[0];
 });
 exports.DIVIDE = new Algorithm('DIVIDE', 'This algorithm returns the result of the division of the first input by the second input', [
     'number'
 ], 'number', [], (input)=>{
-    if (input.length < 2) throw new Error('Not enough inputs');
-    if (input[1] === 0) throw new Error('Division by zero');
-    return input[0] / input[1];
+    const flat = input.flat(Infinity);
+    if (flat.length === 0) throw new Error('No input provided');
+    if (flat.length < 2) throw new Error('Not enough inputs');
+    if (flat[1] === 0) throw new Error('Division by zero');
+    return flat[0] / flat[1];
 });
 exports.DIVIDE_BY = new Algorithm('DIVIDE_BY', 'This algorithm returns the result of the division of the first input by the value set by the user (p1)', [
     'number'
@@ -782,7 +805,9 @@ exports.DIVIDE_BY = new Algorithm('DIVIDE_BY', 'This algorithm returns the resul
     if (!params) throw new Error('No parameters provided');
     if (params['p1'] === 0) throw new Error('Division by zero');
     if (typeof params['p1'] !== 'number') throw new Error(`Invalid parameter type. Expected number, got ${typeof params['p1']}`);
-    return input[0] / params['p1'];
+    const flat = input.flat(Infinity);
+    if (flat.length === 0) throw new Error('No input provided');
+    return flat[0] / params['p1'];
 });
 exports.MULTIPLY_BY = new Algorithm('MULTIPLY_BY', 'This algorithm returns the result of the multiplication of the first input by the value set by the user (p1)', [
     'number'
@@ -795,13 +820,16 @@ exports.MULTIPLY_BY = new Algorithm('MULTIPLY_BY', 'This algorithm returns the r
 ], (input, params)=>{
     if (!params) throw new Error('No parameters provided');
     if (typeof params['p1'] !== 'number') throw new Error(`Invalid parameter type. Expected number, got ${typeof params['p1']}`);
-    return input[0] * params['p1'];
+    const flat = input.flat(Infinity);
+    if (flat.length === 0) throw new Error('No input provided');
+    return flat[0] * params['p1'];
 });
 exports.MULTIPLY = new Algorithm('MULTIPLY', 'This algorithm returns the result of the multiplication of the first input by the second input', [
     'number'
 ], 'number', [], (input)=>{
-    if (input.length < 2) throw new Error('Not enough inputs');
-    return input[0] * input[1];
+    const flat = input.flat(Infinity);
+    if (flat.length < 2) throw new Error('Not enough inputs');
+    return flat[0] * flat[1];
 });
 exports.THRESHOLD_ABOVE = new Algorithm('THRESHOLD_ABOVE', 'This algorithm returns true if the input is above the threshold set by the user', [
     'number'
@@ -815,7 +843,9 @@ exports.THRESHOLD_ABOVE = new Algorithm('THRESHOLD_ABOVE', 'This algorithm retur
     if (!params) throw new Error('No parameters provided');
     if (typeof params['p1'] !== 'number') throw new Error(`Invalid parameter type. Expected number, got ${typeof params['p1']}`);
     const treshold = params['p1'];
-    for (const n of input){
+    const flat = input.flat(Infinity);
+    if (flat.length === 0) throw new Error('No input provided');
+    for (const n of flat){
         if (n > treshold) return true;
     }
     return false;
@@ -832,7 +862,9 @@ exports.THRESHOLD_BELOW = new Algorithm('THRESHOLD_BELOW', 'This algorithm retur
     if (!params) throw new Error('No parameters provided');
     if (typeof params['p1'] !== 'number') throw new Error(`Invalid parameter type. Expected number, got ${typeof params['p1']}`);
     const treshold = params['p1'];
-    for (const n of input){
+    const flat = input.flat(Infinity);
+    if (flat.length === 0) throw new Error('No input provided');
+    for (const n of flat){
         if (n < treshold) return true;
     }
     return false;
@@ -858,7 +890,9 @@ exports.THRESHOLD_BETWEEN_IN = new Algorithm('THRESHOLD_BETWEEN_IN', 'This algor
     const p2 = params['p2'];
     const min = Math.min(p1, p2);
     const max = Math.max(p1, p2);
-    for (const n of input){
+    const flat = input.flat(Infinity);
+    if (flat.length === 0) throw new Error('No input provided');
+    for (const n of flat){
         if (n >= min && n <= max) return true;
     }
     return false;
@@ -884,7 +918,9 @@ exports.THRESHOLD_BETWEEN_OUT = new Algorithm('THRESHOLD_BETWEEN_OUT', 'This alg
     const p2 = params['p2'];
     const min = Math.min(p1, p2);
     const max = Math.max(p1, p2);
-    for (const n of input){
+    const flat = input.flat(Infinity);
+    if (flat.length === 0) throw new Error('No input provided');
+    for (const n of flat){
         if (n <= min || n >= max) return true;
     }
     return false;
@@ -892,7 +928,9 @@ exports.THRESHOLD_BETWEEN_OUT = new Algorithm('THRESHOLD_BETWEEN_OUT', 'This alg
 exports.AVERAGE = new Algorithm('AVERAGE', 'This algorithm returns the average of the inputs', [
     'number'
 ], 'number', [], (input)=>{
-    return input.reduce((acc, current)=>acc + current, 0) / input.length;
+    const flat = input.flat(Infinity);
+    if (flat.length === 0) throw new Error('No input provided');
+    return flat.reduce((acc, current)=>acc + current, 0) / flat.length;
 });
 exports.TIMESERIES_THRESHOLD_ZSCORE = new Algorithm('TIMESERIES_THRESHOLD_ZSCORE', `This algorithm is used to detect anomalies in a timeseries. 
    The Z-score is a measure of how many standard deviations an element is from the mean.
@@ -925,6 +963,20 @@ exports.TIMESERIES_AVERAGE = new Algorithm('TIMESERIES_AVERAGE', 'This algorithm
     const dataInput = input.reduce((acc, curr)=>acc.concat(...curr), []);
     if (dataInput.length === 0) throw new Error('Timeseries is empty');
     return dataInput.reduce((acc, current)=>acc + current.value, 0) / dataInput.length;
+});
+exports.TIMESERIES_MAX_VALUE = new Algorithm('TIMESERIES_MAX_VALUE', 'This algorithm returns the maximum value of the timeseries', [
+    'Timeseries'
+], 'number', [], (input)=>{
+    const dataInput = input.reduce((acc, curr)=>acc.concat(...curr), []);
+    if (dataInput.length === 0) throw new Error('Timeseries is empty');
+    return dataInput.reduce((max, current)=>Math.max(max, current.value), -Infinity);
+});
+exports.TIMESERIES_MIN_VALUE = new Algorithm('TIMESERIES_MIN_VALUE', 'This algorithm returns the minimum value of the timeseries', [
+    'Timeseries'
+], 'number', [], (input)=>{
+    const dataInput = input.reduce((acc, curr)=>acc.concat(...curr), []);
+    if (dataInput.length === 0) throw new Error('Timeseries is empty');
+    return dataInput.reduce((min, current)=>Math.min(min, current.value), Infinity);
 });
 exports.TIMESERIES_TIME_WEIGHTED_AVERAGE = new Algorithm('TIMESERIES_TIME_WEIGHTED_AVERAGE', 'This algorithm calculates the time-weighted average value of a timeseries. It takes into account the time intervals between successive data points to compute the average.', [
     'Timeseries'
@@ -1004,17 +1056,23 @@ exports.TIMESERIES_EDGE_SUBSTRACT = new Algorithm('TIMESERIES_EDGE_SUBSTRACT', '
 exports.AND = new Algorithm('AND', 'This algorithm returns true if all the inputs are true', [
     'boolean'
 ], 'boolean', [], (input)=>{
-    return !input.includes(false);
+    const flat = input.flat(Infinity);
+    if (flat.length === 0) throw new Error('No input provided');
+    return !flat.includes(false);
 });
 exports.OR = new Algorithm('OR', 'This algorithm returns true if at least one of the inputs is true', [
     'boolean'
 ], 'boolean', [], (input)=>{
-    return input.includes(true);
+    const flat = input.flat(Infinity);
+    if (flat.length === 0) throw new Error('No input provided');
+    return flat.includes(true);
 });
 exports.NOT = new Algorithm('NOT', 'This algorithm returns true if all the inputs are false', [
     'boolean'
 ], 'boolean', [], (input)=>{
-    return !input.includes(true);
+    const flat = input.flat(Infinity);
+    if (flat.length === 0) throw new Error('No input provided');
+    return !flat.includes(true);
 });
 exports.DIFFERENCE_THRESHOLD = new Algorithm('DIFFERENCE_THRESHOLD', 'This algorithm returns true if the difference between the first and any other input is above the threshold set by the user', [
     'number'
@@ -1028,8 +1086,9 @@ exports.DIFFERENCE_THRESHOLD = new Algorithm('DIFFERENCE_THRESHOLD', 'This algor
     if (!params) throw new Error('No parameters provided');
     if (typeof params['p1'] !== 'number') throw new Error(`Invalid p1 parameter type. Expected number, got ${typeof params['p1']}`);
     const treshold = params['p1'];
-    const first = input[0];
-    for (const n of input){
+    const flat = input.flat(Infinity);
+    const first = flat[0];
+    for (const n of flat){
         if (Math.abs(n - first) > treshold) return true;
     }
     return false;
@@ -1037,9 +1096,10 @@ exports.DIFFERENCE_THRESHOLD = new Algorithm('DIFFERENCE_THRESHOLD', 'This algor
 exports.STANDARD_DEVIATION = new Algorithm('STANDARD_DEVIATION', 'This algorithm returns the standard deviation of the inputs', [
     'number'
 ], 'number', [], (input)=>{
-    const n = input.length;
-    const mean = input.reduce((a, b)=>a + b) / n;
-    return Math.sqrt(input.map((x)=>Math.pow(x - mean, 2)).reduce((a, b)=>a + b) / n);
+    const flat = input.flat(Infinity);
+    const n = flat.length;
+    const mean = flat.reduce((a, b)=>a + b) / n;
+    return Math.sqrt(flat.map((x)=>Math.pow(x - mean, 2)).reduce((a, b)=>a + b) / n);
 });
 exports.EQUAL_TO = new Algorithm('EQUAL_TO', 'This algorithm returns true if all inputs are equal to the parameter', [
     'number',
@@ -1052,8 +1112,10 @@ exports.EQUAL_TO = new Algorithm('EQUAL_TO', 'This algorithm returns true if all
         description: 'the value to compare to'
     }
 ], (input, params)=>{
+    const flat = input.flat(Infinity);
+    if (flat.length === 0) throw new Error('No input provided');
     if (!params) throw new Error('No parameters provided');
-    for (const i of input){
+    for (const i of flat){
         if (i !== params['p1']) return false;
     }
     return true;
@@ -1063,17 +1125,22 @@ exports.IS_EMPTY = new Algorithm('IS_EMPTY', 'This algorithm returns true if the
     'string',
     'boolean'
 ], 'boolean', [], (input)=>{
-    return input.length === 0;
+    const flat = input.flat(Infinity);
+    return flat.length === 0;
 });
 exports.CONV_BOOLEAN_TO_NUMBER = new Algorithm('CONV_BOOLEAN_TO_NUMBER', 'This algorithm converts a boolean to a number. True becomes 1, false becomes 0', [
     'boolean'
 ], 'number', [], (input)=>{
-    return input[0] ? 1 : 0;
+    const flat = input.flat(Infinity);
+    if (flat.length === 0) throw new Error('No input provided');
+    return flat[0] ? 1 : 0;
 });
 exports.CONV_NUMBER_TO_BOOLEAN = new Algorithm('CONV_NUMBER_TO_BOOLEAN', 'This algorithm converts a number to a boolean (0 is false, everything else is true)', [
     'number'
 ], 'boolean', [], (input)=>{
-    return input[0] !== 0;
+    const flat = input.flat(Infinity);
+    if (flat.length === 0) throw new Error('No input provided');
+    return flat[0] !== 0;
 });
 exports.CURRENT_EPOCH_TIME = new Algorithm('CURRENT_EPOCH_TIME', 'This algorithm returns the current epoch time', [], 'number', [], // eslint-disable-next-line @typescript-eslint/no-unused-vars
 (input)=>{
@@ -1082,12 +1149,15 @@ exports.CURRENT_EPOCH_TIME = new Algorithm('CURRENT_EPOCH_TIME', 'This algorithm
 exports.SUBTRACT = new Algorithm('SUBTRACT', 'This algorithm returns the result of the subtraction of the first input by the second input', [
     'number'
 ], 'number', [], (input)=>{
-    return input[0] - input[1];
+    const flat = input.flat(Infinity);
+    if (flat.length < 2) throw new Error('Not enough inputs');
+    return flat[0] - flat[1];
 });
 exports.SUM = new Algorithm('SUM', 'This algorithm returns the result of the sum of the inputs', [
     'number'
 ], 'number', [], (input)=>{
-    return input.reduce((acc, current)=>acc + current, 0);
+    const flat = input.flat(Infinity);
+    return flat.reduce((acc, current)=>acc + current, 0);
 });
 exports.SUBTRACT_BY = new Algorithm('SUBTRACT_BY', 'This algorithm returns the result of the subtraction of the first input by the value set by the user (p1)', [
     'number'
@@ -1100,7 +1170,9 @@ exports.SUBTRACT_BY = new Algorithm('SUBTRACT_BY', 'This algorithm returns the r
 ], (input, params)=>{
     if (!params) throw new Error('No parameters provided');
     if (typeof params['p1'] !== 'number') throw new Error(`Invalid p1 parameter type. Expected number, got ${typeof params['p1']}`);
-    return input[0] - params['p1'];
+    const flat = input.flat(Infinity);
+    if (flat.length === 0) throw new Error('No input provided');
+    return flat[0] - params['p1'];
 });
 exports.RANDOM_NUMBER = new Algorithm('RANDOM_NUMBER', 'This algorithm returns a random number between the two values set by the user', [
     'number'
@@ -1147,7 +1219,30 @@ exports.RANDOM_BOOLEAN = new Algorithm('RANDOM_BOOLEAN', 'This algorithm returns
 exports.EXIT = new Algorithm('EXIT', 'This algorithm is used to stop the execution of the workflow if the first input is true', [
     'boolean'
 ], 'void', [], (input)=>{
-    return input[0];
+    const flat = input.flat(Infinity);
+    if (flat.length === 0) throw new Error('No input provided');
+    return flat[0];
+});
+exports.FLOOR_NUMBER = new Algorithm('FLOOR_NUMBER', 'This algorithm returns the largest integer less than or equal to a given number', [
+    'number'
+], 'number', [], (input)=>{
+    const flat = input.flat(Infinity);
+    if (flat.length === 0) throw new Error('No input provided');
+    return Math.floor(flat[0]);
+});
+exports.CEIL_NUMBER = new Algorithm('CEIL_NUMBER', 'This algorithm returns the smallest integer greater than or equal to a given number', [
+    'number'
+], 'number', [], (input)=>{
+    const flat = input.flat(Infinity);
+    if (flat.length === 0) throw new Error('No input provided');
+    return Math.ceil(flat[0]);
+});
+exports.ROUND_NUMBER = new Algorithm('ROUND_NUMBER', 'This algorithm returns the value of a number rounded to the nearest integer', [
+    'number'
+], 'number', [], (input)=>{
+    const flat = input.flat(Infinity);
+    if (flat.length === 0) throw new Error('No input provided');
+    return Math.round(flat[0]);
 });
 exports.ALGORITHMS = {
     PUTVALUE: exports.PUTVALUE,
@@ -1164,6 +1259,8 @@ exports.ALGORITHMS = {
     TIMESERIES_THRESHOLD_ZSCORE: exports.TIMESERIES_THRESHOLD_ZSCORE,
     TIMESERIES_IS_EMPTY: exports.TIMESERIES_IS_EMPTY,
     TIMESERIES_AVERAGE: exports.TIMESERIES_AVERAGE,
+    TIMESERIES_MAX_VALUE: exports.TIMESERIES_MAX_VALUE,
+    TIMESERIES_MIN_VALUE: exports.TIMESERIES_MIN_VALUE,
     TIMESERIES_TIME_WEIGHTED_AVERAGE: exports.TIMESERIES_TIME_WEIGHTED_AVERAGE,
     TIMESERIES_SUM: exports.TIMESERIES_SUM,
     TIMESERIES_BOOLEAN_RATE: exports.TIMESERIES_BOOLEAN_RATE,
@@ -1185,7 +1282,10 @@ exports.ALGORITHMS = {
     RANDOM_BOOLEAN_NUMBER: exports.RANDOM_BOOLEAN_NUMBER,
     RANDOM_BOOLEAN: exports.RANDOM_BOOLEAN,
     RANDOM_INTEGER: exports.RANDOM_INTEGER,
-    EXIT: exports.EXIT
+    EXIT: exports.EXIT,
+    FLOOR_NUMBER: exports.FLOOR_NUMBER,
+    CEIL_NUMBER: exports.CEIL_NUMBER,
+    ROUND_NUMBER: exports.ROUND_NUMBER
 };
 
 },{}],"lvmoz":[function(require,module,exports,__globalThis) {
@@ -3203,20 +3303,24 @@ var singleton$1 = null;
     ]);
     return SystemZone;
 }(Zone);
-var dtfCache = {};
-function makeDTF(zone) {
-    if (!dtfCache[zone]) dtfCache[zone] = new Intl.DateTimeFormat("en-US", {
-        hour12: false,
-        timeZone: zone,
-        year: "numeric",
-        month: "2-digit",
-        day: "2-digit",
-        hour: "2-digit",
-        minute: "2-digit",
-        second: "2-digit",
-        era: "short"
-    });
-    return dtfCache[zone];
+var dtfCache = new Map();
+function makeDTF(zoneName) {
+    var dtf = dtfCache.get(zoneName);
+    if (dtf === undefined) {
+        dtf = new Intl.DateTimeFormat("en-US", {
+            hour12: false,
+            timeZone: zoneName,
+            year: "numeric",
+            month: "2-digit",
+            day: "2-digit",
+            hour: "2-digit",
+            minute: "2-digit",
+            second: "2-digit",
+            era: "short"
+        });
+        dtfCache.set(zoneName, dtf);
+    }
+    return dtf;
 }
 var typeToPos = {
     year: 0,
@@ -3250,7 +3354,7 @@ function partsOffset(dtf, date) {
     }
     return filled;
 }
-var ianaZoneCache = {};
+var ianaZoneCache = new Map();
 /**
  * A zone identified by an IANA identifier, like America/New_York
  * @implements {Zone}
@@ -3260,15 +3364,16 @@ var ianaZoneCache = {};
    * @param {string} name - Zone name
    * @return {IANAZone}
    */ IANAZone.create = function create(name) {
-        if (!ianaZoneCache[name]) ianaZoneCache[name] = new IANAZone(name);
-        return ianaZoneCache[name];
+        var zone = ianaZoneCache.get(name);
+        if (zone === undefined) ianaZoneCache.set(name, zone = new IANAZone(name));
+        return zone;
     } /**
    * Reset local caches. Should only be necessary in testing scenarios.
    * @return {void}
    */ ;
     IANAZone.resetCache = function resetCache() {
-        ianaZoneCache = {};
-        dtfCache = {};
+        ianaZoneCache.clear();
+        dtfCache.clear();
     } /**
    * Returns whether the provided string is a valid specifier. This only checks the string's format, not that the specifier identifies a known zone; see isValidZone for that.
    * @param {string} s - The string to check validity on
@@ -3338,6 +3443,7 @@ var ianaZoneCache = {};
    * @return {number}
    */ ;
     _proto.offset = function offset(ts) {
+        if (!this.valid) return NaN;
         var date = new Date(ts);
         if (isNaN(date)) return NaN;
         var dtf = makeDTF(this.name);
@@ -3420,35 +3526,35 @@ function getCachedLF(locString, opts) {
     }
     return dtf;
 }
-var intlDTCache = {};
+var intlDTCache = new Map();
 function getCachedDTF(locString, opts) {
     if (opts === void 0) opts = {};
     var key = JSON.stringify([
         locString,
         opts
     ]);
-    var dtf = intlDTCache[key];
-    if (!dtf) {
+    var dtf = intlDTCache.get(key);
+    if (dtf === undefined) {
         dtf = new Intl.DateTimeFormat(locString, opts);
-        intlDTCache[key] = dtf;
+        intlDTCache.set(key, dtf);
     }
     return dtf;
 }
-var intlNumCache = {};
+var intlNumCache = new Map();
 function getCachedINF(locString, opts) {
     if (opts === void 0) opts = {};
     var key = JSON.stringify([
         locString,
         opts
     ]);
-    var inf = intlNumCache[key];
-    if (!inf) {
+    var inf = intlNumCache.get(key);
+    if (inf === undefined) {
         inf = new Intl.NumberFormat(locString, opts);
-        intlNumCache[key] = inf;
+        intlNumCache.set(key, inf);
     }
     return inf;
 }
-var intlRelCache = {};
+var intlRelCache = new Map();
 function getCachedRTF(locString, opts) {
     if (opts === void 0) opts = {};
     var _opts = opts;
@@ -3458,10 +3564,10 @@ function getCachedRTF(locString, opts) {
         locString,
         cacheKeyOpts
     ]);
-    var inf = intlRelCache[key];
-    if (!inf) {
+    var inf = intlRelCache.get(key);
+    if (inf === undefined) {
         inf = new Intl.RelativeTimeFormat(locString, opts);
-        intlRelCache[key] = inf;
+        intlRelCache.set(key, inf);
     }
     return inf;
 }
@@ -3473,14 +3579,25 @@ function systemLocale() {
         return sysLocaleCache;
     }
 }
-var weekInfoCache = {};
+var intlResolvedOptionsCache = new Map();
+function getCachedIntResolvedOptions(locString) {
+    var opts = intlResolvedOptionsCache.get(locString);
+    if (opts === undefined) {
+        opts = new Intl.DateTimeFormat(locString).resolvedOptions();
+        intlResolvedOptionsCache.set(locString, opts);
+    }
+    return opts;
+}
+var weekInfoCache = new Map();
 function getCachedWeekInfo(locString) {
-    var data = weekInfoCache[locString];
+    var data = weekInfoCache.get(locString);
     if (!data) {
         var locale = new Intl.Locale(locString);
         // browsers currently implement this as a property, but spec says it should be a getter function
         data = "getWeekInfo" in locale ? locale.getWeekInfo() : locale.weekInfo;
-        weekInfoCache[locString] = data;
+        // minimalDays was removed from WeekInfo: https://github.com/tc39/proposal-intl-locale-info/issues/86
+        if (!("minimalDays" in data)) data = _extends({}, fallbackWeekSettings, data);
+        weekInfoCache.set(locString, data);
     }
     return data;
 }
@@ -3551,7 +3668,7 @@ function listStuff(loc, length, englishFn, intlFn) {
 }
 function supportsFastNumbers(loc) {
     if (loc.numberingSystem && loc.numberingSystem !== "latn") return false;
-    else return loc.numberingSystem === "latn" || !loc.locale || loc.locale.startsWith("en") || new Intl.DateTimeFormat(loc.intl).resolvedOptions().numberingSystem === "latn";
+    else return loc.numberingSystem === "latn" || !loc.locale || loc.locale.startsWith("en") || getCachedIntResolvedOptions(loc.locale).numberingSystem === "latn";
 }
 /**
  * @private
@@ -3707,9 +3824,11 @@ var fallbackWeekSettings = {
     };
     Locale.resetCache = function resetCache() {
         sysLocaleCache = null;
-        intlDTCache = {};
-        intlNumCache = {};
-        intlRelCache = {};
+        intlDTCache.clear();
+        intlNumCache.clear();
+        intlRelCache.clear();
+        intlResolvedOptionsCache.clear();
+        weekInfoCache.clear();
     };
     Locale.fromObject = function fromObject(_temp) {
         var _ref2 = _temp === void 0 ? {} : _temp, locale = _ref2.locale, numberingSystem = _ref2.numberingSystem, outputCalendar = _ref2.outputCalendar, weekSettings = _ref2.weekSettings;
@@ -3761,15 +3880,25 @@ var fallbackWeekSettings = {
         var _this2 = this;
         if (format === void 0) format = false;
         return listStuff(this, length, months, function() {
+            // Workaround for "ja" locale: formatToParts does not label all parts of the month
+            // as "month" and for this locale there is no difference between "format" and "non-format".
+            // As such, just use format() instead of formatToParts() and take the whole string
+            var monthSpecialCase = _this2.intl === "ja" || _this2.intl.startsWith("ja-");
+            format &= !monthSpecialCase;
             var intl = format ? {
                 month: length,
                 day: "numeric"
             } : {
                 month: length
             }, formatStr = format ? "format" : "standalone";
-            if (!_this2.monthsCache[formatStr][length]) _this2.monthsCache[formatStr][length] = mapMonths(function(dt) {
-                return _this2.extract(dt, intl, "month");
-            });
+            if (!_this2.monthsCache[formatStr][length]) {
+                var mapper = !monthSpecialCase ? function(dt) {
+                    return _this2.extract(dt, intl, "month");
+                } : function(dt) {
+                    return _this2.dtFormatter(dt, intl).format();
+                };
+                _this2.monthsCache[formatStr][length] = mapMonths(mapper);
+            }
             return _this2.monthsCache[formatStr][length];
         });
     };
@@ -3855,7 +3984,7 @@ var fallbackWeekSettings = {
         return getCachedLF(this.intl, opts);
     };
     _proto4.isEnglish = function isEnglish() {
-        return this.locale === "en" || this.locale.toLowerCase() === "en-us" || new Intl.DateTimeFormat(this.intl).resolvedOptions().locale.startsWith("en-us");
+        return this.locale === "en" || this.locale.toLowerCase() === "en-us" || getCachedIntResolvedOptions(this.intl).locale.startsWith("en-us");
     };
     _proto4.getWeekSettings = function getWeekSettings() {
         if (this.weekSettings) return this.weekSettings;
@@ -4204,17 +4333,25 @@ function parseDigits(str) {
     } else return value;
 }
 // cache of {numberingSystem: {append: regex}}
-var digitRegexCache = {};
+var digitRegexCache = new Map();
 function resetDigitRegexCache() {
-    digitRegexCache = {};
+    digitRegexCache.clear();
 }
 function digitRegex(_ref, append) {
     var numberingSystem = _ref.numberingSystem;
     if (append === void 0) append = "";
     var ns = numberingSystem || "latn";
-    if (!digitRegexCache[ns]) digitRegexCache[ns] = {};
-    if (!digitRegexCache[ns][append]) digitRegexCache[ns][append] = new RegExp("" + numberingSystems[ns] + append);
-    return digitRegexCache[ns][append];
+    var appendCache = digitRegexCache.get(ns);
+    if (appendCache === undefined) {
+        appendCache = new Map();
+        digitRegexCache.set(ns, appendCache);
+    }
+    var regex = appendCache.get(append);
+    if (regex === undefined) {
+        regex = new RegExp("" + numberingSystems[ns] + append);
+        appendCache.set(append, regex);
+    }
+    return regex;
 }
 var now = function now() {
     return Date.now();
@@ -4596,10 +4733,23 @@ function parseMillis(fraction) {
         return Math.floor(f);
     }
 }
-function roundTo(number, digits, towardZero) {
-    if (towardZero === void 0) towardZero = false;
-    var factor = Math.pow(10, digits), rounder = towardZero ? Math.trunc : Math.round;
-    return rounder(number * factor) / factor;
+function roundTo(number, digits, rounding) {
+    if (rounding === void 0) rounding = "round";
+    var factor = Math.pow(10, digits);
+    switch(rounding){
+        case "expand":
+            return number > 0 ? Math.ceil(number * factor) / factor : Math.floor(number * factor) / factor;
+        case "trunc":
+            return Math.trunc(number * factor) / factor;
+        case "round":
+            return Math.round(number * factor) / factor;
+        case "floor":
+            return Math.floor(number * factor) / factor;
+        case "ceil":
+            return Math.ceil(number * factor) / factor;
+        default:
+            throw new RangeError("Value rounding " + rounding + " is out of range");
+    }
 }
 // DATE BASICS
 function isLeapYear(year) {
@@ -4686,7 +4836,7 @@ function signedOffset(offHourStr, offMinuteStr) {
 // COERCION
 function asNumber(value) {
     var numericValue = Number(value);
-    if (typeof value === "boolean" || value === "" || Number.isNaN(numericValue)) throw new InvalidArgumentError("Invalid unit value " + value);
+    if (typeof value === "boolean" || value === "" || !Number.isFinite(numericValue)) throw new InvalidArgumentError("Invalid unit value " + value);
     return numericValue;
 }
 function normalizeObject(obj, normalizer) {
@@ -5003,9 +5153,10 @@ var _macroTokenToFormatOpts = {
         for(var i = 0; i < fmt.length; i++){
             var c = fmt.charAt(i);
             if (c === "'") {
-                if (currentFull.length > 0) splits.push({
+                // turn '' into a literal signal quote instead of just skipping the empty literal
+                if (currentFull.length > 0 || bracketed) splits.push({
                     literal: bracketed || /^\s+$/.test(currentFull),
-                    val: currentFull
+                    val: currentFull === "" ? "'" : currentFull
                 });
                 current = null;
                 currentFull = "";
@@ -5058,12 +5209,14 @@ var _macroTokenToFormatOpts = {
     _proto.resolvedOptions = function resolvedOptions(dt, opts) {
         return this.dtFormatter(dt, opts).resolvedOptions();
     };
-    _proto.num = function num(n, p) {
+    _proto.num = function num(n, p, signDisplay) {
         if (p === void 0) p = 0;
+        if (signDisplay === void 0) signDisplay = undefined;
         // we get some perf out of doing this here, annoyingly
         if (this.opts.forceSimple) return padStart(n, p);
         var opts = _extends({}, this.opts);
         if (p > 0) opts.padTo = p;
+        if (signDisplay) opts.signDisplay = signDisplay;
         return this.loc.numberFormatter(opts).format(n);
     };
     _proto.formatDateTimeFromString = function formatDateTimeFromString(dt, fmt) {
@@ -5318,40 +5471,53 @@ var _macroTokenToFormatOpts = {
     };
     _proto.formatDurationFromString = function formatDurationFromString(dur, fmt) {
         var _this2 = this;
+        var invertLargest = this.opts.signMode === "negativeLargestOnly" ? -1 : 1;
         var tokenToField = function tokenToField(token) {
             switch(token[0]){
                 case "S":
-                    return "millisecond";
+                    return "milliseconds";
                 case "s":
-                    return "second";
+                    return "seconds";
                 case "m":
-                    return "minute";
+                    return "minutes";
                 case "h":
-                    return "hour";
+                    return "hours";
                 case "d":
-                    return "day";
+                    return "days";
                 case "w":
-                    return "week";
+                    return "weeks";
                 case "M":
-                    return "month";
+                    return "months";
                 case "y":
-                    return "year";
+                    return "years";
                 default:
                     return null;
             }
-        }, tokenToString = function tokenToString(lildur) {
+        }, tokenToString = function tokenToString(lildur, info) {
             return function(token) {
                 var mapped = tokenToField(token);
-                if (mapped) return _this2.num(lildur.get(mapped), token.length);
-                else return token;
+                if (mapped) {
+                    var inversionFactor = info.isNegativeDuration && mapped !== info.largestUnit ? invertLargest : 1;
+                    var signDisplay;
+                    if (_this2.opts.signMode === "negativeLargestOnly" && mapped !== info.largestUnit) signDisplay = "never";
+                    else if (_this2.opts.signMode === "all") signDisplay = "always";
+                    else // "auto" and "negative" are the same, but "auto" has better support
+                    signDisplay = "auto";
+                    return _this2.num(lildur.get(mapped) * inversionFactor, token.length, signDisplay);
+                } else return token;
             };
         }, tokens = Formatter.parseFormat(fmt), realTokens = tokens.reduce(function(found, _ref) {
             var literal = _ref.literal, val = _ref.val;
             return literal ? found : found.concat(val);
         }, []), collapsed = dur.shiftTo.apply(dur, realTokens.map(tokenToField).filter(function(t) {
             return t;
-        }));
-        return stringifyTokens(tokens, tokenToString(collapsed));
+        })), durationInfo = {
+            isNegativeDuration: collapsed < 0,
+            // this relies on "collapsed" being based on "shiftTo", which builds up the object
+            // in order
+            largestUnit: Object.keys(collapsed.values)[0]
+        };
+        return stringifyTokens(tokens, tokenToString(collapsed, durationInfo));
     };
     return Formatter;
 }();
@@ -5419,11 +5585,11 @@ function simpleParse() {
     };
 }
 // ISO and SQL parsing
-var offsetRegex = /(?:(Z)|([+-]\d\d)(?::?(\d\d))?)/;
+var offsetRegex = /(?:([Zz])|([+-]\d\d)(?::?(\d\d))?)/;
 var isoExtendedZone = "(?:" + offsetRegex.source + "?(?:\\[(" + ianaRegex.source + ")\\])?)?";
 var isoTimeBaseRegex = /(\d\d)(?::?(\d\d)(?::?(\d\d)(?:[.,](\d{1,30}))?)?)?/;
 var isoTimeRegex = RegExp("" + isoTimeBaseRegex.source + isoExtendedZone);
-var isoTimeExtensionRegex = RegExp("(?:T" + isoTimeRegex.source + ")?");
+var isoTimeExtensionRegex = RegExp("(?:[Tt]" + isoTimeRegex.source + ")?");
 var isoYmdRegex = /([+-]\d{6}|\d{4})(?:-?(\d\d)(?:-?(\d\d))?)?/;
 var isoWeekRegex = /(\d{4})-?W(\d\d)(?:-?(\d))?/;
 var isoOrdinalRegex = /(\d{4})-?(\d{3})/;
@@ -6003,9 +6169,13 @@ function removeZeroes(vals) {
    * @param {string} fmt - the format string
    * @param {Object} opts - options
    * @param {boolean} [opts.floor=true] - floor numerical values
+   * @param {'negative'|'all'|'negativeLargestOnly'} [opts.signMode=negative] - How to handle signs
    * @example Duration.fromObject({ years: 1, days: 6, seconds: 2 }).toFormat("y d s") //=> "1 6 2"
    * @example Duration.fromObject({ years: 1, days: 6, seconds: 2 }).toFormat("yy dd sss") //=> "01 06 002"
    * @example Duration.fromObject({ years: 1, days: 6, seconds: 2 }).toFormat("M S") //=> "12 518402000"
+   * @example Duration.fromObject({ days: 6, seconds: 2 }).toFormat("d s", { signMode: "all" }) //=> "+6 +2"
+   * @example Duration.fromObject({ days: -6, seconds: -2 }).toFormat("d s", { signMode: "all" }) //=> "-6 -2"
+   * @example Duration.fromObject({ days: -6, seconds: -2 }).toFormat("d s", { signMode: "negativeLargestOnly" }) //=> "-6 2"
    * @return {string}
    */ _proto.toFormat = function toFormat(fmt, opts) {
         if (opts === void 0) opts = {};
@@ -6020,21 +6190,24 @@ function removeZeroes(vals) {
    * @see https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/NumberFormat/NumberFormat#options
    * @param {Object} opts - Formatting options. Accepts the same keys as the options parameter of the native `Intl.NumberFormat` constructor, as well as `listStyle`.
    * @param {string} [opts.listStyle='narrow'] - How to format the merged list. Corresponds to the `style` property of the options parameter of the native `Intl.ListFormat` constructor.
+   * @param {boolean} [opts.showZeros=true] - Show all units previously used by the duration even if they are zero
    * @example
    * ```js
-   * var dur = Duration.fromObject({ days: 1, hours: 5, minutes: 6 })
-   * dur.toHuman() //=> '1 day, 5 hours, 6 minutes'
-   * dur.toHuman({ listStyle: "long" }) //=> '1 day, 5 hours, and 6 minutes'
-   * dur.toHuman({ unitDisplay: "short" }) //=> '1 day, 5 hr, 6 min'
+   * var dur = Duration.fromObject({ months: 1, weeks: 0, hours: 5, minutes: 6 })
+   * dur.toHuman() //=> '1 month, 0 weeks, 5 hours, 6 minutes'
+   * dur.toHuman({ listStyle: "long" }) //=> '1 month, 0 weeks, 5 hours, and 6 minutes'
+   * dur.toHuman({ unitDisplay: "short" }) //=> '1 mth, 0 wks, 5 hr, 6 min'
+   * dur.toHuman({ showZeros: false }) //=> '1 month, 5 hours, 6 minutes'
    * ```
    */ ;
     _proto.toHuman = function toHuman(opts) {
         var _this = this;
         if (opts === void 0) opts = {};
         if (!this.isValid) return INVALID$2;
+        var showZeros = opts.showZeros !== false;
         var l = orderedUnits$1.map(function(unit) {
             var val = _this.values[unit];
-            if (isUndefined(val)) return null;
+            if (isUndefined(val) || val === 0 && !showZeros) return null;
             return _this.loc.numberFormatter(_extends({
                 style: "unit",
                 unitDisplay: "long"
@@ -6334,6 +6507,17 @@ function removeZeroes(vals) {
         }
         return clone$1(this, {
             values: negated
+        }, true);
+    } /**
+   * Removes all units with values equal to 0 from this Duration.
+   * @example Duration.fromObject({ years: 2, days: 0, hours: 0, minutes: 0 }).removeZeros().toObject() //=> { years: 2 }
+   * @return {Duration}
+   */ ;
+    _proto.removeZeros = function removeZeros() {
+        if (!this.isValid) return this;
+        var vals = removeZeroes(this.values);
+        return clone$1(this, {
+            values: vals
         }, true);
     } /**
    * Get the years.
@@ -6764,8 +6948,11 @@ function validateStartEnd(start, end) {
         var s = this.s < other.s ? this.s : other.s, e = this.e > other.e ? this.e : other.e;
         return Interval.fromDateTimes(s, e);
     } /**
-   * Merge an array of Intervals into a equivalent minimal set of Intervals.
+   * Merge an array of Intervals into an equivalent minimal set of Intervals.
    * Combines overlapping and adjacent Intervals.
+   * The resulting array will contain the Intervals in ascending order, that is, starting with the earliest Interval
+   * and ending with the latest.
+   *
    * @param {Array} intervals
    * @return {Array}
    */ ;
@@ -6956,6 +7143,12 @@ function validateStartEnd(start, end) {
             key: "end",
             get: function get() {
                 return this.isValid ? this.e : null;
+            }
+        },
+        {
+            key: "lastDateTime",
+            get: function get() {
+                return this.isValid ? this.e ? this.e.minus(1) : null : null;
             }
         },
         {
@@ -7857,35 +8050,52 @@ function toTechFormat(dt, format, allowZ) {
         forceSimple: true
     }).formatDateTimeFromString(dt, format) : null;
 }
-function _toISODate(o, extended) {
+function _toISODate(o, extended, precision) {
     var longFormat = o.c.year > 9999 || o.c.year < 0;
     var c = "";
     if (longFormat && o.c.year >= 0) c += "+";
     c += padStart(o.c.year, longFormat ? 6 : 4);
+    if (precision === "year") return c;
     if (extended) {
         c += "-";
         c += padStart(o.c.month);
+        if (precision === "month") return c;
         c += "-";
-        c += padStart(o.c.day);
     } else {
         c += padStart(o.c.month);
-        c += padStart(o.c.day);
+        if (precision === "month") return c;
     }
+    c += padStart(o.c.day);
     return c;
 }
-function _toISOTime(o, extended, suppressSeconds, suppressMilliseconds, includeOffset, extendedZone) {
-    var c = padStart(o.c.hour);
-    if (extended) {
-        c += ":";
-        c += padStart(o.c.minute);
-        if (o.c.millisecond !== 0 || o.c.second !== 0 || !suppressSeconds) c += ":";
-    } else c += padStart(o.c.minute);
-    if (o.c.millisecond !== 0 || o.c.second !== 0 || !suppressSeconds) {
-        c += padStart(o.c.second);
-        if (o.c.millisecond !== 0 || !suppressMilliseconds) {
-            c += ".";
-            c += padStart(o.c.millisecond, 3);
-        }
+function _toISOTime(o, extended, suppressSeconds, suppressMilliseconds, includeOffset, extendedZone, precision) {
+    var showSeconds = !suppressSeconds || o.c.millisecond !== 0 || o.c.second !== 0, c = "";
+    switch(precision){
+        case "day":
+        case "month":
+        case "year":
+            break;
+        default:
+            c += padStart(o.c.hour);
+            if (precision === "hour") break;
+            if (extended) {
+                c += ":";
+                c += padStart(o.c.minute);
+                if (precision === "minute") break;
+                if (showSeconds) {
+                    c += ":";
+                    c += padStart(o.c.second);
+                }
+            } else {
+                c += padStart(o.c.minute);
+                if (precision === "minute") break;
+                if (showSeconds) c += padStart(o.c.second);
+            }
+            if (precision === "second") break;
+            if (showSeconds && (!suppressMilliseconds || o.c.millisecond !== 0)) {
+                c += ".";
+                c += padStart(o.c.millisecond, 3);
+            }
     }
     if (includeOffset) {
         if (o.isOffsetFixed && o.offset === 0 && !extendedZone) c += "Z";
@@ -8016,12 +8226,21 @@ function normalizeUnitWithLocalWeeks(unit) {
 // This is safe for quickDT (used by local() and utc()) because we don't fill in
 // higher-order units from tsNow (as we do in fromObject, this requires that
 // offset is calculated from tsNow).
-function guessOffsetForZone(zone) {
-    if (!zoneOffsetGuessCache[zone]) {
-        if (zoneOffsetTs === undefined) zoneOffsetTs = Settings.now();
-        zoneOffsetGuessCache[zone] = zone.offset(zoneOffsetTs);
+/**
+ * @param {Zone} zone
+ * @return {number}
+ */ function guessOffsetForZone(zone) {
+    if (zoneOffsetTs === undefined) zoneOffsetTs = Settings.now();
+    // Do not cache anything but IANA zones, because it is not safe to do so.
+    // Guessing an offset which is not present in the zone can cause wrong results from fixOffset
+    if (zone.type !== "iana") return zone.offset(zoneOffsetTs);
+    var zoneName = zone.name;
+    var offsetGuess = zoneOffsetGuessCache.get(zoneName);
+    if (offsetGuess === undefined) {
+        offsetGuess = zone.offset(zoneOffsetTs);
+        zoneOffsetGuessCache.set(zoneName, offsetGuess);
     }
-    return zoneOffsetGuessCache[zone];
+    return offsetGuess;
 }
 // this is a dumbed down version of fromObject() that runs about 60% faster
 // but doesn't do any validation, makes a bunch of assumptions about what units
@@ -8052,8 +8271,8 @@ function quickDT(obj, opts) {
     });
 }
 function diffRelative(start, end, opts) {
-    var round = isUndefined(opts.round) ? true : opts.round, format = function format(c, unit) {
-        c = roundTo(c, round || opts.calendary ? 0 : 2, true);
+    var round = isUndefined(opts.round) ? true : opts.round, rounding = isUndefined(opts.rounding) ? "trunc" : opts.rounding, format = function format(c, unit) {
+        c = roundTo(c, round || opts.calendary ? 0 : 2, opts.calendary ? "round" : rounding);
         var formatter = end.loc.clone(opts).relFormatter(opts);
         return formatter.format(c, unit);
     }, differ = function differ(unit) {
@@ -8089,7 +8308,7 @@ function lastOpts(argList) {
  *
  * This optimizes quickDT via guessOffsetForZone to avoid repeated calls of
  * zone.offset().
- */ var zoneOffsetGuessCache = {};
+ */ var zoneOffsetGuessCache = new Map();
 /**
  * A DateTime is an immutable data structure representing a specific date and time and accompanying methods. It contains class and instance methods for creating, parsing, interrogating, transforming, and formatting them.
  *
@@ -8550,7 +8769,7 @@ function lastOpts(argList) {
     };
     DateTime.resetCache = function resetCache() {
         zoneOffsetTs = undefined;
-        zoneOffsetGuessCache = {};
+        zoneOffsetGuessCache.clear();
     } /**
    * Get the value of unit.
    * @param {string} unit - a unit such as 'minute' or 'day'
@@ -8883,32 +9102,38 @@ function lastOpts(argList) {
    * @param {boolean} [opts.includeOffset=true] - include the offset, such as 'Z' or '-04:00'
    * @param {boolean} [opts.extendedZone=false] - add the time zone format extension
    * @param {string} [opts.format='extended'] - choose between the basic and extended format
+   * @param {string} [opts.precision='milliseconds'] - truncate output to desired presicion: 'years', 'months', 'days', 'hours', 'minutes', 'seconds' or 'milliseconds'. When precision and suppressSeconds or suppressMilliseconds are used together, precision sets the maximum unit shown in the output, however seconds or milliseconds will still be suppressed if they are 0.
    * @example DateTime.utc(1983, 5, 25).toISO() //=> '1982-05-25T00:00:00.000Z'
    * @example DateTime.now().toISO() //=> '2017-04-22T20:47:05.335-04:00'
    * @example DateTime.now().toISO({ includeOffset: false }) //=> '2017-04-22T20:47:05.335'
    * @example DateTime.now().toISO({ format: 'basic' }) //=> '20170422T204705.335-0400'
-   * @return {string}
+   * @example DateTime.now().toISO({ precision: 'day' }) //=> '2017-04-22Z'
+   * @example DateTime.now().toISO({ precision: 'minute' }) //=> '2017-04-22T20:47Z'
+   * @return {string|null}
    */ ;
     _proto.toISO = function toISO(_temp4) {
-        var _ref5 = _temp4 === void 0 ? {} : _temp4, _ref5$format = _ref5.format, format = _ref5$format === void 0 ? "extended" : _ref5$format, _ref5$suppressSeconds = _ref5.suppressSeconds, suppressSeconds = _ref5$suppressSeconds === void 0 ? false : _ref5$suppressSeconds, _ref5$suppressMillise = _ref5.suppressMilliseconds, suppressMilliseconds = _ref5$suppressMillise === void 0 ? false : _ref5$suppressMillise, _ref5$includeOffset = _ref5.includeOffset, includeOffset = _ref5$includeOffset === void 0 ? true : _ref5$includeOffset, _ref5$extendedZone = _ref5.extendedZone, extendedZone = _ref5$extendedZone === void 0 ? false : _ref5$extendedZone;
+        var _ref5 = _temp4 === void 0 ? {} : _temp4, _ref5$format = _ref5.format, format = _ref5$format === void 0 ? "extended" : _ref5$format, _ref5$suppressSeconds = _ref5.suppressSeconds, suppressSeconds = _ref5$suppressSeconds === void 0 ? false : _ref5$suppressSeconds, _ref5$suppressMillise = _ref5.suppressMilliseconds, suppressMilliseconds = _ref5$suppressMillise === void 0 ? false : _ref5$suppressMillise, _ref5$includeOffset = _ref5.includeOffset, includeOffset = _ref5$includeOffset === void 0 ? true : _ref5$includeOffset, _ref5$extendedZone = _ref5.extendedZone, extendedZone = _ref5$extendedZone === void 0 ? false : _ref5$extendedZone, _ref5$precision = _ref5.precision, precision = _ref5$precision === void 0 ? "milliseconds" : _ref5$precision;
         if (!this.isValid) return null;
+        precision = normalizeUnit(precision);
         var ext = format === "extended";
-        var c = _toISODate(this, ext);
-        c += "T";
-        c += _toISOTime(this, ext, suppressSeconds, suppressMilliseconds, includeOffset, extendedZone);
+        var c = _toISODate(this, ext, precision);
+        if (orderedUnits.indexOf(precision) >= 3) c += "T";
+        c += _toISOTime(this, ext, suppressSeconds, suppressMilliseconds, includeOffset, extendedZone, precision);
         return c;
     } /**
    * Returns an ISO 8601-compliant string representation of this DateTime's date component
    * @param {Object} opts - options
    * @param {string} [opts.format='extended'] - choose between the basic and extended format
+   * @param {string} [opts.precision='day'] - truncate output to desired precision: 'years', 'months', or 'days'.
    * @example DateTime.utc(1982, 5, 25).toISODate() //=> '1982-05-25'
    * @example DateTime.utc(1982, 5, 25).toISODate({ format: 'basic' }) //=> '19820525'
-   * @return {string}
+   * @example DateTime.utc(1982, 5, 25).toISODate({ precision: 'month' }) //=> '1982-05'
+   * @return {string|null}
    */ ;
     _proto.toISODate = function toISODate(_temp5) {
-        var _ref6 = _temp5 === void 0 ? {} : _temp5, _ref6$format = _ref6.format, format = _ref6$format === void 0 ? "extended" : _ref6$format;
+        var _ref6 = _temp5 === void 0 ? {} : _temp5, _ref6$format = _ref6.format, format = _ref6$format === void 0 ? "extended" : _ref6$format, _ref6$precision = _ref6.precision, precision = _ref6$precision === void 0 ? "day" : _ref6$precision;
         if (!this.isValid) return null;
-        return _toISODate(this, format === "extended");
+        return _toISODate(this, format === "extended", normalizeUnit(precision));
     } /**
    * Returns an ISO 8601-compliant string representation of this DateTime's week date
    * @example DateTime.utc(1982, 5, 25).toISOWeekDate() //=> '1982-W21-2'
@@ -8925,17 +9150,20 @@ function lastOpts(argList) {
    * @param {boolean} [opts.extendedZone=true] - add the time zone format extension
    * @param {boolean} [opts.includePrefix=false] - include the `T` prefix
    * @param {string} [opts.format='extended'] - choose between the basic and extended format
+   * @param {string} [opts.precision='milliseconds'] - truncate output to desired presicion: 'hours', 'minutes', 'seconds' or 'milliseconds'. When precision and suppressSeconds or suppressMilliseconds are used together, precision sets the maximum unit shown in the output, however seconds or milliseconds will still be suppressed if they are 0.
    * @example DateTime.utc().set({ hour: 7, minute: 34 }).toISOTime() //=> '07:34:19.361Z'
    * @example DateTime.utc().set({ hour: 7, minute: 34, seconds: 0, milliseconds: 0 }).toISOTime({ suppressSeconds: true }) //=> '07:34Z'
    * @example DateTime.utc().set({ hour: 7, minute: 34 }).toISOTime({ format: 'basic' }) //=> '073419.361Z'
    * @example DateTime.utc().set({ hour: 7, minute: 34 }).toISOTime({ includePrefix: true }) //=> 'T07:34:19.361Z'
+   * @example DateTime.utc().set({ hour: 7, minute: 34, second: 56 }).toISOTime({ precision: 'minute' }) //=> '07:34Z'
    * @return {string}
    */ ;
     _proto.toISOTime = function toISOTime(_temp6) {
-        var _ref7 = _temp6 === void 0 ? {} : _temp6, _ref7$suppressMillise = _ref7.suppressMilliseconds, suppressMilliseconds = _ref7$suppressMillise === void 0 ? false : _ref7$suppressMillise, _ref7$suppressSeconds = _ref7.suppressSeconds, suppressSeconds = _ref7$suppressSeconds === void 0 ? false : _ref7$suppressSeconds, _ref7$includeOffset = _ref7.includeOffset, includeOffset = _ref7$includeOffset === void 0 ? true : _ref7$includeOffset, _ref7$includePrefix = _ref7.includePrefix, includePrefix = _ref7$includePrefix === void 0 ? false : _ref7$includePrefix, _ref7$extendedZone = _ref7.extendedZone, extendedZone = _ref7$extendedZone === void 0 ? false : _ref7$extendedZone, _ref7$format = _ref7.format, format = _ref7$format === void 0 ? "extended" : _ref7$format;
+        var _ref7 = _temp6 === void 0 ? {} : _temp6, _ref7$suppressMillise = _ref7.suppressMilliseconds, suppressMilliseconds = _ref7$suppressMillise === void 0 ? false : _ref7$suppressMillise, _ref7$suppressSeconds = _ref7.suppressSeconds, suppressSeconds = _ref7$suppressSeconds === void 0 ? false : _ref7$suppressSeconds, _ref7$includeOffset = _ref7.includeOffset, includeOffset = _ref7$includeOffset === void 0 ? true : _ref7$includeOffset, _ref7$includePrefix = _ref7.includePrefix, includePrefix = _ref7$includePrefix === void 0 ? false : _ref7$includePrefix, _ref7$extendedZone = _ref7.extendedZone, extendedZone = _ref7$extendedZone === void 0 ? false : _ref7$extendedZone, _ref7$format = _ref7.format, format = _ref7$format === void 0 ? "extended" : _ref7$format, _ref7$precision = _ref7.precision, precision = _ref7$precision === void 0 ? "milliseconds" : _ref7$precision;
         if (!this.isValid) return null;
-        var c = includePrefix ? "T" : "";
-        return c + _toISOTime(this, format === "extended", suppressSeconds, suppressMilliseconds, includeOffset, extendedZone);
+        precision = normalizeUnit(precision);
+        var c = includePrefix && orderedUnits.indexOf(precision) >= 3 ? "T" : "";
+        return c + _toISOTime(this, format === "extended", suppressSeconds, suppressMilliseconds, includeOffset, extendedZone, precision);
     } /**
    * Returns an RFC 2822-compatible string representation of this DateTime
    * @example DateTime.utc(2014, 7, 13).toRFC2822() //=> 'Sun, 13 Jul 2014 00:00:00 +0000'
@@ -8957,7 +9185,7 @@ function lastOpts(argList) {
     } /**
    * Returns a string representation of this DateTime appropriate for use in SQL Date
    * @example DateTime.utc(2014, 7, 13).toSQLDate() //=> '2014-07-13'
-   * @return {string}
+   * @return {string|null}
    */ ;
     _proto.toSQLDate = function toSQLDate() {
         if (!this.isValid) return null;
@@ -9025,7 +9253,7 @@ function lastOpts(argList) {
     _proto.toMillis = function toMillis() {
         return this.isValid ? this.ts : NaN;
     } /**
-   * Returns the epoch seconds of this DateTime.
+   * Returns the epoch seconds (including milliseconds in the fractional part) of this DateTime.
    * @return {number}
    */ ;
     _proto.toSeconds = function toSeconds() {
@@ -9111,7 +9339,7 @@ function lastOpts(argList) {
     } /**
    * Return an Interval spanning between this DateTime and another DateTime
    * @param {DateTime} otherDateTime - the other end point of the Interval
-   * @return {Interval}
+   * @return {Interval|DateTime}
    */ ;
     _proto.until = function until(otherDateTime) {
         return this.isValid ? Interval.fromDateTimes(this, otherDateTime) : this;
@@ -9144,12 +9372,13 @@ function lastOpts(argList) {
         return this.isValid && other.isValid && this.valueOf() === other.valueOf() && this.zone.equals(other.zone) && this.loc.equals(other.loc);
     } /**
    * Returns a string representation of a this time relative to now, such as "in two days". Can only internationalize if your
-   * platform supports Intl.RelativeTimeFormat. Rounds down by default.
+   * platform supports Intl.RelativeTimeFormat. Rounds towards zero by default.
    * @param {Object} options - options that affect the output
    * @param {DateTime} [options.base=DateTime.now()] - the DateTime to use as the basis to which this time is compared. Defaults to now.
    * @param {string} [options.style="long"] - the style of units, must be "long", "short", or "narrow"
    * @param {string|string[]} options.unit - use a specific unit or array of units; if omitted, or an array, the method will pick the best unit. Use an array or one of "years", "quarters", "months", "weeks", "days", "hours", "minutes", or "seconds"
    * @param {boolean} [options.round=true] - whether to round the numbers in the output.
+   * @param {string} [options.rounding="trunc"] - rounding method to use when rounding the numbers in the output. Can be "trunc" (toward zero), "expand" (away from zero), "round", "floor", or "ceil".
    * @param {number} [options.padding=0] - padding in milliseconds. This allows you to round up the result if it fits inside the threshold. Don't use in combination with {round: false} because the decimal output will include the padding.
    * @param {string} options.locale - override the locale of this DateTime
    * @param {string} options.numberingSystem - override the numberingSystem of this DateTime. The Intl system may choose not to honor this
@@ -9693,7 +9922,7 @@ function friendlyDateTime(dateTimeish) {
     else if (dateTimeish && typeof dateTimeish === "object") return DateTime.fromObject(dateTimeish);
     else throw new InvalidArgumentError("Unknown datetime argument: " + dateTimeish + ", of type " + typeof dateTimeish);
 }
-var VERSION = "3.5.0";
+var VERSION = "3.7.2";
 exports.DateTime = DateTime;
 exports.Duration = Duration;
 exports.FixedOffsetZone = FixedOffsetZone;
@@ -9848,6 +10077,8 @@ const EntityModel_1 = require("105589ec012d945b");
 const InputsModel_1 = require("a5ef27f319369412");
 const OutputsModel_1 = require("a05d0a34f760483e");
 const spinal_env_viewer_plugin_documentation_service_1 = require("bb4c818c4c0b9f78");
+const utils_1 = require("5e5277095b4cb738");
+const version_1 = require("e47d9341ea099c34");
 class AnalyticNodeManagerService {
     // eslint-disable-next-line @typescript-eslint/no-empty-function
     constructor(){}
@@ -9888,6 +10119,9 @@ class AnalyticNodeManagerService {
             }
             return spinal_env_viewer_graph_service_1.SpinalGraphService.addContext(contextName, CONSTANTS.CONTEXT_TYPE, undefined).then((context)=>{
                 const contextId = context.getId().get();
+                spinal_env_viewer_plugin_documentation_service_1.attributeService.createOrUpdateAttrsAndCategories(context, "metadata", {
+                    version: version_1.VERSION
+                });
                 return spinal_env_viewer_graph_service_1.SpinalGraphService.getInfo(contextId);
             });
         });
@@ -9945,8 +10179,10 @@ class AnalyticNodeManagerService {
             if (!context) return undefined;
             const contextNode = spinal_env_viewer_graph_service_1.SpinalGraphService.getRealNode(context.id.get());
             const entities = yield contextNode.getChildren(CONSTANTS.CONTEXT_TO_ENTITY_RELATION);
-            const entitiesModels = entities.map((el)=>spinal_env_viewer_graph_service_1.SpinalGraphService.getInfo(el.info.id.get()));
-            return entitiesModels.find((entity)=>entity.name.get() === entityName);
+            const foundEntityNode = entities.find((el)=>el.getName().get() === entityName);
+            if (!foundEntityNode) return undefined;
+            spinal_env_viewer_graph_service_1.SpinalGraphService._addNode(foundEntityNode);
+            return spinal_env_viewer_graph_service_1.SpinalGraphService.getInfo(foundEntityNode.getId().get());
         });
     }
     /**
@@ -10044,34 +10280,46 @@ class AnalyticNodeManagerService {
             if (!trackingMethod) throw new Error('No tracking method node found');
             if (!followedEntity) throw new Error('No followed entity node found');
             if (!entity) throw new Error('No entity node found');
-            const configNode = spinal_env_viewer_graph_service_1.SpinalGraphService.getRealNode(config.id.get());
-            const trackingMethodNode = spinal_env_viewer_graph_service_1.SpinalGraphService.getRealNode(trackingMethod.id.get());
-            const configCategoryAttributes = (yield spinal_env_viewer_plugin_documentation_service_1.attributeService.getCategory(configNode)).map((el)=>{
-                return el.nameCat;
-            });
-            const trackingMethodCategoryAttributes = (yield spinal_env_viewer_plugin_documentation_service_1.attributeService.getCategory(trackingMethodNode)).map((el)=>{
-                return el.nameCat;
-            });
-            const configInfo = {};
-            const trackingMethodInfo = {};
-            for (const cat of configCategoryAttributes){
-                const attributes = yield spinal_env_viewer_plugin_documentation_service_1.attributeService.getAttributesByCategory(configNode, cat);
-                configInfo[cat] = attributes;
-            }
-            for (const cat of trackingMethodCategoryAttributes){
-                const attributes = yield spinal_env_viewer_plugin_documentation_service_1.attributeService.getAttributesByCategory(trackingMethodNode, cat);
-                trackingMethodInfo[cat] = attributes;
-            }
-            const analyticDetails = spinal_env_viewer_graph_service_1.SpinalGraphService.getInfo(analyticId);
-            const followedEntityId = followedEntity.id.get();
-            const res = {
-                entityNodeInfo: entity,
-                analyticName: analyticDetails.name.get(),
-                config: configInfo,
-                trackingMethod: trackingMethodInfo,
-                followedEntityId
+            // Config node
+            const analyticConfigAttributes = yield this.getAllCategoriesAndAttributesFromNode(config.id.get());
+            // Anchor node 
+            const analyticAnchorNode = spinal_env_viewer_graph_service_1.SpinalGraphService.getRealNode(followedEntity.id.get());
+            const inputAttributes = yield this.getAllCategoriesAndAttributesFromNode(trackingMethod.id.get());
+            return {
+                id: analyticNode._server_id,
+                name: analyticNode.getName().get(),
+                type: analyticNode.getType().get(),
+                analyticOnEntityName: entity.name.get(),
+                analyticOnEntityType: entity.entityType.get(),
+                config: analyticConfigAttributes,
+                inputs: inputAttributes,
+                anchor: {
+                    id: analyticAnchorNode._server_id,
+                    name: analyticAnchorNode.getName().get(),
+                    type: analyticAnchorNode.getType().get()
+                }
             };
-            return res;
+        });
+    }
+    createAnalytic(analyticDetails, contextNode) {
+        return __awaiter(this, void 0, void 0, function*() {
+            const entity = yield this.getEntity(contextNode.getName().get(), analyticDetails.analyticOnEntityName);
+            if (!entity) throw new Error(`Entity ${analyticDetails.analyticOnEntityName} not found in context ${contextNode.getName().get()}`);
+            const analyticInfo = {
+                name: analyticDetails.name,
+                description: ''
+            };
+            const anchorNode = spinal_env_viewer_graph_service_1.SpinalGraphService.getRealNode(analyticDetails.anchor.id);
+            spinal_env_viewer_graph_service_1.SpinalGraphService._addNode(anchorNode);
+            const analyticNodeRef = yield this.addAnalytic(analyticInfo, contextNode.getId().get(), entity.id.get()); // also creates inputs/outputs nodes
+            const configRef = yield this.addConfig(analyticDetails.config, analyticNodeRef.id.get(), contextNode.getId().get());
+            //const configNode = SpinalGraphService.getRealNode(configRef.id.get());
+            //await this.addAttributesToNode(configNode, analyticDetails.config);
+            const trackingMethodRef = yield this.addInputTrackingMethod(analyticDetails.inputs, contextNode.getId().get(), analyticNodeRef.id.get());
+            //const trackingMethodNode = SpinalGraphService.getRealNode(trackingMethodRef.id.get());
+            //await this.addAttributesToNode(trackingMethodNode, analyticDetails.inputs);
+            yield this.addInputLinkToFollowedEntity(contextNode.getId().get(), analyticNodeRef.id.get(), anchorNode.getId().get());
+            return this.getAnalyticDetails(analyticNodeRef.id.get());
         });
     }
     // #endregion ANALYTIC
@@ -10354,35 +10602,19 @@ class AnalyticNodeManagerService {
     }
     // #endregion FOLLOWED ENTITY
     // #region NODE DOCUMENTATION
-    /**
-     * Adds the specified attributes to the node with the specified ID.
-     * @async
-     * @param {SpinalNode<any>} node - The node to which to add the attributes.
-     * @param {INodeDocumentation} attributes - An array of objects representing the attributes to add to the node.
-     * @returns {Promise<void>} A Promise that resolves when the attributes have been added.
-     * @memberof AnalyticService
-     */ addAttributesToNode(node, attributes) {
+    addAttributesToNode(node, attributes) {
         return __awaiter(this, void 0, void 0, function*() {
-            for (const categoryName of Object.keys(attributes))for (const attribute of attributes[categoryName])yield spinal_env_viewer_plugin_documentation_service_1.default.addAttributeByCategoryName(node, categoryName, attribute.name, attribute.value, attribute.type, '');
+            for (const categoryName of Object.keys(attributes))spinal_env_viewer_plugin_documentation_service_1.attributeService.createOrUpdateAttrsAndCategories(node, categoryName, Object.assign({}, attributes[categoryName]));
         });
     }
-    /**
-     * Gets the attributes from a node.
-     *
-     * @param {string} nodeId - The ID of the node from which to retrieve the attributes.
-     * @param {string} category - The category of the attributes to retrieve.
-     * @return {*}  {Promise<any>} An object containing the attributes.
-     * @memberof AnalyticServiceimport AttributeService, {
-    attributeService,
-  } from 'spinal-env-viewer-plugin-documentation-service';
-     */ getAttributesFromNode(nodeId, category) {
+    getAttributesFromNode(nodeId, category) {
         return __awaiter(this, void 0, void 0, function*() {
             const node = spinal_env_viewer_graph_service_1.SpinalGraphService.getRealNode(nodeId);
             const res = {};
             const parameters = yield spinal_env_viewer_plugin_documentation_service_1.attributeService.getAttributesByCategory(node, category);
             for (const param of parameters){
                 const obj = param.get();
-                res[obj.label] = obj.value;
+                res[obj.label] = (0, utils_1.parseValue)(obj.value);
             }
             return res;
         });
@@ -10402,7 +10634,7 @@ class AnalyticNodeManagerService {
             for (const param of parameters){
                 const obj = param.get();
                 if (obj.label === label) return {
-                    [obj.label]: obj.value
+                    [obj.label]: (0, utils_1.parseValue)(obj.value)
                 };
             }
             return undefined;
@@ -10419,7 +10651,7 @@ class AnalyticNodeManagerService {
                 const attributes = yield spinal_env_viewer_plugin_documentation_service_1.attributeService.getAttributesByCategory(node, categoryName);
                 for (const attribute of attributes){
                     const obj = attribute.get();
-                    res[categoryName][obj.label] = obj.value;
+                    res[categoryName][obj.label] = (0, utils_1.parseValue)(obj.value);
                 }
             }
             return res;
@@ -10457,7 +10689,7 @@ class AnalyticNodeManagerService {
 }
 exports.default = AnalyticNodeManagerService;
 
-},{"c3a59c8970091084":"9n7zp","6c67449c51cd01":"2CVgx","d5f7a1fec079d05c":"eVs5c","94b49308811f97f8":"9ovXf","4521602391679e75":"4rJ3F","105589ec012d945b":"fR5zB","a5ef27f319369412":"h4DC9","a05d0a34f760483e":"SIBaV","bb4c818c4c0b9f78":"5rYVR"}],"eVs5c":[function(require,module,exports,__globalThis) {
+},{"c3a59c8970091084":"9n7zp","6c67449c51cd01":"2CVgx","d5f7a1fec079d05c":"eVs5c","94b49308811f97f8":"9ovXf","4521602391679e75":"4rJ3F","105589ec012d945b":"fR5zB","a5ef27f319369412":"h4DC9","a05d0a34f760483e":"SIBaV","bb4c818c4c0b9f78":"5rYVR","5e5277095b4cb738":"3BNTc","e47d9341ea099c34":"iXi3e"}],"eVs5c":[function(require,module,exports,__globalThis) {
 "use strict";
 Object.defineProperty(exports, "__esModule", {
     value: true
@@ -10525,7 +10757,50 @@ exports.OutputsModel = OutputsModel;
 spinal_core_connectorjs_type_1.spinalCore.register_models(OutputsModel);
 exports.default = OutputsModel;
 
-},{"62a6631c4392c52b":"fRH70"}],"3iXbQ":[function(require,module,exports,__globalThis) {
+},{"62a6631c4392c52b":"fRH70"}],"3BNTc":[function(require,module,exports,__globalThis) {
+"use strict";
+/* eslint-disable @typescript-eslint/no-explicit-any */ /*
+ * Copyright 2022 SpinalCom - www.spinalcom.com
+ *
+ * This file is part of SpinalCore.
+ *
+ * Please read all of the following terms and conditions
+ * of the Free Software license Agreement ("Agreement")
+ * carefully.
+ *
+ * This Agreement is a legally binding contract between
+ * the Licensee (as defined below) and SpinalCom that
+ * sets forth the terms and conditions that govern your
+ * use of the Program. By installing and/or using the
+ * Program, you agree to abide by all the terms and
+ * conditions stated or referenced herein.
+ *
+ * If you do not agree to abide by these terms and
+ * conditions, do not demonstrate your acceptance and do
+ * not install or use the Program.
+ * You should have received a copy of the license along
+ * with this file. If not, see
+ * <http://resources.spinalcom.com/licenses.pdf>.
+ */ Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+exports.parseValue = exports.logMessage = void 0;
+// Logging function
+function logMessage(message) {}
+exports.logMessage = logMessage;
+function parseValue(value) {
+    if (typeof value !== 'string') return value;
+    const lower = value.trim().toLowerCase();
+    if (lower === 'true') return true;
+    if (lower === 'false') return false;
+    if (lower === 'null') return null;
+    // Try to parse numbers if it looks numeric
+    if (!isNaN(Number(value)) && value !== '') return Number(value);
+    return value;
+}
+exports.parseValue = parseValue;
+
+},{}],"3iXbQ":[function(require,module,exports,__globalThis) {
 "use strict";
 var __awaiter = this && this.__awaiter || function(thisArg, _arguments, P, generator) {
     function adopt(value) {
@@ -10621,43 +10896,86 @@ class AnalyticInputManagerService {
             const trackingMethod = yield this.analyticNodeManagerService.getTrackingMethod(analyticId);
             const config = yield this.analyticNodeManagerService.getConfig(analyticId);
             const entityInfo = yield this.analyticNodeManagerService.getEntityFromAnalytic(analyticId);
-            if (!entityInfo) return;
+            if (!entityInfo || !followedEntity || !trackingMethod || !config) return;
             const entityType = entityInfo.entityType.get();
-            if (followedEntity && trackingMethod && config) {
-                if (entityType == followedEntity.type.get()) // we can continue as planned
-                return [
-                    followedEntity
-                ];
-                if (followedEntity.type.get().includes('group') || followedEntity.type.get().includes('Group')) {
-                    console.log('Anchor entity is a group, trying to find the correct entities with the relation name: ', CONSTANTS.GROUP_RELATION_PREFIX + entityType);
-                    return yield spinal_env_viewer_graph_service_1.SpinalGraphService.getChildren(followedEntity.id.get(), [
-                        CONSTANTS.GROUP_RELATION_PREFIX + entityType
-                    ]);
-                }
-                if (followedEntity.type.get().includes('context') || followedEntity.type.get().includes('Context')) {
-                    console.log('Anchor entity is a context, trying to find the correct entities');
-                    return yield spinal_env_viewer_graph_service_1.SpinalGraphService.findInContextByType(followedEntity.id.get(), followedEntity.id.get(), entityType);
-                }
-                console.log('Failed to deduct the correct entities from the anchor entity');
-                return [];
-            }
-        });
-    }
-    getWorkingFollowedEntitiesWithParam(followedEntity, entityType) {
-        return __awaiter(this, void 0, void 0, function*() {
+            const followedType = followedEntity.type.get();
             if (entityType == followedEntity.type.get()) // we can continue as planned
             return [
                 followedEntity
             ];
-            if (followedEntity.type.get().includes('group') || followedEntity.type.get().includes('Group')) {
+            // there is a mismatch between the followed entity type and the entity type of the analytic
+            // we need to find the correct entities to work on, based on the followed entity type
+            if (/group/i.test(followedType)) {
                 console.log('Anchor entity is a group, trying to find the correct entities with the relation name: ', CONSTANTS.GROUP_RELATION_PREFIX + entityType);
                 return yield spinal_env_viewer_graph_service_1.SpinalGraphService.getChildren(followedEntity.id.get(), [
                     CONSTANTS.GROUP_RELATION_PREFIX + entityType
                 ]);
             }
-            if (followedEntity.type.get().includes('context') || followedEntity.type.get().includes('Context')) {
+            if (/context/i.test(followedType)) {
                 console.log('Anchor entity is a context, trying to find the correct entities');
                 return yield spinal_env_viewer_graph_service_1.SpinalGraphService.findInContextByType(followedEntity.id.get(), followedEntity.id.get(), entityType);
+            }
+            // Handle known hardcoded parent-child type mappings
+            const typeRelationMap = {
+                geographicFloor: {
+                    parent: 'geographicBuilding',
+                    relation: 'hasGeographicFloor'
+                },
+                geographicRoom: {
+                    parent: 'geographicFloor',
+                    relation: 'hasGeographicRoom'
+                },
+                BIMObject: {
+                    parent: 'geographicRoom',
+                    relation: 'hasBimObject'
+                }
+            };
+            for (const [childType, { parent, relation }] of Object.entries(typeRelationMap))if (entityType === childType && followedType === parent) {
+                console.log(`Mapping from parent (${followedType}) to child (${entityType}) using relation: ${relation}`);
+                return yield spinal_env_viewer_graph_service_1.SpinalGraphService.getChildren(followedEntity.id.get(), [
+                    relation
+                ]);
+            }
+            console.log('Failed to deduct the correct entities from the anchor entity');
+            return [];
+        });
+    }
+    getWorkingFollowedEntitiesWithParam(followedEntity, entityType) {
+        return __awaiter(this, void 0, void 0, function*() {
+            const followedType = followedEntity.type.get();
+            if (entityType == followedType) // we can continue as planned
+            return [
+                followedEntity
+            ];
+            if (/group/i.test(followedType)) {
+                console.log('Anchor entity is a group, trying to find the correct entities with the relation name: ', CONSTANTS.GROUP_RELATION_PREFIX + entityType);
+                return yield spinal_env_viewer_graph_service_1.SpinalGraphService.getChildren(followedEntity.id.get(), [
+                    CONSTANTS.GROUP_RELATION_PREFIX + entityType
+                ]);
+            }
+            if (/context/i.test(followedType)) {
+                console.log('Anchor entity is a context, trying to find the correct entities');
+                return yield spinal_env_viewer_graph_service_1.SpinalGraphService.findInContextByType(followedEntity.id.get(), followedEntity.id.get(), entityType);
+            }
+            const typeRelationMap = {
+                geographicFloor: {
+                    parent: 'geographicBuilding',
+                    relation: 'hasGeographicFloor'
+                },
+                geographicRoom: {
+                    parent: 'geographicFloor',
+                    relation: 'hasGeographicRoom'
+                },
+                BIMObject: {
+                    parent: 'geographicRoom',
+                    relation: 'hasBimObject'
+                }
+            };
+            for (const [childType, { parent, relation }] of Object.entries(typeRelationMap))if (entityType === childType && followedType === parent) {
+                console.log(`Mapping from parent (${followedType}) to child (${entityType}) using relation: ${relation}`);
+                return yield spinal_env_viewer_graph_service_1.SpinalGraphService.getChildren(followedEntity.id.get(), [
+                    relation
+                ]);
             }
             console.log('Failed to deduct the correct entities from the anchor entity');
             return [];
@@ -10728,14 +11046,16 @@ class AnalyticInputManagerService {
     }
     findSpecificNode(nodeId, filterNameValue, trackedRelations, nodeType) {
         return __awaiter(this, void 0, void 0, function*() {
+            const regex = new RegExp(filterNameValue);
             const endpoints = yield this.findNodes(nodeId, trackedRelations, nodeType);
-            return endpoints.find((endpoint)=>endpoint.name.get() === filterNameValue);
+            return endpoints.find((endpoint)=>regex.test(endpoint.name.get()));
         });
     }
     findMatchingNodes(nodeId, filterNameValue, trackedRelations, nodeType) {
         return __awaiter(this, void 0, void 0, function*() {
             const endpoints = yield this.findNodes(nodeId, trackedRelations, nodeType);
-            return endpoints.filter((endpoint)=>endpoint.name.get().includes(filterNameValue));
+            const regex = new RegExp(filterNameValue);
+            return endpoints.filter((endpoint)=>regex.test(endpoint.name.get()));
         });
     }
     findEndpoint(nodeId, filterNameValue, depth, strictDepth, authorizedRelations, trackedRelations, nodeType) {
@@ -11120,6 +11440,23 @@ class AnalyticOutputManagerService {
                 success: false,
                 error: ' Control endpoint node not found'
             };
+            if (configAttributes[CONSTANTS.CATEGORY_ATTRIBUTE_RESULT_PARAMETERS][CONSTANTS.ATTRIBUTE_MODIFY_ATTR_INSTEAD]) {
+                const cpRealNode = spinal_env_viewer_graph_service_1.SpinalGraphService.getRealNode(controlEndpointNode.id.get());
+                const attributes = yield spinal_env_viewer_plugin_documentation_service_1.attributeService.getAllAttributes(cpRealNode);
+                const attributeToUpdate = attributes.find((attr)=>attr.label.get() === configAttributes[CONSTANTS.CATEGORY_ATTRIBUTE_RESULT_PARAMETERS][CONSTANTS.ATTRIBUTE_MODIFY_ATTR_INSTEAD]);
+                if (!attributeToUpdate) return {
+                    success: false,
+                    error: `Attribute ${configAttributes[CONSTANTS.CATEGORY_ATTRIBUTE_RESULT_PARAMETERS][CONSTANTS.ATTRIBUTE_MODIFY_ATTR_INSTEAD]} not found`
+                };
+                attributeToUpdate.value.set(result);
+                cpRealNode.info.directModificationDate.set(Date.now());
+                return {
+                    success: true,
+                    resultValue: result,
+                    error: '',
+                    resultType: CONSTANTS.ANALYTIC_RESULT_TYPE.CONTROL_ENDPOINT
+                };
+            }
             const controlEndpoint = yield controlEndpointNode.element.load();
             controlEndpoint.currentValue.set(result);
             const bool = yield this.spinalServiceTimeseries.insertFromEndpoint(controlEndpointNode.id.get(), result, referenceEpochTime);
@@ -11157,6 +11494,20 @@ class AnalyticOutputManagerService {
                     error: 'Failed endpoint creation'
                 };
             }
+            if (configAttributes[CONSTANTS.CATEGORY_ATTRIBUTE_RESULT_PARAMETERS][CONSTANTS.ATTRIBUTE_MODIFY_ATTR_INSTEAD]) {
+                const cpRealNode = spinal_env_viewer_graph_service_1.SpinalGraphService.getRealNode(endpointNode.id.get());
+                const attributeName = configAttributes[CONSTANTS.CATEGORY_ATTRIBUTE_RESULT_PARAMETERS][CONSTANTS.ATTRIBUTE_MODIFY_ATTR_INSTEAD];
+                yield spinal_env_viewer_plugin_documentation_service_1.attributeService.createOrUpdateAttrsAndCategories(cpRealNode, 'default', {
+                    [attributeName]: result
+                });
+                cpRealNode.info.directModificationDate.set(Date.now());
+                return {
+                    success: true,
+                    resultValue: result,
+                    error: '',
+                    resultType: CONSTANTS.ANALYTIC_RESULT_TYPE.ENDPOINT
+                };
+            }
             const endpoint = yield endpointNode.element.load();
             endpoint.currentValue.set(result);
             const bool = yield this.spinalServiceTimeseries.insertFromEndpoint(endpointNode.id.get(), result, referenceEpochTime);
@@ -11170,6 +11521,40 @@ class AnalyticOutputManagerService {
                 resultValue: result,
                 error: '',
                 resultType: CONSTANTS.ANALYTIC_RESULT_TYPE.ENDPOINT
+            };
+        });
+    }
+    /**
+     * Handles the result of an algorithm that creates or modifies an attribute.
+     *
+     * @private
+     * @param {*} result
+     * @param {SpinalNodeRef} followedEntityNode
+     * @param {*} params
+     * @return {*}  {Promise<void>}
+     * @memberof AnalyticService
+     */ handleAttributeResult(result, followedEntityNode, configAttributes) {
+        return __awaiter(this, void 0, void 0, function*() {
+            const categoryName = configAttributes[CONSTANTS.CATEGORY_ATTRIBUTE_RESULT_PARAMETERS][CONSTANTS.ATTRIBUTE_RESULT_CATEGORY_NAME];
+            if (!categoryName) return {
+                success: false,
+                error: 'Category name is required'
+            };
+            const shouldCreateAttributeIfNotExist = configAttributes[CONSTANTS.CATEGORY_ATTRIBUTE_RESULT_PARAMETERS][CONSTANTS.ATTRIBUTE_RESULT_CREATE_ATTRIBUTE_IF_NOT_EXIST];
+            const attributeNode = yield this.analyticInputManagerService.findAttribute(followedEntityNode.id.get(), categoryName, configAttributes[CONSTANTS.CATEGORY_ATTRIBUTE_RESULT_PARAMETERS][CONSTANTS.ATTRIBUTE_RESULT_NAME], 0, true, []);
+            if (attributeNode == -1) {
+                if (!shouldCreateAttributeIfNotExist) return {
+                    success: false,
+                    error: 'Attribute node not found'
+                };
+                const realNode = spinal_env_viewer_graph_service_1.SpinalGraphService.getRealNode(followedEntityNode.id.get());
+                yield spinal_env_viewer_plugin_documentation_service_1.attributeService.addAttributeByCategoryName(realNode, categoryName, configAttributes[CONSTANTS.CATEGORY_ATTRIBUTE_RESULT_PARAMETERS][CONSTANTS.ATTRIBUTE_RESULT_NAME], result);
+            } else attributeNode.value.set(result);
+            return {
+                success: true,
+                resultValue: result,
+                error: '',
+                resultType: CONSTANTS.ANALYTIC_RESULT_TYPE.ATTRIBUTE_CREATE_OR_MOD
             };
         });
     }
@@ -11500,6 +11885,14 @@ class AnalyticOutputManagerService {
                     return this.handleGChatMessageResult(result, analyticId, configAttributes, followedEntityNode);
                 case CONSTANTS.ANALYTIC_RESULT_TYPE.GCHAT_ORGAN_CARD:
                     return this.handleGChatOrganCardResult(result, analyticId, configAttributes, followedEntityNode);
+                case CONSTANTS.ANALYTIC_RESULT_TYPE.ATTRIBUTE_CREATE_OR_MOD:
+                    yield this.handleAttributeResult(result, followedEntityNode, configAttributes);
+                    return {
+                        success: true,
+                        resultValue: result,
+                        error: '',
+                        resultType: CONSTANTS.ANALYTIC_RESULT_TYPE.ATTRIBUTE_CREATE_OR_MOD
+                    };
                 default:
                     return {
                         success: false,
@@ -11592,7 +11985,7 @@ class AnalyticOutputManagerService {
                 console.log('create ticket ' + ticketInfos.name);
                 if (process) try {
                     const ticketId = yield spinal_service_ticket_1.spinalServiceTicket.addTicket(ticketInfos, process.id.get(), context.info.id.get(), entityNodeId, ticketType);
-                    if (ticketId instanceof Error) return;
+                    // if (ticketId instanceof Error) return;
                     if (ticketType == 'Alarm') spinal_env_viewer_graph_service_1.SpinalGraphService.addChildInContext(outputNodeId, ticketId, analyticContextId, spinal_service_ticket_1.ALARM_RELATION_NAME, spinal_service_ticket_1.TICKET_RELATION_TYPE);
                     else spinal_env_viewer_graph_service_1.SpinalGraphService.addChildInContext(outputNodeId, ticketId, analyticContextId, spinal_service_ticket_1.TICKET_RELATION_NAME, spinal_service_ticket_1.TICKET_RELATION_TYPE);
                     if (typeof ticketId === 'string') {
@@ -11767,6 +12160,7 @@ var defaults = {
     charsetSentinel: false,
     commaRoundTrip: false,
     delimiter: '&',
+    depth: Infinity,
     encode: true,
     encodeDotInKeys: false,
     encoder: utils.encode,
@@ -11786,8 +12180,9 @@ var isNonNullishPrimitive = function isNonNullishPrimitive(v) {
     return typeof v === 'string' || typeof v === 'number' || typeof v === 'boolean' || typeof v === 'symbol' || typeof v === 'bigint';
 };
 var sentinel = {};
-var stringify = function stringify(object, prefix, generateArrayPrefix, commaRoundTrip, allowEmptyArrays, strictNullHandling, skipNulls, encodeDotInKeys, encoder, filter, sort, allowDots, serializeDate, format, formatter, encodeValuesOnly, charset, sideChannel) {
+var stringify = function stringify(object, prefix, generateArrayPrefix, commaRoundTrip, allowEmptyArrays, strictNullHandling, skipNulls, encodeDotInKeys, encoder, filter, sort, allowDots, serializeDate, format, formatter, encodeValuesOnly, charset, sideChannel, depth, currentDepth) {
     var obj = object;
+    if (currentDepth > depth) throw new RangeError('Input depth exceeded depth option of ' + depth);
     var tmpSc = sideChannel;
     var step = 0;
     var findFlag = false;
@@ -11801,14 +12196,14 @@ var stringify = function stringify(object, prefix, generateArrayPrefix, commaRou
         }
         if (typeof tmpSc.get(sentinel) === 'undefined') step = 0;
     }
-    if (typeof filter === 'function') obj = filter(prefix, obj);
-    else if (obj instanceof Date) obj = serializeDate(obj);
+    obj = typeof filter === 'function' ? filter(prefix, obj) : obj;
+    if (obj instanceof Date) obj = serializeDate(obj);
     else if (generateArrayPrefix === 'comma' && isArray(obj)) obj = utils.maybeMap(obj, function(value) {
         if (value instanceof Date) return serializeDate(value);
         return value;
     });
     if (obj === null) {
-        if (strictNullHandling) return encoder && !encodeValuesOnly ? encoder(prefix, defaults.encoder, charset, 'key', format) : prefix;
+        if (strictNullHandling) return formatter(encoder && !encodeValuesOnly ? encoder(prefix, defaults.encoder, charset, 'key', format) : prefix);
         obj = '';
     }
     if (isNonNullishPrimitive(obj) || utils.isBuffer(obj)) {
@@ -11827,10 +12222,12 @@ var stringify = function stringify(object, prefix, generateArrayPrefix, commaRou
     var objKeys;
     if (generateArrayPrefix === 'comma' && isArray(obj)) {
         // we need to join elements in
-        if (encodeValuesOnly && encoder) obj = utils.maybeMap(obj, encoder);
+        if (encodeValuesOnly && encoder) obj = utils.maybeMap(obj, function(v) {
+            return v == null ? v : encoder(v, defaults.encoder, charset, 'value', format);
+        });
         objKeys = [
             {
-                value: obj.length > 0 ? obj.join(',') || null : void 0
+                value: obj.length > 0 ? utils.toCoercible(obj).join(',') || null : void 0
             }
         ];
     } else if (isArray(filter)) objKeys = filter;
@@ -11838,9 +12235,9 @@ var stringify = function stringify(object, prefix, generateArrayPrefix, commaRou
         var keys = Object.keys(obj);
         objKeys = sort ? keys.sort(sort) : keys;
     }
-    var encodedPrefix = encodeDotInKeys ? String(prefix).replace(/\./g, '%2E') : String(prefix);
+    var encodedPrefix = String(prefix);
     var adjustedPrefix = commaRoundTrip && isArray(obj) && obj.length === 1 ? encodedPrefix + '[]' : encodedPrefix;
-    if (allowEmptyArrays && isArray(obj) && obj.length === 0) return adjustedPrefix + '[]';
+    if (allowEmptyArrays && isArray(obj) && obj.length === 0 && Object.keys(obj).length === 0) return formatter(encoder && !encodeValuesOnly ? encoder(adjustedPrefix, defaults.encoder, charset, 'key', format) : adjustedPrefix) + '[]';
     for(var j = 0; j < objKeys.length; ++j){
         var key = objKeys[j];
         var value = typeof key === 'object' && key && typeof key.value !== 'undefined' ? key.value : obj[key];
@@ -11850,7 +12247,7 @@ var stringify = function stringify(object, prefix, generateArrayPrefix, commaRou
         sideChannel.set(object, step);
         var valueSideChannel = getSideChannel();
         valueSideChannel.set(sentinel, sideChannel);
-        pushToArray(values, stringify(value, keyPrefix, generateArrayPrefix, commaRoundTrip, allowEmptyArrays, strictNullHandling, skipNulls, encodeDotInKeys, generateArrayPrefix === 'comma' && encodeValuesOnly && isArray(obj) ? null : encoder, filter, sort, allowDots, serializeDate, format, formatter, encodeValuesOnly, charset, valueSideChannel));
+        pushToArray(values, stringify(value, keyPrefix, generateArrayPrefix, commaRoundTrip, allowEmptyArrays, strictNullHandling, skipNulls, encodeDotInKeys, generateArrayPrefix === 'comma' && encodeValuesOnly && isArray(obj) ? null : encoder, filter, sort, allowDots, serializeDate, format, formatter, encodeValuesOnly, charset, valueSideChannel, depth, currentDepth + 1));
     }
     return values;
 };
@@ -11870,7 +12267,7 @@ var normalizeStringifyOptions = function normalizeStringifyOptions(opts) {
     var filter = defaults.filter;
     if (typeof opts.filter === 'function' || isArray(opts.filter)) filter = opts.filter;
     var arrayFormat;
-    if (opts.arrayFormat in arrayPrefixGenerators) arrayFormat = opts.arrayFormat;
+    if (has.call(arrayPrefixGenerators, opts.arrayFormat)) arrayFormat = opts.arrayFormat;
     else if ('indices' in opts) arrayFormat = opts.indices ? 'indices' : 'repeat';
     else arrayFormat = defaults.arrayFormat;
     if ('commaRoundTrip' in opts && typeof opts.commaRoundTrip !== 'boolean') throw new TypeError('`commaRoundTrip` must be a boolean, or absent');
@@ -11884,6 +12281,7 @@ var normalizeStringifyOptions = function normalizeStringifyOptions(opts) {
         charsetSentinel: typeof opts.charsetSentinel === 'boolean' ? opts.charsetSentinel : defaults.charsetSentinel,
         commaRoundTrip: !!opts.commaRoundTrip,
         delimiter: typeof opts.delimiter === 'undefined' ? defaults.delimiter : opts.delimiter,
+        depth: typeof opts.depth === 'number' ? opts.depth : defaults.depth,
         encode: typeof opts.encode === 'boolean' ? opts.encode : defaults.encode,
         encodeDotInKeys: typeof opts.encodeDotInKeys === 'boolean' ? opts.encodeDotInKeys : defaults.encodeDotInKeys,
         encoder: typeof opts.encoder === 'function' ? opts.encoder : defaults.encoder,
@@ -11906,7 +12304,9 @@ module.exports = function(object, opts) {
         filter = options.filter;
         obj = filter('', obj);
     } else if (isArray(options.filter)) {
-        filter = options.filter;
+        // a copy: `sort` below must not reorder the caller's array, and nested
+        // levels take their key order from the sorted copy
+        filter = options.filter.slice();
         objKeys = filter;
     }
     var keys = [];
@@ -11918,17 +12318,19 @@ module.exports = function(object, opts) {
     var sideChannel = getSideChannel();
     for(var i = 0; i < objKeys.length; ++i){
         var key = objKeys[i];
+        if (typeof key === 'undefined' || key === null) continue;
         var value = obj[key];
         if (options.skipNulls && value === null) continue;
-        pushToArray(keys, stringify(value, key, generateArrayPrefix, commaRoundTrip, options.allowEmptyArrays, options.strictNullHandling, options.skipNulls, options.encodeDotInKeys, options.encode ? options.encoder : null, options.filter, options.sort, options.allowDots, options.serializeDate, options.format, options.formatter, options.encodeValuesOnly, options.charset, sideChannel));
+        var encodedKey = options.encodeDotInKeys ? String(key).replace(/\./g, '%2E') : String(key);
+        pushToArray(keys, stringify(value, encodedKey, generateArrayPrefix, commaRoundTrip, options.allowEmptyArrays, options.strictNullHandling, options.skipNulls, options.encodeDotInKeys, options.encode ? options.encoder : null, filter, options.sort, options.allowDots, options.serializeDate, options.format, options.formatter, options.encodeValuesOnly, options.charset, sideChannel, options.depth, 0));
     }
     var joined = keys.join(options.delimiter);
     var prefix = options.addQueryPrefix === true ? '?' : '';
     if (options.charsetSentinel) {
         if (options.charset === 'iso-8859-1') // encodeURIComponent('&#10003;'), the "numeric entity" representation of a checkmark
-        prefix += 'utf8=%26%2310003%3B&';
+        prefix += 'utf8=%26%2310003%3B' + options.delimiter;
         else // encodeURIComponent('✓')
-        prefix += 'utf8=%E2%9C%93&';
+        prefix += 'utf8=%E2%9C%93' + options.delimiter;
     }
     return joined.length > 0 ? prefix + joined : '';
 };
@@ -11945,7 +12347,10 @@ var makeChannel = getSideChannelWeakMap || getSideChannelMap || getSideChannelLi
     /** @typedef {ReturnType<typeof getSideChannel>} Channel */ /** @type {Channel | undefined} */ var $channelData;
     /** @type {Channel} */ var channel = {
         assert: function(key) {
-            if (!channel.has(key)) throw new $TypeError('Side channel does not contain ' + inspect(key));
+            if (!channel.has(key)) {
+                var keyDesc = key && Object(key) === key ? 'the given object key' : inspect(key);
+                throw new $TypeError('Side channel does not contain ' + keyDesc);
+            }
         },
         'delete': function(key) {
             return !!$channelData && $channelData['delete'](key);
@@ -11961,24 +12366,21 @@ var makeChannel = getSideChannelWeakMap || getSideChannelMap || getSideChannelLi
             $channelData.set(key, value);
         }
     };
-    // @ts-expect-error TODO: figure out why this is erroring
     return channel;
 };
 
-},{"1d3f7a3f029b095e":"6oWLR","9f4f5a92d8c6543":"kS3SE","5a169a7b609983a5":"1QabC","e26eec6007592cd":"fJI6C","a282926cb8532787":"nfsLc"}],"6oWLR":[function(require,module,exports,__globalThis) {
-'use strict';
-/** @type {import('./type')} */ module.exports = TypeError;
-
-},{}],"kS3SE":[function(require,module,exports,__globalThis) {
+},{"1d3f7a3f029b095e":"6oWLR","9f4f5a92d8c6543":"kS3SE","5a169a7b609983a5":"1QabC","e26eec6007592cd":"fJI6C","a282926cb8532787":"nfsLc"}],"kS3SE":[function(require,module,exports,__globalThis) {
 var global = arguments[3];
 var hasMap = typeof Map === 'function' && Map.prototype;
 var mapSizeDescriptor = Object.getOwnPropertyDescriptor && hasMap ? Object.getOwnPropertyDescriptor(Map.prototype, 'size') : null;
 var mapSize = hasMap && mapSizeDescriptor && typeof mapSizeDescriptor.get === 'function' ? mapSizeDescriptor.get : null;
 var mapForEach = hasMap && Map.prototype.forEach;
+var mapEntries = hasMap && Map.prototype.entries;
 var hasSet = typeof Set === 'function' && Set.prototype;
 var setSizeDescriptor = Object.getOwnPropertyDescriptor && hasSet ? Object.getOwnPropertyDescriptor(Set.prototype, 'size') : null;
 var setSize = hasSet && setSizeDescriptor && typeof setSizeDescriptor.get === 'function' ? setSizeDescriptor.get : null;
 var setForEach = hasSet && Set.prototype.forEach;
+var setValues = hasSet && Set.prototype.values;
 var hasWeakMap = typeof WeakMap === 'function' && WeakMap.prototype;
 var weakMapHas = hasWeakMap ? WeakMap.prototype.has : null;
 var hasWeakSet = typeof WeakSet === 'function' && WeakSet.prototype;
@@ -11998,17 +12400,49 @@ var $concat = Array.prototype.concat;
 var $join = Array.prototype.join;
 var $arrSlice = Array.prototype.slice;
 var $floor = Math.floor;
+var $max = Math.max;
+var $min = Math.min;
+var $round = Math.round;
+var $sqrt = Math.sqrt;
 var bigIntValueOf = typeof BigInt === 'function' ? BigInt.prototype.valueOf : null;
 var gOPS = Object.getOwnPropertySymbols;
 var symToString = typeof Symbol === 'function' && typeof Symbol.iterator === 'symbol' ? Symbol.prototype.toString : null;
 var hasShammedSymbols = typeof Symbol === 'function' && typeof Symbol.iterator === 'object';
 // ie, `has-tostringtag/shams
-var toStringTag = typeof Symbol === 'function' && Symbol.toStringTag && (typeof Symbol.toStringTag === hasShammedSymbols ? 'object' : 'symbol') ? Symbol.toStringTag : null;
+var toStringTag = typeof Symbol === 'function' && Symbol.toStringTag && (hasShammedSymbols ? typeof Symbol.toStringTag === 'object' : typeof Symbol.toStringTag === 'symbol') ? Symbol.toStringTag : null;
 var isEnumerable = Object.prototype.propertyIsEnumerable;
 var gPO = (typeof Reflect === 'function' ? Reflect.getPrototypeOf : Object.getPrototypeOf) || ([].__proto__ === Array.prototype // eslint-disable-line no-proto
  ? function(O) {
     return O.__proto__; // eslint-disable-line no-proto
 } : null);
+var mapIteratorNext = mapEntries && gPO ? gPO(mapEntries.call(new Map())).next : null;
+var setIteratorNext = setValues && gPO ? gPO(setValues.call(new Set())).next : null;
+// TODO: replace with `which-typed-array`, and `call-bound` for `TypedArray.prototype.length`
+/* global Int8Array, Uint8Array, Uint8ClampedArray, Int16Array, Uint16Array, Int32Array, Uint32Array, Float32Array, Float64Array */ var typedArrayProto = typeof Uint8Array === 'function' && gPO ? gPO(Uint8Array.prototype) : null;
+var typedArrayTag = typedArrayProto && toStringTag ? getterOf(typedArrayProto, toStringTag) : null;
+var typedArrayLength = typedArrayProto ? getterOf(typedArrayProto, 'length') : null;
+var typedArrayToString = /^\[object (?:Int8|Uint8|Uint8Clamped|Int16|Uint16|Int32|Uint32|Float16|Float32|Float64|BigInt64|BigUint64)Array\]$/;
+var typedArrayLengths = {
+    __proto__: null
+};
+if (!typedArrayLength) {
+    var TypedArrays = [
+        typeof Int8Array === 'function' && Int8Array,
+        typeof Uint8Array === 'function' && Uint8Array,
+        typeof Uint8ClampedArray === 'function' && Uint8ClampedArray,
+        typeof Int16Array === 'function' && Int16Array,
+        typeof Uint16Array === 'function' && Uint16Array,
+        typeof Int32Array === 'function' && Int32Array,
+        typeof Uint32Array === 'function' && Uint32Array,
+        typeof Float32Array === 'function' && Float32Array,
+        typeof Float64Array === 'function' && Float64Array
+    ];
+    for(var ta = 0; ta < TypedArrays.length; ta++){
+        var TypedArray = TypedArrays[ta];
+        var lengthGetter = TypedArray && getterOf(TypedArray.prototype, 'length');
+        if (lengthGetter) typedArrayLengths[toStr(new TypedArray(0))] = lengthGetter;
+    }
+}
 function addNumericSeparator(num, str) {
     if (num === Infinity || num === -Infinity || num !== num || num && num > -1000 && num < 1000 || $test.call(/e/, str)) return str;
     var sepRegex = /[0-9](?=(?:[0-9]{3})+(?![0-9]))/g;
@@ -12023,6 +12457,7 @@ function addNumericSeparator(num, str) {
     return $replace.call(str, sepRegex, '$&_');
 }
 var utilInspect = require("faefcb1694f2ad90");
+var getStringWidth = require("dfc9a1b823e1ef46");
 var inspectCustom = utilInspect.custom;
 var inspectSymbol = isSymbol(inspectCustom) ? inspectCustom : null;
 var quotes = {
@@ -12035,15 +12470,20 @@ var quoteREs = {
     'double': /(["\\])/g,
     single: /(['\\])/g
 };
-module.exports = function inspect_(obj, options, depth, seen) {
+module.exports = function inspect_(obj, options, depth, seen, breakState) {
     var opts = options || {};
     if (has(opts, 'quoteStyle') && !has(quotes, opts.quoteStyle)) throw new TypeError('option "quoteStyle" must be "single" or "double"');
-    if (has(opts, 'maxStringLength') && (typeof opts.maxStringLength === 'number' ? opts.maxStringLength < 0 && opts.maxStringLength !== Infinity : opts.maxStringLength !== null)) throw new TypeError('option "maxStringLength", if provided, must be a positive integer, Infinity, or `null`');
+    if (has(opts, 'maxStringLength') && (typeof opts.maxStringLength === 'number' ? opts.maxStringLength < 0 && opts.maxStringLength !== Infinity : opts.maxStringLength !== null)) throw new TypeError('option "maxStringLength", if provided, must be a non-negative integer, Infinity, or `null`');
+    if (has(opts, 'maxCollectionLength') && opts.maxCollectionLength !== null && opts.maxCollectionLength !== Infinity && !(typeof opts.maxCollectionLength === 'number' && opts.maxCollectionLength >= 0 && $floor(opts.maxCollectionLength) === opts.maxCollectionLength)) throw new TypeError('option "maxCollectionLength", if provided, must be a non-negative integer, Infinity, or `null`');
+    var maxCollectionLength = typeof opts.maxCollectionLength === 'number' ? opts.maxCollectionLength : Infinity;
     var customInspect = has(opts, 'customInspect') ? opts.customInspect : true;
     if (typeof customInspect !== 'boolean' && customInspect !== 'symbol') throw new TypeError('option "customInspect", if provided, must be `true`, `false`, or `\'symbol\'`');
     if (has(opts, 'indent') && opts.indent !== null && opts.indent !== '\t' && !(parseInt(opts.indent, 10) === opts.indent && opts.indent > 0)) throw new TypeError('option "indent" must be "\\t", an integer > 0, or `null`');
     if (has(opts, 'numericSeparator') && typeof opts.numericSeparator !== 'boolean') throw new TypeError('option "numericSeparator", if provided, must be `true` or `false`');
     var numericSeparator = opts.numericSeparator;
+    if (has(opts, 'multilineStrings') && typeof opts.multilineStrings !== 'boolean') throw new TypeError('option "multilineStrings", if provided, must be `true` or `false`');
+    var hasBreakLength = has(opts, 'breakLength');
+    if (hasBreakLength && opts.breakLength !== Infinity && (typeof opts.breakLength !== 'number' || opts.breakLength < 0 || parseInt(opts.breakLength, 10) !== opts.breakLength)) throw new TypeError('option "breakLength", if provided, must be a non-negative integer or `Infinity`');
     if (typeof obj === 'undefined') return 'undefined';
     if (obj === null) return 'null';
     if (typeof obj === 'boolean') return obj ? 'true' : 'false';
@@ -12060,26 +12500,54 @@ module.exports = function inspect_(obj, options, depth, seen) {
     var maxDepth = typeof opts.depth === 'undefined' ? 5 : opts.depth;
     if (typeof depth === 'undefined') depth = 0;
     if (depth >= maxDepth && maxDepth > 0 && typeof obj === 'object') return isArray(obj) ? '[Array]' : '[Object]';
-    var indent = getIndent(opts, depth);
+    var indent = getIndent(hasBreakLength && (typeof opts.indent === 'undefined' || opts.indent === null) ? {
+        indent: 2
+    } : opts, depth);
+    var layout = hasBreakLength ? {
+        breakLength: opts.breakLength,
+        depth: depth,
+        indent: indent,
+        maxCollectionLength: maxCollectionLength,
+        state: breakState || {
+            currentDepth: depth
+        }
+    } : null;
     if (typeof seen === 'undefined') seen = [];
     else if (indexOf(seen, obj) >= 0) return '[Circular]';
     function inspect(value, from, noIndent) {
+        var nextSeen = seen;
         if (from) {
-            seen = $arrSlice.call(seen);
-            seen.push(from);
+            nextSeen = $arrSlice.call(seen);
+            nextSeen.push(from);
         }
-        if (noIndent) {
+        if (noIndent && !layout) {
             var newOpts = {
                 depth: opts.depth
             };
             if (has(opts, 'quoteStyle')) newOpts.quoteStyle = opts.quoteStyle;
-            return inspect_(value, newOpts, depth + 1, seen);
+            if (has(opts, 'maxCollectionLength')) newOpts.maxCollectionLength = opts.maxCollectionLength;
+            return inspect_(value, newOpts, depth + 1, nextSeen);
         }
-        return inspect_(value, opts, depth + 1, seen);
+        return inspect_(value, opts, depth + 1, nextSeen, layout ? layout.state : breakState);
+    }
+    // like `util.inspect`, track the depth of the most recently entered non-empty object, so a container only fits on one line when few levels are nested below it
+    function enter() {
+        if (layout) {
+            var previousDepth = layout.state.currentDepth;
+            layout.state.currentDepth = depth;
+            return previousDepth;
+        }
+        return null;
+    }
+    function leaveIfEmpty(entries, previousDepth) {
+        if (layout && entries.length === 0) layout.state.currentDepth = previousDepth;
     }
     if (typeof obj === 'function' && !isRegExp(obj)) {
         var name = nameOf(obj);
+        var fnDepth = enter();
         var keys = arrObjKeys(obj, inspect);
+        leaveIfEmpty(keys, fnDepth);
+        if (layout && keys.length > 0) return breakLines(keys, bracesOf('{', '}', '[Function' + (name ? ': ' + name : ' (anonymous)') + ']', ' '), layout);
         return '[Function' + (name ? ': ' + name : ' (anonymous)') + ']' + (keys.length > 0 ? ' { ' + $join.call(keys, ', ') + ' }' : '');
     }
     if (isSymbol(obj)) {
@@ -12097,14 +12565,21 @@ module.exports = function inspect_(obj, options, depth, seen) {
     }
     if (isArray(obj)) {
         if (obj.length === 0) return '[]';
-        var xs = arrObjKeys(obj, inspect);
+        enter();
+        var xs = arrObjKeys(obj, inspect, maxCollectionLength);
+        if (layout) return breakLines(xs, bracesOf('[', ']', '', ' '), layout, obj);
         if (indent && !singleLineValues(xs)) return '[' + indentedJoin(xs, indent) + ']';
         return '[ ' + $join.call(xs, ', ') + ' ]';
     }
     if (isError(obj)) {
+        var errorDepth = enter();
         var parts = arrObjKeys(obj, inspect);
-        if (!('cause' in Error.prototype) && 'cause' in obj && !isEnumerable.call(obj, 'cause')) return '{ [' + String(obj) + '] ' + $join.call($concat.call('[cause]: ' + inspect(obj.cause), parts), ', ') + ' }';
+        if (!('cause' in Error.prototype) && 'cause' in obj && !isEnumerable.call(obj, 'cause')) parts = $concat.call([
+            '[cause]: ' + inspect(obj.cause)
+        ], parts);
+        leaveIfEmpty(parts, errorDepth);
         if (parts.length === 0) return '[' + String(obj) + ']';
+        if (layout) return breakLines(parts, bracesOf('{ [' + String(obj) + ']', '}', '', ' '), layout);
         return '{ [' + String(obj) + '] ' + $join.call(parts, ', ') + ' }';
     }
     if (typeof obj === 'object' && customInspect) {
@@ -12115,17 +12590,35 @@ module.exports = function inspect_(obj, options, depth, seen) {
     }
     if (isMap(obj)) {
         var mapParts = [];
-        if (mapForEach) mapForEach.call(obj, function(value, key) {
-            mapParts.push(inspect(key, obj, true) + ' => ' + inspect(value, obj));
+        var mapDepth = enter();
+        if (mapIteratorNext && maxCollectionLength < mapSize.call(obj)) {
+            var mapIterator = mapEntries.call(obj);
+            var mapStep;
+            while(mapParts.length < maxCollectionLength && !(mapStep = mapIteratorNext.call(mapIterator)).done)mapParts.push(inspect(mapStep.value[0], obj, true) + ' => ' + inspect(mapStep.value[1], obj));
+        } else if (mapForEach) mapForEach.call(obj, function(value, key) {
+            if (mapParts.length < maxCollectionLength) mapParts.push(inspect(key, obj, true) + ' => ' + inspect(value, obj));
         });
-        return collectionOf('Map', mapSize.call(obj), mapParts, indent);
+        var mapLength = mapSize.call(obj);
+        if (maxCollectionLength !== Infinity && mapLength > mapParts.length) mapParts.push(moreItems(mapLength - mapParts.length));
+        leaveIfEmpty(mapParts, mapDepth);
+        if (layout) return breakLines(mapParts, bracesOf('Map (' + mapLength + ') {', '}', '', ''), layout);
+        return collectionOf('Map', mapLength, mapParts, indent);
     }
     if (isSet(obj)) {
         var setParts = [];
-        if (setForEach) setForEach.call(obj, function(value) {
-            setParts.push(inspect(value, obj));
+        var setDepth = enter();
+        if (setIteratorNext && maxCollectionLength < setSize.call(obj)) {
+            var setIterator = setValues.call(obj);
+            var setStep;
+            while(setParts.length < maxCollectionLength && !(setStep = setIteratorNext.call(setIterator)).done)setParts.push(inspect(setStep.value, obj));
+        } else if (setForEach) setForEach.call(obj, function(value) {
+            if (setParts.length < maxCollectionLength) setParts.push(inspect(value, obj));
         });
-        return collectionOf('Set', setSize.call(obj), setParts, indent);
+        var setLength = setSize.call(obj);
+        if (maxCollectionLength !== Infinity && setLength > setParts.length) setParts.push(moreItems(setLength - setParts.length));
+        leaveIfEmpty(setParts, setDepth);
+        if (layout) return breakLines(setParts, bracesOf('Set (' + setLength + ') {', '}', '', ''), layout);
+        return collectionOf('Set', setLength, setParts, indent);
     }
     if (isWeakMap(obj)) return weakCollectionOf('WeakMap');
     if (isWeakSet(obj)) return weakCollectionOf('WeakSet');
@@ -12135,16 +12628,19 @@ module.exports = function inspect_(obj, options, depth, seen) {
     if (isBoolean(obj)) return markBoxed(booleanValueOf.call(obj));
     if (isString(obj)) return markBoxed(inspect(String(obj)));
     // note: in IE 8, sometimes `global !== window` but both are the prototypes of each other
-    /* eslint-env browser */ if (typeof window !== 'undefined' && obj === window) return '{ [object Window] }';
+    /* global window */ if (typeof window !== 'undefined' && obj === window) return '{ [object Window] }';
     if (typeof globalThis !== 'undefined' && obj === globalThis || typeof global !== 'undefined' && obj === global) return '{ [object globalThis] }';
     if (!isDate(obj) && !isRegExp(obj)) {
-        var ys = arrObjKeys(obj, inspect);
+        var objectDepth = enter();
+        var ys = arrObjKeys(obj, inspect, maxCollectionLength);
+        leaveIfEmpty(ys, objectDepth);
         var isPlainObject = gPO ? gPO(obj) === Object.prototype : obj instanceof Object || obj.constructor === Object;
-        var protoTag = obj instanceof Object ? '' : 'null prototype';
+        var protoTag = (gPO ? gPO(obj) === null : !(obj instanceof Object)) ? 'null prototype' : '';
         var stringTag = !isPlainObject && toStringTag && Object(obj) === obj && toStringTag in obj ? $slice.call(toStr(obj), 8, -1) : protoTag ? 'Object' : '';
         var constructorTag = isPlainObject || typeof obj.constructor !== 'function' ? '' : obj.constructor.name ? obj.constructor.name + ' ' : '';
         var tag = constructorTag + (stringTag || protoTag ? '[' + $join.call($concat.call([], stringTag || [], protoTag || []), ': ') + '] ' : '');
         if (ys.length === 0) return tag + '{}';
+        if (layout) return breakLines(ys, bracesOf(tag + '{', '}', '', ' '), layout);
         if (indent) return tag + '{' + indentedJoin(ys, indent) + '}';
         return tag + '{ ' + $join.call(ys, ', ') + ' }';
     }
@@ -12209,6 +12705,22 @@ function has(obj, key) {
 }
 function toStr(obj) {
     return objectToString.call(obj);
+}
+function isTypedArray(obj) {
+    if (typedArrayTag) return !!typedArrayTag.call(obj);
+    return !toStringTag && $test.call(typedArrayToString, toStr(obj));
+}
+function getTypedArrayLength(obj) {
+    if (typedArrayLength) return typedArrayLength.call(obj);
+    var getter = typedArrayLengths[toStr(obj)];
+    return getter ? getter.call(obj) : obj.length;
+}
+function getterOf(obj, key) {
+    var descriptor = Object.getOwnPropertyDescriptor ? Object.getOwnPropertyDescriptor(obj, key) : null;
+    return descriptor && typeof descriptor.get === 'function' ? descriptor.get : null;
+}
+function moreItems(count) {
+    return '... ' + count + ' more item' + (count > 1 ? 's' : '');
 }
 function nameOf(f) {
     if (f.name) return f.name;
@@ -12297,7 +12809,7 @@ function inspectString(str, opts) {
     var quoteRE = quoteREs[opts.quoteStyle || 'single'];
     quoteRE.lastIndex = 0;
     // eslint-disable-next-line no-control-regex
-    var s = $replace.call($replace.call(str, quoteRE, '\\$1'), /[\x00-\x1f]/g, lowbyte);
+    var s = $replace.call($replace.call(str, quoteRE, '\\$1'), opts.multilineStrings ? /[\x00-\x09\x0b-\x1f]/g : /[\x00-\x1f]/g, lowbyte);
     return wrapQuotes(s, 'single', opts);
 }
 function lowbyte(c) {
@@ -12322,6 +12834,82 @@ function collectionOf(type, size, entries, indent) {
     var joinedEntries = indent ? indentedJoin(entries, indent) : $join.call(entries, ', ');
     return type + ' (' + size + ') {' + joinedEntries + '}';
 }
+// the following three functions port the line-breaking logic of node's `util.inspect` (with its default `compact: 3`), from `lib/internal/util/inspect.js`
+function isBelowBreakLength(entries, start, breakLength) {
+    if (breakLength === Infinity) return singleLineValues(entries);
+    var totalLength = entries.length + start;
+    if (totalLength + entries.length > breakLength) return false;
+    for(var i = 0; i < entries.length; i++){
+        totalLength += entries[i].length;
+        if (totalLength > breakLength) return false;
+    }
+    return true;
+}
+function padTo(str, width, atStart) {
+    var fill = width > str.length ? $join.call(Array(width - str.length + 1), ' ') : '';
+    return atStart ? fill + str : str + fill;
+}
+function groupArrayElements(entries, layout, value) {
+    var separatorSpace = 2; // a comma and a space
+    var totalLength = 0;
+    var maxLength = 0;
+    var outputLength = entries.length;
+    if (layout.maxCollectionLength < entries.length) outputLength -= 1; // leave the `... N more items` entry out of the grouping
+    var dataLen = [];
+    for(var i = 0; i < outputLength; i++){
+        dataLen[i] = getStringWidth(entries[i]);
+        totalLength += dataLen[i] + separatorSpace;
+        if (maxLength < dataLen[i]) maxLength = dataLen[i];
+    }
+    var actualMax = maxLength + separatorSpace;
+    var indentationLvl = layout.indent.prev.length;
+    if (actualMax * 3 + indentationLvl >= layout.breakLength || totalLength / actualMax <= 5 && maxLength > 6) return entries;
+    var averageBias = $sqrt(actualMax - totalLength / entries.length);
+    var biasedMax = $max(actualMax - 3 - averageBias, 1);
+    var columns = $min($round($sqrt(2.5 * biasedMax * outputLength) / biasedMax), $floor((layout.breakLength - indentationLvl) / actualMax), 12, 15);
+    if (columns <= 1) return entries;
+    var maxLineLength = [];
+    for(var c = 0; c < columns; c++){
+        var lineMaxLength = 0;
+        for(var j = c; j < entries.length; j += columns)if (dataLen[j] > lineMaxLength) lineMaxLength = dataLen[j];
+        maxLineLength[c] = lineMaxLength + separatorSpace;
+    }
+    var numeric = true;
+    for(var k = 0; k < entries.length && numeric; k++)numeric = typeof value[k] === 'number' || typeof value[k] === 'bigint';
+    var grouped = [];
+    for(var row = 0; row < outputLength; row += columns){
+        var max = $min(row + columns, outputLength);
+        var str = '';
+        var col = row;
+        for(; col < max - 1; col++)str += padTo(entries[col] + ', ', maxLineLength[col - row] + (entries[col].length - dataLen[col]), numeric);
+        var lastPadding = maxLineLength[col - row] + (entries[col].length - dataLen[col]) - separatorSpace;
+        str += numeric ? padTo(entries[col], lastPadding, true) : entries[col];
+        grouped.push(str);
+    }
+    if (outputLength < entries.length) grouped.push(entries[outputLength]);
+    return grouped;
+}
+// `padding` goes inside the braces only when the entries fit on one line
+function bracesOf(opening, closing, base, padding) {
+    return [
+        opening,
+        closing,
+        base,
+        padding
+    ];
+}
+function breakLines(entries, braces, layout, arrayValue) {
+    var output = arrayValue && entries.length > 6 ? groupArrayElements(entries, layout, arrayValue) : entries;
+    var base = braces[2] ? braces[2] + ' ' : '';
+    if (layout.state.currentDepth - layout.depth < 3 && output.length === entries.length) {
+        var start = output.length + layout.indent.prev.length + braces[0].length + braces[2].length + 10;
+        if (isBelowBreakLength(output, start, layout.breakLength)) {
+            var joined = $join.call(output, ', ');
+            if (indexOf(joined, '\n') < 0) return base + braces[0] + braces[3] + joined + braces[3] + braces[1];
+        }
+    }
+    return base + braces[0] + indentedJoin(output, layout.indent) + braces[1];
+}
 function singleLineValues(xs) {
     for(var i = 0; i < xs.length; i++){
         if (indexOf(xs[i], '\n') >= 0) return false;
@@ -12343,12 +12931,19 @@ function indentedJoin(xs, indent) {
     var lineJoiner = '\n' + indent.prev + indent.base;
     return lineJoiner + $join.call(xs, ',' + lineJoiner) + '\n' + indent.prev;
 }
-function arrObjKeys(obj, inspect) {
+function arrObjKeys(obj, inspect, maxLength) {
     var isArr = isArray(obj);
+    var limit = typeof maxLength === 'number' ? maxLength : Infinity;
+    var typedLength = !isArr && limit !== Infinity && isTypedArray(obj) ? getTypedArrayLength(obj) : null;
+    if (typeof typedLength !== 'number' || typedLength <= limit) typedLength = null;
     var xs = [];
     if (isArr) {
-        xs.length = obj.length;
-        for(var i = 0; i < obj.length; i++)xs[i] = has(obj, i) ? inspect(obj[i], obj) : '';
+        xs.length = obj.length < limit ? obj.length : limit;
+        for(var i = 0; i < obj.length && i < limit; i++)xs[i] = has(obj, i) ? inspect(obj[i], obj) : '';
+        if (obj.length > limit) xs.push(moreItems(obj.length - limit));
+    } else if (typedLength !== null) {
+        for(var t = 0; t < limit; t++)xs.push(t + ': ' + inspect(obj[t], obj));
+        xs.push(moreItems(typedLength - limit));
     }
     var syms = typeof gOPS === 'function' ? gOPS(obj) : [];
     var symMap;
@@ -12361,6 +12956,8 @@ function arrObjKeys(obj, inspect) {
          // eslint-disable-line no-restricted-syntax, no-continue
         if (isArr && String(Number(key)) === key && key < obj.length) continue;
          // eslint-disable-line no-restricted-syntax, no-continue
+        if (typedLength !== null && String(Number(key)) === key && key < typedLength) continue;
+         // eslint-disable-line no-restricted-syntax, no-continue
         if (hasShammedSymbols && symMap['$' + key] instanceof Symbol) continue; // eslint-disable-line no-restricted-syntax, no-continue
         else if ($test.call(/[^\w$]/, key)) xs.push(inspect(key, obj) + ': ' + inspect(obj[key], obj));
         else xs.push(key + ': ' + inspect(obj[key], obj));
@@ -12371,7 +12968,105 @@ function arrObjKeys(obj, inspect) {
     return xs;
 }
 
-},{"faefcb1694f2ad90":"jhUEF"}],"1QabC":[function(require,module,exports,__globalThis) {
+},{"faefcb1694f2ad90":"jhUEF","dfc9a1b823e1ef46":"lrNhp"}],"lrNhp":[function(require,module,exports,__globalThis) {
+var $charCodeAt = String.prototype.charCodeAt;
+var $indexOf = String.prototype.indexOf;
+var $normalize = String.prototype.normalize;
+var $slice = String.prototype.slice;
+var $split = String.prototype.split;
+var $floor = Math.floor;
+var $parseInt = parseInt;
+var ranges = require("430d1ff8d3dc1a62");
+var starts = [];
+var ends = [];
+var widths = [];
+var tokens = $split.call(ranges, ',');
+var previousEnd = -1;
+for(var t = 0; t < tokens.length; t++){
+    var dot = $indexOf.call(tokens[t], '.');
+    starts[t] = previousEnd + 1 + $parseInt($slice.call(tokens[t], 1, dot), 36);
+    previousEnd = starts[t] + $parseInt($slice.call(tokens[t], dot + 1), 36);
+    ends[t] = previousEnd;
+    widths[t] = Number($slice.call(tokens[t], 0, 1));
+}
+function codePointWidth(code) {
+    var low = 0;
+    var high = starts.length - 1;
+    while(low <= high){
+        var mid = $floor((low + high) / 2);
+        if (code < starts[mid]) high = mid - 1;
+        else if (code > ends[mid]) low = mid + 1;
+        else return widths[mid];
+    }
+    return 1;
+}
+function unicodeWidth(str) {
+    var width = 0;
+    for(var i = 0; i < str.length; i++){
+        var code = $charCodeAt.call(str, i);
+        if (code >= 0xD800 && code <= 0xDBFF && i + 1 < str.length) {
+            var next = $charCodeAt.call(str, i + 1);
+            if (next >= 0xDC00 && next <= 0xDFFF) {
+                code = (code - 0xD800) * 0x400 + (next - 0xDC00) + 0x10000;
+                i += 1;
+            }
+        }
+        width += codePointWidth(code);
+    }
+    return width;
+}
+// like node, only the part of the string after its first non-ASCII character is NFC-normalized and looked up
+module.exports = function getStringWidth(str) {
+    var width = 0;
+    for(var i = 0; i < str.length; i++){
+        var code = $charCodeAt.call(str, i);
+        if (code >= 127) {
+            var rest = $slice.call(str, i);
+            return width + unicodeWidth($normalize ? $normalize.call(rest, 'NFC') : rest);
+        }
+        width += code >= 32 ? 1 : 0;
+    }
+    return width;
+};
+
+},{"430d1ff8d3dc1a62":"dEP3Z"}],"dEP3Z":[function(require,module,exports,__globalThis) {
+/*
+ * generated by `npm run generate:string-width`; do not edit.
+ * display widths of code points, as computed by node's ICU-based `getStringWidth`, for Unicode 17.0.
+ * every code point not in a range has width 1. each comma-separated range is: its width, then (in base 36) the gap since the previous range ended, a dot, and its length minus 1.
+ */ var $join = Array.prototype.join;
+module.exports = $join.call([
+    '00.v,02n.w,0gw.33,07n.6,07b.18,01.0,01.1,01.1,01.0,01k.5,0a.a,01.0,01a.k,0g.0,02t.7,01.5,02.1,01.3,',
+    '0x.0,01.0,0u.q,02j.a,01m.8,09.0,0o.3,01.8,01.2,01.4,017.2,01g.1,05.8,016.1k,01j.0,01.0,04.7,04.0,',
+    '03.6,0a.1,0t.0,01m.0,04.3,08.0,0k.1,0q.0,02.1,01l.0,04.1,04.1,02.2,03.0,0u.1,03.0,0b.1,01l.0,04.4,',
+    '01.1,04.0,0k.1,0m.5,01.0,01m.0,02.0,01.3,08.0,07.1,0b.1,0u.0,01p.0,0c.0,01e.0,03.0,01j.0,01.2,05.2,',
+    '01.3,07.1,0b.1,0t.0,01m.0,02.0,06.0,05.1,0k.1,0s.1,01l.1,04.3,08.0,0k.1,0t.0,020.0,07.2,01.0,02i.0,',
+    '02.6,0c.7,02q.0,02.8,0b.6,021.1,0r.0,01.0,01.0,01j.d,01.4,01.1,05.a,01.z,09.0,02u.3,01.5,01.1,02.1,',
+    '0p.1,04.2,0g.3,0d.0,02.1,06.0,0f.0,22q.2n,0e5.2,0qa.2,0t.1,0u.1,0u.1,01s.1,01.6,08.0,02.a,09.0,',
+    '019.4,039.1,0y.0,03a.2,04.1,09.0,06.2,063.1,02.0,01m.0,01.6,01.0,01.0,02.7,06.9,02.0,01c.19,02.b,',
+    '0k.3,01c.0,01.4,01.0,05.0,014.8,0c.1,0w.3,02.1,01.2,01k.0,01.1,03.0,01.2,01m.7,02.1,048.2,01.c,01.6,',
+    '04.0,06.0,03.1,05i.1r,0ej.4,0q.4,01d.4,01.9,02o.w,2fd.1,2d.1,25a.3,23.0,22.0,2eh.1,2l.1,2q.7,2g.b,',
+    '217.0,2a.5,23.0,2d.0,28.1,2h.1,25.1,28.0,25.0,2l.0,27.1,21.0,24.0,22.0,27.0,24.1,2s.0,2z.0,21.0,',
+    '24.2,21.0,21p.2,2o.0,2e.0,2nv.1,21f.0,24.0,0bd.2,03x.0,02o.v,23k.p,21.2g,2c.5x,2q.26,22.2d,22.2u,',
+    '25.16,21.2l,21.2d,29.1b,21.13,28.mkc,23.1i,0bs.3,01.9,0w.1,028.1,07k.0,03.0,04.0,0p.1,05.0,047.1,',
+    '0q.h,0d.0,012.7,0p.a,2e.s,03.2,01c.0,02.3,02.1,013.0,01v.5,02.1,02.1,0c.0,08.0,01b.0,01f.0,01.2,',
+    '02.1,05.1,01.0,016.1,08.0,06m.0,02.0,04.0,2i.8mb,26l8.e7,0u.0,0kh.f,20.9,06.f,20.y,21.i,21.3,043.0,',
+    '21.2n,23j.6,0i.2,0e9.0,06a.0,045.4,01ae.2,01.1,05.3,014.2,04.0,04l.1,0fx.3,01t.4,08t.1,025.5,01y.a,',
+    '01d.3,03f.0,01i.e,015.0,02.1,0a.2,01d.3,02.1,02.0,04.0,0a.0,01e.2,010.4,01.7,01q.0,0c.1,01g.8,0a.3,',
+    '02.0,02n.2,02.0,01.1,06.0,02.0,04d.0,03.7,0l.1,01l.1,03.0,011.6,03.4,01y.5,0d.0,01.0,01.0,0e.1,',
+    '02d.7,02.2,01.0,0n.0,02c.5,01.0,04.1,01.1,06m.3,06.1,01.1,0r.1,02d.7,02.0,01.1,02y.0,01.0,02.5,01.0,',
+    '02t.0,01.0,02.3,01.4,077.8,01.1,074.1,01.0,04.0,040.3,02.1,04.0,0w.9,014.5,02.3,08.0,09.5,02.2,',
+    '01a.c,01.1,05i.0,01.2,01.0,05l.6,01.5,01.0,02a.l,02.6,01.1,01.1,03e.5,03.0,01.1,01.6,01.0,020.1,',
+    '03.0,01.0,09n.1,0b.1,01g.4,05.0,01.0,0n.0,0445.g,06.e,08ug.b,03.2,01xc.4,01n.6,0t4.0,01r.3,225.4,',
+    '2b.6,29.5p1,215.v,22p.36,26pp.3,21.6,21.1,21.82,2f.0,2t.2,22.0,2e.3,28.az,01wh.1,01.3,03mk.19,02.m,',
+    '2ev.1,30.4,02.2,09.f,02.6,0u.3,2d.1,30.3,03l.2,257.2e,29.m,01ah.1i,04.1d,08.0,0e.0,0m.4,01.e,011s.6,',
+    '01.g,02.6,01.1,01.4,02s.0,04g.6,0af.0,01p.3,0e4.3,072.1,06r.0,02.0,07.1,05.0,0d6.6,031.6,21bt.0,',
+    '25m.0,25a.0,22.9,223.s,2d.17,24.8,27.1,2e.5,24a.w,2c.8,21.1x,21.l,2c.16,24.4,2c.g,23.0,23.1y,21.0,',
+    '21.56,22.1q,2d.3,21.n,2i.0,2q.1,2d.0,22e.2c,21c.1x,26.0,23.2,22.3,23.3,2b.1,27.8,26b.b,24.0,27v.1a,',
+    '21.9,21.54,234.c,23.a,23.1k,21.0,24.f,22.b,24.9,2zr.1ekd,22.1ekd,0e1oj.0,0u.2n,03k.6n'
+], '');
+
+},{}],"1QabC":[function(require,module,exports,__globalThis) {
 'use strict';
 var inspect = require("c82a24db877dbdb5");
 var $TypeError = require("7492c0a54ac02a69");
@@ -12425,9 +13120,8 @@ var listDelete = function(objects, key) {
             if (!channel.has(key)) throw new $TypeError('Side channel does not contain ' + inspect(key));
         },
         'delete': function(key) {
-            var root = $o && $o.next;
             var deletedNode = listDelete($o, key);
-            if (deletedNode && root && root === deletedNode) $o = void 0;
+            if (deletedNode && $o && !$o.next) $o = void 0;
             return !!deletedNode;
         },
         get: function(key) {
@@ -12445,7 +13139,6 @@ var listDelete = function(objects, key) {
             listSet(/** @type {NonNullable<typeof $o>} */ $o, key, value);
         }
     };
-    // @ts-expect-error TODO: figure out why this is erroring
     return channel;
 };
 
@@ -12492,771 +13185,7 @@ var $Map = GetIntrinsic('%Map%', true);
     return channel;
 };
 
-},{"a1eef823705394c3":"dZb05","5e33adfb500d5ba2":"lAcs1","2202d24f09ef0ac8":"kS3SE","2772cd2df080356f":"6oWLR"}],"dZb05":[function(require,module,exports,__globalThis) {
-'use strict';
-var undefined1;
-var $Object = require("2664640474097f21");
-var $Error = require("ff34c740859aa28e");
-var $EvalError = require("349515b7ea9b6cef");
-var $RangeError = require("9da01653b2dd9abf");
-var $ReferenceError = require("68586abd6b0136da");
-var $SyntaxError = require("662263fdbc077fc8");
-var $TypeError = require("abdfc34e5f6bb86");
-var $URIError = require("daca1f932429e03e");
-var abs = require("6a52a0c0ffccac74");
-var floor = require("d01cf04757c5320b");
-var max = require("a2657a92cb7dae87");
-var min = require("6367c0241be1f01");
-var pow = require("9bee48b90a8c96d");
-var round = require("b5cc049891156ba3");
-var sign = require("8d956274d8c0407e");
-var $Function = Function;
-// eslint-disable-next-line consistent-return
-var getEvalledConstructor = function(expressionSyntax) {
-    try {
-        return $Function('"use strict"; return (' + expressionSyntax + ').constructor;')();
-    } catch (e) {}
-};
-var $gOPD = require("7f0abb73c570ef31");
-var $defineProperty = require("3cbcb7341b0412ef");
-var throwTypeError = function() {
-    throw new $TypeError();
-};
-var ThrowTypeError = $gOPD ? function() {
-    try {
-        // eslint-disable-next-line no-unused-expressions, no-caller, no-restricted-properties
-        arguments.callee; // IE 8 does not throw here
-        return throwTypeError;
-    } catch (calleeThrows) {
-        try {
-            // IE 8 throws on Object.getOwnPropertyDescriptor(arguments, '')
-            return $gOPD(arguments, 'callee').get;
-        } catch (gOPDthrows) {
-            return throwTypeError;
-        }
-    }
-}() : throwTypeError;
-var hasSymbols = require("1f00f712d594ccf")();
-var getProto = require("89cf41d095fe5a0a");
-var $ObjectGPO = require("a5e781ace21741c8");
-var $ReflectGPO = require("db08b186beb7f382");
-var $apply = require("213af9137f841281");
-var $call = require("56d5af438508fcc0");
-var needsEval = {};
-var TypedArray = typeof Uint8Array === 'undefined' || !getProto ? undefined : getProto(Uint8Array);
-var INTRINSICS = {
-    __proto__: null,
-    '%AggregateError%': typeof AggregateError === 'undefined' ? undefined : AggregateError,
-    '%Array%': Array,
-    '%ArrayBuffer%': typeof ArrayBuffer === 'undefined' ? undefined : ArrayBuffer,
-    '%ArrayIteratorPrototype%': hasSymbols && getProto ? getProto([][Symbol.iterator]()) : undefined,
-    '%AsyncFromSyncIteratorPrototype%': undefined,
-    '%AsyncFunction%': needsEval,
-    '%AsyncGenerator%': needsEval,
-    '%AsyncGeneratorFunction%': needsEval,
-    '%AsyncIteratorPrototype%': needsEval,
-    '%Atomics%': typeof Atomics === 'undefined' ? undefined : Atomics,
-    '%BigInt%': typeof BigInt === 'undefined' ? undefined : BigInt,
-    '%BigInt64Array%': typeof BigInt64Array === 'undefined' ? undefined : BigInt64Array,
-    '%BigUint64Array%': typeof BigUint64Array === 'undefined' ? undefined : BigUint64Array,
-    '%Boolean%': Boolean,
-    '%DataView%': typeof DataView === 'undefined' ? undefined : DataView,
-    '%Date%': Date,
-    '%decodeURI%': decodeURI,
-    '%decodeURIComponent%': decodeURIComponent,
-    '%encodeURI%': encodeURI,
-    '%encodeURIComponent%': encodeURIComponent,
-    '%Error%': $Error,
-    '%eval%': eval,
-    '%EvalError%': $EvalError,
-    '%Float16Array%': typeof Float16Array === 'undefined' ? undefined : Float16Array,
-    '%Float32Array%': typeof Float32Array === 'undefined' ? undefined : Float32Array,
-    '%Float64Array%': typeof Float64Array === 'undefined' ? undefined : Float64Array,
-    '%FinalizationRegistry%': typeof FinalizationRegistry === 'undefined' ? undefined : FinalizationRegistry,
-    '%Function%': $Function,
-    '%GeneratorFunction%': needsEval,
-    '%Int8Array%': typeof Int8Array === 'undefined' ? undefined : Int8Array,
-    '%Int16Array%': typeof Int16Array === 'undefined' ? undefined : Int16Array,
-    '%Int32Array%': typeof Int32Array === 'undefined' ? undefined : Int32Array,
-    '%isFinite%': isFinite,
-    '%isNaN%': isNaN,
-    '%IteratorPrototype%': hasSymbols && getProto ? getProto(getProto([][Symbol.iterator]())) : undefined,
-    '%JSON%': typeof JSON === 'object' ? JSON : undefined,
-    '%Map%': typeof Map === 'undefined' ? undefined : Map,
-    '%MapIteratorPrototype%': typeof Map === 'undefined' || !hasSymbols || !getProto ? undefined : getProto(new Map()[Symbol.iterator]()),
-    '%Math%': Math,
-    '%Number%': Number,
-    '%Object%': $Object,
-    '%Object.getOwnPropertyDescriptor%': $gOPD,
-    '%parseFloat%': parseFloat,
-    '%parseInt%': parseInt,
-    '%Promise%': typeof Promise === 'undefined' ? undefined : Promise,
-    '%Proxy%': typeof Proxy === 'undefined' ? undefined : Proxy,
-    '%RangeError%': $RangeError,
-    '%ReferenceError%': $ReferenceError,
-    '%Reflect%': typeof Reflect === 'undefined' ? undefined : Reflect,
-    '%RegExp%': RegExp,
-    '%Set%': typeof Set === 'undefined' ? undefined : Set,
-    '%SetIteratorPrototype%': typeof Set === 'undefined' || !hasSymbols || !getProto ? undefined : getProto(new Set()[Symbol.iterator]()),
-    '%SharedArrayBuffer%': typeof SharedArrayBuffer === 'undefined' ? undefined : SharedArrayBuffer,
-    '%String%': String,
-    '%StringIteratorPrototype%': hasSymbols && getProto ? getProto(''[Symbol.iterator]()) : undefined,
-    '%Symbol%': hasSymbols ? Symbol : undefined,
-    '%SyntaxError%': $SyntaxError,
-    '%ThrowTypeError%': ThrowTypeError,
-    '%TypedArray%': TypedArray,
-    '%TypeError%': $TypeError,
-    '%Uint8Array%': typeof Uint8Array === 'undefined' ? undefined : Uint8Array,
-    '%Uint8ClampedArray%': typeof Uint8ClampedArray === 'undefined' ? undefined : Uint8ClampedArray,
-    '%Uint16Array%': typeof Uint16Array === 'undefined' ? undefined : Uint16Array,
-    '%Uint32Array%': typeof Uint32Array === 'undefined' ? undefined : Uint32Array,
-    '%URIError%': $URIError,
-    '%WeakMap%': typeof WeakMap === 'undefined' ? undefined : WeakMap,
-    '%WeakRef%': typeof WeakRef === 'undefined' ? undefined : WeakRef,
-    '%WeakSet%': typeof WeakSet === 'undefined' ? undefined : WeakSet,
-    '%Function.prototype.call%': $call,
-    '%Function.prototype.apply%': $apply,
-    '%Object.defineProperty%': $defineProperty,
-    '%Object.getPrototypeOf%': $ObjectGPO,
-    '%Math.abs%': abs,
-    '%Math.floor%': floor,
-    '%Math.max%': max,
-    '%Math.min%': min,
-    '%Math.pow%': pow,
-    '%Math.round%': round,
-    '%Math.sign%': sign,
-    '%Reflect.getPrototypeOf%': $ReflectGPO
-};
-if (getProto) try {
-    null.error; // eslint-disable-line no-unused-expressions
-} catch (e) {
-    // https://github.com/tc39/proposal-shadowrealm/pull/384#issuecomment-1364264229
-    var errorProto = getProto(getProto(e));
-    INTRINSICS['%Error.prototype%'] = errorProto;
-}
-var doEval = function doEval(name) {
-    var value;
-    if (name === '%AsyncFunction%') value = getEvalledConstructor('async function () {}');
-    else if (name === '%GeneratorFunction%') value = getEvalledConstructor('function* () {}');
-    else if (name === '%AsyncGeneratorFunction%') value = getEvalledConstructor('async function* () {}');
-    else if (name === '%AsyncGenerator%') {
-        var fn = doEval('%AsyncGeneratorFunction%');
-        if (fn) value = fn.prototype;
-    } else if (name === '%AsyncIteratorPrototype%') {
-        var gen = doEval('%AsyncGenerator%');
-        if (gen && getProto) value = getProto(gen.prototype);
-    }
-    INTRINSICS[name] = value;
-    return value;
-};
-var LEGACY_ALIASES = {
-    __proto__: null,
-    '%ArrayBufferPrototype%': [
-        'ArrayBuffer',
-        'prototype'
-    ],
-    '%ArrayPrototype%': [
-        'Array',
-        'prototype'
-    ],
-    '%ArrayProto_entries%': [
-        'Array',
-        'prototype',
-        'entries'
-    ],
-    '%ArrayProto_forEach%': [
-        'Array',
-        'prototype',
-        'forEach'
-    ],
-    '%ArrayProto_keys%': [
-        'Array',
-        'prototype',
-        'keys'
-    ],
-    '%ArrayProto_values%': [
-        'Array',
-        'prototype',
-        'values'
-    ],
-    '%AsyncFunctionPrototype%': [
-        'AsyncFunction',
-        'prototype'
-    ],
-    '%AsyncGenerator%': [
-        'AsyncGeneratorFunction',
-        'prototype'
-    ],
-    '%AsyncGeneratorPrototype%': [
-        'AsyncGeneratorFunction',
-        'prototype',
-        'prototype'
-    ],
-    '%BooleanPrototype%': [
-        'Boolean',
-        'prototype'
-    ],
-    '%DataViewPrototype%': [
-        'DataView',
-        'prototype'
-    ],
-    '%DatePrototype%': [
-        'Date',
-        'prototype'
-    ],
-    '%ErrorPrototype%': [
-        'Error',
-        'prototype'
-    ],
-    '%EvalErrorPrototype%': [
-        'EvalError',
-        'prototype'
-    ],
-    '%Float32ArrayPrototype%': [
-        'Float32Array',
-        'prototype'
-    ],
-    '%Float64ArrayPrototype%': [
-        'Float64Array',
-        'prototype'
-    ],
-    '%FunctionPrototype%': [
-        'Function',
-        'prototype'
-    ],
-    '%Generator%': [
-        'GeneratorFunction',
-        'prototype'
-    ],
-    '%GeneratorPrototype%': [
-        'GeneratorFunction',
-        'prototype',
-        'prototype'
-    ],
-    '%Int8ArrayPrototype%': [
-        'Int8Array',
-        'prototype'
-    ],
-    '%Int16ArrayPrototype%': [
-        'Int16Array',
-        'prototype'
-    ],
-    '%Int32ArrayPrototype%': [
-        'Int32Array',
-        'prototype'
-    ],
-    '%JSONParse%': [
-        'JSON',
-        'parse'
-    ],
-    '%JSONStringify%': [
-        'JSON',
-        'stringify'
-    ],
-    '%MapPrototype%': [
-        'Map',
-        'prototype'
-    ],
-    '%NumberPrototype%': [
-        'Number',
-        'prototype'
-    ],
-    '%ObjectPrototype%': [
-        'Object',
-        'prototype'
-    ],
-    '%ObjProto_toString%': [
-        'Object',
-        'prototype',
-        'toString'
-    ],
-    '%ObjProto_valueOf%': [
-        'Object',
-        'prototype',
-        'valueOf'
-    ],
-    '%PromisePrototype%': [
-        'Promise',
-        'prototype'
-    ],
-    '%PromiseProto_then%': [
-        'Promise',
-        'prototype',
-        'then'
-    ],
-    '%Promise_all%': [
-        'Promise',
-        'all'
-    ],
-    '%Promise_reject%': [
-        'Promise',
-        'reject'
-    ],
-    '%Promise_resolve%': [
-        'Promise',
-        'resolve'
-    ],
-    '%RangeErrorPrototype%': [
-        'RangeError',
-        'prototype'
-    ],
-    '%ReferenceErrorPrototype%': [
-        'ReferenceError',
-        'prototype'
-    ],
-    '%RegExpPrototype%': [
-        'RegExp',
-        'prototype'
-    ],
-    '%SetPrototype%': [
-        'Set',
-        'prototype'
-    ],
-    '%SharedArrayBufferPrototype%': [
-        'SharedArrayBuffer',
-        'prototype'
-    ],
-    '%StringPrototype%': [
-        'String',
-        'prototype'
-    ],
-    '%SymbolPrototype%': [
-        'Symbol',
-        'prototype'
-    ],
-    '%SyntaxErrorPrototype%': [
-        'SyntaxError',
-        'prototype'
-    ],
-    '%TypedArrayPrototype%': [
-        'TypedArray',
-        'prototype'
-    ],
-    '%TypeErrorPrototype%': [
-        'TypeError',
-        'prototype'
-    ],
-    '%Uint8ArrayPrototype%': [
-        'Uint8Array',
-        'prototype'
-    ],
-    '%Uint8ClampedArrayPrototype%': [
-        'Uint8ClampedArray',
-        'prototype'
-    ],
-    '%Uint16ArrayPrototype%': [
-        'Uint16Array',
-        'prototype'
-    ],
-    '%Uint32ArrayPrototype%': [
-        'Uint32Array',
-        'prototype'
-    ],
-    '%URIErrorPrototype%': [
-        'URIError',
-        'prototype'
-    ],
-    '%WeakMapPrototype%': [
-        'WeakMap',
-        'prototype'
-    ],
-    '%WeakSetPrototype%': [
-        'WeakSet',
-        'prototype'
-    ]
-};
-var bind = require("7c5e688e48cd07b0");
-var hasOwn = require("af36d49b4b8c6c7c");
-var $concat = bind.call($call, Array.prototype.concat);
-var $spliceApply = bind.call($apply, Array.prototype.splice);
-var $replace = bind.call($call, String.prototype.replace);
-var $strSlice = bind.call($call, String.prototype.slice);
-var $exec = bind.call($call, RegExp.prototype.exec);
-/* adapted from https://github.com/lodash/lodash/blob/4.17.15/dist/lodash.js#L6735-L6744 */ var rePropName = /[^%.[\]]+|\[(?:(-?\d+(?:\.\d+)?)|(["'])((?:(?!\2)[^\\]|\\.)*?)\2)\]|(?=(?:\.|\[\])(?:\.|\[\]|%$))/g;
-var reEscapeChar = /\\(\\)?/g; /** Used to match backslashes in property paths. */ 
-var stringToPath = function stringToPath(string) {
-    var first = $strSlice(string, 0, 1);
-    var last = $strSlice(string, -1);
-    if (first === '%' && last !== '%') throw new $SyntaxError('invalid intrinsic syntax, expected closing `%`');
-    else if (last === '%' && first !== '%') throw new $SyntaxError('invalid intrinsic syntax, expected opening `%`');
-    var result = [];
-    $replace(string, rePropName, function(match, number, quote, subString) {
-        result[result.length] = quote ? $replace(subString, reEscapeChar, '$1') : number || match;
-    });
-    return result;
-};
-/* end adaptation */ var getBaseIntrinsic = function getBaseIntrinsic(name, allowMissing) {
-    var intrinsicName = name;
-    var alias;
-    if (hasOwn(LEGACY_ALIASES, intrinsicName)) {
-        alias = LEGACY_ALIASES[intrinsicName];
-        intrinsicName = '%' + alias[0] + '%';
-    }
-    if (hasOwn(INTRINSICS, intrinsicName)) {
-        var value = INTRINSICS[intrinsicName];
-        if (value === needsEval) value = doEval(intrinsicName);
-        if (typeof value === 'undefined' && !allowMissing) throw new $TypeError('intrinsic ' + name + ' exists, but is not available. Please file an issue!');
-        return {
-            alias: alias,
-            name: intrinsicName,
-            value: value
-        };
-    }
-    throw new $SyntaxError('intrinsic ' + name + ' does not exist!');
-};
-module.exports = function GetIntrinsic(name, allowMissing) {
-    if (typeof name !== 'string' || name.length === 0) throw new $TypeError('intrinsic name must be a non-empty string');
-    if (arguments.length > 1 && typeof allowMissing !== 'boolean') throw new $TypeError('"allowMissing" argument must be a boolean');
-    if ($exec(/^%?[^%]*%?$/, name) === null) throw new $SyntaxError('`%` may not be present anywhere but at the beginning and end of the intrinsic name');
-    var parts = stringToPath(name);
-    var intrinsicBaseName = parts.length > 0 ? parts[0] : '';
-    var intrinsic = getBaseIntrinsic('%' + intrinsicBaseName + '%', allowMissing);
-    var intrinsicRealName = intrinsic.name;
-    var value = intrinsic.value;
-    var skipFurtherCaching = false;
-    var alias = intrinsic.alias;
-    if (alias) {
-        intrinsicBaseName = alias[0];
-        $spliceApply(parts, $concat([
-            0,
-            1
-        ], alias));
-    }
-    for(var i = 1, isOwn = true; i < parts.length; i += 1){
-        var part = parts[i];
-        var first = $strSlice(part, 0, 1);
-        var last = $strSlice(part, -1);
-        if ((first === '"' || first === "'" || first === '`' || last === '"' || last === "'" || last === '`') && first !== last) throw new $SyntaxError('property names with quotes must have matching quotes');
-        if (part === 'constructor' || !isOwn) skipFurtherCaching = true;
-        intrinsicBaseName += '.' + part;
-        intrinsicRealName = '%' + intrinsicBaseName + '%';
-        if (hasOwn(INTRINSICS, intrinsicRealName)) value = INTRINSICS[intrinsicRealName];
-        else if (value != null) {
-            if (!(part in value)) {
-                if (!allowMissing) throw new $TypeError('base intrinsic for ' + name + ' exists, but the property is not available.');
-                return void 0;
-            }
-            if ($gOPD && i + 1 >= parts.length) {
-                var desc = $gOPD(value, part);
-                isOwn = !!desc;
-                // By convention, when a data property is converted to an accessor
-                // property to emulate a data property that does not suffer from
-                // the override mistake, that accessor's getter is marked with
-                // an `originalValue` property. Here, when we detect this, we
-                // uphold the illusion by pretending to see that original data
-                // property, i.e., returning the value rather than the getter
-                // itself.
-                if (isOwn && 'get' in desc && !('originalValue' in desc.get)) value = desc.get;
-                else value = value[part];
-            } else {
-                isOwn = hasOwn(value, part);
-                value = value[part];
-            }
-            if (isOwn && !skipFurtherCaching) INTRINSICS[intrinsicRealName] = value;
-        }
-    }
-    return value;
-};
-
-},{"2664640474097f21":"TtYyW","ff34c740859aa28e":"eDsor","349515b7ea9b6cef":"hIiFU","9da01653b2dd9abf":"11MNe","68586abd6b0136da":"2YV8d","662263fdbc077fc8":"8jeeH","abdfc34e5f6bb86":"6oWLR","daca1f932429e03e":"a04Um","6a52a0c0ffccac74":"h0j9f","d01cf04757c5320b":"29Rdc","a2657a92cb7dae87":"9admQ","6367c0241be1f01":"fqFst","9bee48b90a8c96d":"4r2Wo","b5cc049891156ba3":"c1LD1","8d956274d8c0407e":"aARhC","7f0abb73c570ef31":"eOTQB","3cbcb7341b0412ef":"5SmXK","1f00f712d594ccf":"3dK91","89cf41d095fe5a0a":"jKlXf","a5e781ace21741c8":"2dv7z","db08b186beb7f382":"5oM3R","213af9137f841281":"7xbND","56d5af438508fcc0":"fvkNV","7c5e688e48cd07b0":"6J4ob","af36d49b4b8c6c7c":"9Wb6f"}],"TtYyW":[function(require,module,exports,__globalThis) {
-'use strict';
-/** @type {import('.')} */ module.exports = Object;
-
-},{}],"eDsor":[function(require,module,exports,__globalThis) {
-'use strict';
-/** @type {import('.')} */ module.exports = Error;
-
-},{}],"hIiFU":[function(require,module,exports,__globalThis) {
-'use strict';
-/** @type {import('./eval')} */ module.exports = EvalError;
-
-},{}],"11MNe":[function(require,module,exports,__globalThis) {
-'use strict';
-/** @type {import('./range')} */ module.exports = RangeError;
-
-},{}],"2YV8d":[function(require,module,exports,__globalThis) {
-'use strict';
-/** @type {import('./ref')} */ module.exports = ReferenceError;
-
-},{}],"8jeeH":[function(require,module,exports,__globalThis) {
-'use strict';
-/** @type {import('./syntax')} */ module.exports = SyntaxError;
-
-},{}],"a04Um":[function(require,module,exports,__globalThis) {
-'use strict';
-/** @type {import('./uri')} */ module.exports = URIError;
-
-},{}],"h0j9f":[function(require,module,exports,__globalThis) {
-'use strict';
-/** @type {import('./abs')} */ module.exports = Math.abs;
-
-},{}],"29Rdc":[function(require,module,exports,__globalThis) {
-'use strict';
-/** @type {import('./floor')} */ module.exports = Math.floor;
-
-},{}],"9admQ":[function(require,module,exports,__globalThis) {
-'use strict';
-/** @type {import('./max')} */ module.exports = Math.max;
-
-},{}],"fqFst":[function(require,module,exports,__globalThis) {
-'use strict';
-/** @type {import('./min')} */ module.exports = Math.min;
-
-},{}],"4r2Wo":[function(require,module,exports,__globalThis) {
-'use strict';
-/** @type {import('./pow')} */ module.exports = Math.pow;
-
-},{}],"c1LD1":[function(require,module,exports,__globalThis) {
-'use strict';
-/** @type {import('./round')} */ module.exports = Math.round;
-
-},{}],"aARhC":[function(require,module,exports,__globalThis) {
-'use strict';
-var $isNaN = require("d292273fa9eecbef");
-/** @type {import('./sign')} */ module.exports = function sign(number) {
-    if ($isNaN(number) || number === 0) return number;
-    return number < 0 ? -1 : 1;
-};
-
-},{"d292273fa9eecbef":"lfoom"}],"lfoom":[function(require,module,exports,__globalThis) {
-'use strict';
-/** @type {import('./isNaN')} */ module.exports = Number.isNaN || function isNaN(a) {
-    return a !== a;
-};
-
-},{}],"eOTQB":[function(require,module,exports,__globalThis) {
-'use strict';
-/** @type {import('.')} */ var $gOPD = require("2065a078be813600");
-if ($gOPD) try {
-    $gOPD([], 'length');
-} catch (e) {
-    // IE 8 has a broken gOPD
-    $gOPD = null;
-}
-module.exports = $gOPD;
-
-},{"2065a078be813600":"hhhLk"}],"hhhLk":[function(require,module,exports,__globalThis) {
-'use strict';
-/** @type {import('./gOPD')} */ module.exports = Object.getOwnPropertyDescriptor;
-
-},{}],"5SmXK":[function(require,module,exports,__globalThis) {
-'use strict';
-/** @type {import('.')} */ var $defineProperty = Object.defineProperty || false;
-if ($defineProperty) try {
-    $defineProperty({}, 'a', {
-        value: 1
-    });
-} catch (e) {
-    // IE 8 has a broken defineProperty
-    $defineProperty = false;
-}
-module.exports = $defineProperty;
-
-},{}],"3dK91":[function(require,module,exports,__globalThis) {
-'use strict';
-var origSymbol = typeof Symbol !== 'undefined' && Symbol;
-var hasSymbolSham = require("3fb25678c62d2fce");
-/** @type {import('.')} */ module.exports = function hasNativeSymbols() {
-    if (typeof origSymbol !== 'function') return false;
-    if (typeof Symbol !== 'function') return false;
-    if (typeof origSymbol('foo') !== 'symbol') return false;
-    if (typeof Symbol('bar') !== 'symbol') return false;
-    return hasSymbolSham();
-};
-
-},{"3fb25678c62d2fce":"euYk7"}],"euYk7":[function(require,module,exports,__globalThis) {
-'use strict';
-/** @type {import('./shams')} */ /* eslint complexity: [2, 18], max-statements: [2, 33] */ module.exports = function hasSymbols() {
-    if (typeof Symbol !== 'function' || typeof Object.getOwnPropertySymbols !== 'function') return false;
-    if (typeof Symbol.iterator === 'symbol') return true;
-    /** @type {{ [k in symbol]?: unknown }} */ var obj = {};
-    var sym = Symbol('test');
-    var symObj = Object(sym);
-    if (typeof sym === 'string') return false;
-    if (Object.prototype.toString.call(sym) !== '[object Symbol]') return false;
-    if (Object.prototype.toString.call(symObj) !== '[object Symbol]') return false;
-    // temp disabled per https://github.com/ljharb/object.assign/issues/17
-    // if (sym instanceof Symbol) { return false; }
-    // temp disabled per https://github.com/WebReflection/get-own-property-symbols/issues/4
-    // if (!(symObj instanceof Symbol)) { return false; }
-    // if (typeof Symbol.prototype.toString !== 'function') { return false; }
-    // if (String(sym) !== Symbol.prototype.toString.call(sym)) { return false; }
-    var symVal = 42;
-    obj[sym] = symVal;
-    for(var _ in obj)return false;
-     // eslint-disable-line no-restricted-syntax, no-unreachable-loop
-    if (typeof Object.keys === 'function' && Object.keys(obj).length !== 0) return false;
-    if (typeof Object.getOwnPropertyNames === 'function' && Object.getOwnPropertyNames(obj).length !== 0) return false;
-    var syms = Object.getOwnPropertySymbols(obj);
-    if (syms.length !== 1 || syms[0] !== sym) return false;
-    if (!Object.prototype.propertyIsEnumerable.call(obj, sym)) return false;
-    if (typeof Object.getOwnPropertyDescriptor === 'function') {
-        // eslint-disable-next-line no-extra-parens
-        var descriptor = /** @type {PropertyDescriptor} */ Object.getOwnPropertyDescriptor(obj, sym);
-        if (descriptor.value !== symVal || descriptor.enumerable !== true) return false;
-    }
-    return true;
-};
-
-},{}],"jKlXf":[function(require,module,exports,__globalThis) {
-'use strict';
-var reflectGetProto = require("ba0ea764912daf49");
-var originalGetProto = require("1bd809a13f9b0f46");
-var getDunderProto = require("fbec8086c64f7968");
-/** @type {import('.')} */ module.exports = reflectGetProto ? function getProto(O) {
-    // @ts-expect-error TS can't narrow inside a closure, for some reason
-    return reflectGetProto(O);
-} : originalGetProto ? function getProto(O) {
-    if (!O || typeof O !== 'object' && typeof O !== 'function') throw new TypeError('getProto: not an object');
-    // @ts-expect-error TS can't narrow inside a closure, for some reason
-    return originalGetProto(O);
-} : getDunderProto ? function getProto(O) {
-    // @ts-expect-error TS can't narrow inside a closure, for some reason
-    return getDunderProto(O);
-} : null;
-
-},{"ba0ea764912daf49":"5oM3R","1bd809a13f9b0f46":"2dv7z","fbec8086c64f7968":"3dID4"}],"5oM3R":[function(require,module,exports,__globalThis) {
-'use strict';
-/** @type {import('./Reflect.getPrototypeOf')} */ module.exports = typeof Reflect !== 'undefined' && Reflect.getPrototypeOf || null;
-
-},{}],"2dv7z":[function(require,module,exports,__globalThis) {
-'use strict';
-var $Object = require("23f06d8f004a91fb");
-/** @type {import('./Object.getPrototypeOf')} */ module.exports = $Object.getPrototypeOf || null;
-
-},{"23f06d8f004a91fb":"TtYyW"}],"3dID4":[function(require,module,exports,__globalThis) {
-'use strict';
-var callBind = require("20202e6273970ec3");
-var gOPD = require("6e9e415ed4ed192c");
-var hasProtoAccessor;
-try {
-    // eslint-disable-next-line no-extra-parens, no-proto
-    hasProtoAccessor = /** @type {{ __proto__?: typeof Array.prototype }} */ [].__proto__ === Array.prototype;
-} catch (e) {
-    if (!e || typeof e !== 'object' || !('code' in e) || e.code !== 'ERR_PROTO_ACCESS') throw e;
-}
-// eslint-disable-next-line no-extra-parens
-var desc = !!hasProtoAccessor && gOPD && gOPD(Object.prototype, /** @type {keyof typeof Object.prototype} */ '__proto__');
-var $Object = Object;
-var $getPrototypeOf = $Object.getPrototypeOf;
-/** @type {import('./get')} */ module.exports = desc && typeof desc.get === 'function' ? callBind([
-    desc.get
-]) : typeof $getPrototypeOf === 'function' ? /** @type {import('./get')} */ function getDunder(value) {
-    // eslint-disable-next-line eqeqeq
-    return $getPrototypeOf(value == null ? value : $Object(value));
-} : false;
-
-},{"20202e6273970ec3":"eWvK7","6e9e415ed4ed192c":"eOTQB"}],"eWvK7":[function(require,module,exports,__globalThis) {
-'use strict';
-var bind = require("d6d8aee3c61fa381");
-var $TypeError = require("3ad70b4ee76fdc3");
-var $call = require("79792e7530a25b0e");
-var $actualApply = require("1883a23d55f655c3");
-/** @type {(args: [Function, thisArg?: unknown, ...args: unknown[]]) => Function} TODO FIXME, find a way to use import('.') */ module.exports = function callBindBasic(args) {
-    if (args.length < 1 || typeof args[0] !== 'function') throw new $TypeError('a function is required');
-    return $actualApply(bind, $call, args);
-};
-
-},{"d6d8aee3c61fa381":"6J4ob","3ad70b4ee76fdc3":"6oWLR","79792e7530a25b0e":"fvkNV","1883a23d55f655c3":"ki0KW"}],"6J4ob":[function(require,module,exports,__globalThis) {
-'use strict';
-var implementation = require("12e173b4dbaee960");
-module.exports = Function.prototype.bind || implementation;
-
-},{"12e173b4dbaee960":"jwaxQ"}],"jwaxQ":[function(require,module,exports,__globalThis) {
-'use strict';
-/* eslint no-invalid-this: 1 */ var ERROR_MESSAGE = 'Function.prototype.bind called on incompatible ';
-var toStr = Object.prototype.toString;
-var max = Math.max;
-var funcType = '[object Function]';
-var concatty = function concatty(a, b) {
-    var arr = [];
-    for(var i = 0; i < a.length; i += 1)arr[i] = a[i];
-    for(var j = 0; j < b.length; j += 1)arr[j + a.length] = b[j];
-    return arr;
-};
-var slicy = function slicy(arrLike, offset) {
-    var arr = [];
-    for(var i = offset || 0, j = 0; i < arrLike.length; i += 1, j += 1)arr[j] = arrLike[i];
-    return arr;
-};
-var joiny = function(arr, joiner) {
-    var str = '';
-    for(var i = 0; i < arr.length; i += 1){
-        str += arr[i];
-        if (i + 1 < arr.length) str += joiner;
-    }
-    return str;
-};
-module.exports = function bind(that) {
-    var target = this;
-    if (typeof target !== 'function' || toStr.apply(target) !== funcType) throw new TypeError(ERROR_MESSAGE + target);
-    var args = slicy(arguments, 1);
-    var bound;
-    var binder = function() {
-        if (this instanceof bound) {
-            var result = target.apply(this, concatty(args, arguments));
-            if (Object(result) === result) return result;
-            return this;
-        }
-        return target.apply(that, concatty(args, arguments));
-    };
-    var boundLength = max(0, target.length - args.length);
-    var boundArgs = [];
-    for(var i = 0; i < boundLength; i++)boundArgs[i] = '$' + i;
-    bound = Function('binder', 'return function (' + joiny(boundArgs, ',') + '){ return binder.apply(this,arguments); }')(binder);
-    if (target.prototype) {
-        var Empty = function Empty() {};
-        Empty.prototype = target.prototype;
-        bound.prototype = new Empty();
-        Empty.prototype = null;
-    }
-    return bound;
-};
-
-},{}],"fvkNV":[function(require,module,exports,__globalThis) {
-'use strict';
-/** @type {import('./functionCall')} */ module.exports = Function.prototype.call;
-
-},{}],"ki0KW":[function(require,module,exports,__globalThis) {
-'use strict';
-var bind = require("ba0cb57b961776b");
-var $apply = require("8002d8d4a5e40cd8");
-var $call = require("dd5326344bf1485c");
-var $reflectApply = require("ddbf3cfadf2f22c");
-/** @type {import('./actualApply')} */ module.exports = $reflectApply || bind.call($call, $apply);
-
-},{"ba0cb57b961776b":"6J4ob","8002d8d4a5e40cd8":"7xbND","dd5326344bf1485c":"fvkNV","ddbf3cfadf2f22c":"hEK1J"}],"7xbND":[function(require,module,exports,__globalThis) {
-'use strict';
-/** @type {import('./functionApply')} */ module.exports = Function.prototype.apply;
-
-},{}],"hEK1J":[function(require,module,exports,__globalThis) {
-'use strict';
-/** @type {import('./reflectApply')} */ module.exports = typeof Reflect !== 'undefined' && Reflect && Reflect.apply;
-
-},{}],"9Wb6f":[function(require,module,exports,__globalThis) {
-'use strict';
-var call = Function.prototype.call;
-var $hasOwn = Object.prototype.hasOwnProperty;
-var bind = require("126cb75e62f8e17b");
-/** @type {import('.')} */ module.exports = bind.call(call, $hasOwn);
-
-},{"126cb75e62f8e17b":"6J4ob"}],"lAcs1":[function(require,module,exports,__globalThis) {
-'use strict';
-var GetIntrinsic = require("90205503fa989ea7");
-var callBindBasic = require("79b99f4b8fc521d");
-/** @type {(thisArg: string, searchString: string, position?: number) => number} */ var $indexOf = callBindBasic([
-    GetIntrinsic('%String.prototype.indexOf%')
-]);
-/** @type {import('.')} */ module.exports = function callBoundIntrinsic(name, allowMissing) {
-    // eslint-disable-next-line no-extra-parens
-    var intrinsic = /** @type {Parameters<typeof callBindBasic>[0][0]} */ GetIntrinsic(name, !!allowMissing);
-    if (typeof intrinsic === 'function' && $indexOf(name, '.prototype.') > -1) return callBindBasic([
-        intrinsic
-    ]);
-    return intrinsic;
-};
-
-},{"90205503fa989ea7":"dZb05","79b99f4b8fc521d":"eWvK7"}],"nfsLc":[function(require,module,exports,__globalThis) {
+},{"a1eef823705394c3":"dZb05","5e33adfb500d5ba2":"lAcs1","2202d24f09ef0ac8":"kS3SE","2772cd2df080356f":"6oWLR"}],"nfsLc":[function(require,module,exports,__globalThis) {
 'use strict';
 var GetIntrinsic = require("13f8b3ed6c08f802");
 var callBound = require("fcc2ce3a04e4916a");
@@ -13313,11 +13242,42 @@ var $WeakMap = GetIntrinsic('%WeakMap%', true);
 },{"13f8b3ed6c08f802":"dZb05","fcc2ce3a04e4916a":"lAcs1","92adfc822fa342a4":"kS3SE","1290b6babf3b47b6":"fJI6C","2293e69a0f659b70":"6oWLR"}],"chmkc":[function(require,module,exports,__globalThis) {
 'use strict';
 var formats = require("7adf3674f81a2c87");
+var getSideChannel = require("9d37e4d02d129a0");
+var defineProperty = require("60842e1c0bd9db9f");
 var has = Object.prototype.hasOwnProperty;
 var isArray = Array.isArray;
+// Track objects created from arrayLimit overflow using side-channel
+// Stores the current max numeric index for O(1) lookup
+var overflowChannel = getSideChannel();
+var markOverflow = function markOverflow(obj, maxIndex) {
+    overflowChannel.set(obj, maxIndex);
+    return obj;
+};
+var isOverflow = function isOverflow(obj) {
+    return overflowChannel.has(obj);
+};
+var getMaxIndex = function getMaxIndex(obj) {
+    return overflowChannel.get(obj);
+};
+var setMaxIndex = function setMaxIndex(obj, maxIndex) {
+    overflowChannel.set(obj, maxIndex);
+};
+// Track containers produced by a `strictMerge` conflict wrap, and their current max numeric index,
+// so repeated conflicts on one path append instead of nesting a new wrapper each time
+var conflictChannel = getSideChannel();
+var markConflict = function markConflict(obj, maxIndex) {
+    conflictChannel.set(obj, maxIndex);
+    return obj;
+};
+var isConflict = function isConflict(obj) {
+    return conflictChannel.has(obj);
+};
+var getConflictIndex = function getConflictIndex(obj) {
+    return conflictChannel.get(obj);
+};
 var hexTable = function() {
     var array = [];
-    for(var i = 0; i < 256; ++i)array.push('%' + ((i < 16 ? '0' : '') + i.toString(16)).toUpperCase());
+    for(var i = 0; i < 256; ++i)array[array.length] = '%' + ((i < 16 ? '0' : '') + i.toString(16)).toUpperCase();
     return array;
 }();
 var compactQueue = function compactQueue(queue) {
@@ -13326,7 +13286,7 @@ var compactQueue = function compactQueue(queue) {
         var obj = item.obj[item.prop];
         if (isArray(obj)) {
             var compacted = [];
-            for(var j = 0; j < obj.length; ++j)if (typeof obj[j] !== 'undefined') compacted.push(obj[j]);
+            for(var j = 0; j < obj.length; ++j)if (typeof obj[j] !== 'undefined') compacted[compacted.length] = obj[j];
             item.obj[item.prop] = compacted;
         }
     }
@@ -13338,47 +13298,141 @@ var arrayToObject = function arrayToObject(source, options) {
     for(var i = 0; i < source.length; ++i)if (typeof source[i] !== 'undefined') obj[i] = source[i];
     return obj;
 };
+var setProperty = function setProperty(obj, key, value) {
+    if (key === '__proto__' && defineProperty) defineProperty(obj, key, {
+        configurable: true,
+        enumerable: true,
+        value: value,
+        writable: true
+    });
+    else obj[key] = value;
+};
+var maxNumericIndex = function maxNumericIndex(obj, min) {
+    var max = min;
+    var keys = Object.keys(obj);
+    for(var i = 0; i < keys.length; ++i){
+        var num = parseInt(keys[i], 10);
+        if (String(num) === keys[i] && num > max) max = num;
+    }
+    return max;
+};
+// parsed arrays stay sparse until `compact`, so `length` would count the holes left by indices like `a[19]`
+var countElements = function countElements(arr) {
+    var count = 0;
+    for(var i = 0; i < arr.length; ++i)if (has.call(arr, i)) count += 1;
+    return count;
+};
+var limitedPair = function limitedPair(first, second, options) {
+    var pair = [
+        first,
+        second
+    ];
+    if (options && typeof options.arrayLimit === 'number' && pair.length > options.arrayLimit) {
+        if (options.throwOnLimitExceeded) throw new RangeError('Array limit exceeded. Only ' + options.arrayLimit + ' element' + (options.arrayLimit === 1 ? '' : 's') + ' allowed in an array.');
+        return markOverflow(arrayToObject(pair, options), 1);
+    }
+    return pair;
+};
 var merge = function merge(target, source, options) {
     /* eslint no-param-reassign: 0 */ if (!source) return target;
     if (typeof source !== 'object' && typeof source !== 'function') {
-        if (isArray(target)) target.push(source);
-        else if (target && typeof target === 'object') {
-            if (options && (options.plainObjects || options.allowPrototypes) || !has.call(Object.prototype, source)) target[source] = true;
-        } else return [
-            target,
-            source
-        ];
+        if (isArray(target)) {
+            var nextIndex = target.length;
+            if (options && typeof options.arrayLimit === 'number' && countElements(target) >= options.arrayLimit) {
+                if (options.throwOnLimitExceeded) throw new RangeError('Array limit exceeded. Only ' + options.arrayLimit + ' element' + (options.arrayLimit === 1 ? '' : 's') + ' allowed in an array.');
+                return markOverflow(arrayToObject(target.concat(source), options), nextIndex);
+            }
+            target[nextIndex] = source;
+        } else if (target && typeof target === 'object') {
+            if (isOverflow(target)) {
+                // Add at next numeric index for overflow objects
+                var newIndex = getMaxIndex(target) + 1;
+                target[newIndex] = source;
+                setMaxIndex(target, newIndex);
+            } else if (options && options.strictMerge && isConflict(target)) {
+                var nextConflict = getConflictIndex(target) + 1;
+                if (options.throwOnLimitExceeded && typeof options.arrayLimit === 'number' && nextConflict >= options.arrayLimit) throw new RangeError('Array limit exceeded. Only ' + options.arrayLimit + ' element' + (options.arrayLimit === 1 ? '' : 's') + ' allowed in an array.');
+                target[nextConflict] = source;
+                markConflict(target, nextConflict);
+            } else if (options && options.strictMerge) {
+                var conflict = limitedPair(target, source, options);
+                return isArray(conflict) ? markConflict(conflict, 1) : conflict;
+            } else if (options && (options.plainObjects || options.allowPrototypes) || !has.call(Object.prototype, source)) target[source] = true;
+        } else return limitedPair(target, source, options);
         return target;
     }
-    if (!target || typeof target !== 'object') return [
-        target
-    ].concat(source);
+    if (!target || typeof target !== 'object') {
+        if (isOverflow(source)) {
+            // Create new object with target at 0, source values shifted by 1
+            var sourceKeys = Object.keys(source);
+            var result = options && options.plainObjects ? {
+                __proto__: null,
+                0: target
+            } : {
+                0: target
+            };
+            for(var m = 0; m < sourceKeys.length; m++){
+                var oldKey = parseInt(sourceKeys[m], 10);
+                result[oldKey + 1] = source[sourceKeys[m]];
+            }
+            return markOverflow(result, getMaxIndex(source) + 1);
+        }
+        var combined = [
+            target
+        ].concat(source);
+        if (options && typeof options.arrayLimit === 'number' && combined.length > options.arrayLimit) {
+            if (options.throwOnLimitExceeded) throw new RangeError('Array limit exceeded. Only ' + options.arrayLimit + ' element' + (options.arrayLimit === 1 ? '' : 's') + ' allowed in an array.');
+            return markOverflow(arrayToObject(combined, options), combined.length - 1);
+        }
+        return combined;
+    }
     var mergeTarget = target;
-    if (isArray(target) && !isArray(source)) mergeTarget = arrayToObject(target, options);
+    if (isArray(target) && !isArray(source)) {
+        mergeTarget = arrayToObject(target, options);
+        if (isConflict(target)) // the array may have grown past its last conflict, so continue after its last index
+        markConflict(mergeTarget, target.length - 1);
+    }
     if (isArray(target) && isArray(source)) {
         source.forEach(function(item, i) {
             if (has.call(target, i)) {
                 var targetItem = target[i];
                 if (targetItem && typeof targetItem === 'object' && item && typeof item === 'object') target[i] = merge(targetItem, item, options);
-                else target.push(item);
+                else target[target.length] = item;
             } else target[i] = item;
         });
+        if (options && typeof options.arrayLimit === 'number' && countElements(target) > options.arrayLimit) {
+            if (options.throwOnLimitExceeded) throw new RangeError('Array limit exceeded. Only ' + options.arrayLimit + ' element' + (options.arrayLimit === 1 ? '' : 's') + ' allowed in an array.');
+            return markOverflow(arrayToObject(target, options), target.length - 1);
+        }
         return target;
     }
     return Object.keys(source).reduce(function(acc, key) {
         var value = source[key];
-        if (has.call(acc, key)) acc[key] = merge(acc[key], value, options);
-        else acc[key] = value;
+        if (has.call(acc, key)) setProperty(acc, key, merge(acc[key], value, options));
+        else setProperty(acc, key, value);
+        if (isOverflow(source) && !isOverflow(acc)) markOverflow(acc, maxNumericIndex(acc, getMaxIndex(source)));
+        if (isOverflow(acc)) {
+            var keyNum = parseInt(key, 10);
+            if (String(keyNum) === key && keyNum >= 0 && keyNum > getMaxIndex(acc)) setMaxIndex(acc, keyNum);
+        }
+        if (isConflict(acc)) {
+            var conflictKey = parseInt(key, 10);
+            if (String(conflictKey) === key && conflictKey > getConflictIndex(acc)) markConflict(acc, conflictKey);
+        }
         return acc;
     }, mergeTarget);
 };
 var assign = function assignSingleSource(target, source) {
     return Object.keys(source).reduce(function(acc, key) {
-        acc[key] = source[key];
+        setProperty(acc, key, source[key]);
         return acc;
     }, target);
 };
 var decode = function(str, defaultDecoder, charset) {
+    // With no `%` there is no escape to expand, in either charset: `unescape` has
+    // nothing to match, and `decodeURIComponent` is the identity on such a string
+    // (and cannot throw). So only `+` -> ' ' remains, and often not even that.
+    if (typeof str === 'string' && str.indexOf('%') === -1) return str.indexOf('+') === -1 ? str : str.replace(/\+/g, ' ');
     var strWithoutPlus = str.replace(/\+/g, ' ');
     if (charset === 'iso-8859-1') // unescape never throws, no try...catch needed:
     return strWithoutPlus.replace(/%[0-9a-f]{2}/gi, unescape);
@@ -13389,6 +13443,41 @@ var decode = function(str, defaultDecoder, charset) {
         return strWithoutPlus;
     }
 };
+var hasToPrimitive = typeof Symbol === 'function' && typeof Symbol.toPrimitive === 'symbol';
+var arrayJoin = Array.prototype.join;
+var arrayToString = Array.prototype.toString;
+var objectToString = Object.prototype.toString;
+// an object with no callable toString (eg, from JSON, or null-prototype) would make String() or join() throw,
+// so it becomes its primitive valueOf or else Object.prototype.toString; arrays are walked like join walks them,
+// copied only once an element changes, with an array already being joined becoming '' as engines do for cycles
+var toCoercible = function toCoercible(value, joining) {
+    if (!value || typeof value !== 'object' && typeof value !== 'function') return value;
+    if (hasToPrimitive && value[Symbol.toPrimitive] != null) return value;
+    if (isArray(value) && value.toString === arrayToString && value.join === arrayJoin) {
+        var ancestors = joining || getSideChannel();
+        if (ancestors.has(value)) return '';
+        ancestors.set(value, true);
+        var copy;
+        for(var i = 0; i < value.length; i += 1){
+            var item = value[i];
+            var coerced = toCoercible(item, ancestors);
+            if (!copy && coerced !== item) {
+                copy = [];
+                for(var j = 0; j < i; j += 1)copy[j] = value[j];
+            }
+            if (copy) copy[i] = coerced;
+        }
+        ancestors['delete'](value);
+        return copy || value;
+    }
+    if (typeof value.toString === 'function') return value;
+    var valueOf = value.valueOf;
+    if (typeof valueOf === 'function') {
+        var primitive = valueOf.call(value);
+        if (!primitive || typeof primitive !== 'object' && typeof primitive !== 'function') return String(primitive);
+    }
+    return objectToString.call(value);
+};
 var limit = 1024;
 /* eslint operator-linebreak: [2, "before"] */ var encode = function encode(str, defaultEncoder, charset, kind, format) {
     // This code was originally written by Brian White (mscdex) for the io.js core querystring library.
@@ -13396,24 +13485,34 @@ var limit = 1024;
     if (str.length === 0) return str;
     var string = str;
     if (typeof str === 'symbol') string = Symbol.prototype.toString.call(str);
-    else if (typeof str !== 'string') string = String(str);
-    if (charset === 'iso-8859-1') return escape(string).replace(/%u[0-9a-f]{4}/gi, function($0) {
+    else if (typeof str !== 'string') string = String(toCoercible(str));
+    if (charset === 'iso-8859-1') // `escape` leaves `+` untouched, but a literal `+` is decoded back to a space,
+    // so it must be percent-encoded to round-trip (the utf-8 path already does this).
+    return escape(string).replace(/%u[0-9a-f]{4}/gi, function($0) {
         return '%26%23' + parseInt($0.slice(2), 16) + '%3B';
-    });
+    }).replace(/\+/g, '%2B');
     var out = '';
     for(var j = 0; j < string.length; j += limit){
         var segment = string.length >= limit ? string.slice(j, j + limit) : string;
+        if (j + limit < string.length) {
+            var last = segment.charCodeAt(segment.length - 1);
+            if (last >= 0xD800 && last <= 0xDBFF) {
+                segment = segment.slice(0, -1);
+                j -= 1;
+            }
+        }
         var arr = [];
         for(var i = 0; i < segment.length; ++i){
             var c = segment.charCodeAt(i);
             if (c === 0x2D // -
              || c === 0x2E // .
              || c === 0x5F // _
-             || c === 0x7E // ~
+             || c === 0x7E && format !== formats.WHATWG // ~
              || c >= 0x30 && c <= 0x39 // 0-9
              || c >= 0x41 && c <= 0x5A // a-z
              || c >= 0x61 && c <= 0x7A // A-Z
              || format === formats.RFC1738 && (c === 0x28 || c === 0x29) // ( )
+             || format === formats.WHATWG && c === 0x2A // *
             ) {
                 arr[arr.length] = segment.charAt(i);
                 continue;
@@ -13430,9 +13529,13 @@ var limit = 1024;
                 arr[arr.length] = hexTable[0xE0 | c >> 12] + hexTable[0x80 | c >> 6 & 0x3F] + hexTable[0x80 | c & 0x3F];
                 continue;
             }
-            i += 1;
-            c = 0x10000 + ((c & 0x3FF) << 10 | segment.charCodeAt(i) & 0x3FF);
-            arr[arr.length] = hexTable[0xF0 | c >> 18] + hexTable[0x80 | c >> 12 & 0x3F] + hexTable[0x80 | c >> 6 & 0x3F] + hexTable[0x80 | c & 0x3F];
+            var next = segment.charCodeAt(i + 1);
+            if (c <= 0xDBFF && next >= 0xDC00 && next <= 0xDFFF) {
+                i += 1;
+                c = 0x10000 + ((c & 0x3FF) << 10 | next & 0x3FF);
+                arr[arr.length] = hexTable[0xF0 | c >> 18] + hexTable[0x80 | c >> 12 & 0x3F] + hexTable[0x80 | c >> 6 & 0x3F] + hexTable[0x80 | c & 0x3F];
+            } else // a lone surrogate has no UTF-8 encoding; like `URLSearchParams` and `TextEncoder`, emit U+FFFD
+            arr[arr.length] = '%EF%BF%BD';
         }
         out += arr.join('');
     }
@@ -13447,7 +13550,7 @@ var compact = function compact(value) {
             prop: 'o'
         }
     ];
-    var refs = [];
+    var refs = getSideChannel();
     for(var i = 0; i < queue.length; ++i){
         var item = queue[i];
         var obj = item.obj[item.prop];
@@ -13455,12 +13558,12 @@ var compact = function compact(value) {
         for(var j = 0; j < keys.length; ++j){
             var key = keys[j];
             var val = obj[key];
-            if (typeof val === 'object' && val !== null && refs.indexOf(val) === -1) {
-                queue.push({
+            if (typeof val === 'object' && val !== null && !refs.has(val)) {
+                queue[queue.length] = {
                     obj: obj,
                     prop: key
-                });
-                refs.push(val);
+                };
+                refs.set(val, true);
             }
         }
     }
@@ -13472,15 +13575,39 @@ var isRegExp = function isRegExp(obj) {
 };
 var isBuffer = function isBuffer(obj) {
     if (!obj || typeof obj !== 'object') return false;
-    return !!(obj.constructor && obj.constructor.isBuffer && obj.constructor.isBuffer(obj));
+    return !!(obj.constructor && typeof obj.constructor.isBuffer === 'function' && obj.constructor.isBuffer(obj));
 };
-var combine = function combine(a, b) {
-    return [].concat(a, b);
+var combine = function combine(a, b, arrayLimit, plainObjects, throwOnLimitExceeded) {
+    // If 'a' is already an overflow object, add to it
+    if (isOverflow(a)) {
+        if (throwOnLimitExceeded) throw new RangeError('Array limit exceeded. Only ' + arrayLimit + ' element' + (arrayLimit === 1 ? '' : 's') + ' allowed in an array.');
+        // spread `b` one level, matching the `[].concat(a, b)` used below, so a
+        // collection appended to an already-overflowed object is flattened
+        // rather than nested under a single index
+        var bValues = isArray(b) ? b : [
+            b
+        ];
+        var newIndex = getMaxIndex(a);
+        for(var i = 0; i < bValues.length; ++i){
+            newIndex += 1;
+            a[newIndex] = bValues[i];
+        }
+        setMaxIndex(a, newIndex);
+        return a;
+    }
+    var result = [].concat(a, b);
+    if (result.length > arrayLimit) {
+        if (throwOnLimitExceeded) throw new RangeError('Array limit exceeded. Only ' + arrayLimit + ' element' + (arrayLimit === 1 ? '' : 's') + ' allowed in an array.');
+        return markOverflow(arrayToObject(result, {
+            plainObjects: plainObjects
+        }), result.length - 1);
+    }
+    return result;
 };
 var maybeMap = function maybeMap(val, fn) {
     if (isArray(val)) {
         var mapped = [];
-        for(var i = 0; i < val.length; i += 1)mapped.push(fn(val[i]));
+        for(var i = 0; i < val.length; i += 1)mapped[mapped.length] = fn(val[i]);
         return mapped;
     }
     return fn(val);
@@ -13493,18 +13620,23 @@ module.exports = {
     decode: decode,
     encode: encode,
     isBuffer: isBuffer,
+    isOverflow: isOverflow,
     isRegExp: isRegExp,
+    markOverflow: markOverflow,
     maybeMap: maybeMap,
-    merge: merge
+    merge: merge,
+    setProperty: setProperty,
+    toCoercible: toCoercible
 };
 
-},{"7adf3674f81a2c87":"d7Ogf"}],"d7Ogf":[function(require,module,exports,__globalThis) {
+},{"7adf3674f81a2c87":"d7Ogf","9d37e4d02d129a0":"1zs9d","60842e1c0bd9db9f":"5SmXK"}],"d7Ogf":[function(require,module,exports,__globalThis) {
 'use strict';
 var replace = String.prototype.replace;
 var percentTwenties = /%20/g;
 var Format = {
     RFC1738: 'RFC1738',
-    RFC3986: 'RFC3986'
+    RFC3986: 'RFC3986',
+    WHATWG: 'WHATWG'
 };
 module.exports = {
     'default': Format.RFC3986,
@@ -13514,17 +13646,72 @@ module.exports = {
         },
         RFC3986: function(value) {
             return String(value);
+        },
+        WHATWG: function(value) {
+            return replace.call(value, percentTwenties, '+');
         }
     },
     RFC1738: Format.RFC1738,
-    RFC3986: Format.RFC3986
+    RFC3986: Format.RFC3986,
+    WHATWG: Format.WHATWG
 };
 
 },{}],"fSZqi":[function(require,module,exports,__globalThis) {
 'use strict';
+var getSideChannel = require("b6ca9300e615b675");
 var utils = require("e76649c95dd0e736");
 var has = Object.prototype.hasOwnProperty;
 var isArray = Array.isArray;
+var getPrototypeOf = Object.getPrototypeOf;
+var fromCharCode = String.fromCharCode;
+var isPlainContainer = function isPlainContainer(value) {
+    if (!value || typeof value !== 'object') return false;
+    if (isArray(value)) return true;
+    var proto = getPrototypeOf(value);
+    return proto === Object.prototype || proto === null;
+};
+var emptyCopyOf = function emptyCopyOf(value) {
+    if (isArray(value)) {
+        var arr = [];
+        arr.length = value.length;
+        return arr;
+    }
+    return getPrototypeOf(value) === null ? {
+        __proto__: null
+    } : {};
+};
+// `merge` and `compact` modify the containers they are given, so copy the caller's arrays and plain objects first
+var copyInput = function copyInput(input) {
+    var copies = getSideChannel();
+    var result = {};
+    var queue = [
+        {
+            source: input,
+            target: result
+        }
+    ];
+    for(var i = 0; i < queue.length; ++i){
+        var source = queue[i].source;
+        var target = queue[i].target;
+        var keys = Object.keys(source);
+        for(var j = 0; j < keys.length; ++j){
+            var value = source[keys[j]];
+            // `target[key] =` would invoke the `__proto__` setter. `setProperty` stores that key as data.
+            if (isPlainContainer(value)) {
+                if (!copies.has(value)) {
+                    var copy = emptyCopyOf(value);
+                    copies.set(value, copy);
+                    queue[queue.length] = {
+                        source: value,
+                        target: copy
+                    };
+                }
+                utils.setProperty(target, keys[j], copies.get(value));
+            } else utils.setProperty(target, keys[j], value);
+        }
+    }
+    return result;
+};
 var defaults = {
     allowDots: false,
     allowEmptyArrays: false,
@@ -13545,17 +13732,35 @@ var defaults = {
     parseArrays: true,
     plainObjects: false,
     strictDepth: false,
+    strictMerge: true,
     strictNullHandling: false,
     throwOnLimitExceeded: false
 };
 var interpretNumericEntities = function(str) {
     return str.replace(/&#(\d+);/g, function($0, numberStr) {
-        return String.fromCharCode(parseInt(numberStr, 10));
+        var c = parseInt(numberStr, 10);
+        if (c > 0xFFFF && c <= 0x10FFFF) {
+            // `String.fromCodePoint` is not available in every supported engine, so build the surrogate pair by hand
+            c -= 0x10000;
+            return fromCharCode(0xD800 | c >> 10, 0xDC00 | c & 0x3FF);
+        }
+        return fromCharCode(c);
     });
 };
 var parseArrayValue = function(val, options, currentArrayLength) {
-    if (val && typeof val === 'string' && options.comma && val.indexOf(',') > -1) return val.split(',');
-    if (options.throwOnLimitExceeded && currentArrayLength >= options.arrayLimit) throw new RangeError('Array limit exceeded. Only ' + options.arrayLimit + ' element' + (options.arrayLimit === 1 ? '' : 's') + ' allowed in an array.');
+    if (val && typeof val === 'string' && options.comma && val.indexOf(',') > -1) {
+        if (options.throwOnLimitExceeded) {
+            var commaCount = 0;
+            var commaIndex = val.indexOf(',');
+            while(commaIndex > -1){
+                commaCount += 1;
+                if (commaCount >= options.arrayLimit) throw new RangeError('Array limit exceeded. Only ' + options.arrayLimit + ' element' + (options.arrayLimit === 1 ? '' : 's') + ' allowed in an array.');
+                commaIndex = val.indexOf(',', commaIndex + 1);
+            }
+        }
+        return val.split(',');
+    }
+    if (options.throwOnLimitExceeded && currentArrayLength >= options.arrayLimit && currentArrayLength > 0) throw new RangeError('Array limit exceeded. Only ' + options.arrayLimit + ' element' + (options.arrayLimit === 1 ? '' : 's') + ' allowed in an array.');
     return val;
 };
 // This is what browsers will submit when the ✓ character occurs in an
@@ -13572,9 +13777,9 @@ var parseValues = function parseQueryStringValues(str, options) {
     };
     var cleanStr = options.ignoreQueryPrefix ? str.replace(/^\?/, '') : str;
     cleanStr = cleanStr.replace(/%5B/gi, '[').replace(/%5D/gi, ']');
-    var limit = options.parameterLimit === Infinity ? undefined : options.parameterLimit;
-    var parts = cleanStr.split(options.delimiter, options.throwOnLimitExceeded ? limit + 1 : limit);
-    if (options.throwOnLimitExceeded && parts.length > limit) throw new RangeError('Parameter limit exceeded. Only ' + limit + ' parameter' + (limit === 1 ? '' : 's') + ' allowed.');
+    var limit = options.parameterLimit === Infinity ? void 0 : options.parameterLimit;
+    var parts = cleanStr.split(options.delimiter, options.throwOnLimitExceeded && typeof limit !== 'undefined' ? limit + 1 : limit);
+    if (options.throwOnLimitExceeded && typeof limit !== 'undefined' && parts.length > limit) throw new RangeError('Parameter limit exceeded. Only ' + limit + ' parameter' + (limit === 1 ? '' : 's') + ' allowed.');
     var skipIndex = -1; // Keep track of where the utf8 sentinel was found
     var i;
     var charset = options.charset;
@@ -13591,6 +13796,8 @@ var parseValues = function parseQueryStringValues(str, options) {
         var part = parts[i];
         var bracketEqualsPos = part.indexOf(']=');
         var pos = bracketEqualsPos === -1 ? part.indexOf('=') : bracketEqualsPos + 1;
+        // `[]` belongs to the key, so look for it at the split point, not anywhere in the part
+        var isEmptyBracketKey = pos > 1 && part.slice(pos - 2, pos) === '[]';
         var key;
         var val;
         if (pos === -1) {
@@ -13598,19 +13805,27 @@ var parseValues = function parseQueryStringValues(str, options) {
             val = options.strictNullHandling ? null : '';
         } else {
             key = options.decoder(part.slice(0, pos), defaults.decoder, charset, 'key');
-            val = utils.maybeMap(parseArrayValue(part.slice(pos + 1), options, isArray(obj[key]) ? obj[key].length : 0), function(encodedVal) {
+            if (key !== null) val = utils.maybeMap(parseArrayValue(part.slice(pos + 1), options, isArray(obj[key]) && (options.duplicates === 'combine' || isEmptyBracketKey) ? obj[key].length : 0), function(encodedVal) {
                 return options.decoder(encodedVal, defaults.decoder, charset, 'value');
             });
         }
-        if (val && options.interpretNumericEntities && charset === 'iso-8859-1') val = interpretNumericEntities(String(val));
-        if (part.indexOf('[]=') > -1) val = isArray(val) ? [
+        if (val && options.interpretNumericEntities && charset === 'iso-8859-1') val = utils.maybeMap(val, function(value) {
+            return value ? interpretNumericEntities(String(value)) : value;
+        });
+        if (isEmptyBracketKey) val = isArray(val) ? [
             val
         ] : val;
-        var existing = has.call(obj, key);
-        if (existing && options.duplicates === 'combine') obj[key] = utils.combine(obj[key], val);
-        else if (!existing || options.duplicates === 'last') obj[key] = val;
+        if (options.comma && isArray(val) && val.length > options.arrayLimit) val = utils.combine([], val, options.arrayLimit, options.plainObjects, options.throwOnLimitExceeded);
+        if (key !== null) {
+            var existing = has.call(obj, key);
+            if (existing && (options.duplicates === 'combine' || isEmptyBracketKey)) obj[key] = utils.combine(obj[key], val, options.arrayLimit, options.plainObjects, options.throwOnLimitExceeded);
+            else if (!existing || options.duplicates === 'last') obj[key] = val;
+        }
     }
     return obj;
+};
+var stripWrappingBrackets = function stripWrappingBrackets(key) {
+    return key.charAt(0) === '[' && key.charAt(key.length - 1) === ']' ? key.slice(1, -1) : key;
 };
 var parseObject = function(chain, val, options, valuesParsed) {
     var currentArrayLength = 0;
@@ -13622,59 +13837,125 @@ var parseObject = function(chain, val, options, valuesParsed) {
     for(var i = chain.length - 1; i >= 0; --i){
         var obj;
         var root = chain[i];
-        if (root === '[]' && options.parseArrays) obj = options.allowEmptyArrays && (leaf === '' || options.strictNullHandling && leaf === null) ? [] : utils.combine([], leaf);
-        else {
+        if (root === '[]' && options.parseArrays) {
+            if (utils.isOverflow(leaf)) // leaf is already an overflow object, preserve it
+            obj = leaf;
+            else obj = options.allowEmptyArrays && (leaf === '' || options.strictNullHandling && leaf === null) ? [] : utils.combine([], leaf, options.arrayLimit, options.plainObjects, options.throwOnLimitExceeded);
+        } else {
             obj = options.plainObjects ? {
                 __proto__: null
             } : {};
-            var cleanRoot = root.charAt(0) === '[' && root.charAt(root.length - 1) === ']' ? root.slice(1, -1) : root;
-            var decodedRoot = options.decodeDotInKeys ? cleanRoot.replace(/%2E/g, '.') : cleanRoot;
+            var cleanRoot = stripWrappingBrackets(root);
+            var decodedRoot = options.decodeDotInKeys ? cleanRoot.replace(/%2E/gi, '.') : cleanRoot;
             var index = parseInt(decodedRoot, 10);
-            if (!options.parseArrays && decodedRoot === '') obj = {
-                0: leaf
-            };
-            else if (!isNaN(index) && root !== decodedRoot && String(index) === decodedRoot && index >= 0 && options.parseArrays && index <= options.arrayLimit) {
+            var isValidArrayIndex = !isNaN(index) && root !== decodedRoot && String(index) === decodedRoot && index >= 0 && options.parseArrays;
+            if (!options.parseArrays && decodedRoot === '') obj[0] = leaf;
+            else if (isValidArrayIndex && index < options.arrayLimit) {
                 obj = [];
                 obj[index] = leaf;
+            } else if (isValidArrayIndex && options.throwOnLimitExceeded) throw new RangeError('Array limit exceeded. Only ' + options.arrayLimit + ' element' + (options.arrayLimit === 1 ? '' : 's') + ' allowed in an array.');
+            else if (isValidArrayIndex) {
+                obj[index] = leaf;
+                utils.markOverflow(obj, index);
             } else if (decodedRoot !== '__proto__') obj[decodedRoot] = leaf;
         }
         leaf = obj;
     }
     return leaf;
 };
-var parseKeys = function parseQueryStringKeys(givenKey, val, options, valuesParsed) {
-    if (!givenKey) return;
-    // Transform dot notation to bracket notation
-    var key = options.allowDots ? givenKey.replace(/\.([^.[]+)/g, '[$1]') : givenKey;
-    // The regex chunks
-    var brackets = /(\[[^[\]]*])/;
-    var child = /(\[[^[\]]*])/g;
-    // Get the parent
-    var segment = options.depth > 0 && brackets.exec(key);
-    var parent = segment ? key.slice(0, segment.index) : key;
-    // Stash the parent if it exists
-    var keys = [];
+// Behaves like `key.replace(/\.([^.[]+)/g, '[$1]')`, but only rewrites a dot
+// that sits at bracket depth 0. A literal dot already inside a `[...]` segment
+// is left untouched instead of corrupting the key (e.g. "outer[a.b]"). (#617)
+var topLevelDotsToBrackets = function topLevelDotsToBrackets(key) {
+    var result = '';
+    var depth = 0;
+    for(var i = 0; i < key.length; i += 1){
+        var cu = key.charCodeAt(i);
+        if (cu === 0x5B) {
+            depth += 1;
+            result += '[';
+        } else if (cu === 0x5D) {
+            if (depth > 0) depth -= 1;
+            result += ']';
+        } else if (cu === 0x2E // '.'
+         && depth === 0 && i + 1 < key.length && key.charCodeAt(i + 1) !== 0x2E // not another '.'
+         && key.charCodeAt(i + 1) !== 0x5B // not '['
+        ) {
+            var start = i + 1;
+            var j = start;
+            while(j < key.length && key.charCodeAt(j) !== 0x2E && key.charCodeAt(j) !== 0x5B)j += 1;
+            result += '[' + key.slice(start, j) + ']';
+            i = j - 1;
+        } else result += key.charAt(i);
+    }
+    return result;
+};
+// Split a key like "a[b][c[]]" into ['a', '[b]', '[c[]]'] while preserving
+// qs parse semantics for depth/prototype guards.
+var splitKeyIntoSegments = function splitKeyIntoSegments(originalKey, options) {
+    var key = options.allowDots ? topLevelDotsToBrackets(originalKey) : originalKey;
+    // depth <= 0 keeps the whole key as one segment
+    if (options.depth <= 0) {
+        // `parseObject` strips one wrapping bracket pair, so guard the key it will store ("[toString]" -> "toString")
+        if (!options.plainObjects && has.call(Object.prototype, stripWrappingBrackets(key))) {
+            if (!options.allowPrototypes) return;
+        }
+        return [
+            key
+        ];
+    }
+    var segments = [];
+    // parent before the first '[' (may be empty if key starts with '[')
+    var first = key.indexOf('[');
+    var parent = first >= 0 ? key.slice(0, first) : key;
     if (parent) {
-        // If we aren't using plain objects, optionally prefix keys that would overwrite object prototype properties
         if (!options.plainObjects && has.call(Object.prototype, parent)) {
             if (!options.allowPrototypes) return;
         }
-        keys.push(parent);
+        segments[segments.length] = parent;
     }
-    // Loop through children appending to the array until we hit depth
-    var i = 0;
-    while(options.depth > 0 && (segment = child.exec(key)) !== null && i < options.depth){
-        i += 1;
-        if (!options.plainObjects && has.call(Object.prototype, segment[1].slice(1, -1))) {
-            if (!options.allowPrototypes) return;
+    var n = key.length;
+    var open = first;
+    var collected = 0;
+    while(open >= 0 && collected < options.depth){
+        var level = 1;
+        var i = open + 1;
+        var close = -1;
+        // balance nested '[' and ']' inside this bracket group using a nesting level counter
+        while(i < n && close < 0){
+            var cu = key.charCodeAt(i);
+            if (cu === 0x5B) level += 1;
+            else if (cu === 0x5D) {
+                level -= 1;
+                if (level === 0) close = i; // found matching close; loop will exit by condition
+            }
+            i += 1;
         }
-        keys.push(segment[1]);
+        if (close < 0) {
+            // Unterminated group: wrap the raw remainder in one bracket pair so it stays
+            // a single literal segment (e.g. "[[]b" -> "[[]b]"); we do not infer missing ']'.
+            segments[segments.length] = '[' + key.slice(open) + ']';
+            return segments;
+        }
+        var seg = key.slice(open, close + 1);
+        // prototype guard for the content of this group
+        var content = seg.slice(1, -1);
+        if (!options.plainObjects && has.call(Object.prototype, content) && !options.allowPrototypes) return;
+        segments[segments.length] = seg;
+        collected += 1;
+        // find the next '[' after this balanced group
+        open = key.indexOf('[', close + 1);
     }
-    // If there's a remainder, check strictDepth option for throw, else just add whatever is left
-    if (segment) {
+    if (open >= 0) {
         if (options.strictDepth === true) throw new RangeError('Input depth exceeded depth option of ' + options.depth + ' and strictDepth is true');
-        keys.push('[' + key.slice(segment.index) + ']');
+        segments[segments.length] = '[' + key.slice(open) + ']';
     }
+    return segments;
+};
+var parseKeys = function parseQueryStringKeys(givenKey, val, options, valuesParsed) {
+    if (!givenKey) return;
+    var keys = splitKeyIntoSegments(givenKey, options);
+    if (!keys) return;
     return parseObject(keys, val, options, valuesParsed);
 };
 var normalizeParseOptions = function normalizeParseOptions(opts) {
@@ -13709,6 +13990,7 @@ var normalizeParseOptions = function normalizeParseOptions(opts) {
         parseArrays: opts.parseArrays !== false,
         plainObjects: typeof opts.plainObjects === 'boolean' ? opts.plainObjects : defaults.plainObjects,
         strictDepth: typeof opts.strictDepth === 'boolean' ? !!opts.strictDepth : defaults.strictDepth,
+        strictMerge: typeof opts.strictMerge === 'boolean' ? !!opts.strictMerge : defaults.strictMerge,
         strictNullHandling: typeof opts.strictNullHandling === 'boolean' ? opts.strictNullHandling : defaults.strictNullHandling,
         throwOnLimitExceeded: typeof opts.throwOnLimitExceeded === 'boolean' ? opts.throwOnLimitExceeded : false
     };
@@ -13718,7 +14000,7 @@ module.exports = function(str, opts) {
     if (str === '' || str === null || typeof str === 'undefined') return options.plainObjects ? {
         __proto__: null
     } : {};
-    var tempObj = typeof str === 'string' ? parseValues(str, options) : str;
+    var tempObj = typeof str === 'string' ? parseValues(str, options) : copyInput(str);
     var obj = options.plainObjects ? {
         __proto__: null
     } : {};
@@ -13733,7 +14015,7 @@ module.exports = function(str, opts) {
     return utils.compact(obj);
 };
 
-},{"e76649c95dd0e736":"chmkc"}],"l7xEW":[function(require,module,exports,__globalThis) {
+},{"b6ca9300e615b675":"1zs9d","e76649c95dd0e736":"chmkc"}],"l7xEW":[function(require,module,exports,__globalThis) {
 "use strict";
 /*
  * Copyright 2018 SpinalCom - www.spinalcom.com
@@ -13838,38 +14120,6 @@ function genUID(constructor) {
     return res;
 }
 exports.genUID = genUID;
-
-},{}],"3BNTc":[function(require,module,exports,__globalThis) {
-"use strict";
-/* eslint-disable @typescript-eslint/no-explicit-any */ /*
- * Copyright 2022 SpinalCom - www.spinalcom.com
- *
- * This file is part of SpinalCore.
- *
- * Please read all of the following terms and conditions
- * of the Free Software license Agreement ("Agreement")
- * carefully.
- *
- * This Agreement is a legally binding contract between
- * the Licensee (as defined below) and SpinalCom that
- * sets forth the terms and conditions that govern your
- * use of the Program. By installing and/or using the
- * Program, you agree to abide by all the terms and
- * conditions stated or referenced herein.
- *
- * If you do not agree to abide by these terms and
- * conditions, do not demonstrate your acceptance and do
- * not install or use the Program.
- * You should have received a copy of the license along
- * with this file. If not, see
- * <http://resources.spinalcom.com/licenses.pdf>.
- */ Object.defineProperty(exports, "__esModule", {
-    value: true
-});
-exports.logMessage = void 0;
-// Logging function
-function logMessage(message) {}
-exports.logMessage = logMessage;
 
 },{}],"b1pPQ":[function(require,module,exports,__globalThis) {
 var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
@@ -14002,10 +14252,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("79603633ea371214").render;
     script.staticRenderFns = require("79603633ea371214").staticRenderFns;
-    script._scopeId = "data-v-957e87";
+    script._scopeId = "data-v-ef2eed";
     script.__cssModules = require("c9d76c18c5788e98").default;
     require("4764d454bdec37fa").default(script);
-    script.__scopeId = 'data-v-957e87';
+    script.__scopeId = 'data-v-ef2eed';
     script.__file = "createContextDialog.vue";
 };
 initialize();
@@ -14177,10 +14427,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("148f7f85916fa99f").render;
     script.staticRenderFns = require("148f7f85916fa99f").staticRenderFns;
-    script._scopeId = "data-v-a32f1e";
+    script._scopeId = "data-v-007d07";
     script.__cssModules = require("18d6b8a71ffa0673").default;
     require("765c69e92bfcf808").default(script);
-    script.__scopeId = 'data-v-a32f1e';
+    script.__scopeId = 'data-v-007d07';
     script.__file = "sortable-list.vue";
 };
 initialize();
@@ -14242,10 +14492,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("43addf22ab5ff52b").render;
     script.staticRenderFns = require("43addf22ab5ff52b").staticRenderFns;
-    script._scopeId = "data-v-933c37";
+    script._scopeId = "data-v-7c9e8a";
     script.__cssModules = require("b5151400238568ba").default;
     require("dc4f3bfb5f2f9a3e").default(script);
-    script.__scopeId = 'data-v-933c37';
+    script.__scopeId = 'data-v-7c9e8a';
     script.__file = "addItemsPopover.vue";
 };
 initialize();
@@ -14695,10 +14945,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("d65a7c438c4cbc2b").render;
     script.staticRenderFns = require("d65a7c438c4cbc2b").staticRenderFns;
-    script._scopeId = "data-v-ad5af8";
+    script._scopeId = "data-v-f50a17";
     script.__cssModules = require("f4102860c351f73e").default;
     require("e6f886d3ba47a944").default(script);
-    script.__scopeId = 'data-v-ad5af8';
+    script.__scopeId = 'data-v-f50a17';
     script.__file = "createEntityDialog.vue";
 };
 initialize();
@@ -14900,10 +15150,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("627298b955099f43").render;
     script.staticRenderFns = require("627298b955099f43").staticRenderFns;
-    script._scopeId = "data-v-7ef05d";
+    script._scopeId = "data-v-8cfc33";
     script.__cssModules = require("cc43dd29276c16a3").default;
     require("8a421bcfa6ff918c").default(script);
-    script.__scopeId = 'data-v-7ef05d';
+    script.__scopeId = 'data-v-8cfc33';
     script.__file = "createAnalyticDialog.vue";
 };
 initialize();
@@ -14986,6 +15236,7 @@ var scriptExports = {
             shouldCreateEndpointIfNotExist: false,
             endpointCreationUnit: '',
             endpointCreationMaxDays: null,
+            endpointModifyAttrInstead: '',
             ticketContextId: '',
             ticketProcessId: '',
             phoneNumber: '',
@@ -14993,6 +15244,8 @@ var scriptExports = {
             alarmPriority: null,
             gChatMessage: '',
             gChatSpaceName: '',
+            resultCategoryName: '',
+            resultCreateAttributeIfNotExist: false,
             selectedNode: undefined,
             entityType: undefined,
             stepper: {
@@ -15301,6 +15554,23 @@ var scriptExports = {
                 type: 'string',
                 value: this.resultName
             });
+            resultAttributes.push({
+                name: `${(0, _spinalModelAnalysis.CONSTANTS).ATTRIBUTE_MODIFY_ATTR_INSTEAD}`,
+                type: 'string',
+                value: this.endpointModifyAttrInstead
+            });
+            if (this.resultType === (0, _spinalModelAnalysis.CONSTANTS).ANALYTIC_RESULT_TYPE.ATTRIBUTE_CREATE_OR_MOD) {
+                resultAttributes.push({
+                    name: `${(0, _spinalModelAnalysis.CONSTANTS).ATTRIBUTE_RESULT_CATEGORY_NAME}`,
+                    type: 'string',
+                    value: this.resultCategoryName
+                });
+                resultAttributes.push({
+                    name: `${(0, _spinalModelAnalysis.CONSTANTS).ATTRIBUTE_RESULT_CREATE_ATTRIBUTE_IF_NOT_EXIST}`,
+                    type: 'boolean',
+                    value: this.resultCreateAttributeIfNotExist
+                });
+            }
             if (this.resultType === (0, _spinalModelAnalysis.CONSTANTS).ANALYTIC_RESULT_TYPE.ENDPOINT) resultAttributes.push({
                 name: `${(0, _spinalModelAnalysis.CONSTANTS).ATTRIBUTE_CREATE_ENDPOINT_IF_NOT_EXIST}`,
                 type: 'boolean',
@@ -15432,9 +15702,9 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("a2886d4834b780f6").render;
     script.staticRenderFns = require("a2886d4834b780f6").staticRenderFns;
-    script._scopeId = "data-v-7ef5e8";
+    script._scopeId = "data-v-7dbf0a";
     require("2e65fd3ada512a11").default(script);
-    script.__scopeId = 'data-v-7ef5e8';
+    script.__scopeId = 'data-v-7dbf0a';
     script.__file = "analyticName.vue";
 };
 initialize();
@@ -15669,9 +15939,9 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("df91edfc020a44ec").render;
     script.staticRenderFns = require("df91edfc020a44ec").staticRenderFns;
-    script._scopeId = "data-v-c11778";
+    script._scopeId = "data-v-4f2260";
     require("a9d15aa6691f2297").default(script);
-    script.__scopeId = 'data-v-c11778';
+    script.__scopeId = 'data-v-4f2260';
     script.__file = "followedEntity.vue";
 };
 initialize();
@@ -15749,10 +16019,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("fc571b523ea36ce0").render;
     script.staticRenderFns = require("fc571b523ea36ce0").staticRenderFns;
-    script._scopeId = "data-v-dfeaa0";
+    script._scopeId = "data-v-35dac5";
     script.__cssModules = require("aec4895752613f80").default;
     require("ebf5fd019ba261a1").default(script);
-    script.__scopeId = 'data-v-dfeaa0';
+    script.__scopeId = 'data-v-35dac5';
     script.__file = "linkToEntity.vue";
 };
 initialize();
@@ -16058,10 +16328,12 @@ exports.default = SpinalAttributeService;
  * You should have received a copy of the license along
  * with this file. If not, see
  * <http://resources.spinalcom.com/licenses.pdf>.
- */ exports.__esModule = true;
+ */ Object.defineProperty(exports, "__esModule", {
+    value: true
+});
 exports.REFERENCE_OBJECT_RELATION_TYPE = exports.BIM_OBJECT_RELATION_TYPE = exports.BIM_NODE_RELATION_TYPE = exports.BIM_OBJECT_VERSION_RELATION_TYPE = exports.REFERENCE_OBJECT_RELATION_NAME = exports.BIM_OBJECT_VERSION_RELATION_NAME = exports.BIM_OBJECT_RELATION_NAME = exports.BIM_NODE_RELATION_NAME = exports.BIM_CONTEXT_RELATION_TYPE = exports.BIM_CONTEXT_RELATION_NAME = exports.BIM_OBJECT_TYPE = exports.PART_RELATION_TYPE = exports.SCENE_RELATION_TYPE = exports.PART_RELATION_NAME = exports.SCENE_TYPE = exports.SCENE_RELATION_NAME = void 0;
-var spinal_env_viewer_graph_service_1 = require("44f946b368e03b14");
-var constants_js_1 = require("3c0117970d993dce");
+const spinal_env_viewer_graph_service_1 = require("44f946b368e03b14");
+const constants_js_1 = require("3c0117970d993dce");
 exports.SCENE_RELATION_NAME = 'hasScene';
 exports.SCENE_TYPE = "scene";
 exports.PART_RELATION_NAME = 'hasParts';
@@ -16406,10 +16678,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("5966b8a4206d51fe").render;
     script.staticRenderFns = require("5966b8a4206d51fe").staticRenderFns;
-    script._scopeId = "data-v-ebd028";
+    script._scopeId = "data-v-83ee91";
     script.__cssModules = require("935875a4c72e9f38").default;
     require("30fc33d99f7ca241").default(script);
-    script.__scopeId = 'data-v-ebd028';
+    script.__scopeId = 'data-v-83ee91';
     script.__file = "linkerTemplate.vue";
 };
 initialize();
@@ -16637,10 +16909,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("c11d4a91a08d9ceb").render;
     script.staticRenderFns = require("c11d4a91a08d9ceb").staticRenderFns;
-    script._scopeId = "data-v-ccfc6e";
+    script._scopeId = "data-v-51bfe0";
     script.__cssModules = require("2c27762d2d96d6b4").default;
     require("79d30b5f3442688a").default(script);
-    script.__scopeId = 'data-v-ccfc6e';
+    script.__scopeId = 'data-v-51bfe0';
     script.__file = "linkToSpatialEntity.vue";
 };
 initialize();
@@ -16875,10 +17147,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("ebd8d57fe5144b69").render;
     script.staticRenderFns = require("ebd8d57fe5144b69").staticRenderFns;
-    script._scopeId = "data-v-f449b4";
+    script._scopeId = "data-v-2f5041";
     script.__cssModules = require("6adae82734d05a29").default;
     require("328ff90a8667f2ff").default(script);
-    script.__scopeId = 'data-v-f449b4';
+    script.__scopeId = 'data-v-2f5041';
     script.__file = "linkToContext.vue";
 };
 initialize();
@@ -17142,10 +17414,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("fb86fb1561a4eb5b").render;
     script.staticRenderFns = require("fb86fb1561a4eb5b").staticRenderFns;
-    script._scopeId = "data-v-5216f6";
+    script._scopeId = "data-v-e2b8e0";
     script.__cssModules = require("f37bf822f7eef2d8").default;
     require("d131062c24ad9ae5").default(script);
-    script.__scopeId = 'data-v-5216f6';
+    script.__scopeId = 'data-v-e2b8e0';
     script.__file = "inputConfiguration.vue";
 };
 initialize();
@@ -17295,10 +17567,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("174e7b05869e11a9").render;
     script.staticRenderFns = require("174e7b05869e11a9").staticRenderFns;
-    script._scopeId = "data-v-f7d7b5";
+    script._scopeId = "data-v-fb6d5b";
     script.__cssModules = require("1288094a95e27ca4").default;
     require("7368bf4ac5988e14").default(script);
-    script.__scopeId = 'data-v-f7d7b5';
+    script.__scopeId = 'data-v-fb6d5b';
     script.__file = "previewDialog.vue";
 };
 initialize();
@@ -17707,10 +17979,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("49da852768d78444").render;
     script.staticRenderFns = require("49da852768d78444").staticRenderFns;
-    script._scopeId = "data-v-1cfae7";
+    script._scopeId = "data-v-5b1462";
     script.__cssModules = require("b39680976e629309").default;
     require("c3be97543a3ed817").default(script);
-    script.__scopeId = 'data-v-1cfae7';
+    script.__scopeId = 'data-v-5b1462';
     script.__file = "triggerConfiguration.vue";
 };
 initialize();
@@ -17787,10 +18059,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("c4b4fddc6076f5c").render;
     script.staticRenderFns = require("c4b4fddc6076f5c").staticRenderFns;
-    script._scopeId = "data-v-5f639a";
+    script._scopeId = "data-v-7bfbf1";
     script.__cssModules = require("1bb6326be9835e1").default;
     require("634f54cafa2b3756").default(script);
-    script.__scopeId = 'data-v-5f639a';
+    script.__scopeId = 'data-v-7bfbf1';
     script.__file = "cronHelpDialog.vue";
 };
 initialize();
@@ -18182,10 +18454,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("ac88efc713ea1b8e").render;
     script.staticRenderFns = require("ac88efc713ea1b8e").staticRenderFns;
-    script._scopeId = "data-v-cb7251";
+    script._scopeId = "data-v-10aa52";
     script.__cssModules = require("ee766329a47d2e89").default;
     require("615b599c90b8c4dd").default(script);
-    script.__scopeId = 'data-v-cb7251';
+    script.__scopeId = 'data-v-10aa52';
     script.__file = "algorithmConfiguration.vue";
 };
 initialize();
@@ -18386,9 +18658,9 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("dd38818ea3b69c13").render;
     script.staticRenderFns = require("dd38818ea3b69c13").staticRenderFns;
-    script._scopeId = "data-v-53e938";
+    script._scopeId = "data-v-261801";
     require("a00646bce0539e1e").default(script);
-    script.__scopeId = 'data-v-53e938';
+    script.__scopeId = 'data-v-261801';
     script.__file = "resultConfiguration.vue";
 };
 initialize();
@@ -18408,13 +18680,16 @@ var scriptExports = {
         'shouldCreateEndpointIfNotExist',
         'endpointCreationUnit',
         'endpointCreationMaxDays',
+        'endpointModifyAttrInstead',
         'ticketContextId',
         'ticketProcessId',
         'alarmPriority',
         'phoneNumber',
         'phoneMessage',
         'gChatMessage',
-        'gChatSpaceName'
+        'gChatSpaceName',
+        'resultCategoryName',
+        'resultCreateAttributeIfNotExist'
     ],
     components: {},
     data () {
@@ -18431,12 +18706,22 @@ var scriptExports = {
             localPhoneMessage: this.phoneMessage,
             localGChatMessage: this.gChatMessage,
             localGChatSpaceName: this.gChatSpaceName,
+            localEndpointModifyAttrInstead: this.endpointModifyAttrInstead,
+            localResultCategoryName: this.resultCategoryName,
+            localResultCreateAttributeIfNotExist: this.resultCreateAttributeIfNotExist,
+            alarmContexts: [],
             ticketProcesses: []
         };
     },
-    created () {
+    async created () {
         this.CONST_ANALYTIC_RESULT_TYPE = (0, _spinalModelAnalysis.CONSTANTS).ANALYTIC_RESULT_TYPE;
-        this.alarmContexts = (0, _spinalServiceTicket.spinalServiceTicket).getContexts();
+        try {
+            const ticketContexts = await (0, _spinalServiceTicket.spinalServiceTicket).getContexts();
+            console.log('TICKET CONTEXTS : ', ticketContexts);
+            this.alarmContexts = ticketContexts;
+        } catch (error) {
+            console.error('Failed to load ticket contexts:', error);
+        }
     },
     methods: {
         update (key, value) {
@@ -18472,6 +18757,15 @@ var scriptExports = {
         },
         requireEndpointCreationInformation () {
             return this.localResultType == this.CONST_ANALYTIC_RESULT_TYPE.ENDPOINT;
+        },
+        requireEndpointModifyAttrInstead () {
+            return [
+                this.CONST_ANALYTIC_RESULT_TYPE.ENDPOINT,
+                this.CONST_ANALYTIC_RESULT_TYPE.CONTROL_ENDPOINT
+            ].includes(this.localResultType);
+        },
+        requireAttributeInformation () {
+            return this.localResultType === this.CONST_ANALYTIC_RESULT_TYPE.ATTRIBUTE_CREATE_OR_MOD;
         }
     },
     watch: {
@@ -18511,6 +18805,15 @@ var scriptExports = {
         },
         endpointCreationMaxDays () {
             this.localEndpointCreationMaxDays = this.endpointCreationMaxDays;
+        },
+        endpointModifyAttrInstead () {
+            this.localEndpointModifyAttrInstead = this.endpointModifyAttrInstead;
+        },
+        resultCategoryName () {
+            this.localResultCategoryName = this.resultCategoryName;
+        },
+        resultCreateAttributeIfNotExist () {
+            this.localResultCreateAttributeIfNotExist = this.resultCreateAttributeIfNotExist;
         }
     }
 };
@@ -18603,6 +18906,31 @@ var render = function() {
             _c('p', [
                 _vm._v("\n      For ticket/alarm, result name will be used as part of the ticket/alarm\n      name. For control endpoints, result name will be used to find the\n      control endpoint to update. In some cases result name is not used at\n      all.\n    ")
             ]),
+            _vm._v(" "),
+            _vm.requireEndpointModifyAttrInstead ? _c('div', [
+                _c('md-field', {
+                    staticClass: "fixed-size-field"
+                }, [
+                    _c('label', [
+                        _vm._v(" Modify attribute instead of current value ? ( Enter attribute name or leave empty for default behavior ) ")
+                    ]),
+                    _vm._v(" "),
+                    _c('md-input', {
+                        on: {
+                            "change": function($event) {
+                                return _vm.update('endpointModifyAttrInstead', _vm.localEndpointModifyAttrInstead);
+                            }
+                        },
+                        model: {
+                            value: _vm.localEndpointModifyAttrInstead,
+                            callback: function($$v) {
+                                _vm.localEndpointModifyAttrInstead = $$v;
+                            },
+                            expression: "localEndpointModifyAttrInstead"
+                        }
+                    })
+                ], 1)
+            ], 1) : _vm._e(),
             _vm._v(" "),
             _vm.requireEndpointCreationInformation ? _c('div', [
                 _c('md-switch', {
@@ -18869,6 +19197,51 @@ var render = function() {
                         }
                     })
                 ], 1)
+            ], 1) : _vm._e(),
+            _vm._v(" "),
+            _vm.requireAttributeInformation ? _c('div', [
+                _c('md-field', {
+                    staticClass: "fixed-size-field"
+                }, [
+                    _c('label', [
+                        _vm._v("Result category name")
+                    ]),
+                    _vm._v(" "),
+                    _c('md-input', {
+                        on: {
+                            "change": function($event) {
+                                return _vm.update('resultCategoryName', _vm.localResultCategoryName);
+                            }
+                        },
+                        model: {
+                            value: _vm.localResultCategoryName,
+                            callback: function($$v) {
+                                _vm.localResultCategoryName = $$v;
+                            },
+                            expression: "localResultCategoryName"
+                        }
+                    })
+                ], 1),
+                _vm._v(" "),
+                _c('md-switch', {
+                    on: {
+                        "change": function($event) {
+                            return _vm.update('resultCreateAttributeIfNotExist', _vm.localResultCreateAttributeIfNotExist);
+                        }
+                    },
+                    model: {
+                        value: _vm.localResultCreateAttributeIfNotExist,
+                        callback: function($$v) {
+                            _vm.localResultCreateAttributeIfNotExist = $$v;
+                        },
+                        expression: "localResultCreateAttributeIfNotExist"
+                    }
+                }, [
+                    _vm._v("Create attribute if not exist : "),
+                    _c('b', [
+                        _vm._v(_vm._s(_vm.localResultCreateAttributeIfNotExist ? 'Yes' : 'No') + " ")
+                    ])
+                ])
             ], 1) : _vm._e()
         ], 1)
     ], 1);
@@ -18892,10 +19265,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("7c58b3461bf9c840").render;
     script.staticRenderFns = require("7c58b3461bf9c840").staticRenderFns;
-    script._scopeId = "data-v-f3ff78";
+    script._scopeId = "data-v-403efa";
     script.__cssModules = require("a117151e03e8bca0").default;
     require("52ee573fb9bbe7f9").default(script);
-    script.__scopeId = 'data-v-f3ff78';
+    script.__scopeId = 'data-v-403efa';
     script.__file = "IODependencies.vue";
 };
 initialize();
@@ -18962,10 +19335,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("3f4905037d909310").render;
     script.staticRenderFns = require("3f4905037d909310").staticRenderFns;
-    script._scopeId = "data-v-d62bee";
+    script._scopeId = "data-v-58f84d";
     script.__cssModules = require("cc903ab60d3a7548").default;
     require("c950a0cfb7a97d39").default(script);
-    script.__scopeId = 'data-v-d62bee';
+    script.__scopeId = 'data-v-58f84d';
     script.__file = "inputSelectionTable.vue";
 };
 initialize();
@@ -19461,9 +19834,9 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("c82c8a04709c5c39").render;
     script.staticRenderFns = require("c82c8a04709c5c39").staticRenderFns;
-    script._scopeId = "data-v-9dbee4";
+    script._scopeId = "data-v-3145b5";
     require("7bdb5b575d989e53").default(script);
-    script.__scopeId = 'data-v-9dbee4';
+    script.__scopeId = 'data-v-3145b5';
     script.__file = "configuration.vue";
 };
 initialize();
@@ -19985,10 +20358,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("b92ecc6f89af854c").render;
     script.staticRenderFns = require("b92ecc6f89af854c").staticRenderFns;
-    script._scopeId = "data-v-92b48e";
+    script._scopeId = "data-v-60c30d";
     script.__cssModules = require("f78316d3492726cb").default;
     require("c88d640afaf2a223").default(script);
-    script.__scopeId = 'data-v-92b48e';
+    script.__scopeId = 'data-v-60c30d';
     script.__file = "summary.vue";
 };
 initialize();
@@ -20276,13 +20649,16 @@ var render = function() {
                         "shouldCreateEndpointIfNotExist": _vm.shouldCreateEndpointIfNotExist,
                         "endpointCreationUnit": _vm.endpointCreationUnit,
                         "endpointCreationMaxDays": _vm.endpointCreationMaxDays,
+                        "endpointModifyAttrInstead": _vm.endpointModifyAttrInstead,
                         "ticketContextId": _vm.ticketContextId,
                         "ticketProcessId": _vm.ticketProcessId,
                         "phoneNumber": _vm.phoneNumber,
                         "phoneMessage": _vm.phoneMessage,
                         "gChatMessage": _vm.gChatMessage,
                         "gChatSpaceName": _vm.gChatSpaceName,
-                        "alarmPriority": _vm.alarmPriority
+                        "alarmPriority": _vm.alarmPriority,
+                        "resultCategoryName": _vm.resultCategoryName,
+                        "resultCreateAttributeIfNotExist": _vm.resultCreateAttributeIfNotExist
                     },
                     on: {
                         "update:resultName": function($event) {
@@ -20320,6 +20696,12 @@ var render = function() {
                         },
                         "update:endpoint-creation-max-days": function($event) {
                             _vm.endpointCreationMaxDays = $event;
+                        },
+                        "update:endpointModifyAttrInstead": function($event) {
+                            _vm.endpointModifyAttrInstead = $event;
+                        },
+                        "update:endpoint-modify-attr-instead": function($event) {
+                            _vm.endpointModifyAttrInstead = $event;
                         },
                         "update:ticketContextId": function($event) {
                             _vm.ticketContextId = $event;
@@ -20362,6 +20744,18 @@ var render = function() {
                         },
                         "update:alarm-priority": function($event) {
                             _vm.alarmPriority = $event;
+                        },
+                        "update:resultCategoryName": function($event) {
+                            _vm.resultCategoryName = $event;
+                        },
+                        "update:result-category-name": function($event) {
+                            _vm.resultCategoryName = $event;
+                        },
+                        "update:resultCreateAttributeIfNotExist": function($event) {
+                            _vm.resultCreateAttributeIfNotExist = $event;
+                        },
+                        "update:result-create-attribute-if-not-exist": function($event) {
+                            _vm.resultCreateAttributeIfNotExist = $event;
                         }
                     }
                 }),
@@ -20457,10 +20851,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("3fdf391e9c73cd5").render;
     script.staticRenderFns = require("3fdf391e9c73cd5").staticRenderFns;
-    script._scopeId = "data-v-f8c67f";
+    script._scopeId = "data-v-a772b9";
     script.__cssModules = require("f93af72822295694").default;
     require("217d35c413f75cf6").default(script);
-    script.__scopeId = 'data-v-f8c67f';
+    script.__scopeId = 'data-v-a772b9';
     script.__file = "modifyAnalyticDialog.vue";
 };
 initialize();
@@ -20547,6 +20941,7 @@ var scriptExports = {
             shouldCreateEndpointIfNotExist: false,
             endpointCreationUnit: '',
             endpointCreationMaxDays: null,
+            endpointModifyAttrInstead: '',
             ticketContextId: '',
             ticketProcessId: '',
             phoneNumber: '',
@@ -20554,6 +20949,8 @@ var scriptExports = {
             alarmPriority: null,
             gChatMessage: '',
             gChatSpaceName: '',
+            resultCategoryName: '',
+            resultCreateAttributeIfNotExist: false,
             selectedNode: undefined,
             entityType: undefined,
             stepper: {
@@ -20589,7 +20986,8 @@ var scriptExports = {
                 strictDepth: parseInputs[inputKey][(0, _spinalModelAnalysis.CONSTANTS).ATTRIBUTE_STRICT_DEPTH],
                 searchRelations: parseInputs[inputKey][(0, _spinalModelAnalysis.CONSTANTS).ATTRIBUTE_SEARCH_RELATIONS],
                 timeseriesIntervalTime: parseInputs[inputKey][(0, _spinalModelAnalysis.CONSTANTS).ATTRIBUTE_TIMESERIES],
-                timeseriesValueAtStart: parseInputs[inputKey][(0, _spinalModelAnalysis.CONSTANTS).ATTRIBUTE_TIMESERIES_VALUE_AT_START]
+                timeseriesValueAtStart: parseInputs[inputKey][(0, _spinalModelAnalysis.CONSTANTS).ATTRIBUTE_TIMESERIES_VALUE_AT_START],
+                captureAllModels: parseInputs[inputKey][(0, _spinalModelAnalysis.CONSTANTS).ATTRIBUTE_MULTIPLE_MODELS] || false
             };
             this.inputs = {
                 ...this.inputs
@@ -20634,7 +21032,12 @@ var scriptExports = {
             const resultAttributes = await (0, _spinalModelAnalysis.spinalAnalyticNodeManagerService).getAttributesFromNode(configNode.id.get(), (0, _spinalModelAnalysis.CONSTANTS).CATEGORY_ATTRIBUTE_RESULT_PARAMETERS);
             this.resultType = resultAttributes[(0, _spinalModelAnalysis.CONSTANTS).ATTRIBUTE_RESULT_TYPE];
             this.resultName = resultAttributes[(0, _spinalModelAnalysis.CONSTANTS).ATTRIBUTE_RESULT_NAME];
+            this.endpointModifyAttrInstead = resultAttributes[(0, _spinalModelAnalysis.CONSTANTS).ATTRIBUTE_MODIFY_ATTR_INSTEAD];
             this.shouldCreateEndpointIfNotExist = resultAttributes[(0, _spinalModelAnalysis.CONSTANTS).ATTRIBUTE_CREATE_ENDPOINT_IF_NOT_EXIST];
+            if (this.resultType === (0, _spinalModelAnalysis.CONSTANTS).ANALYTIC_RESULT_TYPE.ATTRIBUTE_CREATE_OR_MOD) {
+                this.resultCreateAttributeIfNotExist = resultAttributes[(0, _spinalModelAnalysis.CONSTANTS).ATTRIBUTE_RESULT_CREATE_ATTRIBUTE_IF_NOT_EXIST];
+                this.resultCategoryName = resultAttributes[(0, _spinalModelAnalysis.CONSTANTS).ATTRIBUTE_RESULT_CATEGORY_NAME];
+            }
             if ([
                 (0, _spinalModelAnalysis.CONSTANTS).ANALYTIC_RESULT_TYPE.TICKET,
                 (0, _spinalModelAnalysis.CONSTANTS).ANALYTIC_RESULT_TYPE.ALARM
@@ -20973,6 +21376,23 @@ var scriptExports = {
                 type: 'string',
                 value: this.resultName
             });
+            resultAttributes.push({
+                name: `${(0, _spinalModelAnalysis.CONSTANTS).ATTRIBUTE_MODIFY_ATTR_INSTEAD}`,
+                type: 'string',
+                value: this.endpointModifyAttrInstead
+            });
+            if (this.resultType === (0, _spinalModelAnalysis.CONSTANTS).ANALYTIC_RESULT_TYPE.ATTRIBUTE_CREATE_OR_MOD) {
+                resultAttributes.push({
+                    name: `${(0, _spinalModelAnalysis.CONSTANTS).ATTRIBUTE_RESULT_CATEGORY_NAME}`,
+                    type: 'string',
+                    value: this.resultCategoryName
+                });
+                resultAttributes.push({
+                    name: `${(0, _spinalModelAnalysis.CONSTANTS).ATTRIBUTE_RESULT_CREATE_ATTRIBUTE_IF_NOT_EXIST}`,
+                    type: 'boolean',
+                    value: this.resultCreateAttributeIfNotExist
+                });
+            }
             if (this.resultType === (0, _spinalModelAnalysis.CONSTANTS).ANALYTIC_RESULT_TYPE.ENDPOINT) resultAttributes.push({
                 name: `${(0, _spinalModelAnalysis.CONSTANTS).ATTRIBUTE_CREATE_ENDPOINT_IF_NOT_EXIST}`,
                 type: 'boolean',
@@ -21260,6 +21680,7 @@ var render = function() {
                         "resultName": _vm.resultName,
                         "resultType": _vm.resultType,
                         "shouldCreateEndpointIfNotExist": _vm.shouldCreateEndpointIfNotExist,
+                        "endpointModifyAttrInstead": _vm.endpointModifyAttrInstead,
                         "endpointCreationUnit": _vm.endpointCreationUnit,
                         "endpointCreationMaxDays": _vm.endpointCreationMaxDays,
                         "ticketContextId": _vm.ticketContextId,
@@ -21268,7 +21689,9 @@ var render = function() {
                         "phoneMessage": _vm.phoneMessage,
                         "gChatMessage": _vm.gChatMessage,
                         "gChatSpaceName": _vm.gChatSpaceName,
-                        "alarmPriority": _vm.alarmPriority
+                        "alarmPriority": _vm.alarmPriority,
+                        "resultCategoryName": _vm.resultCategoryName,
+                        "resultCreateAttributeIfNotExist": _vm.resultCreateAttributeIfNotExist
                     },
                     on: {
                         "update:resultName": function($event) {
@@ -21288,6 +21711,12 @@ var render = function() {
                         },
                         "update:should-create-endpoint-if-not-exist": function($event) {
                             _vm.shouldCreateEndpointIfNotExist = $event;
+                        },
+                        "update:endpointModifyAttrInstead": function($event) {
+                            _vm.endpointModifyAttrInstead = $event;
+                        },
+                        "update:endpoint-modify-attr-instead": function($event) {
+                            _vm.endpointModifyAttrInstead = $event;
                         },
                         "update:endpointCreationUnit": function($event) {
                             _vm.endpointCreationUnit = $event;
@@ -21342,6 +21771,18 @@ var render = function() {
                         },
                         "update:alarm-priority": function($event) {
                             _vm.alarmPriority = $event;
+                        },
+                        "update:resultCategoryName": function($event) {
+                            _vm.resultCategoryName = $event;
+                        },
+                        "update:result-category-name": function($event) {
+                            _vm.resultCategoryName = $event;
+                        },
+                        "update:resultCreateAttributeIfNotExist": function($event) {
+                            _vm.resultCreateAttributeIfNotExist = $event;
+                        },
+                        "update:result-create-attribute-if-not-exist": function($event) {
+                            _vm.resultCreateAttributeIfNotExist = $event;
                         }
                     }
                 }),
@@ -21470,7 +21911,7 @@ var __exportStar = this && this.__exportStar || function(m, exports1) {
 Object.defineProperty(exports, "__esModule", {
     value: true
 });
-exports.ARCHIVE_TICKET_RELATIONS = exports.ARCHIVE_TICKET_TIMESTAMP_ATTR_SPATIAL = exports.ARCHIVE_TICKET_TIMESTAMP_ATTR_PROCESS = exports.ARCHIVE_TICKET_RELATION_TYPE = exports.ARCHIVE_TICKET_PART_TICKET_RELATION = exports.ARCHIVE_TICKET_PART_TYPE = exports.ARCHIVE_TICKET_PART_RELATION = exports.SPATIAL_ARCHIVE_TICKET_TYPE = exports.SPATIAL_ARCHIVE_TICKET_RELATION = exports.PROCESS_ARCHIVE_TICKET_TYPE = exports.PROCESS_ARCHIVE_TICKET_RELATION = exports._TICKET_PRIORITIES = exports.LOGS_EVENTS_STEPS = exports.LOG_TYPE = exports.LOG_RELATION_NAME = exports.LOG_RELATION_TYPE = exports._DEFAULT_INCIDENTS_NAME = exports.INCIDENT_TYPE = exports.INCIDENT_RELATION_NAME = exports.INCIDENT_RELATION_TYPE = exports.INCIDENT_SECTION_RELATION_NAME = exports.INCIDENT_SECTION_TYPE = exports.INCIDENT_SECTION_RELATION_TYPE = exports._DEFAULT_STEPS = exports._ARCHIVED_STEP = exports.DEFAULT_STEPS = exports.ARCHIVED_STEP = exports.STEP_TYPE = exports.STEP_RELATION_NAME = exports.STEP_RELATION_TYPE = exports._PROCESS_TYPE = exports.PROCESS_RELATION_NAME = exports.PROCESS_RELATION_TYPE = exports.ALARM_RELATION_NAME = exports.TICKET_ATTRIBUTE_OCCURENCE_NAME = exports.TIKET_TYPE = exports.TICKET_RELATION_NAME = exports.TICKET_RELATION_TYPE = exports.TICKET_CONTEXT_SUBTYPE_LIST = exports.TICKET_CONTEXT_TYPE = exports.GEO_TYPES = void 0;
+exports.ARCHIVE_TICKET_RELATIONS = exports.ARCHIVE_TICKET_TIMESTAMP_ATTR_SPATIAL = exports.ARCHIVE_TICKET_TIMESTAMP_ATTR_PROCESS = exports.ARCHIVE_TICKET_RELATION_TYPE = exports.ARCHIVE_TICKET_PART_TICKET_RELATION = exports.ARCHIVE_TICKET_PART_TYPE = exports.ARCHIVE_TICKET_PART_RELATION = exports.SPATIAL_ARCHIVE_TICKET_TYPE = exports.SPATIAL_ARCHIVE_TICKET_RELATION = exports.PROCESS_ARCHIVE_TICKET_TYPE = exports.PROCESS_ARCHIVE_TICKET_RELATION = exports._TICKET_PRIORITIES = exports.LOGS_EVENTS_STEPS = exports.LOG_TYPE = exports.LOG_RELATION_NAME = exports.LOG_RELATION_TYPE = exports._DEFAULT_INCIDENTS_NAME = exports.INCIDENT_TYPE = exports.INCIDENT_RELATION_NAME = exports.INCIDENT_RELATION_TYPE = exports.INCIDENT_SECTION_RELATION_NAME = exports.INCIDENT_SECTION_TYPE = exports.INCIDENT_SECTION_RELATION_TYPE = exports._DEFAULT_STEPS = exports._ARCHIVED_STEP = exports.DEFAULT_STEPS = exports.ARCHIVED_STEP = exports.STEP_TYPE = exports.STEP_RELATION_NAME = exports.STEP_RELATION_TYPE = exports._PROCESS_TYPE = exports.PROCESS_RELATION_NAME = exports.PROCESS_RELATION_TYPE = exports.TICKET_ATTRIBUTE_CATEGORY_NAME = exports.ALARM_RELATION_NAME = exports.TICKET_ATTRIBUTE_OCCURENCE_NAME = exports.TIKET_TYPE = exports.TICKET_RELATION_NAME = exports.TICKET_RELATION_TYPE = exports.TICKET_CONTEXT_SUBTYPE_LIST = exports.TICKET_CONTEXT_TYPE = exports.GEO_TYPES = void 0;
 /*
  * Copyright 2019 SpinalCom - www.spinalcom.com
  *
@@ -21515,6 +21956,7 @@ exports.TICKET_RELATION_NAME = OLD_CONSTANTS.SPINAL_TICKET_SERVICE_TICKET_RELATI
 exports.TIKET_TYPE = OLD_CONSTANTS.SPINAL_TICKET_SERVICE_TICKET_TYPE;
 exports.TICKET_ATTRIBUTE_OCCURENCE_NAME = 'Occurrence number';
 exports.ALARM_RELATION_NAME = 'hasAlarm';
+exports.TICKET_ATTRIBUTE_CATEGORY_NAME = 'default';
 /////////////////////////////////////////
 /////////////// PROCESS /////////////////
 exports.PROCESS_RELATION_TYPE = OLD_CONSTANTS.SPINAL_TICKET_SERVICE_PROCESS_RELATION_TYPE; // CONTEXT_TO_PROCESS_RELATION_TYPE
@@ -21639,9 +22081,9 @@ exports.SPINAL_TICKET_SERVICE_STEP_RELATION_NAME = 'SpinalSystemServiceTicketHas
 // export const STEP_RELATION_NAME: string = SPINAL_TICKET_SERVICE_STEP_RELATION_NAME; // PROCESS_TO_STEP_RELATION_NAME
 // export const STEP_TYPE: string = SPINAL_TICKET_SERVICE_STEP_TYPE;
 exports.ARCHIVED_STEP = {
-    name: "Archived",
+    name: 'Archived',
     order: -1,
-    color: "#FF0000"
+    color: '#FF0000'
 };
 exports.DEFAULT_STEPS = [
     {
@@ -21696,25 +22138,25 @@ var LOGS_EVENTS;
     LOGS_EVENTS[LOGS_EVENTS["move"] = 6] = "move";
 })(LOGS_EVENTS = exports.LOGS_EVENTS || (exports.LOGS_EVENTS = {}));
 exports.EVENTS_TO_LOG = Object.freeze({
-    1: "creation",
-    2: "moveToNext",
-    3: "moveToPrevious",
-    4: "archived",
-    5: "unarchive",
-    6: "move"
+    [LOGS_EVENTS.creation]: 'creation',
+    [LOGS_EVENTS.moveToNext]: 'moveToNext',
+    [LOGS_EVENTS.moveToPrevious]: 'moveToPrevious',
+    [LOGS_EVENTS.archived]: 'archived',
+    [LOGS_EVENTS.unarchive]: 'unarchive',
+    [LOGS_EVENTS.move]: 'move'
 });
 exports.LOG_RELATION_TYPE = exports.SPINAL_TICKET_SERVICE_LOG_RELATION_TYPE;
 exports.LOG_RELATION_NAME = exports.SPINAL_TICKET_SERVICE_LOG_RELATION_NAME;
 exports.LOG_TYPE = exports.SERVICE_LOG_TYPE;
 exports.LOGS_EVENTS_STEPS = LOGS_EVENTS;
 exports.LOGS_EVENTS_STRING = [
-    "none",
-    "creation",
-    "moveToNext",
-    "moveToPrevious",
-    "archived",
-    "unarchive",
-    "move"
+    'none',
+    'creation',
+    'moveToNext',
+    'moveToPrevious',
+    'archived',
+    'unarchive',
+    'move'
 ];
 /////////////////////////////////////////
 /////////////// Target /////////////////

@@ -337,7 +337,7 @@ class GroupManagerService {
         return __awaiter(this, void 0, void 0, function*() {
             const contexts = yield this._getContexts(graph);
             let contextFound = contexts.find((context)=>context.name.get() === contextName);
-            if (typeof contextFound !== "undefined") return Promise.resolve(spinal_env_viewer_graph_service_1.SpinalGraphService.getRealNode(contextFound.id.get()));
+            if (typeof contextFound !== 'undefined') return Promise.resolve(spinal_env_viewer_graph_service_1.SpinalGraphService.getRealNode(contextFound.id.get()));
             return spinal_env_viewer_graph_service_1.SpinalGraphService.addContext(contextName, `${childrenType}${constants_1.CONTEXTGROUP_TYPE_END}`, new spinal_core_connectorjs_type_1.Model({
                 name: contextName,
                 childType: childrenType
@@ -354,7 +354,7 @@ class GroupManagerService {
             let allGroupContexts = contexts.filter((el)=>{
                 return el.type.includes(constants_1.CONTEXTGROUP_TYPE_END);
             });
-            if (typeof childType === "undefined") return allGroupContexts;
+            if (typeof childType === 'undefined') return allGroupContexts;
             const oldType = this._getOldTypes(childType);
             return allGroupContexts.filter((el)=>{
                 return el.type.includes(childType) || el.type === oldType;
@@ -374,16 +374,17 @@ class GroupManagerService {
         return exports.spinalGroup.getGroups(nodeId);
     }
     linkElementToGroup(contextId, groupId, elementId) {
-        var _a;
         return __awaiter(this, void 0, void 0, function*() {
+            var _a;
             const category = yield this.getGroupCategory(groupId);
+            if (typeof category === 'undefined') throw new Error('Group has no category');
             const group = yield this.elementIsInCategorie(category.id.get(), elementId);
             const result = {
                 old_group: (_a = group === null || group === void 0 ? void 0 : group.id) === null || _a === void 0 ? void 0 : _a.get(),
                 newGroup: groupId
             };
             if (result.old_group === result.newGroup) return result;
-            if (typeof group !== "undefined") {
+            if (typeof group !== 'undefined') {
                 yield this.unLinkElementToGroup(group.id.get(), elementId);
                 result.old_group = group.id.get();
             }
@@ -432,10 +433,10 @@ class GroupManagerService {
         return exports.spinalGroup._isGroup(type);
     }
     isRoomsGroup(type) {
-        return type == `${spinal_env_viewer_context_geographic_service_1.default.constants.ROOM_TYPE}${constants_1.GROUP_TYPE_END}` || constants_1.OLD_CONTEXTS_TYPES.ROOMS_GROUP_CONTEXT.replace("Context", "") == type || type === constants_1.OLD_GROUPS_TYPES.ROOMS_GROUP;
+        return type == `${spinal_env_viewer_context_geographic_service_1.default.constants.ROOM_TYPE}${constants_1.GROUP_TYPE_END}` || constants_1.OLD_CONTEXTS_TYPES.ROOMS_GROUP_CONTEXT.replace('Context', '') == type || type === constants_1.OLD_GROUPS_TYPES.ROOMS_GROUP;
     }
     isEquipementGroup(type) {
-        return type == `${spinal_env_viewer_context_geographic_service_1.default.constants.EQUIPMENT_TYPE}${constants_1.GROUP_TYPE_END}` || constants_1.OLD_CONTEXTS_TYPES.EQUIPMENTS_GROUP_CONTEXT.replace("Context", "") == type || type === constants_1.OLD_GROUPS_TYPES.EQUIPMENTS_GROUP;
+        return type == `${spinal_env_viewer_context_geographic_service_1.default.constants.EQUIPMENT_TYPE}${constants_1.GROUP_TYPE_END}` || constants_1.OLD_CONTEXTS_TYPES.EQUIPMENTS_GROUP_CONTEXT.replace('Context', '') == type || type === constants_1.OLD_GROUPS_TYPES.EQUIPMENTS_GROUP;
     }
     checkGroupType(groupType, childrenType) {
         return `${childrenType}${constants_1.GROUP_TYPE_END}` === groupType;
@@ -450,8 +451,22 @@ class GroupManagerService {
         return exports.spinalGroup.updateGroup(categoryId, newInfo);
     }
     getChildrenType(type) {
-        if (this.isContext(type)) return type.replace(constants_1.CONTEXTGROUP_TYPE_END, "");
-        if (this.isGroup(type)) return type.replace(constants_1.GROUP_TYPE_END, "");
+        if (this.isContext(type)) return type.replace(constants_1.CONTEXTGROUP_TYPE_END, '');
+        if (this.isGroup(type)) return type.replace(constants_1.GROUP_TYPE_END, '');
+        return undefined;
+    }
+    deleteGroupFromGraph(groupId) {
+        return exports.spinalGroup.deleteGroupFromGraph(groupId);
+    }
+    deleteCategoryFromGraph(categoryId) {
+        return exports.spinalCategory.deleteCategoryFromGraph(categoryId, exports.spinalGroup);
+    }
+    deleteContextFromGraph(contextId) {
+        return __awaiter(this, void 0, void 0, function*() {
+            const categories = yield exports.spinalCategory.getCategories(contextId);
+            for (const category of categories)yield this.deleteCategoryFromGraph(category.id.get());
+            yield spinal_env_viewer_graph_service_1.SpinalGraphService.removeFromGraph(contextId);
+        });
     }
     ////////////////////////////////////////////////////////////////////
     //                      PRIVATES                                  //
@@ -1033,8 +1048,9 @@ __exportStar(require("b84174630d16cff5"), exports);
 __exportStar(require("64e6e3260a6998ef"), exports);
 __exportStar(require("52cd7e9db88348a5"), exports);
 __exportStar(require("4cff2b6dda2efed9"), exports);
+__exportStar(require("222e7f1c46b5649f"), exports);
 
-},{"5c56b993bdcda2f":"fOMqN","a919d2c2e49c76df":"4G99s","a2e0d7aeb007b5a5":"bdAx9","9674c6d1dab452a2":"g4XiH","cb68165c308302e5":"7XQE3","4f1769df52aef351":"1AJXV","b84174630d16cff5":"9jtWX","64e6e3260a6998ef":"6IJ8H","52cd7e9db88348a5":"ejMvW","4cff2b6dda2efed9":"8FqTr"}],"fOMqN":[function(require,module,exports,__globalThis) {
+},{"5c56b993bdcda2f":"fOMqN","a919d2c2e49c76df":"4G99s","a2e0d7aeb007b5a5":"bdAx9","9674c6d1dab452a2":"g4XiH","cb68165c308302e5":"7XQE3","4f1769df52aef351":"1AJXV","b84174630d16cff5":"9jtWX","64e6e3260a6998ef":"6IJ8H","52cd7e9db88348a5":"ejMvW","4cff2b6dda2efed9":"8FqTr","222e7f1c46b5649f":"getGm"}],"fOMqN":[function(require,module,exports,__globalThis) {
 "use strict";
 /*
  * Copyright 2023 SpinalCom - www.spinalcom.com
@@ -1093,7 +1109,43 @@ const spinal_env_viewer_graph_service_1 = require("20eabff492de6b9e");
 const spinal_env_viewer_plugin_documentation_service_1 = require("61e48e365e9dd2df");
 const SpinalTimeSeries_1 = require("2fc76330df808c25");
 const SpinalTimeSeriesConfig_1 = require("c14b2d98ec2b3cc4");
-const asyncGenToArray_1 = require("c8f7ec2ed7f42bc5");
+const parseIntegerAttribute_1 = require("12189ed735483ec5");
+const CONFIG_CATEGORY = 'default';
+const MAX_DAY_ATTRIBUTE = 'timeSeries maxDay';
+const INITIAL_BLOCK_SIZE_ATTRIBUTE = 'timeSeries initialBlockSize';
+/**
+ * First attribute with this label, as updated by the documentation service.
+ * Works on an array or on the Lst of a category.
+ */ function findAttributeByLabel(attributes, label) {
+    var _a;
+    const list = attributes;
+    for(let index = 0; index < list.length; index += 1){
+        const attr = list[index];
+        if (((_a = attr === null || attr === void 0 ? void 0 : attr.label) === null || _a === void 0 ? void 0 : _a.get().toString().trim()) === label) return attr;
+    }
+    return undefined;
+}
+/*
+ * The two functions below only use model fields that every version of
+ * SpinalTimeSeries has. connectorjs keeps the first class registered under a
+ * name: when an older copy of this library is loaded first, the time series
+ * loaded from the hub are instances of that older class.
+ */ function setTimeSeriesMaxDay(timeSeries, maxDay) {
+    if (typeof timeSeries.maxDay === 'undefined') timeSeries.add_attr('maxDay', maxDay);
+    else timeSeries.maxDay.set(maxDay); // no-op if equal
+}
+/** Applies the defined values only, an undefined one is left unchanged. */ function applyTimeSeriesConfig(timeSeries, cfg) {
+    return __awaiter(this, void 0, void 0, function*() {
+        if (cfg.initialBlockSize !== undefined) {
+            const archive = yield timeSeries.getArchive();
+            archive.initialBlockSize.set(cfg.initialBlockSize);
+        }
+        if (cfg.maxDay !== undefined) setTimeSeriesMaxDay(timeSeries, cfg.maxDay);
+    });
+}
+function warnInvalidAttribute(endpointNodeId, label, raw) {
+    console.warn(`[spinal-model-timeseries] endpoint ${endpointNodeId}: "${label}" = "${raw}" is not a valid integer, ignored`);
+}
 /**
  * @class SpinalServiceTimeseries
  */ class SpinalServiceTimeseries {
@@ -1102,6 +1154,7 @@ const asyncGenToArray_1 = require("c8f7ec2ed7f42bc5");
      * @memberof SpinalServiceTimeseries
      */ constructor(){
         this.timeSeriesDictionnary = new Map();
+        this.maxDayAppliers = new Map();
     }
     /**
      * @param {EndpointId} endpointNodeId
@@ -1110,11 +1163,13 @@ const asyncGenToArray_1 = require("c8f7ec2ed7f42bc5");
      * @memberof SpinalServiceTimeseries
      */ pushFromEndpoint(endpointNodeId, value) {
         return __awaiter(this, void 0, void 0, function*() {
+            // the time of the measure : finding the timeseries can wait for the hub
+            const date = Date.now();
             try {
                 const timeseries = yield this.getOrCreateTimeSeries(endpointNodeId);
                 let valueToPush = value;
                 if (typeof value === 'boolean') valueToPush = value ? 1 : 0;
-                yield timeseries.push(valueToPush);
+                yield timeseries.push(valueToPush, date);
             } catch (error) {
                 return false;
             }
@@ -1155,77 +1210,151 @@ const asyncGenToArray_1 = require("c8f7ec2ed7f42bc5");
         });
     }
     /**
+     * Also sets the time series `maxDay` from the endpoint attribute
+     * "timeSeries maxDay" on each call (see getMaxDayApplier), whoever loaded the
+     * time series first.
      * @param {EndpointId} endpointNodeId
      * @returns {Promise<SpinalTimeSeries>}
      * @memberof SpinalServiceTimeseries
      */ getOrCreateTimeSeries(endpointNodeId) {
         return __awaiter(this, void 0, void 0, function*() {
-            if (this.timeSeriesDictionnary.has(endpointNodeId)) return this.timeSeriesDictionnary.get(endpointNodeId);
-            const cfg = yield this.getConfigFormEndpoint(endpointNodeId);
-            const promise = new Promise(this.getOrCreateTimeSeriesProm(endpointNodeId, cfg));
-            this.timeSeriesDictionnary.set(endpointNodeId, promise);
-            return promise;
+            let timeSeriesProm = this.timeSeriesDictionnary.get(endpointNodeId);
+            if (timeSeriesProm === undefined) // kept before anything is awaited : the calls made meanwhile for the same
+            // endpoint wait for this one, instead of creating a timeseries each
+            timeSeriesProm = this.keep(endpointNodeId, this.loadOrCreateTimeSeries(endpointNodeId));
+            const timeSeries = yield timeSeriesProm;
+            const applyMaxDay = yield this.getMaxDayApplier(endpointNodeId, timeSeries);
+            // on each call, as the caller is about to write and the purge reads maxDay:
+            // the attribute may have changed since the last call, or another program
+            // may have written a stale maxDay
+            applyMaxDay === null || applyMaxDay === void 0 || applyMaxDay();
+            return timeSeries;
         });
     }
-    getConfigFormEndpoint(endpointNodeId) {
+    loadOrCreateTimeSeries(endpointNodeId) {
+        var _a, _b;
+        return __awaiter(this, void 0, void 0, function*() {
+            const cfg = yield this.getConfigFormEndpoint(endpointNodeId);
+            const children = yield spinal_env_viewer_graph_service_1.SpinalGraphService.getChildren(endpointNodeId, [
+                SpinalTimeSeries_1.SpinalTimeSeries.relationName
+            ]);
+            if (children.length === 0) {
+                // create element
+                const timeSeries = new SpinalTimeSeries_1.SpinalTimeSeries((_a = cfg.initialBlockSize) !== null && _a !== void 0 ? _a : SpinalTimeSeriesConfig_1.SpinalTimeSeriesConfig.INIT_BLOCK_SIZE, (_b = cfg.maxDay) !== null && _b !== void 0 ? _b : SpinalTimeSeriesConfig_1.SpinalTimeSeriesConfig.MAX_DAY);
+                // create node
+                const node = spinal_env_viewer_graph_service_1.SpinalGraphService.createNode({
+                    timeSeriesId: timeSeries.id.get()
+                }, timeSeries);
+                // push node to parent
+                yield spinal_env_viewer_graph_service_1.SpinalGraphService.addChild(endpointNodeId, node, SpinalTimeSeries_1.SpinalTimeSeries.relationName, spinal_env_viewer_graph_service_1.SPINAL_RELATION_PTR_LST_TYPE);
+                return timeSeries;
+            }
+            const timeSeries = yield children[0].element.load();
+            // not timeSeries.setConfig: it needs both values (cfg may lack one)
+            yield applyTimeSeriesConfig(timeSeries, cfg);
+            return timeSeries;
+        });
+    }
+    /** keeps a timeseries loading, forgets it if it fails : the next call tries again */ keep(endpointNodeId, promise) {
+        this.timeSeriesDictionnary.set(endpointNodeId, promise);
+        promise.catch(()=>{
+            if (this.timeSeriesDictionnary.get(endpointNodeId) === promise) this.timeSeriesDictionnary.delete(endpointNodeId);
+        });
+        return promise;
+    }
+    /**
+     * Reads the config from the endpoint attributes of the category "default".
+     * A missing attribute is created with its default value. A value present but
+     * invalid is left untouched, reported and returned as undefined: a new time
+     * series then gets the default, an existing one keeps its own value.
+     * @private
+     * @param {EndpointId} endpointNodeId
+     * @return {*}  {Promise<Partial<TimeSeriesEndpointCfg>>}
+     * @memberof SpinalServiceTimeseries
+     */ getConfigFormEndpoint(endpointNodeId) {
         return __awaiter(this, void 0, void 0, function*() {
             try {
                 const node = spinal_env_viewer_graph_service_1.SpinalGraphService.getRealNode(endpointNodeId);
-                const cat = yield spinal_env_viewer_plugin_documentation_service_1.attributeService.getCategoryByName(node, 'default');
+                const cat = yield spinal_env_viewer_plugin_documentation_service_1.attributeService.getCategoryByName(node, CONFIG_CATEGORY);
                 const attrs = yield spinal_env_viewer_plugin_documentation_service_1.attributeService.getAttributesByCategory(node, cat);
-                let maxDay = null;
-                let initialBlockSize = null;
-                for (const attr of attrs)switch(attr.label.get()){
-                    case 'timeSeries maxDay':
-                        maxDay = parseInt(attr.value.get().toString());
-                        break;
-                    case 'timeSeries initialBlockSize':
-                        initialBlockSize = parseInt(attr.value.get().toString());
-                        break;
-                    default:
-                        break;
-                }
-                maxDay = maxDay === null ? SpinalTimeSeriesConfig_1.SpinalTimeSeriesConfig.MAX_DAY : maxDay;
-                initialBlockSize = initialBlockSize === null ? SpinalTimeSeriesConfig_1.SpinalTimeSeriesConfig.INIT_BLOCK_SIZE : initialBlockSize;
-                //
-                yield spinal_env_viewer_plugin_documentation_service_1.attributeService.addAttributeByCategoryName(node, 'default', 'timeSeries maxDay', maxDay.toString());
-                yield spinal_env_viewer_plugin_documentation_service_1.attributeService.addAttributeByCategoryName(node, 'default', 'timeSeries initialBlockSize', initialBlockSize.toString());
+                const readOrCreate = (label, defaultValue, isValid)=>__awaiter(this, void 0, void 0, function*() {
+                        var _a;
+                        const attr = findAttributeByLabel(attrs, label);
+                        if (attr === undefined) {
+                            yield spinal_env_viewer_plugin_documentation_service_1.attributeService.addAttributeByCategoryName(node, CONFIG_CATEGORY, label, defaultValue.toString());
+                            return defaultValue;
+                        }
+                        const raw = (_a = attr.value) === null || _a === void 0 ? void 0 : _a.get();
+                        const value = (0, parseIntegerAttribute_1.parseIntegerAttribute)(raw);
+                        if (value !== undefined && isValid(value)) return value;
+                        warnInvalidAttribute(endpointNodeId, label, raw);
+                        return undefined;
+                    });
                 return {
-                    maxDay: maxDay,
-                    initialBlockSize: initialBlockSize
+                    maxDay: yield readOrCreate(MAX_DAY_ATTRIBUTE, SpinalTimeSeriesConfig_1.SpinalTimeSeriesConfig.MAX_DAY, ()=>true),
+                    initialBlockSize: yield readOrCreate(INITIAL_BLOCK_SIZE_ATTRIBUTE, SpinalTimeSeriesConfig_1.SpinalTimeSeriesConfig.INIT_BLOCK_SIZE, (value)=>value > 0)
                 };
             } catch (e) {
-                return {
-                    maxDay: SpinalTimeSeriesConfig_1.SpinalTimeSeriesConfig.MAX_DAY,
-                    initialBlockSize: SpinalTimeSeriesConfig_1.SpinalTimeSeriesConfig.INIT_BLOCK_SIZE
-                };
+                // attributes unreadable: defaults for a new time series, an existing one
+                // keeps its own config
+                return {};
             }
         });
     }
-    getOrCreateTimeSeriesProm(endpointNodeId, cfg) {
-        return (resolve)=>__awaiter(this, void 0, void 0, function*() {
-                const children = yield spinal_env_viewer_graph_service_1.SpinalGraphService.getChildren(endpointNodeId, [
-                    SpinalTimeSeries_1.SpinalTimeSeries.relationName
-                ]);
-                let timeSeriesProm;
-                if (children.length === 0) {
-                    // create element
-                    const timeSeries = new SpinalTimeSeries_1.SpinalTimeSeries(cfg.initialBlockSize, cfg.maxDay);
-                    timeSeriesProm = timeSeries;
-                    // create node
-                    const node = spinal_env_viewer_graph_service_1.SpinalGraphService.createNode({
-                        timeSeriesId: timeSeries.id.get()
-                    }, timeSeries);
-                    // push node to parent
-                    yield spinal_env_viewer_graph_service_1.SpinalGraphService.addChild(endpointNodeId, node, SpinalTimeSeries_1.SpinalTimeSeries.relationName, spinal_env_viewer_graph_service_1.SPINAL_RELATION_PTR_LST_TYPE);
-                } else {
-                    const timeSeries = yield children[0].element.load();
-                    yield timeSeries.setConfig(cfg.initialBlockSize, cfg.maxDay);
-                    timeSeriesProm = timeSeries;
-                }
-                resolve(timeSeriesProm);
-                return timeSeriesProm;
+    /**
+     * The function that sets `timeSeries.maxDay` from the endpoint attribute
+     * "timeSeries maxDay" (a string), which is the source of truth. It looks the
+     * attribute up by label on each call, so it follows a value edited or
+     * replaced, and an attribute deleted then created again. A value that is not
+     * an integer is ignored and the current one kept (`Number('')` is 0, and a
+     * `maxDay` of 0 clears the archive); it is reported once, not on each call.
+     *
+     * Created once per endpoint. `maxDay` itself is not watched: it may differ
+     * from the attribute until the next call, which is fine as the purge only
+     * runs on writes.
+     * @private
+     * @param {EndpointId} endpointNodeId
+     * @param {SpinalTimeSeries} timeSeries
+     * @return {*}  {Promise<(() => void) | undefined>} undefined if the attribute
+     * category cannot be read (the next call tries again). Never rejects.
+     * @memberof SpinalServiceTimeseries
+     */ getMaxDayApplier(endpointNodeId, timeSeries) {
+        let applier = this.maxDayAppliers.get(endpointNodeId);
+        if (applier === undefined) {
+            applier = this.createMaxDayApplier(endpointNodeId, timeSeries).catch((error)=>{
+                // runs after the set below: the next call tries again
+                this.maxDayAppliers.delete(endpointNodeId);
+                console.warn(`[spinal-model-timeseries] cannot read "${MAX_DAY_ATTRIBUTE}" of endpoint ${endpointNodeId}:`, error);
+                return undefined;
             });
+            this.maxDayAppliers.set(endpointNodeId, applier);
+        }
+        return applier;
+    }
+    createMaxDayApplier(endpointNodeId, timeSeries) {
+        return __awaiter(this, void 0, void 0, function*() {
+            const node = spinal_env_viewer_graph_service_1.SpinalGraphService.getRealNode(endpointNodeId);
+            if (node === undefined) throw new Error('endpoint node not found in SpinalGraphService');
+            // created if missing, so that an attribute added later lands in this list
+            const category = yield spinal_env_viewer_plugin_documentation_service_1.attributeService.addCategoryAttribute(node, CONFIG_CATEGORY);
+            const attributes = category.element;
+            let lastInvalidValue;
+            return ()=>{
+                var _a;
+                const attr = findAttributeByLabel(attributes, MAX_DAY_ATTRIBUTE);
+                if (attr === undefined) return;
+                const raw = (_a = attr.value) === null || _a === void 0 ? void 0 : _a.get();
+                const maxDay = (0, parseIntegerAttribute_1.parseIntegerAttribute)(raw);
+                if (maxDay === undefined) {
+                    // called before each write: report a value once
+                    if (raw !== lastInvalidValue) warnInvalidAttribute(endpointNodeId, MAX_DAY_ATTRIBUTE, raw);
+                    lastInvalidValue = raw;
+                    return;
+                }
+                lastInvalidValue = undefined;
+                setTimeSeriesMaxDay(timeSeries, maxDay);
+            };
+        });
     }
     /**
      * @param {SpinalTimeSeries} timeseries
@@ -1287,9 +1416,7 @@ const asyncGenToArray_1 = require("c8f7ec2ed7f42bc5");
                 SpinalTimeSeries_1.SpinalTimeSeries.relationName
             ]);
             if (children.length === 0) return undefined;
-            const prom = children[0].element.load();
-            this.timeSeriesDictionnary.set(endpointNodeId, prom);
-            return prom;
+            return this.keep(endpointNodeId, children[0].element.load());
         });
     }
     /**
@@ -1328,7 +1455,8 @@ const asyncGenToArray_1 = require("c8f7ec2ed7f42bc5");
         return __awaiter(this, void 0, void 0, function*() {
             const timeSeries = yield this.getTimeSeries(endpointNodeId);
             if (!timeSeries) throw new Error('endpoint have no timeseries');
-            return (0, asyncGenToArray_1.asyncGenToArray)((yield this.getFromIntervalTimeGen(timeSeries, timeSeriesIntervalDate.start, timeSeriesIntervalDate.end, includeLastBeforeStart)));
+            // the array read : the same values, without going through the generator
+            return this.getFromIntervalTime(timeSeries, timeSeriesIntervalDate.start, timeSeriesIntervalDate.end, includeLastBeforeStart);
         });
     }
     /**
@@ -1424,7 +1552,7 @@ const asyncGenToArray_1 = require("c8f7ec2ed7f42bc5");
 }
 exports.SpinalServiceTimeseries = SpinalServiceTimeseries;
 
-},{"20eabff492de6b9e":"9n7zp","61e48e365e9dd2df":"5rYVR","2fc76330df808c25":"6IJ8H","c14b2d98ec2b3cc4":"ejMvW","c8f7ec2ed7f42bc5":"8FqTr"}],"5rYVR":[function(require,module,exports,__globalThis) {
+},{"20eabff492de6b9e":"9n7zp","61e48e365e9dd2df":"5rYVR","2fc76330df808c25":"6IJ8H","c14b2d98ec2b3cc4":"ejMvW","12189ed735483ec5":"getGm"}],"5rYVR":[function(require,module,exports,__globalThis) {
 "use strict";
 /*
  * Copyright 2020 SpinalCom - www.spinalcom.com
@@ -1604,7 +1732,7 @@ class ServiceDocumentation implements AttributeService, NoteService, UrlService 
     value: true
 });
 exports.attributeService = exports.AttributeService = void 0;
-const spinal_core_connectorjs_type_1 = require("e6daa58395988a2a");
+const spinal_core_connectorjs_1 = require("b1c8cf654de54bf9");
 const spinal_env_viewer_context_geographic_service_1 = require("d7f8938e0a172d8e");
 const spinal_env_viewer_graph_service_1 = require("5cd25cc0bf84ff50");
 const spinal_models_documentation_1 = require("3896d5730797fb91");
@@ -1625,7 +1753,7 @@ const constants_1 = require("440ab2cd4e10922a");
         if (categoryName.toString().trim().length === 0) throw new Error('Category name must be a string and have at leat one character.');
         const categoryExist = await this.getCategoryByName(node, categoryName);
         if (categoryExist) return categoryExist;
-        const categoryModel = new spinal_env_viewer_graph_service_1.SpinalNode(categoryName, constants_1.CATEGORY_TYPE, new spinal_core_connectorjs_type_1.Lst());
+        const categoryModel = new spinal_env_viewer_graph_service_1.SpinalNode(categoryName, constants_1.CATEGORY_TYPE, new spinal_core_connectorjs_1.Lst());
         const categoryFound = await node.addChild(categoryModel, constants_1.NODE_TO_CATEGORY_RELATION, spinal_env_viewer_graph_service_1.SPINAL_RELATION_PTR_LST_TYPE);
         return this._getCategoryElement(categoryFound);
     }
@@ -1638,7 +1766,7 @@ const constants_1 = require("440ab2cd4e10922a");
      */ async delCategoryAttribute(node, serverId) {
         if (!(node instanceof spinal_env_viewer_graph_service_1.SpinalNode)) throw new Error('Node must be a SpinalNode.');
         if (serverId === 0) throw new Error('Invalid server ID.');
-        const child = spinal_core_connectorjs_type_1.FileSystem._objects[serverId];
+        const child = spinal_core_connectorjs_1.FileSystem._objects[serverId];
         if (child instanceof spinal_env_viewer_graph_service_1.SpinalNode) await node.removeChild(child, constants_1.NODE_TO_CATEGORY_RELATION, spinal_env_viewer_graph_service_1.SPINAL_RELATION_PTR_LST_TYPE);
     }
     /**
@@ -1668,7 +1796,7 @@ const constants_1 = require("440ab2cd4e10922a");
         if (!(node instanceof spinal_env_viewer_graph_service_1.SpinalNode)) throw new Error('Node must be a SpinalNode.');
         if (serverId === 0) throw new Error('Invalid server ID.');
         if (categoryName.length === 0) throw new Error('Category name must be a string and have at leat one character.');
-        const child = spinal_core_connectorjs_type_1.FileSystem._objects[serverId];
+        const child = spinal_core_connectorjs_1.FileSystem._objects[serverId];
         if (child instanceof spinal_env_viewer_graph_service_1.SpinalNode) child.info.name.set(categoryName);
     }
     /**
@@ -1726,20 +1854,19 @@ const constants_1 = require("440ab2cd4e10922a");
      * @param {string} [categoryName='']
      * @param {string} [label='']
      * @param {string} [value='']
-     * @param {string} [type='']
-     * @param {string} [unit='']
+     * @param {string} [type]
+     * @param {string} [unit]
      * @return {*}  {Promise<SpinalAttribute>}
      * @memberof AttributeService
-     */ async addAttributeByCategoryName(node, categoryName = '', label = '', value = '', type = '', unit = '') {
+     */ async addAttributeByCategoryName(node, categoryName, label, value = '', type, unit) {
         categoryName = categoryName.toString().trim();
-        label = label.toString().trim();
-        value = typeof value === 'string' ? value.toString().trim() : value;
-        type = type.toString().trim();
-        unit = unit.toString().trim();
+        label = label?.toString().trim();
+        value = value?.toString().trim();
+        type = type?.toString().trim();
+        unit = unit?.toString().trim();
         if (!(node instanceof spinal_env_viewer_graph_service_1.SpinalNode)) throw new Error('node must be a spinalNode instance');
-        if (!label || label.toString().trim().length === 0) throw new Error('attribute label must be a string and have at leat one character');
-        if (!categoryName || categoryName.toString().trim().length === 0) throw new Error('category name must be a string and have at leat one character');
-        if (typeof value === 'undefined') throw new Error('The attribute value is required');
+        if (!label || label.length === 0) throw new Error('attribute label must be a string and have at leat one character');
+        if (!categoryName || categoryName.length === 0) throw new Error('category name must be a string and have at leat one character');
         let category = await this.getCategoryByName(node, categoryName);
         if (!category) category = await this.addCategoryAttribute(node, categoryName);
         return this.addAttributeByCategory(node, category, label, value, type, unit);
@@ -1750,17 +1877,17 @@ const constants_1 = require("440ab2cd4e10922a");
      * @param {ICategory} category
      * @param {string} [label='']
      * @param {string} [value='']
-     * @param {string} [type='']
-     * @param {string} [unit='']
+     * @param {string} [type]
+     * @param {string} [unit]
      * @return {*}  {SpinalAttribute}
      * @memberof AttributeService
-     */ addAttributeByCategory(node, category, label = '', value = '', type = '', unit = '') {
-        label = label.toString().trim();
-        value = typeof value === 'string' ? value.toString().trim() : value;
-        type = type.toString().trim();
-        unit = unit.toString().trim();
+     */ addAttributeByCategory(node, category, label, value, type, unit) {
+        label = label?.toString().trim();
+        value = value?.toString().trim();
+        type = type?.toString().trim();
+        unit = unit?.toString().trim();
         if (!(node instanceof spinal_env_viewer_graph_service_1.SpinalNode)) throw new Error('node must be a spinalNode instance');
-        if (!label || label.toString().trim().length === 0) throw new Error('attribute label must be a string and have at leat one character');
+        if (!label || label.length === 0) throw new Error('attribute label must be a string and have at leat one character');
         if (typeof value === 'undefined') throw new Error('The attribute value is required');
         const found = this._labelExistInCategory(category, label);
         if (!found) {
@@ -1769,9 +1896,10 @@ const constants_1 = require("440ab2cd4e10922a");
             return attributeModel;
         } else for(let index = 0; index < category.element.length; index++){
             const element = category.element[index];
+            element.upgradeDate();
             const elementLabel = element.label.get();
             if (elementLabel.toString().trim() === label) {
-                element.value.set(value);
+                element.setValue(value);
                 return element;
             }
         }
@@ -1786,14 +1914,11 @@ const constants_1 = require("440ab2cd4e10922a");
         const promises = categories.map((el)=>{
             return this.getAttributesByCategory(node, el.node.info.name.get());
         });
-        return Promise.all(promises).then((res)=>{
-            const result = [];
-            for(let index = 0; index < res.length; index++){
-                const element = res[index];
-                result.push(...element);
-            }
-            return result;
-        });
+        const attributeResults = await Promise.all(promises);
+        const result = [];
+        for (const attrs of attributeResults)result.push(...attrs);
+        result.forEach((el)=>el.upgradeDate());
+        return result;
     }
     /**
      * @param {SpinalNode<any>} node
@@ -1807,6 +1932,7 @@ const constants_1 = require("440ab2cd4e10922a");
         const _category = typeof category === 'string' ? await this.getCategoryByName(node, category) : category;
         if (_category && _category.element) for(let index = 0; index < _category.element.length; index++){
             const element = _category.element[index];
+            element.upgradeDate();
             if (!!label && element.label.get().toString().trim() === label) return element;
         }
         return -1;
@@ -1831,6 +1957,7 @@ const constants_1 = require("440ab2cd4e10922a");
         const res = [];
         for(let index = 0; index < _category.element.length; index++){
             const element = _category.element[index];
+            element.upgradeDate();
             res.push(element);
         }
         return res;
@@ -1848,13 +1975,12 @@ const constants_1 = require("440ab2cd4e10922a");
         if (!attribute && !createIt) throw new Error('no attribute found');
         else if (!attribute && createIt && newValues.value) {
             const _category = typeof category === 'string' ? await this.getCategoryByName(node, category) : category;
-            const lab = newValues.label || label;
-            return this.addAttributeByCategory(node, _category, label, newValues.value);
+            return this.addAttributeByCategory(node, _category, label, newValues.value?.toString().trim());
         }
-        for(const key in newValues)if (Object.prototype.hasOwnProperty.call(newValues, key)) {
-            const value = newValues[key];
-            if (attribute[key]) attribute[key].set(value);
-        }
+        if (newValues.label) attribute.setLabel(newValues.label);
+        if (newValues.value) attribute.setValue(newValues.value);
+        if (newValues.type) attribute.setType(newValues.type);
+        if (newValues.unit) attribute.setUnit(newValues.unit);
         return attribute;
     }
     /**
@@ -1879,9 +2005,9 @@ const constants_1 = require("440ab2cd4e10922a");
         for(let i = 0; i < allAttributes.length; i++){
             const element = allAttributes[i];
             if (element.label.get() == old_label) {
-                if (new_label != '') element.label.set(new_label);
-                if (new_value != '') element.value.set(new_value);
-            }
+                if (new_label != '') element.setLabel(new_label);
+                if (new_value != '') element.setValue(new_value);
+            } else element.upgradeDate();
         }
     }
     /**
@@ -1896,9 +2022,9 @@ const constants_1 = require("440ab2cd4e10922a");
      * @memberof AttributeService
      */ async setAttributeById(node, serverId, new_label, new_value, new_type, new_unit) {
         new_label = new_label.toString().trim();
-        new_value = typeof new_value === 'string' ? new_value.toString().trim() : new_value;
-        new_type = new_type.toString().trim();
-        new_unit = new_unit.toString().trim();
+        new_value = new_value.toString().trim();
+        new_type = new_type?.toString().trim();
+        new_unit = new_unit?.toString().trim();
         const labelIsValid = new_label && new_label.toString().trim().length > 0;
         const valueIsValid = typeof new_value !== 'undefined';
         if (!(labelIsValid && valueIsValid)) return;
@@ -1906,10 +2032,10 @@ const constants_1 = require("440ab2cd4e10922a");
         for(let i = 0; i < allAttributes.length; i++){
             const element = allAttributes[i];
             if (element._server_id == serverId) {
-                element.label.set(new_label);
-                element.value.set(new_value);
-                element.type.set(new_type);
-                element.unit.set(new_unit);
+                if (new_label) element.setLabel(new_label);
+                if (new_value) element.setValue(new_value);
+                if (new_type) element.setType(new_type);
+                if (new_unit) element.setUnit(new_unit);
             }
         }
     }
@@ -1946,7 +2072,7 @@ const constants_1 = require("440ab2cd4e10922a");
             if (elementLabel.toString().trim() == label.toString().trim()) {
                 listAttributes.splice(i, 1);
                 return true;
-            }
+            } else element.upgradeDate();
         }
         return false;
     }
@@ -1960,6 +2086,7 @@ const constants_1 = require("440ab2cd4e10922a");
         const listAttributes = await category.element.load();
         for(let i = 0; i < listAttributes.length; i++){
             const element = listAttributes[i];
+            element.upgradeDate();
             if (element._server_id == serverId) {
                 listAttributes.splice(i, 1);
                 return true;
@@ -2038,10 +2165,13 @@ const constants_1 = require("440ab2cd4e10922a");
         const docRes = {};
         for (const { key, attrs } of res){
             docRes[key] = {};
-            for (const attr of attrs)if (docSchema[key].includes(attr.label.get())) {
-                const attrName = attr.label.get();
-                const attrValue = attr.value.get();
-                docRes[key][attrName] = attrValue;
+            for (const attr of attrs){
+                attr.upgradeDate();
+                if (docSchema[key].includes(attr.label.get())) {
+                    const attrName = attr.label.get();
+                    const attrValue = attr.value.get();
+                    docRes[key][attrName] = attrValue;
+                }
             }
         }
         return docRes;
@@ -2053,7 +2183,8 @@ const constants_1 = require("440ab2cd4e10922a");
      * @param categoryName - The name of the category.
      * @param attrsToUp - The attributes to create or update, represented as a record where the keys are the attribute labels and the values are the attribute values.
      * @returns A Promise that resolves when the attributes and categories have been created or updated.
-     */ async createOrUpdateAttrsAndCategories(node, categoryName, attrsToUp) {
+     */ async createOrUpdateAttrsAndCategories(node, categoryName, attrsToUp, shouldUpdateDirectModificationDate = false) {
+        let isModified = false;
         async function getCatNode(node, name) {
             const children = await node.getChildren(constants_1.NODE_TO_CATEGORY_RELATION);
             for (const child of children){
@@ -2062,19 +2193,28 @@ const constants_1 = require("440ab2cd4e10922a");
         }
         const catNode = await getCatNode(node, categoryName);
         let cat;
-        if (!catNode) cat = await attributeService.addCategoryAttribute(node, categoryName);
-        else cat = {
+        if (!catNode) {
+            cat = await attributeService.addCategoryAttribute(node, categoryName);
+            isModified = true;
+        } else cat = {
             element: await catNode.getElement(true),
             nameCat: categoryName,
             node
         };
         const attrs = await attributeService.getAttributesByCategory(node, cat);
+        attrs.forEach((attr)=>attr.upgradeDate());
         for(const label in attrsToUp)if (Object.prototype.hasOwnProperty.call(attrsToUp, label)) {
             const value = attrsToUp[label];
             let attr = attrs.find((itm)=>itm.label.get() === label);
-            if (attr) attr.value.set(value);
-            else attributeService.addAttributeByCategory(node, cat, label, value);
+            if (attr) {
+                attr.setValue(value);
+                isModified = true;
+            } else {
+                attributeService.addAttributeByCategory(node, cat, label, value);
+                isModified = true;
+            }
         }
+        if (shouldUpdateDirectModificationDate && isModified) node.info.directModificationDate.set(Date.now());
     }
     ///////////////////////////////////////////////////////////////////
     //              ATTRIBUTES LINKED DIRECTLY TO NODE               //
@@ -2088,14 +2228,14 @@ const constants_1 = require("440ab2cd4e10922a");
      * @param {string} [unit='']
      * @return {*}  {Promise<SpinalNode<any>>}
      * @memberof AttributeService
-     */ async addAttribute(node, label, value, type = '', unit = '') {
+     */ async addAttribute(node, label, value, type, unit) {
         // const labelIsValid = label && label.toString().trim().length > 0;
         // const valueIsValid = typeof value !== "undefined";
         // if (!(labelIsValid && valueIsValid)) return;
         label = label.toString().trim();
-        value = typeof value === 'string' ? value.toString().trim() : value;
-        type = type.toString().trim();
-        unit = unit.toString().trim();
+        value = value.toString().trim();
+        type = type?.toString().trim();
+        unit = unit?.toString().trim();
         if (!(node instanceof spinal_env_viewer_graph_service_1.SpinalNode)) throw new Error('node must be a spinalNode instance');
         if (!label || label.length === 0) throw new Error('attribute label must be a string and have at leat one character');
         if (typeof value === 'undefined') throw new Error('The attribute value is required');
@@ -2160,9 +2300,9 @@ const constants_1 = require("440ab2cd4e10922a");
      */ _labelExistInCategory(category, argAttributeName) {
         let found = false;
         if (category && category.element) {
-            const attributes = category.element instanceof spinal_core_connectorjs_type_1.Model ? category.element.get() : category.element;
+            const attributes = category.element instanceof spinal_core_connectorjs_1.Model ? category.element.get() : category.element;
             found = attributes.find((el)=>{
-                if (el instanceof spinal_core_connectorjs_type_1.Model) return el.label.get() === argAttributeName;
+                if (el instanceof spinal_core_connectorjs_1.Model) return el.label.get() === argAttributeName;
                 else return el.label === argAttributeName;
             });
         }
@@ -2207,15 +2347,15 @@ const attributeService = new AttributeService();
 exports.attributeService = attributeService;
 exports.default = AttributeService;
 
-},{"e6daa58395988a2a":"fRH70","d7f8938e0a172d8e":"5QjJf","5cd25cc0bf84ff50":"9n7zp","3896d5730797fb91":"dcbQz","440ab2cd4e10922a":"igGim"}],"dcbQz":[function(require,module,exports,__globalThis) {
+},{"b1c8cf654de54bf9":"2uyD7","d7f8938e0a172d8e":"5QjJf","5cd25cc0bf84ff50":"9n7zp","3896d5730797fb91":"dcbQz","440ab2cd4e10922a":"igGim"}],"dcbQz":[function(require,module,exports,__globalThis) {
 "use strict";
 /*
- * Copyright 2020 SpinalCom - www.spinalcom.com
+ * Copyright 2025 SpinalCom - www.spinalcom.com
  *
  * This file is part of SpinalCore.
  *
  * Please read all of the following terms and conditions
- * of the Free Software license Agreement ("Agreement")
+ * of the Software license Agreement ("Agreement")
  * carefully.
  *
  * This Agreement is a legally binding contract between
@@ -2233,12 +2373,14 @@ exports.default = AttributeService;
  * <http://resources.spinalcom.com/licenses.pdf>.
  */ var __createBinding = this && this.__createBinding || (Object.create ? function(o, m, k, k2) {
     if (k2 === undefined) k2 = k;
-    Object.defineProperty(o, k2, {
+    var desc = Object.getOwnPropertyDescriptor(m, k);
+    if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) desc = {
         enumerable: true,
         get: function() {
             return m[k];
         }
-    });
+    };
+    Object.defineProperty(o, k2, desc);
 } : function(o, m, k, k2) {
     if (k2 === undefined) k2 = k;
     o[k2] = m[k];
@@ -2283,23 +2425,60 @@ __exportStar(require("316a0c069637571"), exports);
     value: true
 });
 exports.SpinalAttribute = void 0;
-const spinal_core_connectorjs_type_1 = require("407afb3b1e606f7f");
-class SpinalAttribute extends spinal_core_connectorjs_type_1.Model {
-    constructor(label, value, type = '', unit = ''){
+const spinal_core_connectorjs_1 = require("27edc64c6f5897f1");
+class SpinalAttribute extends spinal_core_connectorjs_1.Model {
+    constructor(label, value, type, unit){
         super();
-        this.add_attr({
-            label: label,
-            value: value,
-            date: Date.now(),
-            type: type,
-            unit: unit
-        });
+        if (spinal_core_connectorjs_1.FileSystem._sig_server === false) return;
+        if (label !== undefined) this.add_attr('label', label);
+        if (value !== undefined) this.add_attr('value', value);
+        if (type !== undefined) this.add_attr('type', type);
+        if (unit !== undefined) this.add_attr('unit', unit);
+        this.add_attr('lastModificationDate', Date.now());
+    }
+    updateSpinalAttributeDate() {
+        this.upgradeDate();
+        this.lastModificationDate.set(Date.now());
+    }
+    upgradeDate() {
+        var _a, _b;
+        if (typeof this.date !== 'undefined') {
+            this.rem_attr('date');
+            this.add_attr('lastModificationDate', Date.now());
+        } else if (typeof this.lastModificationDate === 'undefined') this.add_attr('lastModificationDate', Date.now());
+        const type = (_a = this.type) === null || _a === void 0 ? void 0 : _a.get();
+        const unit = (_b = this.unit) === null || _b === void 0 ? void 0 : _b.get();
+        if (typeof type === 'undefined' && (type === '' || type === '-')) this.rem_attr('type');
+        if (typeof unit === 'undefined' && (unit === '' || unit === '-')) this.rem_attr('unit');
+    }
+    setValue(value) {
+        if (this.value instanceof spinal_core_connectorjs_1.Str === false) {
+            this.mod_attr('value', value);
+            this.updateSpinalAttributeDate();
+        } else if (this.value.set(value)) this.updateSpinalAttributeDate();
+    }
+    setLabel(label) {
+        if (this.label.set(label)) this.updateSpinalAttributeDate();
+    }
+    setType(type) {
+        if (typeof type === 'undefined' || type === '') return this.upgradeDate();
+        if (this.type === undefined) {
+            this.add_attr('type', type);
+            this.updateSpinalAttributeDate();
+        } else if (this.type.set(type)) this.updateSpinalAttributeDate();
+    }
+    setUnit(unit) {
+        if (typeof unit === 'undefined' || unit === '') return this.upgradeDate();
+        if (this.unit === undefined) {
+            this.add_attr('unit', unit);
+            this.updateSpinalAttributeDate();
+        } else if (this.unit.set(unit)) this.updateSpinalAttributeDate();
     }
 }
 exports.SpinalAttribute = SpinalAttribute;
-spinal_core_connectorjs_type_1.spinalCore.register_models(SpinalAttribute);
+spinal_core_connectorjs_1.spinalCore.register_models(SpinalAttribute);
 
-},{"407afb3b1e606f7f":"fRH70"}],"tWGjg":[function(require,module,exports,__globalThis) {
+},{"27edc64c6f5897f1":"2uyD7"}],"tWGjg":[function(require,module,exports,__globalThis) {
 "use strict";
 /*
  * Copyright 2020 SpinalCom - www.spinalcom.com
@@ -2327,20 +2506,19 @@ spinal_core_connectorjs_type_1.spinalCore.register_models(SpinalAttribute);
     value: true
 });
 exports.SpinalFile = void 0;
-const spinal_core_connectorjs_type_1 = require("9eeee87ffd077e84");
-class SpinalFile extends spinal_core_connectorjs_type_1.Model {
+const spinal_core_connectorjs_1 = require("ac728a2bde462bf4");
+class SpinalFile extends spinal_core_connectorjs_1.Model {
     constructor(id, name){
         super();
-        this.add_attr({
-            id: id,
-            name: name
-        });
+        if (spinal_core_connectorjs_1.FileSystem._sig_server === false) return;
+        if (id === undefined) this.add_attr('id', id);
+        if (name === undefined) this.add_attr('name', name);
     }
 }
 exports.SpinalFile = SpinalFile;
-spinal_core_connectorjs_type_1.spinalCore.register_models(SpinalFile);
+spinal_core_connectorjs_1.spinalCore.register_models(SpinalFile);
 
-},{"9eeee87ffd077e84":"fRH70"}],"5n8mf":[function(require,module,exports,__globalThis) {
+},{"ac728a2bde462bf4":"2uyD7"}],"5n8mf":[function(require,module,exports,__globalThis) {
 "use strict";
 /*
  * Copyright 2020 SpinalCom - www.spinalcom.com
@@ -2368,34 +2546,35 @@ spinal_core_connectorjs_type_1.spinalCore.register_models(SpinalFile);
     value: true
 });
 exports.SpinalNote = void 0;
-const spinal_core_connectorjs_type_1 = require("fad10baeac627250");
+const spinal_core_connectorjs_1 = require("c4ac6b0d6235afb5");
 const constants_1 = require("cf5a7c609d78893");
-class SpinalNote extends spinal_core_connectorjs_type_1.Model {
+class SpinalNote extends spinal_core_connectorjs_1.Model {
     constructor(username, message, userId, type = constants_1.MESSAGE_TYPES.text, file, viewPoint){
         super();
+        if (spinal_core_connectorjs_1.FileSystem._sig_server === false) return;
         this.add_attr({
             username: username,
             date: Date.now(),
             message: message,
             userId: userId,
             type: type,
-            file: file ? new spinal_core_connectorjs_type_1.Ptr(file) : undefined,
+            file: file ? new spinal_core_connectorjs_1.Ptr(file) : undefined,
             viewPoint: viewPoint ? viewPoint : undefined
         });
     }
 }
 exports.SpinalNote = SpinalNote;
-spinal_core_connectorjs_type_1.spinalCore.register_models(SpinalNote);
+spinal_core_connectorjs_1.spinalCore.register_models(SpinalNote);
 
-},{"fad10baeac627250":"fRH70","cf5a7c609d78893":"3ZlsM"}],"3ZlsM":[function(require,module,exports,__globalThis) {
+},{"c4ac6b0d6235afb5":"2uyD7","cf5a7c609d78893":"3ZlsM"}],"3ZlsM":[function(require,module,exports,__globalThis) {
 "use strict";
 /*
- * Copyright 2020 SpinalCom - www.spinalcom.com
+ * Copyright 2025 SpinalCom - www.spinalcom.com
  *
  * This file is part of SpinalCore.
  *
  * Please read all of the following terms and conditions
- * of the Free Software license Agreement ("Agreement")
+ * of the Software license Agreement ("Agreement")
  * carefully.
  *
  * This Agreement is a legally binding contract between
@@ -2449,10 +2628,11 @@ exports.MESSAGE_TYPES = {
     value: true
 });
 exports.SpinalURL = void 0;
-const spinal_core_connectorjs_type_1 = require("d761e146b96fd9fd");
-class SpinalURL extends spinal_core_connectorjs_type_1.Model {
+const spinal_core_connectorjs_1 = require("f6f96ce4bdfb8210");
+class SpinalURL extends spinal_core_connectorjs_1.Model {
     constructor(name, url){
         super();
+        if (spinal_core_connectorjs_1.FileSystem._sig_server === false) return;
         this.add_attr({
             date: Date.now(),
             URL: url,
@@ -2461,9 +2641,9 @@ class SpinalURL extends spinal_core_connectorjs_type_1.Model {
     }
 }
 exports.SpinalURL = SpinalURL;
-spinal_core_connectorjs_type_1.spinalCore.register_models(SpinalURL);
+spinal_core_connectorjs_1.spinalCore.register_models(SpinalURL);
 
-},{"d761e146b96fd9fd":"fRH70"}],"igGim":[function(require,module,exports,__globalThis) {
+},{"f6f96ce4bdfb8210":"2uyD7"}],"igGim":[function(require,module,exports,__globalThis) {
 "use strict";
 /*
  * Copyright 2020 SpinalCom - www.spinalcom.com
@@ -2582,7 +2762,7 @@ class NoteService {
         //   noteNode.info.name.set(`message-${Date.now()}`);
         //   noteNode.info.type.set(NOTE_TYPE);
         // }
-        await this.createAttribute(noteNode, spinalNote);
+        // await this.createAttribute(noteNode, spinalNote);
         await this.addNoteToContext(noteNode, noteContextId, noteGroupId);
         return noteNode;
     }
@@ -2635,7 +2815,7 @@ class NoteService {
             spinalNode.info.name.set(`message-${Date.now()}`);
             spinalNode.info.type.set(constants_1.NOTE_TYPE);
         }
-        await this.createAttribute(spinalNode, spinalNote);
+        // await this.createAttribute(spinalNode, spinalNote);
         spinal_env_viewer_graph_service_1.SpinalGraphService._addNode(spinalNode);
         let contextId = noteContextId;
         let groupId = noteGroupId;
@@ -2813,10 +2993,6 @@ exports.default = NoteService;
 
 },{"fff7fae19fb9d69d":"9n7zp","e16d889b221de367":"tSLpq","c7409fc25f796578":"dcbQz","f92efb945cfdbbca":"igGim","3a29d01347dbc056":"38glt"}],"38glt":[function(require,module,exports,__globalThis) {
 "use strict";
-Object.defineProperty(exports, "__esModule", {
-    value: true
-});
-exports.FileExplorer = void 0;
 /*
  * Copyright 2020 SpinalCom - www.spinalcom.com
  *
@@ -2839,7 +3015,11 @@ exports.FileExplorer = void 0;
  * You should have received a copy of the license along
  * with this file. If not, see
  * <http://resources.spinalcom.com/licenses.pdf>.
- */ const spinal_core_connectorjs_type_1 = require("33ae30e8ee00c6d3");
+ */ Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+exports.FileExplorer = void 0;
+const spinal_core_connectorjs_1 = require("d9192f21ab16f9ce");
 const spinal_env_viewer_graph_service_1 = require("e132712ee6e81279");
 const spinal_models_documentation_1 = require("44cd102b7e54d370");
 class FileExplorer {
@@ -2870,7 +3050,7 @@ class FileExplorer {
     static async createDirectory(selectedNode) {
         let nbNode = await this.getNbChildren(selectedNode);
         if (nbNode == 0) {
-            let myDirectory = new spinal_core_connectorjs_type_1.Directory();
+            let myDirectory = new spinal_core_connectorjs_1.Directory();
             let node = await selectedNode.addChild(myDirectory, 'hasFiles', spinal_env_viewer_graph_service_1.SPINAL_RELATION_PTR_LST_TYPE);
             node.info.name.set('[Files]');
             node.info.type.set('SpinalFiles');
@@ -2900,6 +3080,18 @@ class FileExplorer {
         const extension = /[^.]+$/.exec(file.name)[0];
         return imagesExtension.indexOf(extension.toUpperCase()) !== -1 ? spinal_models_documentation_1.MESSAGE_TYPES.image : spinal_models_documentation_1.MESSAGE_TYPES.file;
     }
+    static getMimeType(fileName) {
+        const extension = /[^.]+$/.exec(fileName)[0];
+        const mimeTypes = {
+            jpg: 'image/jpeg',
+            jpeg: 'image/jpeg',
+            png: 'image/png',
+            bmp: 'image/bmp',
+            pdf: 'application/pdf',
+            json: 'application/json'
+        };
+        return mimeTypes[extension.toLowerCase()] || 'application/octet-stream';
+    }
     /**
      * @static
      * @param {spinal.Directory<any>} directory
@@ -2911,12 +3103,12 @@ class FileExplorer {
         if (!isFileList && !Array.isArray(files)) files = [
             files
         ];
-        console.log("files", files);
+        console.log('files', files);
         const res = [];
         for(let i = 0; i < files.length; i++){
             const element = files[i];
-            let filePath = element.buffer ? new spinal_core_connectorjs_type_1.Path(element.buffer) : new spinal_core_connectorjs_type_1.Path(element);
-            let myFile = new spinal_core_connectorjs_type_1.File(element.name, filePath, undefined);
+            let filePath = element.buffer ? new spinal_core_connectorjs_1.Path(element.buffer, FileExplorer.getMimeType(element.name)) : new spinal_core_connectorjs_1.Path(element, FileExplorer.getMimeType(element.name));
+            let myFile = new spinal_core_connectorjs_1.File(element.name, filePath, undefined);
             directory.push(myFile);
             res.push(myFile);
         }
@@ -2944,7 +3136,7 @@ class FileExplorer {
 }
 exports.FileExplorer = FileExplorer;
 
-},{"33ae30e8ee00c6d3":"fRH70","e132712ee6e81279":"9n7zp","44cd102b7e54d370":"dcbQz"}],"3mvBM":[function(require,module,exports,__globalThis) {
+},{"d9192f21ab16f9ce":"2uyD7","e132712ee6e81279":"9n7zp","44cd102b7e54d370":"dcbQz"}],"3mvBM":[function(require,module,exports,__globalThis) {
 "use strict";
 /*
  * Copyright 2020 SpinalCom - www.spinalcom.com
@@ -3266,6 +3458,7 @@ exports.SpinalTimeSeries = void 0;
  */ const spinal_core_connectorjs_1 = require("243f77618448a4b1");
 const genUID_1 = require("a83e1f4399b9d47e");
 const loadPtr_1 = require("27d7ae6bfd6cffd5");
+const lastDateValue_1 = require("547b2da404bb52c5");
 const SpinalTimeSeriesArchive_1 = require("23f4c68c927e5956");
 const SpinalTimeSeriesConfig_1 = require("13fa6818530c41eb");
 /**
@@ -3287,8 +3480,10 @@ const SpinalTimeSeriesConfig_1 = require("13fa6818530c41eb");
      * @memberof SpinalTimeSeries
      */ constructor(initialBlockSize = SpinalTimeSeriesConfig_1.SpinalTimeSeriesConfig.INIT_BLOCK_SIZE, maxDay = SpinalTimeSeriesConfig_1.SpinalTimeSeriesConfig.MAX_DAY){
         super();
+        // the archive of the last day pushed to, at hand for the next pushes
+        this.dayCache = null;
         this.archiveProm = null;
-        this.currentProm = null;
+        this.dayCache = null;
         this.loadPtrDictionary = new Map();
         if (spinal_core_connectorjs_1.FileSystem._sig_server === false) return;
         const archive = new SpinalTimeSeriesArchive_1.SpinalTimeSeriesArchive(initialBlockSize);
@@ -3334,15 +3529,8 @@ const SpinalTimeSeriesConfig_1 = require("13fa6818530c41eb");
                 date: NaN,
                 value: NaN
             });
-            let currentDay;
-            try {
-                currentDay = yield this.getCurrentDay();
-            } catch (error) {
-                const archive = yield this.getArchive();
-                currentDay = yield archive.getTodayArchive();
-            }
-            const len = currentDay.length.get();
-            return currentDay.get(len - 1);
+            const currentDay = yield this.getCurrentDay();
+            return (0, lastDateValue_1.lastDateValue)(currentDay);
         });
     }
     setConfig(initialBlockSize, maxDay) {
@@ -3354,30 +3542,24 @@ const SpinalTimeSeriesConfig_1 = require("13fa6818530c41eb");
         });
     }
     /**
+     * Adds a value at the end of the timeseries.
+     *
+     * The date defaults to the moment push is called, not to the moment the
+     * value is stored : when the archive of the day has to be loaded first, the
+     * hub may take long to answer (or be down), and the value keeps its time.
      * @param {number} value
-     * @returns {Promise<void>}
+     * @param {(number|string|Date)} [date=Date.now()] the time of the measure
+     * @return {*}  {Promise<void>}
      * @memberof SpinalTimeSeries
-     */ push(value) {
+     */ push(value, date = Date.now()) {
         return __awaiter(this, void 0, void 0, function*() {
-            if (this.maxDay.get() === 0) {
-                const archive = yield this.getArchive();
-                archive.purgeArchive(this.maxDay.get());
-                return;
-            }
-            let currentDay;
-            try {
-                currentDay = yield this.getCurrentDay();
-            } catch (error) {
-                const archive = yield this.getArchive();
-                currentDay = yield archive.getTodayArchive();
-            }
-            const normalizedDate = SpinalTimeSeriesArchive_1.SpinalTimeSeriesArchive.normalizeDate(Date.now());
+            const time = new Date(date).getTime();
+            if (isNaN(time)) throw new Error(`the value [${date}] is not a valid date`);
             const archive = yield this.getArchive();
-            if (currentDay.dateDay.get() !== normalizedDate) {
-                this.currentProm = archive.getTodayArchive();
-                currentDay = yield this.currentProm;
+            if (this.maxDay.get() !== 0) {
+                const day = yield this.getDayArchive(time);
+                day.push(value, time);
             }
-            currentDay.push(value);
             archive.purgeArchive(this.maxDay.get());
         });
     }
@@ -3411,16 +3593,36 @@ const SpinalTimeSeriesConfig_1 = require("13fa6818530c41eb");
      * @memberof SpinalTimeSeries
      */ getArchive() {
         if (this.archiveProm !== null) return this.archiveProm;
-        this.archiveProm = (0, loadPtr_1.loadPtr)(this.loadPtrDictionary, this.archive);
-        return this.archiveProm;
+        const promise = (0, loadPtr_1.loadPtr)(this.loadPtrDictionary, this.archive);
+        this.archiveProm = promise;
+        // a failed load is tried again on the next call, instead of failing forever
+        promise.catch(()=>{
+            if (this.archiveProm === promise) this.archiveProm = null;
+        });
+        return promise;
     }
     /**
      * @returns {Promise<SpinalTimeSeriesArchiveDay>}
      * @memberof SpinalTimeSeries
      */ getCurrentDay() {
-        if (this.currentProm !== null) return this.currentProm;
-        this.currentProm = (0, loadPtr_1.loadPtr)(this.loadPtrDictionary, this.currentArchive);
-        return this.currentProm;
+        return this.getDayArchive(Date.now());
+    }
+    /**
+     * The archive of the day of a date, created if needed. The last one is kept
+     * at hand : consecutive pushes do not look for it again.
+     */ getDayArchive(date) {
+        const day = SpinalTimeSeriesArchive_1.SpinalTimeSeriesArchive.normalizeDate(date);
+        if (this.dayCache !== null && this.dayCache.day === day) return this.dayCache.promise;
+        const promise = this.getArchive().then((archive)=>archive.getOrCreateArchiveAtDate(day));
+        this.dayCache = {
+            day,
+            promise
+        };
+        // a failed load is tried again on the next call
+        promise.catch(()=>{
+            if (this.dayCache !== null && this.dayCache.promise === promise) this.dayCache = null;
+        });
+        return promise;
     }
     /**
      * @returns {Promise<AsyncIterableIterator<SpinalDateValue>>}
@@ -3480,7 +3682,7 @@ exports.SpinalTimeSeries = SpinalTimeSeries;
  */ SpinalTimeSeries.nodeTypeName = 'TimeSeries';
 spinal_core_connectorjs_1.spinalCore.register_models(SpinalTimeSeries);
 
-},{"243f77618448a4b1":"2uyD7","a83e1f4399b9d47e":"3SzvR","27d7ae6bfd6cffd5":"lKzee","23f4c68c927e5956":"9jtWX","13fa6818530c41eb":"ejMvW"}],"3SzvR":[function(require,module,exports,__globalThis) {
+},{"243f77618448a4b1":"2uyD7","a83e1f4399b9d47e":"3SzvR","27d7ae6bfd6cffd5":"lKzee","547b2da404bb52c5":"3sApx","23f4c68c927e5956":"9jtWX","13fa6818530c41eb":"ejMvW"}],"3SzvR":[function(require,module,exports,__globalThis) {
 "use strict";
 /*
  * Copyright 2018 SpinalCom - www.spinalcom.com
@@ -3561,13 +3763,40 @@ function loadPtr(loadPtrDictionary, ptr) {
         loadPtrDictionary.set(ptr.data.value, res);
         return Promise.resolve(res);
     }
+    const id = ptr.data.value;
     const res = ptr.load();
-    loadPtrDictionary.set(ptr.data.value, res);
+    loadPtrDictionary.set(id, res);
+    // a failed load is tried again on the next call, instead of failing forever
+    res.catch(()=>{
+        if (loadPtrDictionary.get(id) === res) loadPtrDictionary.delete(id);
+    });
     return res;
 }
 exports.loadPtr = loadPtr;
 
-},{"8c898adac316214a":"2uyD7"}],"9jtWX":[function(require,module,exports,__globalThis) {
+},{"8c898adac316214a":"2uyD7"}],"3sApx":[function(require,module,exports,__globalThis) {
+"use strict";
+Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+exports.lastDateValue = void 0;
+/**
+ * The last value of a day, dated at or before atOrBefore when it is given.
+ * The empty slots (date 0, value 0) are skipped. undefined if there is none.
+ *
+ * A function, not a method of the day : the day may come from an older copy
+ * of the class, so only length and get(index) are used.
+ */ function lastDateValue(day, atOrBefore) {
+    for(let idx = day.length.get() - 1; idx >= 0; idx -= 1){
+        const dateValue = day.get(idx);
+        if (dateValue.date === 0) continue;
+        if (atOrBefore === undefined || dateValue.date <= atOrBefore) return dateValue;
+    }
+    return undefined;
+}
+exports.lastDateValue = lastDateValue;
+
+},{}],"9jtWX":[function(require,module,exports,__globalThis) {
 "use strict";
 var __awaiter = this && this.__awaiter || function(thisArg, _arguments, P, generator) {
     function adopt(value) {
@@ -3598,6 +3827,28 @@ var __awaiter = this && this.__awaiter || function(thisArg, _arguments, P, gener
 };
 var __await = this && this.__await || function(v) {
     return this instanceof __await ? (this.v = v, this) : new __await(v);
+};
+var __asyncValues = this && this.__asyncValues || function(o) {
+    if (!Symbol.asyncIterator) throw new TypeError("Symbol.asyncIterator is not defined.");
+    var m = o[Symbol.asyncIterator], i;
+    return m ? m.call(o) : (o = typeof __values === "function" ? __values(o) : o[Symbol.iterator](), i = {}, verb("next"), verb("throw"), verb("return"), i[Symbol.asyncIterator] = function() {
+        return this;
+    }, i);
+    function verb(n) {
+        i[n] = o[n] && function(v) {
+            return new Promise(function(resolve, reject) {
+                v = o[n](v), settle(resolve, reject, v.done, v.value);
+            });
+        };
+    }
+    function settle(resolve, reject, d, v) {
+        Promise.resolve(v).then(function(v) {
+            resolve({
+                value: v,
+                done: d
+            });
+        }, reject);
+    }
 };
 var __asyncGenerator = this && this.__asyncGenerator || function(thisArg, _arguments, generator) {
     if (!Symbol.asyncIterator) throw new TypeError("Symbol.asyncIterator is not defined.");
@@ -3637,28 +3888,6 @@ var __asyncGenerator = this && this.__asyncGenerator || function(thisArg, _argum
         if (f(v), q.shift(), q.length) resume(q[0][0], q[0][1]);
     }
 };
-var __asyncValues = this && this.__asyncValues || function(o) {
-    if (!Symbol.asyncIterator) throw new TypeError("Symbol.asyncIterator is not defined.");
-    var m = o[Symbol.asyncIterator], i;
-    return m ? m.call(o) : (o = typeof __values === "function" ? __values(o) : o[Symbol.iterator](), i = {}, verb("next"), verb("throw"), verb("return"), i[Symbol.asyncIterator] = function() {
-        return this;
-    }, i);
-    function verb(n) {
-        i[n] = o[n] && function(v) {
-            return new Promise(function(resolve, reject) {
-                v = o[n](v), settle(resolve, reject, v.done, v.value);
-            });
-        };
-    }
-    function settle(resolve, reject, d, v) {
-        Promise.resolve(v).then(function(v) {
-            resolve({
-                value: v,
-                done: d
-            });
-        }, reject);
-    }
-};
 Object.defineProperty(exports, "__esModule", {
     value: true
 });
@@ -3687,6 +3916,7 @@ exports.SpinalTimeSeriesArchive = void 0;
  * <http://resources.spinalcom.com/licenses.pdf>.
  */ const spinal_core_connectorjs_1 = require("f215f9e701e790ed");
 const loadPtr_1 = require("1ea1269ce3de9c93");
+const lastDateValue_1 = require("b559590fabb7d343");
 const SpinalTimeSeriesArchiveDay_1 = require("e65cd4aed08f905e");
 const SpinalTimeSeriesConfig_1 = require("1d2e5ea7cf84a8b8");
 /**
@@ -3705,6 +3935,7 @@ const SpinalTimeSeriesConfig_1 = require("1d2e5ea7cf84a8b8");
         });
         this.itemLoadedDictionary = new Map();
         this.loadPtrDictionary = new Map();
+        this.realigning = null;
     }
     /**
      * @static
@@ -3718,36 +3949,33 @@ const SpinalTimeSeriesConfig_1 = require("1d2e5ea7cf84a8b8");
      * @returns {Promise<SpinalTimeSeriesArchiveDay>}
      * @memberof SpinalTimeSeriesArchive
      */ getTodayArchive() {
-        this.cleanUpNaNDates();
-        const now = Date.now();
-        const date = SpinalTimeSeriesArchive.normalizeDate(now);
-        const spinalTimeSeriesArchiveDay = this.itemLoadedDictionary.get(date);
-        if (spinalTimeSeriesArchiveDay !== undefined) return spinalTimeSeriesArchiveDay;
-        for(let index = 0; index < this.lstDate.length; index += 1){
-            const element = this.lstDate[index];
-            const ptr = this.lstItem[index];
-            if (element.get() === date) return (0, loadPtr_1.loadPtr)(this.loadPtrDictionary, ptr);
-        }
-        const value = new SpinalTimeSeriesArchiveDay_1.SpinalTimeSeriesArchiveDay(this.initialBlockSize.get());
-        this.lstDate.push(date);
-        this.lstItem.push(new spinal_core_connectorjs_1.Ptr(value));
-        const prom = Promise.resolve(value);
-        this.itemLoadedDictionary.set(date, prom);
-        return prom;
+        return this.getOrCreateArchiveAtDate(Date.now());
     }
     /**
      * @returns {Promise<SpinalTimeSeriesArchiveDay>}
      * @memberof SpinalTimeSeriesArchive
      */ getOrCreateArchiveAtDate(atDate) {
-        this.cleanUpNaNDates();
         const date = SpinalTimeSeriesArchive.normalizeDate(atDate);
         if (isNaN(date)) throw `the value [${atDate}] is not a valid date`;
+        return this.getOrCreateDay(date, true);
+    }
+    getOrCreateDay(date, mayRealign) {
+        if (!this.isAligned()) return mayRealign ? this.realign().then(()=>this.getOrCreateDay(date, false)) : Promise.reject(new MisalignedError(this));
+        this.cleanUpNaNDates();
         const spinalTimeSeriesArchiveDay = this.itemLoadedDictionary.get(date);
         if (spinalTimeSeriesArchiveDay !== undefined) return spinalTimeSeriesArchiveDay;
         for(let index = 0; index < this.lstDate.length; index += 1){
             const element = this.lstDate[index];
             const ptr = this.lstItem[index];
-            if (element.get() === date) return (0, loadPtr_1.loadPtr)(this.loadPtrDictionary, ptr);
+            if (element.get() === date) {
+                const promise = (0, loadPtr_1.loadPtr)(this.loadPtrDictionary, ptr).then((day)=>{
+                    if (isDayOf(day, date)) return day;
+                    // the list said this archive is another day : rebuilt, then looked for again
+                    if (!mayRealign) throw new MisalignedError(this, date, day);
+                    return this.realign().then(()=>this.getOrCreateDay(date, false));
+                });
+                return this.keepLoaded(date, promise);
+            }
         }
         const value = new SpinalTimeSeriesArchiveDay_1.SpinalTimeSeriesArchiveDay(this.initialBlockSize.get());
         value.dateDay.set(date);
@@ -3771,6 +3999,8 @@ const SpinalTimeSeriesConfig_1 = require("1d2e5ea7cf84a8b8");
     /**
      * @memberof SpinalTimeSeriesArchive
      */ cleanUpNaNDates() {
+        // it removes a date and the archive at the same index : only when they match
+        if (!this.isAligned()) return;
         let idx = 0;
         while(idx < this.lstDate.length){
             const date = this.lstDate[idx];
@@ -3788,47 +4018,128 @@ const SpinalTimeSeriesConfig_1 = require("1d2e5ea7cf84a8b8");
      * @memberof SpinalTimeSeriesArchive
      */ getFromIntervalTimeGen(start = 0, end = Date.now(), includeLastBeforeStart = false) {
         return __asyncGenerator(this, arguments, function* getFromIntervalTimeGen_1() {
-            this.cleanUpNaNDates();
-            const normalizedStart = SpinalTimeSeriesArchive.normalizeDate(start); // Get the date at start of the day
-            const normalizedEnd = typeof end === 'number' || typeof end === 'string' ? new Date(end).getTime() : end.getTime();
-            const startEpoch = typeof start === 'number' || typeof start === 'string' ? new Date(start).getTime() : start.getTime();
-            if (isNaN(normalizedStart)) throw `the value 'start' [${start}] is not a valid date`;
-            if (isNaN(normalizedEnd)) throw `the value 'end' [${end}] is not a valid date`;
-            for(let idx = 0; idx < this.lstDate.length; idx += 1){
-                const element = this.lstDate[idx].get();
-                if (normalizedStart > element) continue; // Skip until correct day.
-                const archive = yield __await(this.getArchiveAtDate(element)); // Get the archive for the day.
-                let index = 0;
-                const archiveLen = archive.length.get();
-                if (normalizedStart === element) {
-                    let lastData = null;
-                    for(; index < archiveLen; index += 1){
-                        const dateValue = archive.get(index);
-                        if (dateValue.date > startEpoch) break;
-                        if (dateValue.date == startEpoch) {
-                            includeLastBeforeStart = false;
-                            break;
-                        }
-                        lastData = dateValue; // retain last value before start condition is met.
-                    }
-                    if (includeLastBeforeStart) {
-                        if (!lastData) {
-                            let backtrack = idx - 1;
-                            while(!lastData && backtrack >= 0){
-                                const lastArchive = yield __await(this.getArchiveAtDate(this.lstDate[backtrack].get()));
-                                if (lastArchive.length.get() > 0) lastData = lastArchive.get(lastArchive.length.get() - 1);
-                                backtrack--;
-                            }
-                        }
-                        if (lastData) yield yield __await(lastData); // yield the last value before start.
-                    }
-                }
-                for(; index < archiveLen; index += 1){
-                    const dateValue = archive.get(index);
-                    if (dateValue.date > normalizedEnd) return yield __await(void 0);
-                    yield yield __await(dateValue);
-                }
+            var _a, e_1, _b, _c;
+            if (!this.isAligned()) yield __await(this.realign());
+            const interval = this.intervalOf(start, end);
+            if (includeLastBeforeStart) {
+                const lastTs = yield __await(this.getLastTimeSeriesAtDate(interval.startEpoch));
+                if (lastTs && lastTs.date < interval.startEpoch) yield yield __await(lastTs);
             }
+            try {
+                try {
+                    for(var _d = true, _e = __asyncValues(this.valuesByDay(interval)), _f; _f = yield __await(_e.next()), _a = _f.done, !_a;){
+                        _c = _f.value;
+                        _d = false;
+                        try {
+                            const values = _c;
+                            for (const value of values)yield yield __await(value);
+                        } finally{
+                            _d = true;
+                        }
+                    }
+                } catch (e_1_1) {
+                    e_1 = {
+                        error: e_1_1
+                    };
+                } finally{
+                    try {
+                        if (!_d && !_a && (_b = _e.return)) yield __await(_b.call(_e));
+                    } finally{
+                        if (e_1) throw e_1.error;
+                    }
+                }
+            } catch (error) {
+                // the values already given cannot be taken back : this read fails, the
+                // next ones read the rebuilt archive
+                if (error instanceof MisalignedError) yield __await(this.realign());
+                throw error;
+            }
+        });
+    }
+    /**
+     * The interval asked, checked, and the days that may hold it, in the order
+     * of the list : the readers go through them in that order.
+     */ intervalOf(start, end) {
+        this.cleanUpNaNDates();
+        const normalizedStart = SpinalTimeSeriesArchive.normalizeDate(start); // Get the date at start of the day
+        const endEpoch = typeof end === 'number' || typeof end === 'string' ? new Date(end).getTime() : end.getTime();
+        const startEpoch = typeof start === 'number' || typeof start === 'string' ? new Date(start).getTime() : start.getTime();
+        if (isNaN(normalizedStart)) throw `the value 'start' [${start}] is not a valid date`;
+        if (isNaN(endEpoch)) throw `the value 'end' [${end}] is not a valid date`;
+        // a date listed twice reads its first archive, like getArchiveAtDate
+        const firstPtr = new Map();
+        const dates = [];
+        for(let idx = 0; idx < this.lstDate.length; idx += 1){
+            const date = this.lstDate[idx].get();
+            if (!firstPtr.has(date)) firstPtr.set(date, this.lstItem[idx]);
+            if (normalizedStart > date) continue; // Skip until correct day.
+            dates.push(date);
+        }
+        const days = dates.map((date)=>({
+                date,
+                ptr: firstPtr.get(date)
+            }));
+        return {
+            normalizedStart,
+            startEpoch,
+            endEpoch,
+            days
+        };
+    }
+    /**
+     * The values of an interval, a day at a time. The next days load while one
+     * is read : SpinalTimeSeriesArchive.loadAhead days at once, not one round
+     * trip to the hub per day, nor one answer big enough to block the program.
+     */ valuesByDay(interval) {
+        return __asyncGenerator(this, arguments, function* valuesByDay_1() {
+            const { days } = interval;
+            // the days after the first one past the interval are only read if it is
+            // empty : they load when needed, not ahead
+            const firstAfter = days.findIndex((day)=>day.date > interval.endEpoch);
+            const aheadLimit = firstAfter < 0 ? days.length : firstAfter + 1;
+            const ahead = [];
+            let next = 0;
+            for(let i = 0; i < days.length; i += 1){
+                while(next < days.length && (next === i || next < aheadLimit && next - i < SpinalTimeSeriesArchive.loadAhead)){
+                    ahead.push(this.loadDay(days[next].date, days[next].ptr));
+                    next += 1;
+                }
+                const archive = yield __await(ahead.shift());
+                const values = [];
+                const goOn = readDay(archive, days[i].date, interval, values);
+                if (values.length > 0) yield yield __await(values);
+                if (!goOn) return yield __await(void 0);
+            }
+        });
+    }
+    /**
+     * This function is used to get the last timeseries at a specific date.
+     * It will fetch the last timeseries before or at the given date.
+     * @param date
+     */ getLastTimeSeriesAtDate(date) {
+        var _a;
+        return __awaiter(this, void 0, void 0, function*() {
+            const normalizedDate = SpinalTimeSeriesArchive.normalizeDate(date);
+            if (isNaN(normalizedDate)) throw `the value [${date}] is not a valid date`;
+            if (!this.isAligned()) yield this.realign();
+            let validArchiveDate = null;
+            let idx;
+            for(idx = 0; idx < this.lstDate.length; idx += 1){
+                const element = this.lstDate[idx].get();
+                if (element > normalizedDate) break; // Skip until correct day.
+                validArchiveDate = element;
+            }
+            if (validArchiveDate === null) return null;
+            const archive = yield this.getArchiveAtDate(validArchiveDate);
+            const startEpoch = typeof date === 'number' || typeof date === 'string' ? new Date(date).getTime() : date.getTime();
+            const last = (0, lastDateValue_1.lastDateValue)(archive, startEpoch);
+            if (last !== undefined) return last;
+            // if no data found in the current archive, return last data from previous archive
+            idx -= 2; // move to previous archive
+            if (idx < 0) return null; // no previous archive
+            const previousArchiveDate = this.lstDate[idx].get();
+            const previousArchive = yield this.getArchiveAtDate(previousArchiveDate);
+            return (_a = (0, lastDateValue_1.lastDateValue)(previousArchive)) !== null && _a !== void 0 ? _a : null;
         });
     }
     /**
@@ -3839,29 +4150,48 @@ const SpinalTimeSeriesConfig_1 = require("1d2e5ea7cf84a8b8");
      * @returns {Promise<SpinalDateValue[]>}
      * @memberof SpinalTimeSeriesArchive
      */ getFromIntervalTime(start, end = Date.now(), includeLastBeforeStart = false) {
-        var _a, e_1, _b, _c;
         return __awaiter(this, void 0, void 0, function*() {
-            const result = [];
+            if (!this.isAligned()) yield this.realign();
             try {
-                for(var _d = true, _e = __asyncValues(this.getFromIntervalTimeGen(start, end, includeLastBeforeStart)), _f; _f = yield _e.next(), _a = _f.done, !_a;){
+                return yield this.readInterval(start, end, includeLastBeforeStart);
+            } catch (error) {
+                if (!(error instanceof MisalignedError)) throw error;
+                // a day was not the one its date said : rebuilt, then read again
+                yield this.realign();
+                return this.readInterval(start, end, includeLastBeforeStart);
+            }
+        });
+    }
+    readInterval(start, end, includeLastBeforeStart) {
+        var _a, e_2, _b, _c;
+        return __awaiter(this, void 0, void 0, function*() {
+            const interval = this.intervalOf(start, end);
+            const result = [];
+            if (includeLastBeforeStart) {
+                const lastTs = yield this.getLastTimeSeriesAtDate(interval.startEpoch);
+                if (lastTs && lastTs.date < interval.startEpoch) result.push(lastTs);
+            }
+            try {
+                // a day at a time, not a value at a time through the generator
+                for(var _d = true, _e = __asyncValues(this.valuesByDay(interval)), _f; _f = yield _e.next(), _a = _f.done, !_a;){
                     _c = _f.value;
                     _d = false;
                     try {
-                        const data = _c;
-                        result.push(data);
+                        const values = _c;
+                        for (const value of values)result.push(value);
                     } finally{
                         _d = true;
                     }
                 }
-            } catch (e_1_1) {
-                e_1 = {
-                    error: e_1_1
+            } catch (e_2_1) {
+                e_2 = {
+                    error: e_2_1
                 };
             } finally{
                 try {
                     if (!_d && !_a && (_b = _e.return)) yield _b.call(_e);
                 } finally{
-                    if (e_1) throw e_1.error;
+                    if (e_2) throw e_2.error;
                 }
             }
             return result;
@@ -3871,25 +4201,102 @@ const SpinalTimeSeriesConfig_1 = require("1d2e5ea7cf84a8b8");
      * @param {(number | string | Date)} date
      * @returns {Promise<SpinalTimeSeriesArchiveDay>}
      * @memberof SpinalTimeSeriesArchive
-     */ getArchiveAtDate(date) {
-        this.cleanUpNaNDates();
+     */ getArchiveAtDate(date, offsetArchive = 0) {
         const normalizedDate = SpinalTimeSeriesArchive.normalizeDate(date);
         if (isNaN(normalizedDate)) throw `the value [${date}] is not a valid date`;
-        if (this.itemLoadedDictionary.has(normalizedDate)) return this.itemLoadedDictionary.get(normalizedDate);
-        const idx = this.lstDate.indexOf(normalizedDate);
-        if (idx < 0) return Promise.reject(new Error(`Date '${date}' not fond.`));
-        const promise = getArchive.call(this);
-        this.itemLoadedDictionary.set(normalizedDate, promise);
-        return promise;
-        function getArchive() {
-            return new Promise((resolve)=>{
-                const ptr = this.lstItem[idx];
-                if (typeof ptr.data.model !== 'undefined') resolve(ptr.data.model);
-                else ptr.load((element)=>{
-                    resolve(element);
-                });
+        return this.findDay(date, normalizedDate, offsetArchive, true);
+    }
+    findDay(date, normalizedDate, offsetArchive, mayRealign) {
+        const again = (error)=>{
+            if (!(error instanceof MisalignedError) || !mayRealign) return Promise.reject(error);
+            return this.realign().then(()=>this.findDay(date, normalizedDate, offsetArchive, false));
+        };
+        if (!this.isAligned()) return again(new MisalignedError(this));
+        this.cleanUpNaNDates();
+        if (offsetArchive === 0 && this.itemLoadedDictionary.has(normalizedDate)) return this.itemLoadedDictionary.get(normalizedDate);
+        let idx = this.lstDate.indexOf(normalizedDate);
+        if (idx < 0) return Promise.reject(new Error(`Date '${date}' not found.`));
+        idx += offsetArchive;
+        if (idx < 0 || idx >= this.lstDate.length) return Promise.reject(new Error(`Offset '${offsetArchive}' is out of bounds for date '${date}'.`));
+        // the day loaded, which is not the one asked with an offset
+        const archiveDate = this.lstDate[idx].get();
+        if (this.itemLoadedDictionary.has(archiveDate)) return this.itemLoadedDictionary.get(archiveDate);
+        return this.loadDay(archiveDate, this.lstItem[idx]).catch(again);
+    }
+    /** the archive of a day, loaded once ; a failed load is tried again on the next call */ loadDay(date, ptr) {
+        const loaded = this.itemLoadedDictionary.get(date);
+        if (loaded !== undefined) return loaded;
+        // a date without archive : lstDate is longer than lstItem
+        if (ptr === undefined) return Promise.reject(new MisalignedError(this, date));
+        const promise = new Promise((resolve, reject)=>{
+            if (typeof ptr.data.model !== 'undefined') resolve(ptr.data.model);
+            else ptr.load((element, error)=>{
+                if (element && !error) resolve(element);
+                else reject(new Error(`the archive of the day ${new Date(date).toISOString()} could not be loaded`));
+            });
+        }).then((day)=>{
+            if (!isDayOf(day, date)) throw new MisalignedError(this, date, day);
+            return day;
+        });
+        return this.keepLoaded(date, promise);
+    }
+    /** whether there is an archive for every date, the same number of each */ isAligned() {
+        return this.lstDate.length === this.lstItem.length;
+    }
+    /**
+     * lstDate and lstItem are two lists that the hub stores apart : a write of
+     * one that does not reach it (a program that stops between the two, a hub
+     * that restarts), or two programs writing the archive at once, leave them
+     * misaligned, the date of a day pointing to another day or to nothing.
+     *
+     * Rebuilds lstDate from the day each archive of lstItem holds, in the same
+     * order, the way it is fixed by hand. An empty pointer of lstItem is dropped.
+     * Nothing changes if an archive can not be loaded. Loads every archive once.
+     * One rebuild at a time ; the calls made meanwhile wait for it.
+     */ realign() {
+        if (this.realigning === null) {
+            const done = ()=>{
+                this.realigning = null;
+            };
+            this.realigning = this.rebuildDates().then(done, (error)=>{
+                done();
+                throw error;
             });
         }
+        return this.realigning;
+    }
+    rebuildDates() {
+        return __awaiter(this, void 0, void 0, function*() {
+            for(let attempt = 0; attempt < 3; attempt += 1){
+                const ptrs = [];
+                for(let idx = 0; idx < this.lstItem.length; idx += 1)ptrs.push(this.lstItem[idx]);
+                // a few archives at a time, not every day in one answer of the hub
+                const dates = [];
+                for(let idx = 0; idx < ptrs.length; idx += SpinalTimeSeriesArchive.loadAhead){
+                    const chunk = ptrs.slice(idx, idx + SpinalTimeSeriesArchive.loadAhead);
+                    dates.push(...yield Promise.all(chunk.map(dayOfPtr)));
+                }
+                // the list changed while the archives loaded (the hub, another program)
+                if (ptrs.length !== this.lstItem.length || ptrs.some((ptr, idx)=>this.lstItem[idx] !== ptr)) continue;
+                const before = this.lstDate.length;
+                this.lstDate.set(dates);
+                // found through the misaligned lists
+                this.itemLoadedDictionary.clear();
+                // the empty pointers have a NaN date
+                const dropped = dates.filter((date)=>isNaN(date)).length;
+                this.cleanUpNaNDates();
+                console.warn(`[spinal-model-timeseries] timeseries archive ${this._server_id}: ${before} dates for ${ptrs.length} days, the dates were rebuilt from the days` + (dropped > 0 ? `, ${dropped} empty pointers removed` : ''));
+                return;
+            }
+            throw new Error('the archive kept changing while its dates were rebuilt');
+        });
+    }
+    /** keeps a day loading, forgets it if the load fails : the next call tries again */ keepLoaded(date, promise) {
+        this.itemLoadedDictionary.set(date, promise);
+        promise.catch(()=>{
+            if (this.itemLoadedDictionary.get(date) === promise) this.itemLoadedDictionary.delete(date);
+        });
+        return promise;
     }
     /**
      * @returns {Lst<Val>}
@@ -3909,6 +4316,8 @@ const SpinalTimeSeriesConfig_1 = require("1d2e5ea7cf84a8b8");
         return false;
     }
     purgeArchive(maxDay) {
+        // it removes a date and the archive at the same index : only when they match
+        if (maxDay > 0 && !this.isAligned()) return;
         if (maxDay > 0) {
             let lstDateToDelete = [];
             const maxDayMS = maxDay * 86400000;
@@ -3918,17 +4327,88 @@ const SpinalTimeSeriesConfig_1 = require("1d2e5ea7cf84a8b8");
                 let id = this.lstDate.indexOf(elt);
                 this.lstDate.splice(id, 1);
                 this.lstItem.splice(id, 1);
+                // a value inserted later at this date goes to a new archive, not the purged one
+                this.itemLoadedDictionary.delete(elt);
             }
         } else if (maxDay === 0) {
             this.lstDate.clear();
             this.lstItem.clear();
+            this.itemLoadedDictionary.clear();
         }
     }
 }
 exports.SpinalTimeSeriesArchive = SpinalTimeSeriesArchive;
+/**
+ * number of days a read loads ahead : more is faster on long intervals, but
+ * the hub sends them in one answer, that the program handles at once
+ */ SpinalTimeSeriesArchive.loadAhead = 8;
+/** an archive whose dates do not match its days, see SpinalTimeSeriesArchive.realign */ class MisalignedError extends Error {
+    constructor(archive, date, day){
+        super(day !== undefined ? `the date ${new Date(date).toISOString()} of the timeseries archive ${archive._server_id} holds the day ${new Date(day.dateDay.get()).toISOString()}` : `the timeseries archive ${archive._server_id} has ${archive.getDates().length} dates for another number of days`);
+        this.name = 'MisalignedError';
+    }
+}
+/** true when the archive holds the day of date, or does not say which day it holds */ function isDayOf(day, date) {
+    const dateDay = day === null || day === void 0 ? void 0 : day.dateDay;
+    if (dateDay === undefined || typeof dateDay.get !== 'function') return true;
+    return dateDay.get() === date;
+}
+/** the day an archive holds, NaN for an empty pointer */ function dayOfPtr(ptr) {
+    return __awaiter(this, void 0, void 0, function*() {
+        if (!ptr || ptr.data.model === undefined && !ptr.data.value) return NaN;
+        const day = yield new Promise((resolve, reject)=>{
+            if (ptr.data.model !== undefined) resolve(ptr.data.model);
+            else ptr.load((element, error)=>{
+                // maybe the hub that does not answer : nothing is changed, tried again on the next call
+                if (element && !error) resolve(element);
+                else reject(new Error(`the timeseries day archive ${ptr.data.value} could not be loaded`));
+            });
+        });
+        const dateDay = day.dateDay;
+        if (dateDay === undefined || typeof dateDay.get !== 'function') // no way to tell its day : nothing is changed
+        throw new Error(`the timeseries day archive ${day._server_id} does not say which day it holds`);
+        return dateDay.get();
+    });
+}
+/**
+ * Pushes the values of a day that are in the interval, the way the reading
+ * always went : the day of the start skips the values before it, and the
+ * interval is over at the first value after its end. Returns false then.
+ */ function readDay(archive, dayDate, interval, out) {
+    repairLength(archive);
+    const archiveLen = archive.length.get();
+    let index = 0;
+    if (interval.normalizedStart === dayDate) for(; index < archiveLen; index += 1){
+        if (archive.get(index).date >= interval.startEpoch) break;
+    }
+    for(; index < archiveLen; index += 1){
+        const dateValue = archive.get(index);
+        if (dateValue.date === 0) continue; // skip empty timeseries
+        if (dateValue.date > interval.endEpoch || dateValue.date < interval.normalizedStart) return false;
+        out.push(dateValue);
+    }
+    return true;
+}
+/** Fix added for weird case where archive.length has been corrupted. */ function repairLength(archive) {
+    var _a;
+    if ((_a = archive.length) === null || _a === void 0 ? void 0 : _a.get()) return;
+    const incorrectlyNamedAttr = archive._attribute_names.find((attrName)=>{
+        return ![
+            'lstDate',
+            'lstValue',
+            'length',
+            'dateDay'
+        ].includes(attrName);
+    });
+    if (incorrectlyNamedAttr) {
+        const lengthValue = archive[incorrectlyNamedAttr].get();
+        archive.add_attr('length', lengthValue);
+        archive.rem_attr(incorrectlyNamedAttr);
+    }
+}
 spinal_core_connectorjs_1.spinalCore.register_models(SpinalTimeSeriesArchive);
 
-},{"f215f9e701e790ed":"2uyD7","1ea1269ce3de9c93":"lKzee","e65cd4aed08f905e":"1AJXV","1d2e5ea7cf84a8b8":"ejMvW"}],"1AJXV":[function(require,module,exports,__globalThis) {
+},{"f215f9e701e790ed":"2uyD7","1ea1269ce3de9c93":"lKzee","b559590fabb7d343":"3sApx","e65cd4aed08f905e":"1AJXV","1d2e5ea7cf84a8b8":"ejMvW"}],"1AJXV":[function(require,module,exports,__globalThis) {
 "use strict";
 /*
  * Copyright 2018 SpinalCom - www.spinalcom.com
@@ -3977,12 +4457,21 @@ const spinal_core_connectorjs_1 = require("ce4fcb549d946cf6");
     }
     /**
      * @param {number} data
+     * @param {number} [date=Date.now()] the time of the measure
      * @memberof SpinalTimeSeriesArchiveDay
-     */ push(data) {
+     */ push(data, date = Date.now()) {
         this.upgradeFromOldTimeSeries();
-        if (this.lstDate.length <= this.length.get()) this.addBufferSizeLength();
-        this.setLstVal(this.length.get(), Date.now(), data);
-        this.length.set(this.length.get() + 1);
+        this.removeTrailingEmptyTimeseries();
+        const length = this.length.get();
+        // older than the last value stored (its push waited longer, for the hub) :
+        // inserted at its place, so that the day stays sorted
+        if (length > 0 && this.lstDate[length - 1].get() > date) {
+            this.insert(data, date);
+            return;
+        }
+        if (this.lstDate.length <= length) this.addBufferSizeLength();
+        this.setLstVal(length, date, data);
+        this.length.set(length + 1);
     }
     /**
      * @param {number} data
@@ -3991,19 +4480,19 @@ const spinal_core_connectorjs_1 = require("ce4fcb549d946cf6");
      * @memberof SpinalTimeSeriesArchiveDay
      */ insert(data, date) {
         this.upgradeFromOldTimeSeries();
-        const targetDate = new Date(date).getTime();
-        const maxDate = new Date(this.dateDay.get()).setUTCHours(23, 59, 59, 999);
+        const targetDate = new Date(date).getTime(); //the date to insert to
+        const maxDate = new Date(this.dateDay.get()).setUTCHours(23, 59, 59, 999); // max date allowed to insert in this day
         if (!(this.dateDay.get() <= targetDate && targetDate <= maxDate)) return false;
-        if (this.lstDate.length <= this.length.get()) this.addBufferSizeLength();
+        this.removeTrailingEmptyTimeseries(); // clean trailing empty timeseries before insert
+        if (this.lstDate.length <= this.length.get()) this.addBufferSizeLength(); // resize if needed
         let index = 0;
         for(; index < this.length.get(); index += 1){
             const element = this.lstDate[index].get();
             if (element === targetDate) {
-                // check exist
                 this.lstValue[index].set(data);
                 return true;
             }
-            if (element > targetDate) break;
+            if (element > targetDate) break; // we stop looking when we passed the target date
         }
         if (index === this.length.get()) {
             this.setLstVal(this.length.get(), targetDate, data);
@@ -4025,16 +4514,29 @@ const spinal_core_connectorjs_1 = require("ce4fcb549d946cf6");
      * @memberof SpinalTimeSeriesArchiveDay
      */ get(index) {
         if (typeof index === 'number') return this.at(index);
-        if (this.lstDate instanceof spinal_core_connectorjs_1.TypedArray) return {
-            dateDay: this.dateDay.get(),
+        const length = this.length.get();
+        // the empty slots (date 0) are left out
+        if (this.lstDate instanceof spinal_core_connectorjs_1.TypedArray) {
             // @ts-ignore
-            date: this.lstDate.get().subarray(0, this.length.get()),
+            const date = this.lstDate.get().subarray(0, length);
             // @ts-ignore
-            value: this.lstValue.get().subarray(0, this.length.get())
-        };
+            const value = this.lstValue.get().subarray(0, length);
+            if (date.indexOf(0) === -1) return {
+                dateDay: this.dateDay.get(),
+                date,
+                value
+            };
+            return {
+                dateDay: this.dateDay.get(),
+                date: date.filter((d)=>d !== 0),
+                value: value.filter((_, idx)=>date[idx] !== 0)
+            };
+        }
         const date = [], value = [];
-        for(let idx = 0; idx < this.length.get(); idx++){
-            date.push(this.lstDate[idx].get());
+        for(let idx = 0; idx < length; idx++){
+            const d = this.lstDate[idx].get();
+            if (d === 0) continue;
+            date.push(d);
             value.push(this.lstValue[idx].get());
         }
         return {
@@ -4044,7 +4546,8 @@ const spinal_core_connectorjs_1 = require("ce4fcb549d946cf6");
         };
     }
     /**
-     * alias of 'get' method with index
+     * alias of 'get' method with index : the slot as stored, an empty slot
+     * included (date 0, value 0)
      * @param {number} index
      * @returns {SpinalDateValue}
      * @memberof SpinalTimeSeriesArchiveDay
@@ -4076,12 +4579,35 @@ const spinal_core_connectorjs_1 = require("ce4fcb549d946cf6");
             this.lstValue.push(0);
         }
     }
+    isEmptyTimeseries(index) {
+        return this.lstDate[index].get() === 0 && this.lstValue[index].get() === 0;
+    }
+    removeTrailingEmptyTimeseries() {
+        while(this.length.get() > 0 && this.isEmptyTimeseries(this.length.get() - 1))this.length.set(this.length.get() - 1);
+    }
     upgradeFromOldTimeSeries() {
+        var _a;
         if (this.lstDate instanceof spinal_core_connectorjs_1.TypedArray) {
             const tmpDate = this.lstDate;
             const tmpValue = this.lstValue;
             this.mod_attr('lstDate', tmpDate.get());
             this.mod_attr('lstValue', tmpValue.get());
+        }
+        if (!((_a = this.length) === null || _a === void 0 ? void 0 : _a.get())) {
+            // capture weird case where length is missing
+            const incorrectlyNamedAttr = this._attribute_names.find((attrName)=>{
+                return ![
+                    'lstDate',
+                    'lstValue',
+                    'length',
+                    'dateDay'
+                ].includes(attrName);
+            });
+            if (incorrectlyNamedAttr) {
+                const lengthValue = this[incorrectlyNamedAttr].get();
+                this.add_attr('length', lengthValue);
+                this.rem_attr(incorrectlyNamedAttr);
+            }
         }
     }
 }
@@ -4120,6 +4646,163 @@ exports.SpinalTimeSeriesConfig = {
     MAX_DAY: 2,
     INIT_BLOCK_SIZE: 50
 };
+
+},{}],"getGm":[function(require,module,exports,__globalThis) {
+"use strict";
+/*
+ * Copyright 2026 SpinalCom - www.spinalcom.com
+ *
+ * This file is part of SpinalCore.
+ *
+ * Please read all of the following terms and conditions
+ * of the Free Software license Agreement ("Agreement")
+ * carefully.
+ *
+ * This Agreement is a legally binding contract between
+ * the Licensee (as defined below) and SpinalCom that
+ * sets forth the terms and conditions that govern your
+ * use of the Program. By installing and/or using the
+ * Program, you agree to abide by all the terms and
+ * conditions stated or referenced herein.
+ *
+ * If you do not agree to abide by these terms and
+ * conditions, do not demonstrate your acceptance and do
+ * not install or use the Program.
+ * You should have received a copy of the license along
+ * with this file. If not, see
+ * <http://resources.spinalcom.com/licenses.pdf>.
+ */ Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+exports.parseIntegerAttribute = void 0;
+/**
+ * Strict conversion of an attribute value (attributes store strings) to an integer.
+ *
+ * Only an optionally signed integer, surrounded or not by spaces, is accepted.
+ * Anything else returns `undefined`, so that the caller keeps its current value:
+ * `Number('')` and `Val.set('')` give 0, and a `maxDay` of 0 clears the whole archive.
+ * @export
+ * @param {unknown} raw the attribute value, usually a string
+ * @return {(number | undefined)} the integer, or undefined if the value is not one
+ */ function parseIntegerAttribute(raw) {
+    if (typeof raw === 'number') return Number.isInteger(raw) ? raw : undefined;
+    if (typeof raw !== 'string') return undefined;
+    const value = raw.trim();
+    return /^[-+]?\d+$/.test(value) ? Number(value) : undefined;
+}
+exports.parseIntegerAttribute = parseIntegerAttribute;
+
+},{}],"4G99s":[function(require,module,exports,__globalThis) {
+"use strict";
+/*
+ * Copyright 2021 SpinalCom - www.spinalcom.com
+ *
+ * This file is part of SpinalCore.
+ *
+ * Please read all of the following terms and conditions
+ * of the Free Software license Agreement ("Agreement")
+ * carefully.
+ *
+ * This Agreement is a legally binding contract between
+ * the Licensee (as defined below) and SpinalCom that
+ * sets forth the terms and conditions that govern your
+ * use of the Program. By installing and/or using the
+ * Program, you agree to abide by all the terms and
+ * conditions stated or referenced herein.
+ *
+ * If you do not agree to abide by these terms and
+ * conditions, do not demonstrate your acceptance and do
+ * not install or use the Program.
+ * You should have received a copy of the license along
+ * with this file. If not, see
+ * <http://resources.spinalcom.com/licenses.pdf>.
+ */ Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+
+},{}],"bdAx9":[function(require,module,exports,__globalThis) {
+"use strict";
+/*
+ * Copyright 2021 SpinalCom - www.spinalcom.com
+ *
+ * This file is part of SpinalCore.
+ *
+ * Please read all of the following terms and conditions
+ * of the Free Software license Agreement ("Agreement")
+ * carefully.
+ *
+ * This Agreement is a legally binding contract between
+ * the Licensee (as defined below) and SpinalCom that
+ * sets forth the terms and conditions that govern your
+ * use of the Program. By installing and/or using the
+ * Program, you agree to abide by all the terms and
+ * conditions stated or referenced herein.
+ *
+ * If you do not agree to abide by these terms and
+ * conditions, do not demonstrate your acceptance and do
+ * not install or use the Program.
+ * You should have received a copy of the license along
+ * with this file. If not, see
+ * <http://resources.spinalcom.com/licenses.pdf>.
+ */ Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+
+},{}],"g4XiH":[function(require,module,exports,__globalThis) {
+"use strict";
+/*
+ * Copyright 2021 SpinalCom - www.spinalcom.com
+ *
+ * This file is part of SpinalCore.
+ *
+ * Please read all of the following terms and conditions
+ * of the Free Software license Agreement ("Agreement")
+ * carefully.
+ *
+ * This Agreement is a legally binding contract between
+ * the Licensee (as defined below) and SpinalCom that
+ * sets forth the terms and conditions that govern your
+ * use of the Program. By installing and/or using the
+ * Program, you agree to abide by all the terms and
+ * conditions stated or referenced herein.
+ *
+ * If you do not agree to abide by these terms and
+ * conditions, do not demonstrate your acceptance and do
+ * not install or use the Program.
+ * You should have received a copy of the license along
+ * with this file. If not, see
+ * <http://resources.spinalcom.com/licenses.pdf>.
+ */ Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+
+},{}],"7XQE3":[function(require,module,exports,__globalThis) {
+"use strict";
+/*
+ * Copyright 2021 SpinalCom - www.spinalcom.com
+ *
+ * This file is part of SpinalCore.
+ *
+ * Please read all of the following terms and conditions
+ * of the Free Software license Agreement ("Agreement")
+ * carefully.
+ *
+ * This Agreement is a legally binding contract between
+ * the Licensee (as defined below) and SpinalCom that
+ * sets forth the terms and conditions that govern your
+ * use of the Program. By installing and/or using the
+ * Program, you agree to abide by all the terms and
+ * conditions stated or referenced herein.
+ *
+ * If you do not agree to abide by these terms and
+ * conditions, do not demonstrate your acceptance and do
+ * not install or use the Program.
+ * You should have received a copy of the license along
+ * with this file. If not, see
+ * <http://resources.spinalcom.com/licenses.pdf>.
+ */ Object.defineProperty(exports, "__esModule", {
+    value: true
+});
 
 },{}],"8FqTr":[function(require,module,exports,__globalThis) {
 "use strict";
@@ -4233,118 +4916,6 @@ exports.asyncGenToArray = void 0;
     });
 }
 exports.asyncGenToArray = asyncGenToArray;
-
-},{}],"4G99s":[function(require,module,exports,__globalThis) {
-"use strict";
-/*
- * Copyright 2021 SpinalCom - www.spinalcom.com
- *
- * This file is part of SpinalCore.
- *
- * Please read all of the following terms and conditions
- * of the Free Software license Agreement ("Agreement")
- * carefully.
- *
- * This Agreement is a legally binding contract between
- * the Licensee (as defined below) and SpinalCom that
- * sets forth the terms and conditions that govern your
- * use of the Program. By installing and/or using the
- * Program, you agree to abide by all the terms and
- * conditions stated or referenced herein.
- *
- * If you do not agree to abide by these terms and
- * conditions, do not demonstrate your acceptance and do
- * not install or use the Program.
- * You should have received a copy of the license along
- * with this file. If not, see
- * <http://resources.spinalcom.com/licenses.pdf>.
- */ Object.defineProperty(exports, "__esModule", {
-    value: true
-});
-
-},{}],"bdAx9":[function(require,module,exports,__globalThis) {
-"use strict";
-/*
- * Copyright 2021 SpinalCom - www.spinalcom.com
- *
- * This file is part of SpinalCore.
- *
- * Please read all of the following terms and conditions
- * of the Free Software license Agreement ("Agreement")
- * carefully.
- *
- * This Agreement is a legally binding contract between
- * the Licensee (as defined below) and SpinalCom that
- * sets forth the terms and conditions that govern your
- * use of the Program. By installing and/or using the
- * Program, you agree to abide by all the terms and
- * conditions stated or referenced herein.
- *
- * If you do not agree to abide by these terms and
- * conditions, do not demonstrate your acceptance and do
- * not install or use the Program.
- * You should have received a copy of the license along
- * with this file. If not, see
- * <http://resources.spinalcom.com/licenses.pdf>.
- */ Object.defineProperty(exports, "__esModule", {
-    value: true
-});
-
-},{}],"g4XiH":[function(require,module,exports,__globalThis) {
-"use strict";
-/*
- * Copyright 2021 SpinalCom - www.spinalcom.com
- *
- * This file is part of SpinalCore.
- *
- * Please read all of the following terms and conditions
- * of the Free Software license Agreement ("Agreement")
- * carefully.
- *
- * This Agreement is a legally binding contract between
- * the Licensee (as defined below) and SpinalCom that
- * sets forth the terms and conditions that govern your
- * use of the Program. By installing and/or using the
- * Program, you agree to abide by all the terms and
- * conditions stated or referenced herein.
- *
- * If you do not agree to abide by these terms and
- * conditions, do not demonstrate your acceptance and do
- * not install or use the Program.
- * You should have received a copy of the license along
- * with this file. If not, see
- * <http://resources.spinalcom.com/licenses.pdf>.
- */ Object.defineProperty(exports, "__esModule", {
-    value: true
-});
-
-},{}],"7XQE3":[function(require,module,exports,__globalThis) {
-"use strict";
-/*
- * Copyright 2021 SpinalCom - www.spinalcom.com
- *
- * This file is part of SpinalCore.
- *
- * Please read all of the following terms and conditions
- * of the Free Software license Agreement ("Agreement")
- * carefully.
- *
- * This Agreement is a legally binding contract between
- * the Licensee (as defined below) and SpinalCom that
- * sets forth the terms and conditions that govern your
- * use of the Program. By installing and/or using the
- * Program, you agree to abide by all the terms and
- * conditions stated or referenced herein.
- *
- * If you do not agree to abide by these terms and
- * conditions, do not demonstrate your acceptance and do
- * not install or use the Program.
- * You should have received a copy of the license along
- * with this file. If not, see
- * <http://resources.spinalcom.com/licenses.pdf>.
- */ Object.defineProperty(exports, "__esModule", {
-    value: true
-});
 
 },{}],"axWFA":[function(require,module,exports,__globalThis) {
 "use strict";
@@ -5282,8 +5853,8 @@ class SpinalGroup {
         this.CATEGORY_TO_GROUP_RELATION = constants_1.CATEGORY_TO_GROUP_RELATION;
         this.RELATION_BEGIN = constants_1.GROUP_RELATION_BEGIN;
     }
-    addGroup(contextId, categoryId, groupName, groupColor, groupIcon = "3d_rotation") {
-        return __awaiter(this, void 0, void 0, function*() {
+    addGroup(contextId_1, categoryId_1, groupName_1, groupColor_1) {
+        return __awaiter(this, arguments, void 0, function*(contextId, categoryId, groupName, groupColor, groupIcon = '3d_rotation') {
             const groupFound = yield this._groupNameExist(categoryId, groupName);
             if (groupFound) return spinal_env_viewer_graph_service_1.SpinalGraphService.getRealNode(groupFound.id.get());
             let contextInfo = spinal_env_viewer_graph_service_1.SpinalGraphService.getInfo(contextId);
@@ -5291,7 +5862,7 @@ class SpinalGroup {
                 let info = {
                     name: groupName,
                     type: `${this._getChildrenType(contextInfo.type.get())}Group`,
-                    color: groupColor ? groupColor : "#000000",
+                    color: groupColor ? groupColor : '#000000',
                     icon: groupIcon
                 };
                 let childId = spinal_env_viewer_graph_service_1.SpinalGraphService.createNode(info, new spinal_core_connectorjs_type_1.Model({
@@ -5329,8 +5900,8 @@ class SpinalGroup {
             }
             if (!result) {
                 const groupInfo = spinal_env_viewer_graph_service_1.SpinalGraphService.getInfo(groupId);
-                relationName = this._getGroupRelation(groupInfo.type.get());
-                return spinal_env_viewer_graph_service_1.SpinalGraphService.removeChild(groupId, elementId, relationName, spinal_env_viewer_graph_service_1.SPINAL_RELATION_PTR_LST_TYPE);
+                const relationName = this._getGroupRelation(groupInfo.type.get());
+                if (relationName) return spinal_env_viewer_graph_service_1.SpinalGraphService.removeChild(groupId, elementId, relationName, spinal_env_viewer_graph_service_1.SPINAL_RELATION_PTR_LST_TYPE);
             }
         });
     }
@@ -5341,22 +5912,23 @@ class SpinalGroup {
             `${this.RELATION_BEGIN}${type}`
         ];
         const tempRel = this._getGroupRelation(groupInfo.type.get());
-        if (typeof tempRel !== "undefined") relationNames.push(tempRel);
+        if (typeof tempRel !== 'undefined') relationNames.push(tempRel);
         return spinal_env_viewer_graph_service_1.SpinalGraphService.getChildren(groupId, relationNames);
     }
     getGroups(nodeId) {
-        let nodeInfo = spinal_env_viewer_graph_service_1.SpinalGraphService.getInfo(nodeId);
-        if (this._isGroup(nodeInfo.type.get())) return Promise.resolve([
-            nodeInfo
-        ]);
-        let relations = [
-            constants_1.CONTEXT_TO_CATEGORY_RELATION,
-            constants_1.CATEGORY_TO_GROUP_RELATION
-        ];
-        return spinal_env_viewer_graph_service_1.SpinalGraphService.findNodes(nodeId, relations, (node)=>{
-            let argType = node.getType().get();
-            return this._isGroup(argType);
-        }).then((res)=>{
+        return __awaiter(this, void 0, void 0, function*() {
+            let nodeInfo = spinal_env_viewer_graph_service_1.SpinalGraphService.getInfo(nodeId);
+            if (this._isGroup(nodeInfo.type.get())) return Promise.resolve([
+                nodeInfo
+            ]);
+            let relations = [
+                constants_1.CONTEXT_TO_CATEGORY_RELATION,
+                constants_1.CATEGORY_TO_GROUP_RELATION
+            ];
+            const res = yield spinal_env_viewer_graph_service_1.SpinalGraphService.findNodes(nodeId, relations, (node)=>{
+                let argType = node.getType().get();
+                return this._isGroup(argType);
+            });
             return res.map((el)=>{
                 spinal_env_viewer_graph_service_1.SpinalGraphService._addNode(el);
                 return spinal_env_viewer_graph_service_1.SpinalGraphService.getInfo(el.getId().get());
@@ -5367,6 +5939,7 @@ class SpinalGroup {
         return __awaiter(this, void 0, void 0, function*() {
             const parents = yield spinal_env_viewer_graph_service_1.SpinalGraphService.getParents(groupId, this.CATEGORY_TO_GROUP_RELATION);
             if (parents.length > 0) return parents[0];
+            return undefined;
         });
     }
     updateGroup(groupId, newInfo) {
@@ -5380,6 +5953,21 @@ class SpinalGroup {
                 });
             }
             return spinal_env_viewer_graph_service_1.SpinalGraphService.getInfo(realNode.getId().get());
+        });
+    }
+    deleteGroupFromGraph(groupId) {
+        return __awaiter(this, void 0, void 0, function*() {
+            const controlPointProfiles = yield this.loadControlPointProfileLinked(groupId);
+            if (!controlPointProfiles) return;
+            const unlinkPromises = [];
+            for (const controlPointProfile of controlPointProfiles){
+                spinal_env_viewer_graph_service_1.SpinalGraphService._addNode(controlPointProfile);
+                unlinkPromises.push(this.unLinkControlPointToGroup(groupId, controlPointProfile.info.id.get()));
+            }
+            yield Promise.all(unlinkPromises);
+            const group = spinal_env_viewer_graph_service_1.SpinalGraphService.getRealNode(groupId);
+            yield group.removeFromGraph();
+            controlPointProfiles.clear();
         });
     }
     _isGroup(type) {
@@ -5398,8 +5986,8 @@ class SpinalGroup {
         else if (elementType.toLowerCase() === constants_1.OLD_CONTEXTS_TYPES.EQUIPMENTS_GROUP_CONTEXT.toLowerCase() || elementType.toLowerCase() === constants_1.OLD_GROUPS_TYPES.EQUIPMENTS_GROUP.toLowerCase()) return spinal_env_viewer_context_geographic_service_1.default.constants.EQUIPMENT_TYPE;
         else if (elementType.toLowerCase() === constants_1.OLD_CONTEXTS_TYPES.ENDPOINTS_GROUP_CONTEXT.toLowerCase() || elementType.toLowerCase() === constants_1.OLD_GROUPS_TYPES.ENDPOINT_GROUP.toLowerCase()) return spinal_model_bmsnetwork_1.SpinalBmsEndpoint.nodeTypeName;
         else {
-            if (/GroupContext$/.test(elementType)) return elementType.replace("GroupContext", "");
-            else if (/Group$/.test(elementType)) return elementType.replace("Group", "");
+            if (/GroupContext$/.test(elementType)) return elementType.replace('GroupContext', '');
+            else if (/Group$/.test(elementType)) return elementType.replace('Group', '');
             throw new Error(`${elementType} is not a group element type`);
         }
     }
@@ -5417,22 +6005,44 @@ class SpinalGroup {
                 const name = group.name.get();
                 if (name === groupName) return group;
             }
+            return undefined;
         });
     }
     _getGroupRelation(type) {
-        let relationName;
         switch(type.toLowerCase()){
             case constants_1.OLD_GROUPS_TYPES.ROOMS_GROUP.toLowerCase():
-                relationName = constants_1.OLD_RELATIONS_TYPES.GROUP_TO_ROOMS_RELATION;
-                break;
+                return constants_1.OLD_RELATIONS_TYPES.GROUP_TO_ROOMS_RELATION;
             case constants_1.OLD_GROUPS_TYPES.EQUIPMENTS_GROUP.toLowerCase():
-                relationName = constants_1.OLD_RELATIONS_TYPES.GROUP_TO_EQUIPMENTS_RELATION;
-                break;
-            case constants_1.OLD_GROUPS_TYPES.EQUIPMENTS_GROUP.toLowerCase():
-                relationName = constants_1.OLD_RELATIONS_TYPES.GROUP_TO_ENDPOINT_RELATION;
-                break;
+                return constants_1.OLD_RELATIONS_TYPES.GROUP_TO_EQUIPMENTS_RELATION;
+            case constants_1.OLD_GROUPS_TYPES.ENDPOINT_GROUP.toLowerCase():
+                return constants_1.OLD_RELATIONS_TYPES.GROUP_TO_ENDPOINT_RELATION;
         }
-        return relationName;
+        return undefined;
+    }
+    loadControlPointProfileLinked(grpNodeId) {
+        return __awaiter(this, void 0, void 0, function*() {
+            var _a;
+            const realNode = spinal_env_viewer_graph_service_1.SpinalGraphService.getRealNode(grpNodeId);
+            if (!realNode || !realNode.info || !realNode.info.linkedItems) return;
+            return (_a = realNode.info.linkedItems) === null || _a === void 0 ? void 0 : _a.load();
+        });
+    }
+    unLinkControlPointToGroup(groupId, controlPointProfileId) {
+        return __awaiter(this, void 0, void 0, function*() {
+            const controlPointProfile = spinal_env_viewer_graph_service_1.SpinalGraphService.getRealNode(controlPointProfileId);
+            if (!controlPointProfile) return;
+            const groupChildren = yield this.getElementsLinkedToGroup(groupId);
+            for (const grpChild of groupChildren){
+                const grpChildNode = spinal_env_viewer_graph_service_1.SpinalGraphService.getRealNode(grpChild.id.get());
+                if (!grpChildNode) continue;
+                const controlPoints = yield grpChildNode.getChildren('hasControlPoint');
+                const controlPoint = controlPoints.find((cp)=>{
+                    var _a;
+                    return ((_a = cp.info.referenceId) === null || _a === void 0 ? void 0 : _a.get()) === controlPointProfile.info.id.get();
+                });
+                if (controlPoint) yield grpChildNode.removeChild(controlPoint, 'hasControlPoint', spinal_env_viewer_graph_service_1.SPINAL_RELATION_LST_PTR_TYPE);
+            }
+        });
     }
 }
 exports.default = SpinalGroup;
@@ -5515,29 +6125,32 @@ class SpinalCategory {
         });
     }
     getCategories(nodeId) {
-        let nodeInfo = spinal_env_viewer_graph_service_1.SpinalGraphService.getInfo(nodeId);
-        if (this._isCategory(nodeInfo.type.get())) return Promise.resolve([
-            nodeInfo
-        ]);
-        else if (this._isContext(nodeInfo.type.get())) return spinal_env_viewer_graph_service_1.SpinalGraphService.getChildren(nodeId, [
-            this.CONTEXT_TO_CATEGORY_RELATION
-        ]);
-        else return this._getRelationRefs(nodeId).then((refs)=>{
-            let promises = refs.map((node)=>{
-                return node.parent.load();
-            });
-            return Promise.all(promises).then((parents)=>{
+        return __awaiter(this, void 0, void 0, function*() {
+            let nodeInfo = spinal_env_viewer_graph_service_1.SpinalGraphService.getInfo(nodeId);
+            if (this._isCategory(nodeInfo.type.get())) return Promise.resolve([
+                nodeInfo
+            ]);
+            else if (this._isContext(nodeInfo.type.get())) return spinal_env_viewer_graph_service_1.SpinalGraphService.getChildren(nodeId, [
+                this.CONTEXT_TO_CATEGORY_RELATION
+            ]);
+            else {
+                const refs = yield this._getRelationRefs(nodeId);
+                let promises = refs.map((node)=>{
+                    return node.parent.load();
+                });
+                const parents = yield Promise.all(promises);
                 return parents.map((el)=>{
                     return spinal_env_viewer_graph_service_1.SpinalGraphService.getInfo(el.getId().get());
                 });
-            });
+            }
         });
     }
     elementIsInCategorie(categoryId, elementId) {
-        const realNode = spinal_env_viewer_graph_service_1.SpinalGraphService.getRealNode(categoryId);
-        return realNode.getChildren([
-            constants_1.CATEGORY_TO_GROUP_RELATION
-        ]).then((children)=>{
+        return __awaiter(this, void 0, void 0, function*() {
+            const realNode = spinal_env_viewer_graph_service_1.SpinalGraphService.getRealNode(categoryId);
+            const children = yield realNode.getChildren([
+                constants_1.CATEGORY_TO_GROUP_RELATION
+            ]);
             let itemFound = children.find((child)=>{
                 const childrenIds = child.getChildrenIds();
                 return childrenIds.find((el)=>{
@@ -5562,6 +6175,13 @@ class SpinalCategory {
                 });
             }
             return realNode;
+        });
+    }
+    deleteCategoryFromGraph(categoryId, spinalGroup) {
+        return __awaiter(this, void 0, void 0, function*() {
+            const groups = yield spinalGroup.getGroups(categoryId);
+            for (const group of groups)yield spinalGroup.deleteGroupFromGraph(group.id.get());
+            yield spinal_env_viewer_graph_service_1.SpinalGraphService.removeFromGraph(categoryId);
         });
     }
     ////////////////////////////////////////////////////////////////////
@@ -5592,6 +6212,7 @@ class SpinalCategory {
                 const name = category.name.get();
                 if (name === categoryName) return category;
             }
+            return undefined;
         });
     }
 }

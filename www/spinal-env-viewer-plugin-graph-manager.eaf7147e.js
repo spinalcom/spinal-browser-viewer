@@ -206,10 +206,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("f314a449993d0ac8").render;
     script.staticRenderFns = require("f314a449993d0ac8").staticRenderFns;
-    script._scopeId = "data-v-c25f75";
+    script._scopeId = "data-v-ecbfd1";
     script.__cssModules = require("e3cc5b751337aea8").default;
     require("bc000dd42f3cb9c1").default(script);
-    script.__scopeId = 'data-v-c25f75';
+    script.__scopeId = 'data-v-ecbfd1';
     script.__file = "App.vue";
 };
 initialize();

@@ -1198,10 +1198,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("8342ac9fe6817fab").render;
     script.staticRenderFns = require("8342ac9fe6817fab").staticRenderFns;
-    script._scopeId = "data-v-4ab4e3";
+    script._scopeId = "data-v-a76566";
     script.__cssModules = require("ba00d089cce7ce18").default;
     require("b369ded47c2d75ca").default(script);
-    script.__scopeId = 'data-v-4ab4e3';
+    script.__scopeId = 'data-v-a76566';
     script.__file = "dashboardPanel.vue";
 };
 initialize();
@@ -1395,10 +1395,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("db2919c59d661c2a").render;
     script.staticRenderFns = require("db2919c59d661c2a").staticRenderFns;
-    script._scopeId = "data-v-c04722";
+    script._scopeId = "data-v-ca29ed";
     script.__cssModules = require("91ee5acf6f7647ed").default;
     require("f9ac4f49cb6aff10").default(script);
-    script.__scopeId = 'data-v-c04722';
+    script.__scopeId = 'data-v-ca29ed';
     script.__file = "header.vue";
 };
 initialize();
@@ -1499,10 +1499,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("a3d54f798cbe62a1").render;
     script.staticRenderFns = require("a3d54f798cbe62a1").staticRenderFns;
-    script._scopeId = "data-v-0334b6";
+    script._scopeId = "data-v-129f7a";
     script.__cssModules = require("4f8c49180ce3de16").default;
     require("1af07f834d5d1387").default(script);
-    script.__scopeId = 'data-v-0334b6';
+    script.__scopeId = 'data-v-129f7a';
     script.__file = "content.vue";
 };
 initialize();
@@ -1585,10 +1585,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("ce2889f887aa73fa").render;
     script.staticRenderFns = require("ce2889f887aa73fa").staticRenderFns;
-    script._scopeId = "data-v-5386a8";
+    script._scopeId = "data-v-667ca5";
     script.__cssModules = require("cc2ca880c38d9a12").default;
     require("d138e1ab6b75660b").default(script);
-    script.__scopeId = 'data-v-5386a8';
+    script.__scopeId = 'data-v-667ca5';
     script.__file = "tab-template.vue";
 };
 initialize();
@@ -1683,10 +1683,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("3ad56f9388ee7e94").render;
     script.staticRenderFns = require("3ad56f9388ee7e94").staticRenderFns;
-    script._scopeId = "data-v-1dccab";
+    script._scopeId = "data-v-4cf7e2";
     script.__cssModules = require("8049ded07650e544").default;
     require("beec4daa45a20276").default(script);
-    script.__scopeId = 'data-v-1dccab';
+    script.__scopeId = 'data-v-4cf7e2';
     script.__file = "endpoint.vue";
 };
 initialize();
@@ -1708,36 +1708,36 @@ var _spinalModelBmsnetworkDefault = parcelHelpers.interopDefault(_spinalModelBms
 const { spinalPanelManagerService } = require("360f243e2383d6c3");
 const spinalServiceTimeseries = new (0, _spinalModelTimeseries.SpinalServiceTimeseries)();
 var scriptExports = {
-    name: 'endpoint-component',
+    name: "endpoint-component",
     props: [
-        'endpointId',
-        'endpointSelected',
-        'isControlPoint'
+        "endpointId",
+        "endpointSelected",
+        "isControlPoint"
     ],
     components: {
-        'popover-component': (0, _popoverVueDefault.default)
+        "popover-component": (0, _popoverVueDefault.default)
     },
     data () {
         this.iconsItems = [
             {
-                title: 'open Graph Panel',
+                title: "open Graph Panel",
                 clickMethod: this.openGraphPanel,
-                iconName: 'show_chart'
+                iconName: "show_chart"
             },
             {
-                title: 'Documentation',
+                title: "Documentation",
                 clickMethod: this.openDocumentationPanel,
-                iconName: 'folder'
+                iconName: "folder"
             },
             {
-                title: 'Delete',
+                title: "Delete",
                 clickMethod: this.deleteEndpoint,
-                iconName: 'delete'
+                iconName: "delete"
             },
             {
-                title: 'Download',
+                title: "Download",
                 clickMethod: this.download,
-                iconName: 'file_download'
+                iconName: "file_download"
             }
         ];
         this.bindId;
@@ -1755,7 +1755,7 @@ var scriptExports = {
     },
     methods: {
         selectEndpoint () {
-            this.$emit('select', this.endpointId);
+            this.$emit("select", this.endpointId);
         },
         async download () {
             //console.log("Hello from download\n");
@@ -1764,15 +1764,15 @@ var scriptExports = {
                 let getTSvar = await spinalServiceTimeseries.getTimeSeries(this.endpointNode.info.id);
                 //console.log(getTSvar);
                 if (getTSvar) {
-                    console.log('defined endpoint timeseries');
+                    console.log("defined endpoint timeseries");
                     let getInter = await spinalServiceTimeseries.getFromIntervalTime(getTSvar);
                     this.timeseriesItems = getInter;
-                    let nodeTitle = spinalPanelManagerService.panels.spinal_dashboard_panel.panel.title.innerText.split(':');
+                    let nodeTitle = spinalPanelManagerService.panels.spinal_dashboard_panel.panel.title.innerText.split(":");
                     //let splitArray = nodeTitle.split(":");
-                    let excelFileName = nodeTitle[nodeTitle.length - 1] + '_' + this.endpointNode.info.name.get();
-                    let getUnit = await (0, _spinalEnvViewerPluginDocumentationService.attributeService).getAttributesByCategory(this.endpointNode, 'default', 'unit');
+                    let excelFileName = nodeTitle[nodeTitle.length - 1] + "_" + this.endpointNode.info.name.get();
+                    let getUnit = await (0, _spinalEnvViewerPluginDocumentationService.attributeService).getAttributesByCategory(this.endpointNode, "default", "unit");
                     const filename = `${excelFileName}.xlsx`.trim();
-                    console.log('this is unit: ', getUnit[0].value.get());
+                    console.log("this is unit: ", getUnit[0].value.get());
                     let unit = getUnit[0].value.get();
                     for (let el of this.timeseriesItems){
                         el.date = new Date(el.date);
@@ -1781,28 +1781,28 @@ var scriptExports = {
                     console.log(this.timeseriesItems);
                     const data = (0, _xlsx.utils).json_to_sheet(this.timeseriesItems);
                     const wb = (0, _xlsx.utils).book_new();
-                    (0, _xlsx.utils).book_append_sheet(wb, data, 'endpoint_controlpoint');
+                    (0, _xlsx.utils).book_append_sheet(wb, data, "endpoint_controlpoint");
                     (0, _xlsx.writeFile)(wb, filename);
-                } else console.log('undefined endpoint timeseries');
+                } else console.log("undefined endpoint timeseries");
             //console.log(getInter);
             }
         /* let parentEndpoint = await SpinalGraphService.getRealNode(
-        this.endpointId
-      ).getParents();
-      console.log("this is parent: \n");
-      console.log(parentEndpoint[0].info.name);
-      let parentOfParent = await parentEndpoint[0].getParents();
-      for (let par of parentOfParent) {
-        if (par) {
-          if (par.info.type == "geographicFloor") {
-            console.log("this is floor wanted : \n");
-            console.log(par.info.name.get());
-          }
+      this.endpointId
+    ).getParents();
+    console.log("this is parent: \n");
+    console.log(parentEndpoint[0].info.name);
+    let parentOfParent = await parentEndpoint[0].getParents();
+    for (let par of parentOfParent) {
+      if (par) {
+        if (par.info.type == "geographicFloor") {
+          console.log("this is floor wanted : \n");
+          console.log(par.info.name.get());
         }
-      } */ },
+      }
+    } */ },
         openGraphPanel () {
             console.log(this.endpointNode);
-            spinalPanelManagerService.openPanel('endpoint_chart_viewer', {
+            spinalPanelManagerService.openPanel("endpoint_chart_viewer", {
                 selectedNode: (0, _spinalEnvViewerGraphService.SpinalGraphService).getInfo(this.endpointId)
             });
         },
@@ -1813,31 +1813,33 @@ var scriptExports = {
                 info: realNode.info
             };
             paramSent.selectedNode.id = realNode.info.id;
-            spinalPanelManagerService.openPanel('panel-documentation', paramSent);
+            spinalPanelManagerService.openPanel("panel-documentation", paramSent);
         },
         bindEndpointElement () {
             this.bindId = this.endpointElement.bind(()=>{
                 this.endpoint = this.endpointElement.get();
             });
         },
-        async update (value) {
-            const p = this.$refs['popover'];
+        async update ({ value, priority }) {
+            const p = this.$refs["popover"];
             const popovers = Array.isArray(p) ? p : [
                 p
             ];
             try {
                 const id = this.endpointId;
-                const spinalPilot = await (0, _pilotageUtilitiesDefault.default).sendUpdateRequest(id, this.endpointNode, value);
-                console.log("spinalPilot", spinalPilot);
-                if (spinalPilot) this.bindState(spinalPilot, popovers, value);
-                else {
-                    const changed = await this.changeEndpointValueInGraph(this.endpointElement.currentValue, value);
-                    if (changed) {
-                        popovers.map((el)=>el.setSuccessMode());
-                        this.endpointNode.info.mod_attr('directModificationDate', Date.now());
-                    // await this.SaveTimeSeries(value);
-                    } else popovers.map((el)=>el.setErrorMode());
+                // try to update value through spinalPilot, if endpoint is binded to a pilot, otherwise update directly in graph
+                const spinalPilot = await (0, _pilotageUtilitiesDefault.default).sendUpdateRequest(id, this.endpointNode, value, priority);
+                // if spinalPilot is defined, it means that the endpoint is linked to an organ
+                // in this case, we bind the update process to the spinalPilot state
+                if (spinalPilot) {
+                    this.bindState(spinalPilot, popovers, value);
+                    return;
                 }
+                const changed = await this.changeEndpointValueInGraph(this.endpointElement.currentValue, value);
+                if (changed) {
+                    popovers.map((el)=>el.setSuccessMode());
+                    this.endpointNode.info.directModificationDate && this.endpointNode.info.directModificationDate.set(Date.now());
+                } else popovers.map((el)=>el.setErrorMode());
             } catch (error) {
                 console.error(error);
                 popovers.map((el)=>el.setErrorMode());
@@ -1846,22 +1848,19 @@ var scriptExports = {
         bindState (spinalPilot, popovers, value) {
             const bindId = spinalPilot.state.bind(async ()=>{
                 switch(spinalPilot.state.get()){
-                    case 'success':
+                    case "success":
                         const changed = await this.changeEndpointValueInGraph(this.endpointElement.currentValue, value);
                         if (changed) {
                             popovers.map((el)=>el.setSuccessMode());
                             if (this.endpointNode.info.directModificationDate) this.endpointNode.info.directModificationDate.set(Date.now());
-                            else this.endpointNode.info.add_attr({
-                                directModificationDate: Date.now()
-                            });
                         } else popovers.map((el)=>el.setErrorMode());
                         spinalPilot.state.unbind(bindId);
-                        await spinalPilot.removeToNode();
+                        await spinalPilot.removeFromGraph();
                         break;
-                    case 'error':
+                    case "error":
                         popovers.map((el)=>el.setErrorMode());
                         spinalPilot.state.unbind(bindId);
-                        await spinalPilot.removeToNode();
+                        await spinalPilot.removeFromGraph();
                         break;
                     default:
                         break;
@@ -1870,7 +1869,7 @@ var scriptExports = {
         },
         async changeEndpointValueInGraph (endpointValueModel, newValue) {
             if (!isNaN(newValue)) newValue = Number(newValue);
-            if (typeof newValue === 'string' && (endpointValueModel instanceof Val || endpointValueModel instanceof Bool)) return false;
+            if (typeof newValue === "string" && (endpointValueModel instanceof Val || endpointValueModel instanceof Bool)) return false;
             const saveTimeSeries = this.getSaveTimeSeries();
             const node = (0, _spinalEnvViewerGraphService.SpinalGraphService).getInfo(this.endpointId);
             const networkService = new (0, _spinalModelBmsnetworkDefault.default)(saveTimeSeries);
@@ -1886,12 +1885,12 @@ var scriptExports = {
         // return endpointValueModel.set(newValue);
         },
         deleteEndpoint () {
-            spinalPanelManagerService.openPanel('deleteEndpointDialog', {
-                title: 'This endpoint will be removed from graph',
+            spinalPanelManagerService.openPanel("deleteEndpointDialog", {
+                title: "This endpoint will be removed from graph",
                 message: "You won't be able to revert this!",
                 callback: async ()=>{
                     await (0, _spinalEnvViewerGraphService.SpinalGraphService).removeFromGraph(this.endpointId);
-                    this.$emit('removed', this.endpointId);
+                    this.$emit("removed", this.endpointId);
                 }
             });
         },
@@ -1913,7 +1912,7 @@ var scriptExports = {
             return argCurrentValue;
         },
         formatUnit (argUnit) {
-            return argUnit && argUnit.length > 0 ? argUnit : '-';
+            return argUnit && argUnit.length > 0 ? argUnit : "-";
         }
     },
     beforeDestroy () {
@@ -1930,11 +1929,13 @@ var _spinalEnvViewerGraphService = require("spinal-env-viewer-graph-service");
 var _spinalModelBmsnetwork = require("spinal-model-bmsnetwork");
 var _spinalModelBacnet = require("spinal-model-bacnet");
 var _spinalModelOpcua = require("spinal-model-opcua");
+var _spinalModelSnmp = require("spinal-model-snmp");
 exports.default = {
     getEndpointOrgan (endpointNodeId) {
         const organTypes = [
             (0, _spinalModelBacnet.BACNET_ORGAN_TYPE),
-            (0, _spinalModelOpcua.OPCUA_ORGAN_TYPE)
+            (0, _spinalModelOpcua.OPCUA_ORGAN_TYPE),
+            (0, _spinalModelSnmp.SNMP_ORGAN_TYPE)
         ];
         return this.findParents(endpointNodeId, [
             (0, _spinalModelBmsnetwork.SpinalBmsNetwork).relationName,
@@ -2021,50 +2022,68 @@ exports.default = {
         }
         return [];
     },
-    async sendUpdateRequest (nodeId, endpointNode, value) {
+    async sendUpdateRequest (nodeId, endpointNode, value, priority) {
         const [organNode] = await this.getEndpointOrgan(nodeId);
         const devices = await this.getDevices(nodeId);
         if (organNode && devices && devices.length > 0) switch(organNode.getType().get()){
             case 0, _spinalModelBacnet.BACNET_ORGAN_TYPE:
-                const organ = await organNode.getElement();
-                return this.sendBacnetRequest(organ, endpointNode, devices, value);
+                // const organ = await organNode.getElement();
+                return this.sendBacnetRequest(organNode, endpointNode, devices, value, priority);
             case 0, _spinalModelOpcua.OPCUA_ORGAN_TYPE:
-                return this.sendOPCUARequest(organNode, endpointNode, value);
+                return this.sendOPCUARequest(organNode, endpointNode, value, devices);
+            case 0, _spinalModelSnmp.SNMP_ORGAN_TYPE:
+                return this.sendSNMPRequest(organNode, endpointNode, value, devices);
             default:
                 break;
         }
     },
-    async sendBacnetRequest (organ, endpointNode, devices, value) {
+    async sendBacnetRequest (organNode, endpointNode, devices, value, priority = 16) {
         const endpointElement = await endpointNode.getElement();
         const requests = devices.map((device)=>{
             return {
                 address: device.info.address && device.info.address.get(),
                 deviceId: device.info.idNetwork && device.info.idNetwork.get(),
+                SADR: device.info.SADR && device.info.SADR.get(),
                 objectId: {
                     type: endpointElement.typeId.get(),
                     instance: endpointElement.id.get()
                 },
-                value: value
+                value: value,
+                priority
             };
         });
-        const spinalPilot = new (0, _spinalModelBacnet.SpinalPilotModel)(organ, requests);
-        await spinalPilot.addToNode(endpointNode);
+        const spinalPilot = new (0, _spinalModelBacnet.SpinalPilotModel)(organNode, requests);
+        await spinalPilot.addToGraph(endpointNode);
         return spinalPilot;
     },
-    async sendOPCUARequest (organ, endpointNode, value) {
-        const [network] = await this.getNetwork(endpointNode.getId().get());
-        const request = {
-            nodeId: endpointNode.info.idNetwork && endpointNode.info.idNetwork.get(),
-            value,
-            networkInfo: network.info.serverInfo && network.info.serverInfo.get() || {}
-        };
-        const spinalPilot = new (0, _spinalModelOpcua.SpinalOPCUAPilot)(organ, request);
-        await spinalPilot.addToNode(endpointNode);
+    async sendOPCUARequest (organNode, endpointNode, value, devices) {
+        // const [network] = await this.getNetwork(endpointNode.getId().get())
+        const request = devices.map((device)=>({
+                nodeId: endpointNode.info.idNetwork && endpointNode.info.idNetwork.get(),
+                path: endpointNode.info.path && endpointNode.info.path.get(),
+                networkInfo: device.info.server && device.info.server.get() || {},
+                value
+            }));
+        const spinalPilot = new (0, _spinalModelOpcua.SpinalOPCUAPilot)(organNode, request);
+        await spinalPilot.addToGraph(endpointNode);
+        return spinalPilot;
+    },
+    async sendSNMPRequest (organNode, endpointNode, value, devices) {
+        const deviceElement = await devices[0].getElement();
+        const endpointElement = await endpointNode.getElement();
+        const request = devices.map((device)=>({
+                oid: endpointElement.id && endpointElement.id.get(),
+                type: endpointElement.dataType && endpointElement.dataType.get(),
+                address: deviceElement.address && deviceElement.address.get(),
+                value
+            }));
+        const spinalPilot = new (0, _spinalModelSnmp.SpinalSNMPPilot)(organNode, request);
+        await spinalPilot.addToGraph(endpointNode);
         return spinalPilot;
     }
 };
 
-},{"spinal-env-viewer-graph-service":"9n7zp","spinal-model-bmsnetwork":"gzkbg","spinal-model-bacnet":"fxyeC","spinal-model-opcua":"i5yd2","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"5i76m":[function(require,module,exports,__globalThis) {
+},{"spinal-env-viewer-graph-service":"9n7zp","spinal-model-bmsnetwork":"gzkbg","spinal-model-bacnet":"fxyeC","spinal-model-opcua":"i5yd2","spinal-model-snmp":"aP54r","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"5i76m":[function(require,module,exports,__globalThis) {
 var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 parcelHelpers.defineInteropFlag(exports);
 let script;
@@ -2073,10 +2092,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("bc10d94d6011ecc1").render;
     script.staticRenderFns = require("bc10d94d6011ecc1").staticRenderFns;
-    script._scopeId = "data-v-fe9f8d";
+    script._scopeId = "data-v-572e5b";
     script.__cssModules = require("a5a76c02b1139875").default;
     require("926a1105409fd131").default(script);
-    script.__scopeId = 'data-v-fe9f8d';
+    script.__scopeId = 'data-v-572e5b';
     script.__file = "popover.vue";
 };
 initialize();
@@ -2087,26 +2106,29 @@ var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 parcelHelpers.defineInteropFlag(exports);
 var _booleanVue = require("./boolean.vue");
 var _booleanVueDefault = parcelHelpers.interopDefault(_booleanVue);
-var _numberVue = require("./number.vue");
-var _numberVueDefault = parcelHelpers.interopDefault(_numberVue);
+var _textVue = require("./text.vue");
+var _textVueDefault = parcelHelpers.interopDefault(_textVue);
 var scriptExports = {
     name: "popoverComponent",
     components: {
         "boolean-component": (0, _booleanVueDefault.default),
-        "number-component": (0, _numberVueDefault.default)
+        "text-component": (0, _textVueDefault.default)
     },
     props: {
         show: {
             type: Boolean,
             default: false
         },
+        dataType: {
+            type: String,
+            default: "string"
+        },
         defaultValue: Number | Boolean | String
     },
     data () {
         this.TYPES = {
             string: 0,
-            boolean: 1,
-            number: 2
+            boolean: 1
         };
         this.STATES = {
             normal: 1,
@@ -2116,7 +2138,8 @@ var scriptExports = {
         };
         return {
             data: {
-                value: undefined
+                value: undefined,
+                priority: 16
             },
             type: undefined,
             state: this.STATES.normal
@@ -2124,13 +2147,17 @@ var scriptExports = {
     },
     mounted () {
         this.data.value = this.defaultValue;
-        this.type = this.TYPES[typeof this.data.value];
+        this.type = this.TYPES.string;
+        if (this.dataType.toLowerCase() === "boolean") this.type = this.TYPES.boolean;
         this.state = this.STATES.normal;
     },
     methods: {
         update () {
             this.state = this.STATES.processing;
-            this.$emit("update", this.data.value);
+            this.$emit("update", {
+                value: this.data.value,
+                priority: this.data.priority
+            });
         },
         setNormalMode () {
             this.state = this.STATES.normal;
@@ -2155,7 +2182,7 @@ var scriptExports = {
 var options = typeof scriptExports === 'function' ? scriptExports.options : scriptExports;
 exports.default = options; // parcel transformer vue2 compiler hack
 
-},{"./boolean.vue":"exTMv","./number.vue":"51E2o","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"exTMv":[function(require,module,exports,__globalThis) {
+},{"./boolean.vue":"exTMv","./text.vue":"g9Kw3","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"exTMv":[function(require,module,exports,__globalThis) {
 var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 parcelHelpers.defineInteropFlag(exports);
 let script;
@@ -2164,10 +2191,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("85b6a011e5a3ea82").render;
     script.staticRenderFns = require("85b6a011e5a3ea82").staticRenderFns;
-    script._scopeId = "data-v-0d4c83";
+    script._scopeId = "data-v-7027b3";
     script.__cssModules = require("b14a61dac6c555f0").default;
     require("eea605f974e7bc40").default(script);
-    script.__scopeId = 'data-v-0d4c83';
+    script.__scopeId = 'data-v-7027b3';
     script.__file = "boolean.vue";
 };
 initialize();
@@ -2207,43 +2234,66 @@ var render = function() {
             staticClass: "content"
         }, [
             _c('div', {
-                staticClass: "inactive"
+                staticClass: "radio"
             }, [
-                _c('md-radio', {
-                    attrs: {
-                        "value": false
-                    },
-                    model: {
-                        value: _vm.data.value,
-                        callback: function($$v) {
-                            _vm.$set(_vm.data, "value", $$v);
-                        },
-                        expression: "data.value"
-                    }
+                _c('div', {
+                    staticClass: "inactive"
                 }, [
-                    _vm._v("OFF")
-                ])
-            ], 1),
+                    _c('md-radio', {
+                        attrs: {
+                            "value": false
+                        },
+                        model: {
+                            value: _vm.data.value,
+                            callback: function($$v) {
+                                _vm.$set(_vm.data, "value", $$v);
+                            },
+                            expression: "data.value"
+                        }
+                    }, [
+                        _vm._v("OFF")
+                    ])
+                ], 1),
+                _vm._v(" "),
+                _c('div', {
+                    staticClass: "active"
+                }, [
+                    _c('md-radio', {
+                        attrs: {
+                            "value": true
+                        },
+                        model: {
+                            value: _vm.data.value,
+                            callback: function($$v) {
+                                _vm.$set(_vm.data, "value", $$v);
+                            },
+                            expression: "data.value"
+                        }
+                    }, [
+                        _vm._v("ON")
+                    ])
+                ], 1)
+            ]),
             _vm._v(" "),
-            _c('div', {
-                staticClass: "active"
-            }, [
-                _c('md-radio', {
+            _c('md-field', [
+                _c('label', [
+                    _vm._v("priority")
+                ]),
+                _vm._v(" "),
+                _c('md-input', {
                     attrs: {
-                        "value": true
+                        "type": "number"
                     },
                     model: {
-                        value: _vm.data.value,
+                        value: _vm.data.priority,
                         callback: function($$v) {
-                            _vm.$set(_vm.data, "value", $$v);
+                            _vm.$set(_vm.data, "priority", $$v);
                         },
-                        expression: "data.value"
+                        expression: "data.priority"
                     }
-                }, [
-                    _vm._v("ON")
-                ])
+                })
             ], 1)
-        ])
+        ], 1)
     ]);
 };
 var staticRenderFns = [];
@@ -2256,31 +2306,31 @@ parcelHelpers.defineInteropFlag(exports);
 let NOOP = ()=>{};
 exports.default = (script)=>{};
 
-},{"@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"51E2o":[function(require,module,exports,__globalThis) {
+},{"@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"g9Kw3":[function(require,module,exports,__globalThis) {
 var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 parcelHelpers.defineInteropFlag(exports);
 let script;
 let initialize = ()=>{
-    script = require("ebac59ffaf731205");
+    script = require("d4b8e2e0f7a7e7d1");
     if (script.__esModule) script = script.default;
-    script.render = require("47bbe705290492be").render;
-    script.staticRenderFns = require("47bbe705290492be").staticRenderFns;
-    script._scopeId = "data-v-4974ff";
-    script.__cssModules = require("5ba155ba54ad2807").default;
-    require("a73fd7f721304ba").default(script);
-    script.__scopeId = 'data-v-4974ff';
-    script.__file = "number.vue";
+    script.render = require("540615f667526a64").render;
+    script.staticRenderFns = require("540615f667526a64").staticRenderFns;
+    script._scopeId = "data-v-44ec39";
+    script.__cssModules = require("6eb22d1b1cc22b3b").default;
+    require("ea0a21cc95033fe").default(script);
+    script.__scopeId = 'data-v-44ec39';
+    script.__file = "text.vue";
 };
 initialize();
 exports.default = script;
 
-},{"ebac59ffaf731205":"f8NEf","47bbe705290492be":"i2XkP","5ba155ba54ad2807":"l51u4","a73fd7f721304ba":"lR8eC","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"f8NEf":[function(require,module,exports,__globalThis) {
+},{"d4b8e2e0f7a7e7d1":"iCQUc","540615f667526a64":"dayxw","6eb22d1b1cc22b3b":"bpyLh","ea0a21cc95033fe":"iS8xx","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"iCQUc":[function(require,module,exports,__globalThis) {
 var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 parcelHelpers.defineInteropFlag(exports);
 var _vueSliderComponent = require("vue-slider-component");
 var _vueSliderComponentDefault = parcelHelpers.interopDefault(_vueSliderComponent);
 var scriptExports = {
-    name: "numberComponent",
+    name: "textComponent",
     components: {
         "vue-slider": (0, _vueSliderComponentDefault.default)
     },
@@ -4918,7 +4968,7 @@ exports.default = options; // parcel transformer vue2 compiler hack
     })["default"];
 });
 
-},{"945a6d3ff2ee7f67":"gt5MM"}],"i2XkP":[function(require,module,exports,__globalThis) {
+},{"945a6d3ff2ee7f67":"gt5MM"}],"dayxw":[function(require,module,exports,__globalThis) {
 var render = function() {
     var _vm = this;
     var _h = _vm.$createElement;
@@ -4926,28 +4976,51 @@ var render = function() {
     return _c('div', {
         staticClass: "data-content"
     }, [
-        _c('md-field', [
-            _c('label', [
-                _vm._v("value")
-            ]),
-            _vm._v(" "),
-            _c('md-input', {
-                model: {
-                    value: _vm.data.value,
-                    callback: function($$v) {
-                        _vm.$set(_vm.data, "value", $$v);
+        _c('div', [
+            _c('md-field', [
+                _c('label', [
+                    _vm._v("value")
+                ]),
+                _vm._v(" "),
+                _c('md-input', {
+                    model: {
+                        value: _vm.data.value,
+                        callback: function($$v) {
+                            _vm.$set(_vm.data, "value", $$v);
+                        },
+                        expression: "data.value"
+                    }
+                })
+            ], 1)
+        ], 1),
+        _vm._v(" "),
+        _c('div', [
+            _c('md-field', [
+                _c('label', [
+                    _vm._v("priority")
+                ]),
+                _vm._v(" "),
+                _c('md-input', {
+                    attrs: {
+                        "type": "number"
                     },
-                    expression: "data.value"
-                }
-            })
+                    model: {
+                        value: _vm.data.priority,
+                        callback: function($$v) {
+                            _vm.$set(_vm.data, "priority", $$v);
+                        },
+                        expression: "data.priority"
+                    }
+                })
+            ], 1)
         ], 1)
-    ], 1);
+    ]);
 };
 var staticRenderFns = [];
 exports.render = render;
 exports.staticRenderFns = staticRenderFns;
 
-},{}],"l51u4":[function() {},{}],"lR8eC":[function(require,module,exports,__globalThis) {
+},{}],"bpyLh":[function() {},{}],"iS8xx":[function(require,module,exports,__globalThis) {
 var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 parcelHelpers.defineInteropFlag(exports);
 let NOOP = ()=>{};
@@ -4988,15 +5061,15 @@ var render = function() {
                 _vm.state === _vm.STATES.normal ? _c('div', {
                     staticClass: "popover-content"
                 }, [
-                    _vm.type === _vm.TYPES.number ? _c('number-component', {
+                    _vm.type === _vm.TYPES.boolean ? _c('boolean-component', {
                         attrs: {
                             "data": _vm.data
                         }
-                    }) : _vm.type === _vm.TYPES.boolean ? _c('boolean-component', {
+                    }) : _c('text-component', {
                         attrs: {
                             "data": _vm.data
                         }
-                    }) : _vm._e()
+                    })
                 ], 1) : _c('div', {
                     staticClass: "popover-content"
                 }, [
@@ -36379,7 +36452,8 @@ var render = function() {
             _c('popover-component', {
                 ref: "popover",
                 attrs: {
-                    "defaultValue": _vm.endpoint.currentValue
+                    "defaultValue": _vm.endpoint.currentValue,
+                    "dataType": _vm.endpoint.dataType
                 },
                 on: {
                     "update": _vm.update
@@ -37012,10 +37086,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("e991fee296b70642").render;
     script.staticRenderFns = require("e991fee296b70642").staticRenderFns;
-    script._scopeId = "data-v-8c6f19";
+    script._scopeId = "data-v-e070e2";
     script.__cssModules = require("a7657671d02a9bc9").default;
     require("2a7abb4e56d36289").default(script);
-    script.__scopeId = 'data-v-8c6f19';
+    script.__scopeId = 'data-v-e070e2';
     script.__file = "unlinkBmsNodePanel.vue";
 };
 initialize();
@@ -37446,9 +37520,9 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("87dd900c24f17cf8").render;
     script.staticRenderFns = require("87dd900c24f17cf8").staticRenderFns;
-    script._scopeId = "data-v-3cfc67";
+    script._scopeId = "data-v-08378c";
     require("6c346950b5a6d10c").default(script);
-    script.__scopeId = 'data-v-3cfc67';
+    script.__scopeId = 'data-v-08378c';
     script.__file = "confirmDialog.vue";
 };
 initialize();
@@ -37557,6 +37631,329 @@ parcelHelpers.defineInteropFlag(exports);
 let NOOP = ()=>{};
 exports.default = (script)=>{};
 
-},{"@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}]},[], null, "parcelRequire94c2")
+},{"@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"3vmkr":[function(require,module,exports,__globalThis) {
+// Copyright Joyent, Inc. and other Node contributors.
+//
+// Permission is hereby granted, free of charge, to any person obtaining a
+// copy of this software and associated documentation files (the
+// "Software"), to deal in the Software without restriction, including
+// without limitation the rights to use, copy, modify, merge, publish,
+// distribute, sublicense, and/or sell copies of the Software, and to permit
+// persons to whom the Software is furnished to do so, subject to the
+// following conditions:
+//
+// The above copyright notice and this permission notice shall be included
+// in all copies or substantial portions of the Software.
+//
+// THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
+// OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+// MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN
+// NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM,
+// DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR
+// OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE
+// USE OR OTHER DEALINGS IN THE SOFTWARE.
+'use strict';
+/*<replacement>*/ var Buffer = require("2a29807c689a070a").Buffer;
+/*</replacement>*/ var isEncoding = Buffer.isEncoding || function(encoding) {
+    encoding = '' + encoding;
+    switch(encoding && encoding.toLowerCase()){
+        case 'hex':
+        case 'utf8':
+        case 'utf-8':
+        case 'ascii':
+        case 'binary':
+        case 'base64':
+        case 'ucs2':
+        case 'ucs-2':
+        case 'utf16le':
+        case 'utf-16le':
+        case 'raw':
+            return true;
+        default:
+            return false;
+    }
+};
+function _normalizeEncoding(enc) {
+    if (!enc) return 'utf8';
+    var retried;
+    while(true)switch(enc){
+        case 'utf8':
+        case 'utf-8':
+            return 'utf8';
+        case 'ucs2':
+        case 'ucs-2':
+        case 'utf16le':
+        case 'utf-16le':
+            return 'utf16le';
+        case 'latin1':
+        case 'binary':
+            return 'latin1';
+        case 'base64':
+        case 'ascii':
+        case 'hex':
+            return enc;
+        default:
+            if (retried) return; // undefined
+            enc = ('' + enc).toLowerCase();
+            retried = true;
+    }
+}
+// Do not cache `Buffer.isEncoding` when checking encoding names as some
+// modules monkey-patch it to support additional encodings
+function normalizeEncoding(enc) {
+    var nenc = _normalizeEncoding(enc);
+    if (typeof nenc !== 'string' && (Buffer.isEncoding === isEncoding || !isEncoding(enc))) throw new Error('Unknown encoding: ' + enc);
+    return nenc || enc;
+}
+// StringDecoder provides an interface for efficiently splitting a series of
+// buffers into a series of JS strings without breaking apart multi-byte
+// characters.
+exports.StringDecoder = StringDecoder;
+function StringDecoder(encoding) {
+    this.encoding = normalizeEncoding(encoding);
+    var nb;
+    switch(this.encoding){
+        case 'utf16le':
+            this.text = utf16Text;
+            this.end = utf16End;
+            nb = 4;
+            break;
+        case 'utf8':
+            this.fillLast = utf8FillLast;
+            nb = 4;
+            break;
+        case 'base64':
+            this.text = base64Text;
+            this.end = base64End;
+            nb = 3;
+            break;
+        default:
+            this.write = simpleWrite;
+            this.end = simpleEnd;
+            return;
+    }
+    this.lastNeed = 0;
+    this.lastTotal = 0;
+    this.lastChar = Buffer.allocUnsafe(nb);
+}
+StringDecoder.prototype.write = function(buf) {
+    if (buf.length === 0) return '';
+    var r;
+    var i;
+    if (this.lastNeed) {
+        r = this.fillLast(buf);
+        if (r === undefined) return '';
+        i = this.lastNeed;
+        this.lastNeed = 0;
+    } else i = 0;
+    if (i < buf.length) return r ? r + this.text(buf, i) : this.text(buf, i);
+    return r || '';
+};
+StringDecoder.prototype.end = utf8End;
+// Returns only complete characters in a Buffer
+StringDecoder.prototype.text = utf8Text;
+// Attempts to complete a partial non-UTF-8 character using bytes from a Buffer
+StringDecoder.prototype.fillLast = function(buf) {
+    if (this.lastNeed <= buf.length) {
+        buf.copy(this.lastChar, this.lastTotal - this.lastNeed, 0, this.lastNeed);
+        return this.lastChar.toString(this.encoding, 0, this.lastTotal);
+    }
+    buf.copy(this.lastChar, this.lastTotal - this.lastNeed, 0, buf.length);
+    this.lastNeed -= buf.length;
+};
+// Checks the type of a UTF-8 byte, whether it's ASCII, a leading byte, or a
+// continuation byte. If an invalid byte is detected, -2 is returned.
+function utf8CheckByte(byte) {
+    if (byte <= 0x7F) return 0;
+    else if (byte >> 5 === 0x06) return 2;
+    else if (byte >> 4 === 0x0E) return 3;
+    else if (byte >> 3 === 0x1E) return 4;
+    return byte >> 6 === 0x02 ? -1 : -2;
+}
+// Checks at most 3 bytes at the end of a Buffer in order to detect an
+// incomplete multi-byte UTF-8 character. The total number of bytes (2, 3, or 4)
+// needed to complete the UTF-8 character (if applicable) are returned.
+function utf8CheckIncomplete(self, buf, i) {
+    var j = buf.length - 1;
+    if (j < i) return 0;
+    var nb = utf8CheckByte(buf[j]);
+    if (nb >= 0) {
+        if (nb > 0) self.lastNeed = nb - 1;
+        return nb;
+    }
+    if (--j < i || nb === -2) return 0;
+    nb = utf8CheckByte(buf[j]);
+    if (nb >= 0) {
+        if (nb > 0) self.lastNeed = nb - 2;
+        return nb;
+    }
+    if (--j < i || nb === -2) return 0;
+    nb = utf8CheckByte(buf[j]);
+    if (nb >= 0) {
+        if (nb > 0) {
+            if (nb === 2) nb = 0;
+            else self.lastNeed = nb - 3;
+        }
+        return nb;
+    }
+    return 0;
+}
+// Validates as many continuation bytes for a multi-byte UTF-8 character as
+// needed or are available. If we see a non-continuation byte where we expect
+// one, we "replace" the validated continuation bytes we've seen so far with
+// a single UTF-8 replacement character ('\ufffd'), to match v8's UTF-8 decoding
+// behavior. The continuation byte check is included three times in the case
+// where all of the continuation bytes for a character exist in the same buffer.
+// It is also done this way as a slight performance increase instead of using a
+// loop.
+function utf8CheckExtraBytes(self, buf, p) {
+    if ((buf[0] & 0xC0) !== 0x80) {
+        self.lastNeed = 0;
+        return '\ufffd';
+    }
+    if (self.lastNeed > 1 && buf.length > 1) {
+        if ((buf[1] & 0xC0) !== 0x80) {
+            self.lastNeed = 1;
+            return '\ufffd';
+        }
+        if (self.lastNeed > 2 && buf.length > 2) {
+            if ((buf[2] & 0xC0) !== 0x80) {
+                self.lastNeed = 2;
+                return '\ufffd';
+            }
+        }
+    }
+}
+// Attempts to complete a multi-byte UTF-8 character using bytes from a Buffer.
+function utf8FillLast(buf) {
+    var p = this.lastTotal - this.lastNeed;
+    var r = utf8CheckExtraBytes(this, buf, p);
+    if (r !== undefined) return r;
+    if (this.lastNeed <= buf.length) {
+        buf.copy(this.lastChar, p, 0, this.lastNeed);
+        return this.lastChar.toString(this.encoding, 0, this.lastTotal);
+    }
+    buf.copy(this.lastChar, p, 0, buf.length);
+    this.lastNeed -= buf.length;
+}
+// Returns all complete UTF-8 characters in a Buffer. If the Buffer ended on a
+// partial character, the character's bytes are buffered until the required
+// number of bytes are available.
+function utf8Text(buf, i) {
+    var total = utf8CheckIncomplete(this, buf, i);
+    if (!this.lastNeed) return buf.toString('utf8', i);
+    this.lastTotal = total;
+    var end = buf.length - (total - this.lastNeed);
+    buf.copy(this.lastChar, 0, end);
+    return buf.toString('utf8', i, end);
+}
+// For UTF-8, a replacement character is added when ending on a partial
+// character.
+function utf8End(buf) {
+    var r = buf && buf.length ? this.write(buf) : '';
+    if (this.lastNeed) return r + '\ufffd';
+    return r;
+}
+// UTF-16LE typically needs two bytes per character, but even if we have an even
+// number of bytes available, we need to check if we end on a leading/high
+// surrogate. In that case, we need to wait for the next two bytes in order to
+// decode the last character properly.
+function utf16Text(buf, i) {
+    if ((buf.length - i) % 2 === 0) {
+        var r = buf.toString('utf16le', i);
+        if (r) {
+            var c = r.charCodeAt(r.length - 1);
+            if (c >= 0xD800 && c <= 0xDBFF) {
+                this.lastNeed = 2;
+                this.lastTotal = 4;
+                this.lastChar[0] = buf[buf.length - 2];
+                this.lastChar[1] = buf[buf.length - 1];
+                return r.slice(0, -1);
+            }
+        }
+        return r;
+    }
+    this.lastNeed = 1;
+    this.lastTotal = 2;
+    this.lastChar[0] = buf[buf.length - 1];
+    return buf.toString('utf16le', i, buf.length - 1);
+}
+// For UTF-16LE we do not explicitly append special replacement characters if we
+// end on a partial character, we simply let v8 handle that.
+function utf16End(buf) {
+    var r = buf && buf.length ? this.write(buf) : '';
+    if (this.lastNeed) {
+        var end = this.lastTotal - this.lastNeed;
+        return r + this.lastChar.toString('utf16le', 0, end);
+    }
+    return r;
+}
+function base64Text(buf, i) {
+    var n = (buf.length - i) % 3;
+    if (n === 0) return buf.toString('base64', i);
+    this.lastNeed = 3 - n;
+    this.lastTotal = 3;
+    if (n === 1) this.lastChar[0] = buf[buf.length - 1];
+    else {
+        this.lastChar[0] = buf[buf.length - 2];
+        this.lastChar[1] = buf[buf.length - 1];
+    }
+    return buf.toString('base64', i, buf.length - n);
+}
+function base64End(buf) {
+    var r = buf && buf.length ? this.write(buf) : '';
+    if (this.lastNeed) return r + this.lastChar.toString('base64', 0, 3 - this.lastNeed);
+    return r;
+}
+// Pass bytes on through for single-byte encodings (e.g. ascii, latin1, hex)
+function simpleWrite(buf) {
+    return buf.toString(this.encoding);
+}
+function simpleEnd(buf) {
+    return buf && buf.length ? this.write(buf) : '';
+}
+
+},{"2a29807c689a070a":"eW7r9"}],"eW7r9":[function(require,module,exports,__globalThis) {
+/*! safe-buffer. MIT License. Feross Aboukhadijeh <https://feross.org/opensource> */ /* eslint-disable node/no-deprecated-api */ var buffer = require("7e0d6ecd698c3ca6");
+var Buffer = buffer.Buffer;
+// alternative to using Object.keys for old browsers
+function copyProps(src, dst) {
+    for(var key in src)dst[key] = src[key];
+}
+if (Buffer.from && Buffer.alloc && Buffer.allocUnsafe && Buffer.allocUnsafeSlow) module.exports = buffer;
+else {
+    // Copy properties from require('buffer')
+    copyProps(buffer, exports);
+    exports.Buffer = SafeBuffer;
+}
+function SafeBuffer(arg, encodingOrOffset, length) {
+    return Buffer(arg, encodingOrOffset, length);
+}
+SafeBuffer.prototype = Object.create(Buffer.prototype);
+// Copy static methods from Buffer
+copyProps(Buffer, SafeBuffer);
+SafeBuffer.from = function(arg, encodingOrOffset, length) {
+    if (typeof arg === 'number') throw new TypeError('Argument must not be a number');
+    return Buffer(arg, encodingOrOffset, length);
+};
+SafeBuffer.alloc = function(size, fill, encoding) {
+    if (typeof size !== 'number') throw new TypeError('Argument must be a number');
+    var buf = Buffer(size);
+    if (fill !== undefined) {
+        if (typeof encoding === 'string') buf.fill(fill, encoding);
+        else buf.fill(fill);
+    } else buf.fill(0);
+    return buf;
+};
+SafeBuffer.allocUnsafe = function(size) {
+    if (typeof size !== 'number') throw new TypeError('Argument must be a number');
+    return Buffer(size);
+};
+SafeBuffer.allocUnsafeSlow = function(size) {
+    if (typeof size !== 'number') throw new TypeError('Argument must be a number');
+    return buffer.SlowBuffer(size);
+};
+
+},{"7e0d6ecd698c3ca6":"fCgem"}]},[], null, "parcelRequire94c2")
 
 //# sourceMappingURL=spinal-env-viewer-plugin-dashboard-panel.c17f1417.js.map

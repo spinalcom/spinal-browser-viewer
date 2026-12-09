@@ -647,10 +647,12 @@ exports.default = {
  * You should have received a copy of the license along
  * with this file. If not, see
  * <http://resources.spinalcom.com/licenses.pdf>.
- */ exports.__esModule = true;
+ */ Object.defineProperty(exports, "__esModule", {
+    value: true
+});
 exports.REFERENCE_OBJECT_RELATION_TYPE = exports.BIM_OBJECT_RELATION_TYPE = exports.BIM_NODE_RELATION_TYPE = exports.BIM_OBJECT_VERSION_RELATION_TYPE = exports.REFERENCE_OBJECT_RELATION_NAME = exports.BIM_OBJECT_VERSION_RELATION_NAME = exports.BIM_OBJECT_RELATION_NAME = exports.BIM_NODE_RELATION_NAME = exports.BIM_CONTEXT_RELATION_TYPE = exports.BIM_CONTEXT_RELATION_NAME = exports.BIM_OBJECT_TYPE = exports.PART_RELATION_TYPE = exports.SCENE_RELATION_TYPE = exports.PART_RELATION_NAME = exports.SCENE_TYPE = exports.SCENE_RELATION_NAME = void 0;
-var spinal_env_viewer_graph_service_1 = require("44f946b368e03b14");
-var constants_js_1 = require("3c0117970d993dce");
+const spinal_env_viewer_graph_service_1 = require("44f946b368e03b14");
+const constants_js_1 = require("3c0117970d993dce");
 exports.SCENE_RELATION_NAME = 'hasScene';
 exports.SCENE_TYPE = "scene";
 exports.PART_RELATION_NAME = 'hasParts';
@@ -852,10 +854,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("ea2a51db771c1536").render;
     script.staticRenderFns = require("ea2a51db771c1536").staticRenderFns;
-    script._scopeId = "data-v-dcc430";
+    script._scopeId = "data-v-bff410";
     script.__cssModules = require("911a671472c98f0f").default;
     require("2594acb2a852a3ae").default(script);
-    script.__scopeId = 'data-v-dcc430';
+    script.__scopeId = 'data-v-bff410';
     script.__file = "createContext.vue";
 };
 initialize();
@@ -991,10 +993,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("1c7ec9cef2a50075").render;
     script.staticRenderFns = require("1c7ec9cef2a50075").staticRenderFns;
-    script._scopeId = "data-v-75f216";
+    script._scopeId = "data-v-f14e1f";
     script.__cssModules = require("226bf9777e5ee3b2").default;
     require("a4d516f8f256f942").default(script);
-    script.__scopeId = 'data-v-75f216';
+    script.__scopeId = 'data-v-f14e1f';
     script.__file = "createControlPoint.vue";
 };
 initialize();
@@ -1065,10 +1067,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("d06a8440e9003e1c").render;
     script.staticRenderFns = require("d06a8440e9003e1c").staticRenderFns;
-    script._scopeId = "data-v-23e5f0";
+    script._scopeId = "data-v-7e0ba1";
     script.__cssModules = require("1ea528785544b8df").default;
     require("525186675f1bb932").default(script);
-    script.__scopeId = 'data-v-23e5f0';
+    script.__scopeId = 'data-v-7e0ba1';
     script.__file = "controlPoints.vue";
 };
 initialize();
@@ -1739,10 +1741,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("c1c4f27b8c89466").render;
     script.staticRenderFns = require("c1c4f27b8c89466").staticRenderFns;
-    script._scopeId = "data-v-130f9a";
+    script._scopeId = "data-v-df2785";
     script.__cssModules = require("de470a4b8effae67").default;
     require("9fd67831415c6600").default(script);
-    script.__scopeId = 'data-v-130f9a';
+    script.__scopeId = 'data-v-df2785';
     script.__file = "configuration.vue";
 };
 initialize();
@@ -1847,10 +1849,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("5a08f1dae5a69e76").render;
     script.staticRenderFns = require("5a08f1dae5a69e76").staticRenderFns;
-    script._scopeId = "data-v-616857";
+    script._scopeId = "data-v-9fe95b";
     script.__cssModules = require("aa1bf42d398ff04e").default;
     require("a76c147145aa930d").default(script);
-    script.__scopeId = 'data-v-616857';
+    script.__scopeId = 'data-v-9fe95b';
     script.__file = "numberConfig.vue";
 };
 initialize();
@@ -3627,10 +3629,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("b5193516d7717b97").render;
     script.staticRenderFns = require("b5193516d7717b97").staticRenderFns;
-    script._scopeId = "data-v-bc4d9f";
+    script._scopeId = "data-v-5c1aa3";
     script.__cssModules = require("123575a0a5ee048c").default;
     require("dfb0df8d42ff73c4").default(script);
-    script.__scopeId = 'data-v-bc4d9f';
+    script.__scopeId = 'data-v-5c1aa3';
     script.__file = "booleanConfig.vue";
 };
 initialize();
@@ -3824,10 +3826,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("4ddf3f4fd87a64c4").render;
     script.staticRenderFns = require("4ddf3f4fd87a64c4").staticRenderFns;
-    script._scopeId = "data-v-fd94ef";
+    script._scopeId = "data-v-04a58b";
     script.__cssModules = require("39b712e85a80d537").default;
     require("79b2a0a006b26751").default(script);
-    script.__scopeId = 'data-v-fd94ef';
+    script.__scopeId = 'data-v-04a58b';
     script.__file = "enumConfig.vue";
 };
 initialize();
@@ -4072,10 +4074,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("1f920fb470f42ae3").render;
     script.staticRenderFns = require("1f920fb470f42ae3").staticRenderFns;
-    script._scopeId = "data-v-652415";
+    script._scopeId = "data-v-328b4b";
     script.__cssModules = require("56ed21fc20d5c4e7").default;
     require("f71b04c8f68161c6").default(script);
-    script.__scopeId = 'data-v-652415';
+    script.__scopeId = 'data-v-328b4b';
     script.__file = "linkControlPointDialog.vue";
 };
 initialize();
@@ -4850,10 +4852,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("b7caf7c3326f8962").render;
     script.staticRenderFns = require("b7caf7c3326f8962").staticRenderFns;
-    script._scopeId = "data-v-ee3830";
+    script._scopeId = "data-v-93bfee";
     script.__cssModules = require("422a24a2d1b43611").default;
     require("450f1b2ed133c683").default(script);
-    script.__scopeId = 'data-v-ee3830';
+    script.__scopeId = 'data-v-93bfee';
     script.__file = "linkTogroupTemplate.vue";
 };
 initialize();
@@ -5348,10 +5350,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("24ca93a65d97632a").render;
     script.staticRenderFns = require("24ca93a65d97632a").staticRenderFns;
-    script._scopeId = "data-v-922b09";
+    script._scopeId = "data-v-d39cfc";
     script.__cssModules = require("b4adb5bb0d56c210").default;
     require("2c4eeea0810deed8").default(script);
-    script.__scopeId = 'data-v-922b09';
+    script.__scopeId = 'data-v-d39cfc';
     script.__file = "selectGeoType.vue";
 };
 initialize();
@@ -5836,10 +5838,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("983154c142585fd0").render;
     script.staticRenderFns = require("983154c142585fd0").staticRenderFns;
-    script._scopeId = "data-v-fa3928";
+    script._scopeId = "data-v-d3fa5c";
     script.__cssModules = require("77b7e1cc4f786525").default;
     require("42a58fb9b5b38fc0").default(script);
-    script.__scopeId = 'data-v-fa3928';
+    script.__scopeId = 'data-v-d3fa5c';
     script.__file = "controlPointEdit.vue";
 };
 initialize();
@@ -5950,10 +5952,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("e0c4eaffd114d8e5").render;
     script.staticRenderFns = require("e0c4eaffd114d8e5").staticRenderFns;
-    script._scopeId = "data-v-425192";
+    script._scopeId = "data-v-7e9992";
     script.__cssModules = require("393caf86bba76c60").default;
     require("51784d02c9404db8").default(script);
-    script.__scopeId = 'data-v-425192';
+    script.__scopeId = 'data-v-7e9992';
     script.__file = "unLinkControlPointPanel.vue";
 };
 initialize();
@@ -6109,10 +6111,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("2197d627c4e45235").render;
     script.staticRenderFns = require("2197d627c4e45235").staticRenderFns;
-    script._scopeId = "data-v-bab2b5";
+    script._scopeId = "data-v-a03e5b";
     script.__cssModules = require("1bf7e10a49c8dc29").default;
     require("4a9ad9773e5c61c9").default(script);
-    script.__scopeId = 'data-v-bab2b5';
+    script.__scopeId = 'data-v-a03e5b';
     script.__file = "heatmap-container.vue";
 };
 initialize();
@@ -6221,10 +6223,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("b7ab112426355ef9").render;
     script.staticRenderFns = require("b7ab112426355ef9").staticRenderFns;
-    script._scopeId = "data-v-acd5ef";
+    script._scopeId = "data-v-7e2eae";
     script.__cssModules = require("720f20569cfe356e").default;
     require("21206b33b4eafe81").default(script);
-    script.__scopeId = 'data-v-acd5ef';
+    script.__scopeId = 'data-v-7e2eae';
     script.__file = "heatmap.vue";
 };
 initialize();

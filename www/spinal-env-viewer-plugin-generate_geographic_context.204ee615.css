@@ -1,20 +1,20 @@
-#div-level[data-v-b22d90] {
+#div-level[data-v-e5fb33] {
   display: flex;
 }
 
-#level-field[data-v-b22d90], #param-field[data-v-b22d90] {
+#level-field[data-v-e5fb33], #param-field[data-v-e5fb33] {
   margin-right: 20px;
 }
 
-.button-add-level[data-v-3e5eee] {
+.button-add-level[data-v-55e018] {
   width: 45%;
 }
 
-#launch-step[data-v-23c05d] {
+#launch-step[data-v-66e114] {
   text-align: center;
 }
 
-#progress-bar[data-v-23c05d] {
+#progress-bar[data-v-66e114] {
   height: 20px;
 }
 
@@ -26,7 +26,7 @@ div#steppers {
   box-sizing: border-box;
 }
 
-#context-name[data-v-1e9d2c] {
+#context-name[data-v-82a03d] {
   text-align: center;
 }
 /*# sourceMappingURL=spinal-env-viewer-plugin-generate_geographic_context.204ee615.css.map */

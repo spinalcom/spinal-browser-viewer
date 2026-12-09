@@ -535,7 +535,7 @@ var __exportStar = this && this.__exportStar || function(m, exports1) {
 Object.defineProperty(exports, "__esModule", {
     value: true
 });
-exports.ARCHIVE_TICKET_RELATIONS = exports.ARCHIVE_TICKET_TIMESTAMP_ATTR_SPATIAL = exports.ARCHIVE_TICKET_TIMESTAMP_ATTR_PROCESS = exports.ARCHIVE_TICKET_RELATION_TYPE = exports.ARCHIVE_TICKET_PART_TICKET_RELATION = exports.ARCHIVE_TICKET_PART_TYPE = exports.ARCHIVE_TICKET_PART_RELATION = exports.SPATIAL_ARCHIVE_TICKET_TYPE = exports.SPATIAL_ARCHIVE_TICKET_RELATION = exports.PROCESS_ARCHIVE_TICKET_TYPE = exports.PROCESS_ARCHIVE_TICKET_RELATION = exports._TICKET_PRIORITIES = exports.LOGS_EVENTS_STEPS = exports.LOG_TYPE = exports.LOG_RELATION_NAME = exports.LOG_RELATION_TYPE = exports._DEFAULT_INCIDENTS_NAME = exports.INCIDENT_TYPE = exports.INCIDENT_RELATION_NAME = exports.INCIDENT_RELATION_TYPE = exports.INCIDENT_SECTION_RELATION_NAME = exports.INCIDENT_SECTION_TYPE = exports.INCIDENT_SECTION_RELATION_TYPE = exports._DEFAULT_STEPS = exports._ARCHIVED_STEP = exports.DEFAULT_STEPS = exports.ARCHIVED_STEP = exports.STEP_TYPE = exports.STEP_RELATION_NAME = exports.STEP_RELATION_TYPE = exports._PROCESS_TYPE = exports.PROCESS_RELATION_NAME = exports.PROCESS_RELATION_TYPE = exports.ALARM_RELATION_NAME = exports.TICKET_ATTRIBUTE_OCCURENCE_NAME = exports.TIKET_TYPE = exports.TICKET_RELATION_NAME = exports.TICKET_RELATION_TYPE = exports.TICKET_CONTEXT_SUBTYPE_LIST = exports.TICKET_CONTEXT_TYPE = exports.GEO_TYPES = void 0;
+exports.ARCHIVE_TICKET_RELATIONS = exports.ARCHIVE_TICKET_TIMESTAMP_ATTR_SPATIAL = exports.ARCHIVE_TICKET_TIMESTAMP_ATTR_PROCESS = exports.ARCHIVE_TICKET_RELATION_TYPE = exports.ARCHIVE_TICKET_PART_TICKET_RELATION = exports.ARCHIVE_TICKET_PART_TYPE = exports.ARCHIVE_TICKET_PART_RELATION = exports.SPATIAL_ARCHIVE_TICKET_TYPE = exports.SPATIAL_ARCHIVE_TICKET_RELATION = exports.PROCESS_ARCHIVE_TICKET_TYPE = exports.PROCESS_ARCHIVE_TICKET_RELATION = exports._TICKET_PRIORITIES = exports.LOGS_EVENTS_STEPS = exports.LOG_TYPE = exports.LOG_RELATION_NAME = exports.LOG_RELATION_TYPE = exports._DEFAULT_INCIDENTS_NAME = exports.INCIDENT_TYPE = exports.INCIDENT_RELATION_NAME = exports.INCIDENT_RELATION_TYPE = exports.INCIDENT_SECTION_RELATION_NAME = exports.INCIDENT_SECTION_TYPE = exports.INCIDENT_SECTION_RELATION_TYPE = exports._DEFAULT_STEPS = exports._ARCHIVED_STEP = exports.DEFAULT_STEPS = exports.ARCHIVED_STEP = exports.STEP_TYPE = exports.STEP_RELATION_NAME = exports.STEP_RELATION_TYPE = exports._PROCESS_TYPE = exports.PROCESS_RELATION_NAME = exports.PROCESS_RELATION_TYPE = exports.TICKET_ATTRIBUTE_CATEGORY_NAME = exports.ALARM_RELATION_NAME = exports.TICKET_ATTRIBUTE_OCCURENCE_NAME = exports.TIKET_TYPE = exports.TICKET_RELATION_NAME = exports.TICKET_RELATION_TYPE = exports.TICKET_CONTEXT_SUBTYPE_LIST = exports.TICKET_CONTEXT_TYPE = exports.GEO_TYPES = void 0;
 /*
  * Copyright 2019 SpinalCom - www.spinalcom.com
  *
@@ -580,6 +580,7 @@ exports.TICKET_RELATION_NAME = OLD_CONSTANTS.SPINAL_TICKET_SERVICE_TICKET_RELATI
 exports.TIKET_TYPE = OLD_CONSTANTS.SPINAL_TICKET_SERVICE_TICKET_TYPE;
 exports.TICKET_ATTRIBUTE_OCCURENCE_NAME = 'Occurrence number';
 exports.ALARM_RELATION_NAME = 'hasAlarm';
+exports.TICKET_ATTRIBUTE_CATEGORY_NAME = 'default';
 /////////////////////////////////////////
 /////////////// PROCESS /////////////////
 exports.PROCESS_RELATION_TYPE = OLD_CONSTANTS.SPINAL_TICKET_SERVICE_PROCESS_RELATION_TYPE; // CONTEXT_TO_PROCESS_RELATION_TYPE
@@ -704,9 +705,9 @@ exports.SPINAL_TICKET_SERVICE_STEP_RELATION_NAME = 'SpinalSystemServiceTicketHas
 // export const STEP_RELATION_NAME: string = SPINAL_TICKET_SERVICE_STEP_RELATION_NAME; // PROCESS_TO_STEP_RELATION_NAME
 // export const STEP_TYPE: string = SPINAL_TICKET_SERVICE_STEP_TYPE;
 exports.ARCHIVED_STEP = {
-    name: "Archived",
+    name: 'Archived',
     order: -1,
-    color: "#FF0000"
+    color: '#FF0000'
 };
 exports.DEFAULT_STEPS = [
     {
@@ -761,25 +762,25 @@ var LOGS_EVENTS;
     LOGS_EVENTS[LOGS_EVENTS["move"] = 6] = "move";
 })(LOGS_EVENTS = exports.LOGS_EVENTS || (exports.LOGS_EVENTS = {}));
 exports.EVENTS_TO_LOG = Object.freeze({
-    1: "creation",
-    2: "moveToNext",
-    3: "moveToPrevious",
-    4: "archived",
-    5: "unarchive",
-    6: "move"
+    [LOGS_EVENTS.creation]: 'creation',
+    [LOGS_EVENTS.moveToNext]: 'moveToNext',
+    [LOGS_EVENTS.moveToPrevious]: 'moveToPrevious',
+    [LOGS_EVENTS.archived]: 'archived',
+    [LOGS_EVENTS.unarchive]: 'unarchive',
+    [LOGS_EVENTS.move]: 'move'
 });
 exports.LOG_RELATION_TYPE = exports.SPINAL_TICKET_SERVICE_LOG_RELATION_TYPE;
 exports.LOG_RELATION_NAME = exports.SPINAL_TICKET_SERVICE_LOG_RELATION_NAME;
 exports.LOG_TYPE = exports.SERVICE_LOG_TYPE;
 exports.LOGS_EVENTS_STEPS = LOGS_EVENTS;
 exports.LOGS_EVENTS_STRING = [
-    "none",
-    "creation",
-    "moveToNext",
-    "moveToPrevious",
-    "archived",
-    "unarchive",
-    "move"
+    'none',
+    'creation',
+    'moveToNext',
+    'moveToPrevious',
+    'archived',
+    'unarchive',
+    'move'
 ];
 /////////////////////////////////////////
 /////////////// Target /////////////////
@@ -2026,10 +2027,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("d836a3dc34c0d030").render;
     script.staticRenderFns = require("d836a3dc34c0d030").staticRenderFns;
-    script._scopeId = "data-v-064a8c";
+    script._scopeId = "data-v-b58fc6";
     script.__cssModules = require("37f8e31a14bafb62").default;
     require("63aa0a5dea5ddb00").default(script);
-    script.__scopeId = 'data-v-064a8c';
+    script.__scopeId = 'data-v-b58fc6';
     script.__file = "createContextDialog.vue";
 };
 initialize();
@@ -2141,10 +2142,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("fbf48d88ca670da1").render;
     script.staticRenderFns = require("fbf48d88ca670da1").staticRenderFns;
-    script._scopeId = "data-v-8b323a";
+    script._scopeId = "data-v-35f858";
     script.__cssModules = require("13fe14883e1fef94").default;
     require("9a7b7b51be1f170f").default(script);
-    script.__scopeId = 'data-v-8b323a';
+    script.__scopeId = 'data-v-35f858';
     script.__file = "sortable-list.vue";
 };
 initialize();
@@ -2203,10 +2204,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("ee825984db4399a6").render;
     script.staticRenderFns = require("ee825984db4399a6").staticRenderFns;
-    script._scopeId = "data-v-4031aa";
+    script._scopeId = "data-v-e46a23";
     script.__cssModules = require("760e3e23d88ca595").default;
     require("b97cff2841900a4b").default(script);
-    script.__scopeId = 'data-v-4031aa';
+    script.__scopeId = 'data-v-e46a23';
     script.__file = "popover.vue";
 };
 initialize();
@@ -2622,10 +2623,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("7d4b323774cff46e").render;
     script.staticRenderFns = require("7d4b323774cff46e").staticRenderFns;
-    script._scopeId = "data-v-5498f7";
+    script._scopeId = "data-v-3e57c1";
     script.__cssModules = require("c687d9d6b7466d02").default;
     require("d0836959917586b9").default(script);
-    script.__scopeId = 'data-v-5498f7';
+    script.__scopeId = 'data-v-3e57c1';
     script.__file = "createProcessDialog.vue";
 };
 initialize();
@@ -2776,10 +2777,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("90e36e69e10b6f8a").render;
     script.staticRenderFns = require("90e36e69e10b6f8a").staticRenderFns;
-    script._scopeId = "data-v-7dda72";
+    script._scopeId = "data-v-8d21d5";
     script.__cssModules = require("49708d7946b8d98").default;
     require("c7cd1b6a91790da7").default(script);
-    script.__scopeId = 'data-v-7dda72';
+    script.__scopeId = 'data-v-8d21d5';
     script.__file = "createStepDialog.vue";
 };
 initialize();
@@ -3042,10 +3043,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("2a9a142d6cb891fa").render;
     script.staticRenderFns = require("2a9a142d6cb891fa").staticRenderFns;
-    script._scopeId = "data-v-2c57fe";
+    script._scopeId = "data-v-6ab6b4";
     script.__cssModules = require("7be61592bcdfe25d").default;
     require("5d93fc935e3f9787").default(script);
-    script.__scopeId = 'data-v-2c57fe';
+    script.__scopeId = 'data-v-6ab6b4';
     script.__file = "createTicket.vue";
 };
 initialize();
@@ -3193,10 +3194,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("32af7a28fa65dbc").render;
     script.staticRenderFns = require("32af7a28fa65dbc").staticRenderFns;
-    script._scopeId = "data-v-4d609e";
+    script._scopeId = "data-v-7b96e7";
     script.__cssModules = require("b804daa960246aa7").default;
     require("c8dd0f5c980dbade").default(script);
-    script.__scopeId = 'data-v-4d609e';
+    script.__scopeId = 'data-v-7b96e7';
     script.__file = "attachment.vue";
 };
 initialize();
@@ -3568,10 +3569,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("fff3494e17408c36").render;
     script.staticRenderFns = require("fff3494e17408c36").staticRenderFns;
-    script._scopeId = "data-v-e9f19b";
+    script._scopeId = "data-v-fad461";
     script.__cssModules = require("45d66c9f784c0393").default;
     require("58b0fd2d0d08ca1a").default(script);
-    script.__scopeId = 'data-v-e9f19b';
+    script.__scopeId = 'data-v-fad461';
     script.__file = "selectProcessDialog.vue";
 };
 initialize();
@@ -3779,10 +3780,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("2b08c376d05d1b63").render;
     script.staticRenderFns = require("2b08c376d05d1b63").staticRenderFns;
-    script._scopeId = "data-v-d3ae08";
+    script._scopeId = "data-v-80dbb6";
     script.__cssModules = require("6102d4c68b0ec87e").default;
     require("980cbab45a6f82ae").default(script);
-    script.__scopeId = 'data-v-d3ae08';
+    script.__scopeId = 'data-v-80dbb6';
     script.__file = "selectProcess.vue";
 };
 initialize();
@@ -3842,10 +3843,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("3f373969f3c4e449").render;
     script.staticRenderFns = require("3f373969f3c4e449").staticRenderFns;
-    script._scopeId = "data-v-47d846";
+    script._scopeId = "data-v-b17fc6";
     script.__cssModules = require("269f43c875d733f1").default;
     require("deed5c0e56ce1834").default(script);
-    script.__scopeId = 'data-v-47d846';
+    script.__scopeId = 'data-v-b17fc6';
     script.__file = "linkerTemplate.vue";
 };
 initialize();
@@ -4034,10 +4035,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("f135a6e79fc69328").render;
     script.staticRenderFns = require("f135a6e79fc69328").staticRenderFns;
-    script._scopeId = "data-v-65b47a";
+    script._scopeId = "data-v-268582";
     script.__cssModules = require("7afe6bbff0d12208").default;
     require("723f4a2f178fd8d").default(script);
-    script.__scopeId = 'data-v-65b47a';
+    script.__scopeId = 'data-v-268582';
     script.__file = "tickets.vue";
 };
 initialize();
@@ -4590,9 +4591,9 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("7c090ac03f1172ab").render;
     script.staticRenderFns = require("7c090ac03f1172ab").staticRenderFns;
-    script._scopeId = "data-v-5534fb";
+    script._scopeId = "data-v-6cb172";
     require("a04b81f91a386088").default(script);
-    script.__scopeId = 'data-v-5534fb';
+    script.__scopeId = 'data-v-6cb172';
     script.__file = "createCommonIncidentDialog.vue";
 };
 initialize();
@@ -4749,9 +4750,9 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("4bad814cd7478395").render;
     script.staticRenderFns = require("4bad814cd7478395").staticRenderFns;
-    script._scopeId = "data-v-27e231";
+    script._scopeId = "data-v-7f7633";
     require("2ff6b6e4780659e1").default(script);
-    script.__scopeId = 'data-v-27e231';
+    script.__scopeId = 'data-v-7f7633';
     script.__file = "confirmDialog.vue";
 };
 initialize();
@@ -4923,10 +4924,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("33ca3de3f0b78fa6").render;
     script.staticRenderFns = require("33ca3de3f0b78fa6").staticRenderFns;
-    script._scopeId = "data-v-7d0f30";
+    script._scopeId = "data-v-a29507";
     script.__cssModules = require("164364fc4e972210").default;
     require("8c153075a9921c7b").default(script);
-    script.__scopeId = 'data-v-7d0f30';
+    script.__scopeId = 'data-v-a29507';
     script.__file = "ticketManager.vue";
 };
 initialize();
@@ -5148,10 +5149,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("21fc7ed871838a40").render;
     script.staticRenderFns = require("21fc7ed871838a40").staticRenderFns;
-    script._scopeId = "data-v-d0d342";
+    script._scopeId = "data-v-787cdc";
     script.__cssModules = require("6b2391558e1fd5fe").default;
     require("8827f89ab071d040").default(script);
-    script.__scopeId = 'data-v-d0d342';
+    script.__scopeId = 'data-v-787cdc';
     script.__file = "listItem.vue";
 };
 initialize();
@@ -5327,10 +5328,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("77f58d716a2be9ff").render;
     script.staticRenderFns = require("77f58d716a2be9ff").staticRenderFns;
-    script._scopeId = "data-v-36ef1a";
+    script._scopeId = "data-v-06fd2d";
     script.__cssModules = require("66789ab74fc1e3be").default;
     require("d87bf35bc4a1bc05").default(script);
-    script.__scopeId = 'data-v-36ef1a';
+    script.__scopeId = 'data-v-06fd2d';
     script.__file = "ticketDetailPanel.vue";
 };
 initialize();
@@ -5503,10 +5504,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("69e34190bc6f882f").render;
     script.staticRenderFns = require("69e34190bc6f882f").staticRenderFns;
-    script._scopeId = "data-v-0e55e8";
+    script._scopeId = "data-v-e65fef";
     script.__cssModules = require("a6f3498e43a5c761").default;
     require("2f5f283f7ca69a1c").default(script);
-    script.__scopeId = 'data-v-0e55e8';
+    script.__scopeId = 'data-v-e65fef';
     script.__file = "logsTemplate.vue";
 };
 initialize();
@@ -5542,10 +5543,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("9e83154f6a351c5e").render;
     script.staticRenderFns = require("9e83154f6a351c5e").staticRenderFns;
-    script._scopeId = "data-v-b5be47";
+    script._scopeId = "data-v-003b8f";
     script.__cssModules = require("4ee95ee082b4da19").default;
     require("27cf93e5c6f22942").default(script);
-    script.__scopeId = 'data-v-b5be47';
+    script.__scopeId = 'data-v-003b8f';
     script.__file = "log.vue";
 };
 initialize();
@@ -5948,10 +5949,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("7ef26c3c921fa345").render;
     script.staticRenderFns = require("7ef26c3c921fa345").staticRenderFns;
-    script._scopeId = "data-v-a4f6b3";
+    script._scopeId = "data-v-523a2f";
     script.__cssModules = require("ff2e9f09d31e01b1").default;
     require("804fe3fdf9254fc").default(script);
-    script.__scopeId = 'data-v-a4f6b3';
+    script.__scopeId = 'data-v-523a2f';
     script.__file = "manageTicketPanel.vue";
 };
 initialize();
@@ -6651,6 +6652,329 @@ exports.default = new BimObjectManagerService();
 },{}],"jhUEF":[function(require,module,exports,__globalThis) {
 "use strict";
 
-},{}]},[], null, "parcelRequire94c2")
+},{}],"3vmkr":[function(require,module,exports,__globalThis) {
+// Copyright Joyent, Inc. and other Node contributors.
+//
+// Permission is hereby granted, free of charge, to any person obtaining a
+// copy of this software and associated documentation files (the
+// "Software"), to deal in the Software without restriction, including
+// without limitation the rights to use, copy, modify, merge, publish,
+// distribute, sublicense, and/or sell copies of the Software, and to permit
+// persons to whom the Software is furnished to do so, subject to the
+// following conditions:
+//
+// The above copyright notice and this permission notice shall be included
+// in all copies or substantial portions of the Software.
+//
+// THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
+// OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+// MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN
+// NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM,
+// DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR
+// OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE
+// USE OR OTHER DEALINGS IN THE SOFTWARE.
+'use strict';
+/*<replacement>*/ var Buffer = require("2a29807c689a070a").Buffer;
+/*</replacement>*/ var isEncoding = Buffer.isEncoding || function(encoding) {
+    encoding = '' + encoding;
+    switch(encoding && encoding.toLowerCase()){
+        case 'hex':
+        case 'utf8':
+        case 'utf-8':
+        case 'ascii':
+        case 'binary':
+        case 'base64':
+        case 'ucs2':
+        case 'ucs-2':
+        case 'utf16le':
+        case 'utf-16le':
+        case 'raw':
+            return true;
+        default:
+            return false;
+    }
+};
+function _normalizeEncoding(enc) {
+    if (!enc) return 'utf8';
+    var retried;
+    while(true)switch(enc){
+        case 'utf8':
+        case 'utf-8':
+            return 'utf8';
+        case 'ucs2':
+        case 'ucs-2':
+        case 'utf16le':
+        case 'utf-16le':
+            return 'utf16le';
+        case 'latin1':
+        case 'binary':
+            return 'latin1';
+        case 'base64':
+        case 'ascii':
+        case 'hex':
+            return enc;
+        default:
+            if (retried) return; // undefined
+            enc = ('' + enc).toLowerCase();
+            retried = true;
+    }
+}
+// Do not cache `Buffer.isEncoding` when checking encoding names as some
+// modules monkey-patch it to support additional encodings
+function normalizeEncoding(enc) {
+    var nenc = _normalizeEncoding(enc);
+    if (typeof nenc !== 'string' && (Buffer.isEncoding === isEncoding || !isEncoding(enc))) throw new Error('Unknown encoding: ' + enc);
+    return nenc || enc;
+}
+// StringDecoder provides an interface for efficiently splitting a series of
+// buffers into a series of JS strings without breaking apart multi-byte
+// characters.
+exports.StringDecoder = StringDecoder;
+function StringDecoder(encoding) {
+    this.encoding = normalizeEncoding(encoding);
+    var nb;
+    switch(this.encoding){
+        case 'utf16le':
+            this.text = utf16Text;
+            this.end = utf16End;
+            nb = 4;
+            break;
+        case 'utf8':
+            this.fillLast = utf8FillLast;
+            nb = 4;
+            break;
+        case 'base64':
+            this.text = base64Text;
+            this.end = base64End;
+            nb = 3;
+            break;
+        default:
+            this.write = simpleWrite;
+            this.end = simpleEnd;
+            return;
+    }
+    this.lastNeed = 0;
+    this.lastTotal = 0;
+    this.lastChar = Buffer.allocUnsafe(nb);
+}
+StringDecoder.prototype.write = function(buf) {
+    if (buf.length === 0) return '';
+    var r;
+    var i;
+    if (this.lastNeed) {
+        r = this.fillLast(buf);
+        if (r === undefined) return '';
+        i = this.lastNeed;
+        this.lastNeed = 0;
+    } else i = 0;
+    if (i < buf.length) return r ? r + this.text(buf, i) : this.text(buf, i);
+    return r || '';
+};
+StringDecoder.prototype.end = utf8End;
+// Returns only complete characters in a Buffer
+StringDecoder.prototype.text = utf8Text;
+// Attempts to complete a partial non-UTF-8 character using bytes from a Buffer
+StringDecoder.prototype.fillLast = function(buf) {
+    if (this.lastNeed <= buf.length) {
+        buf.copy(this.lastChar, this.lastTotal - this.lastNeed, 0, this.lastNeed);
+        return this.lastChar.toString(this.encoding, 0, this.lastTotal);
+    }
+    buf.copy(this.lastChar, this.lastTotal - this.lastNeed, 0, buf.length);
+    this.lastNeed -= buf.length;
+};
+// Checks the type of a UTF-8 byte, whether it's ASCII, a leading byte, or a
+// continuation byte. If an invalid byte is detected, -2 is returned.
+function utf8CheckByte(byte) {
+    if (byte <= 0x7F) return 0;
+    else if (byte >> 5 === 0x06) return 2;
+    else if (byte >> 4 === 0x0E) return 3;
+    else if (byte >> 3 === 0x1E) return 4;
+    return byte >> 6 === 0x02 ? -1 : -2;
+}
+// Checks at most 3 bytes at the end of a Buffer in order to detect an
+// incomplete multi-byte UTF-8 character. The total number of bytes (2, 3, or 4)
+// needed to complete the UTF-8 character (if applicable) are returned.
+function utf8CheckIncomplete(self, buf, i) {
+    var j = buf.length - 1;
+    if (j < i) return 0;
+    var nb = utf8CheckByte(buf[j]);
+    if (nb >= 0) {
+        if (nb > 0) self.lastNeed = nb - 1;
+        return nb;
+    }
+    if (--j < i || nb === -2) return 0;
+    nb = utf8CheckByte(buf[j]);
+    if (nb >= 0) {
+        if (nb > 0) self.lastNeed = nb - 2;
+        return nb;
+    }
+    if (--j < i || nb === -2) return 0;
+    nb = utf8CheckByte(buf[j]);
+    if (nb >= 0) {
+        if (nb > 0) {
+            if (nb === 2) nb = 0;
+            else self.lastNeed = nb - 3;
+        }
+        return nb;
+    }
+    return 0;
+}
+// Validates as many continuation bytes for a multi-byte UTF-8 character as
+// needed or are available. If we see a non-continuation byte where we expect
+// one, we "replace" the validated continuation bytes we've seen so far with
+// a single UTF-8 replacement character ('\ufffd'), to match v8's UTF-8 decoding
+// behavior. The continuation byte check is included three times in the case
+// where all of the continuation bytes for a character exist in the same buffer.
+// It is also done this way as a slight performance increase instead of using a
+// loop.
+function utf8CheckExtraBytes(self, buf, p) {
+    if ((buf[0] & 0xC0) !== 0x80) {
+        self.lastNeed = 0;
+        return '\ufffd';
+    }
+    if (self.lastNeed > 1 && buf.length > 1) {
+        if ((buf[1] & 0xC0) !== 0x80) {
+            self.lastNeed = 1;
+            return '\ufffd';
+        }
+        if (self.lastNeed > 2 && buf.length > 2) {
+            if ((buf[2] & 0xC0) !== 0x80) {
+                self.lastNeed = 2;
+                return '\ufffd';
+            }
+        }
+    }
+}
+// Attempts to complete a multi-byte UTF-8 character using bytes from a Buffer.
+function utf8FillLast(buf) {
+    var p = this.lastTotal - this.lastNeed;
+    var r = utf8CheckExtraBytes(this, buf, p);
+    if (r !== undefined) return r;
+    if (this.lastNeed <= buf.length) {
+        buf.copy(this.lastChar, p, 0, this.lastNeed);
+        return this.lastChar.toString(this.encoding, 0, this.lastTotal);
+    }
+    buf.copy(this.lastChar, p, 0, buf.length);
+    this.lastNeed -= buf.length;
+}
+// Returns all complete UTF-8 characters in a Buffer. If the Buffer ended on a
+// partial character, the character's bytes are buffered until the required
+// number of bytes are available.
+function utf8Text(buf, i) {
+    var total = utf8CheckIncomplete(this, buf, i);
+    if (!this.lastNeed) return buf.toString('utf8', i);
+    this.lastTotal = total;
+    var end = buf.length - (total - this.lastNeed);
+    buf.copy(this.lastChar, 0, end);
+    return buf.toString('utf8', i, end);
+}
+// For UTF-8, a replacement character is added when ending on a partial
+// character.
+function utf8End(buf) {
+    var r = buf && buf.length ? this.write(buf) : '';
+    if (this.lastNeed) return r + '\ufffd';
+    return r;
+}
+// UTF-16LE typically needs two bytes per character, but even if we have an even
+// number of bytes available, we need to check if we end on a leading/high
+// surrogate. In that case, we need to wait for the next two bytes in order to
+// decode the last character properly.
+function utf16Text(buf, i) {
+    if ((buf.length - i) % 2 === 0) {
+        var r = buf.toString('utf16le', i);
+        if (r) {
+            var c = r.charCodeAt(r.length - 1);
+            if (c >= 0xD800 && c <= 0xDBFF) {
+                this.lastNeed = 2;
+                this.lastTotal = 4;
+                this.lastChar[0] = buf[buf.length - 2];
+                this.lastChar[1] = buf[buf.length - 1];
+                return r.slice(0, -1);
+            }
+        }
+        return r;
+    }
+    this.lastNeed = 1;
+    this.lastTotal = 2;
+    this.lastChar[0] = buf[buf.length - 1];
+    return buf.toString('utf16le', i, buf.length - 1);
+}
+// For UTF-16LE we do not explicitly append special replacement characters if we
+// end on a partial character, we simply let v8 handle that.
+function utf16End(buf) {
+    var r = buf && buf.length ? this.write(buf) : '';
+    if (this.lastNeed) {
+        var end = this.lastTotal - this.lastNeed;
+        return r + this.lastChar.toString('utf16le', 0, end);
+    }
+    return r;
+}
+function base64Text(buf, i) {
+    var n = (buf.length - i) % 3;
+    if (n === 0) return buf.toString('base64', i);
+    this.lastNeed = 3 - n;
+    this.lastTotal = 3;
+    if (n === 1) this.lastChar[0] = buf[buf.length - 1];
+    else {
+        this.lastChar[0] = buf[buf.length - 2];
+        this.lastChar[1] = buf[buf.length - 1];
+    }
+    return buf.toString('base64', i, buf.length - n);
+}
+function base64End(buf) {
+    var r = buf && buf.length ? this.write(buf) : '';
+    if (this.lastNeed) return r + this.lastChar.toString('base64', 0, 3 - this.lastNeed);
+    return r;
+}
+// Pass bytes on through for single-byte encodings (e.g. ascii, latin1, hex)
+function simpleWrite(buf) {
+    return buf.toString(this.encoding);
+}
+function simpleEnd(buf) {
+    return buf && buf.length ? this.write(buf) : '';
+}
+
+},{"2a29807c689a070a":"eW7r9"}],"eW7r9":[function(require,module,exports,__globalThis) {
+/*! safe-buffer. MIT License. Feross Aboukhadijeh <https://feross.org/opensource> */ /* eslint-disable node/no-deprecated-api */ var buffer = require("7e0d6ecd698c3ca6");
+var Buffer = buffer.Buffer;
+// alternative to using Object.keys for old browsers
+function copyProps(src, dst) {
+    for(var key in src)dst[key] = src[key];
+}
+if (Buffer.from && Buffer.alloc && Buffer.allocUnsafe && Buffer.allocUnsafeSlow) module.exports = buffer;
+else {
+    // Copy properties from require('buffer')
+    copyProps(buffer, exports);
+    exports.Buffer = SafeBuffer;
+}
+function SafeBuffer(arg, encodingOrOffset, length) {
+    return Buffer(arg, encodingOrOffset, length);
+}
+SafeBuffer.prototype = Object.create(Buffer.prototype);
+// Copy static methods from Buffer
+copyProps(Buffer, SafeBuffer);
+SafeBuffer.from = function(arg, encodingOrOffset, length) {
+    if (typeof arg === 'number') throw new TypeError('Argument must not be a number');
+    return Buffer(arg, encodingOrOffset, length);
+};
+SafeBuffer.alloc = function(size, fill, encoding) {
+    if (typeof size !== 'number') throw new TypeError('Argument must be a number');
+    var buf = Buffer(size);
+    if (fill !== undefined) {
+        if (typeof encoding === 'string') buf.fill(fill, encoding);
+        else buf.fill(fill);
+    } else buf.fill(0);
+    return buf;
+};
+SafeBuffer.allocUnsafe = function(size) {
+    if (typeof size !== 'number') throw new TypeError('Argument must be a number');
+    return Buffer(size);
+};
+SafeBuffer.allocUnsafeSlow = function(size) {
+    if (typeof size !== 'number') throw new TypeError('Argument must be a number');
+    return buffer.SlowBuffer(size);
+};
+
+},{"7e0d6ecd698c3ca6":"fCgem"}]},[], null, "parcelRequire94c2")
 
 //# sourceMappingURL=spinal-env-viewer-plugin-ticket.3d655dba.js.map

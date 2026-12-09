@@ -264,9 +264,9 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("4000ee518605746a").render;
     script.staticRenderFns = require("4000ee518605746a").staticRenderFns;
-    script._scopeId = "data-v-d249e5";
+    script._scopeId = "data-v-5e1191";
     require("19ba109dfb6c9c82").default(script);
-    script.__scopeId = 'data-v-d249e5';
+    script.__scopeId = 'data-v-5e1191';
     script.__file = "dialog.vue";
 };
 initialize();
@@ -413,9 +413,9 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("dca1f72470943cb0").render;
     script.staticRenderFns = require("dca1f72470943cb0").staticRenderFns;
-    script._scopeId = "data-v-19a3e2";
+    script._scopeId = "data-v-ea67f7";
     require("85f2f4022567a079").default(script);
-    script.__scopeId = 'data-v-19a3e2';
+    script.__scopeId = 'data-v-ea67f7';
     script.__file = "addChildDialog.vue";
 };
 initialize();
@@ -623,9 +623,9 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("ed02b270f0594de9").render;
     script.staticRenderFns = require("ed02b270f0594de9").staticRenderFns;
-    script._scopeId = "data-v-2dab3b";
+    script._scopeId = "data-v-d340bf";
     require("680dd8623588b106").default(script);
-    script.__scopeId = 'data-v-2dab3b';
+    script.__scopeId = 'data-v-d340bf';
     script.__file = "notification.vue";
 };
 initialize();

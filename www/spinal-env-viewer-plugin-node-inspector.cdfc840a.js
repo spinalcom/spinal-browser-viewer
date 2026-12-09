@@ -427,10 +427,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("1c34bb601c14db2e").render;
     script.staticRenderFns = require("1c34bb601c14db2e").staticRenderFns;
-    script._scopeId = "data-v-b8b03a";
+    script._scopeId = "data-v-11157f";
     script.__cssModules = require("86cb022f1af5adb9").default;
     require("4a6a41709bbb4ccf").default(script);
-    script.__scopeId = 'data-v-b8b03a';
+    script.__scopeId = 'data-v-11157f';
     script.__file = "node-inspector-modal.vue";
 };
 initialize();

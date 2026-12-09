@@ -173,7 +173,7 @@ var global = arguments[3];
             return t.d(n, "a", n), n;
         }, t.o = function(e, t) {
             return Object.prototype.hasOwnProperty.call(e, t);
-        }, t.p = "", t(t.s = 60);
+        }, t.p = "", t(t.s = 59);
     }([
         function(e, t) {
             function n(e, t) {
@@ -282,7 +282,7 @@ var global = arguments[3];
             }
             var c = "undefined" != typeof document;
             if ("undefined" != typeof DEBUG && DEBUG && !c) throw new Error("vue-style-loader cannot be used in a non-browser environment. Use { target: 'node' } in your Webpack config to indicate a server-rendering environment.");
-            var l = n(64), u = {}, f = c && (document.head || document.getElementsByTagName("head")[0]), d = null, h = 0, p = !1, v = function() {}, g = null, b = "data-vue-ssr-id", x = "undefined" != typeof navigator && /msie [6-9]\b/.test(navigator.userAgent.toLowerCase());
+            var l = n(63), u = {}, f = c && (document.head || document.getElementsByTagName("head")[0]), d = null, h = 0, p = !1, v = function() {}, g = null, b = "data-vue-ssr-id", x = "undefined" != typeof navigator && /msie [6-9]\b/.test(navigator.userAgent.toLowerCase());
             e.exports = function(e, t, n, i) {
                 p = n, g = i || {};
                 var o = l(e, t);
@@ -352,7 +352,7 @@ var global = arguments[3];
             Object.defineProperty(t, "__esModule", {
                 value: !0
             });
-            var i = n(65), o = function(e) {
+            var i = n(64), o = function(e) {
                 return e && e.__esModule ? e : {
                     default: e
                 };
@@ -422,7 +422,7 @@ var global = arguments[3];
         function(e, t, n) {
             "use strict";
             function r(e) {
-                c || n(66);
+                c || n(65);
             }
             Object.defineProperty(t, "__esModule", {
                 value: !0
@@ -433,7 +433,7 @@ var global = arguments[3];
                     return i[e];
                 });
             }(a);
-            var s = n(68), c = !1, l = n(2), u = r, f = l(o.a, s.a, !1, u, null, null);
+            var s = n(67), c = !1, l = n(2), u = r, f = l(o.a, s.a, !1, u, null, null);
             f.options.__file = "src/components/common/EditableInput.vue", t.default = f.exports;
         },
         function(e, t) {
@@ -443,7 +443,7 @@ var global = arguments[3];
             };
         },
         function(e, t, n) {
-            var r = n(8), i = n(18);
+            var r = n(8), i = n(16);
             e.exports = n(9) ? function(e, t, n) {
                 return r.f(e, t, i(1, n));
             } : function(e, t, n) {
@@ -451,7 +451,7 @@ var global = arguments[3];
             };
         },
         function(e, t, n) {
-            var r = n(16), i = n(42), o = n(25), a = Object.defineProperty;
+            var r = n(13), i = n(42), o = n(25), a = Object.defineProperty;
             t.f = n(9) ? Object.defineProperty : function(e, t, n) {
                 if (r(e), t = o(t, !0), r(n), i) try {
                     return a(e, t, n);
@@ -461,7 +461,7 @@ var global = arguments[3];
             };
         },
         function(e, t, n) {
-            e.exports = !n(17)(function() {
+            e.exports = !n(15)(function() {
                 return 7 != Object.defineProperty({}, "a", {
                     get: function() {
                         return 7;
@@ -470,21 +470,16 @@ var global = arguments[3];
             });
         },
         function(e, t, n) {
-            var r = n(90), i = n(24);
+            var r = n(89), i = n(22);
             e.exports = function(e) {
                 return r(i(e));
             };
         },
         function(e, t, n) {
-            var r = n(29)("wks"), i = n(19), o = n(4).Symbol, a = "function" == typeof o;
+            var r = n(29)("wks"), i = n(17), o = n(4).Symbol, a = "function" == typeof o;
             (e.exports = function(e) {
                 return r[e] || (r[e] = a && o[e] || (a ? o : i)("Symbol." + e));
             }).store = r;
-        },
-        function(e, t) {
-            e.exports = function(e) {
-                return "object" == typeof e ? null !== e : "function" == typeof e;
-            };
         },
         function(e, t, n) {
             "use strict";
@@ -494,7 +489,7 @@ var global = arguments[3];
             Object.defineProperty(t, "__esModule", {
                 value: !0
             });
-            var i = n(51), o = n.n(i);
+            var i = n(50), o = n.n(i);
             for(var a in i)"default" !== a && function(e) {
                 n.d(t, e, function() {
                     return i[e];
@@ -503,20 +498,16 @@ var global = arguments[3];
             var s = n(113), c = !1, l = n(2), u = r, f = l(o.a, s.a, !1, u, null, null);
             f.options.__file = "src/components/common/Hue.vue", t.default = f.exports;
         },
-        function(e, t) {
-            e.exports = !0;
-        },
-        function(e, t) {
-            var n = e.exports = {
-                version: "2.6.11"
-            };
-            "number" == typeof __e && (__e = n);
-        },
         function(e, t, n) {
-            var r = n(12);
+            var r = n(14);
             e.exports = function(e) {
                 if (!r(e)) throw TypeError(e + " is not an object!");
                 return e;
+            };
+        },
+        function(e, t) {
+            e.exports = function(e) {
+                return "object" == typeof e ? null !== e : "function" == typeof e;
             };
         },
         function(e, t) {
@@ -552,7 +543,7 @@ var global = arguments[3];
             Object.defineProperty(t, "__esModule", {
                 value: !0
             });
-            var i = n(54), o = n.n(i);
+            var i = n(53), o = n.n(i);
             for(var a in i)"default" !== a && function(e) {
                 n.d(t, e, function() {
                     return i[e];
@@ -569,7 +560,7 @@ var global = arguments[3];
             Object.defineProperty(t, "__esModule", {
                 value: !0
             });
-            var i = n(55), o = n.n(i);
+            var i = n(54), o = n.n(i);
             for(var a in i)"default" !== a && function(e) {
                 n.d(t, e, function() {
                     return i[e];
@@ -586,7 +577,7 @@ var global = arguments[3];
             Object.defineProperty(t, "__esModule", {
                 value: !0
             });
-            var i = n(56), o = n.n(i);
+            var i = n(55), o = n.n(i);
             for(var a in i)"default" !== a && function(e) {
                 n.d(t, e, function() {
                     return i[e];
@@ -607,8 +598,17 @@ var global = arguments[3];
                 return e;
             };
         },
+        function(e, t) {
+            e.exports = !0;
+        },
+        function(e, t) {
+            var n = e.exports = {
+                version: "2.5.1"
+            };
+            "number" == typeof __e && (__e = n);
+        },
         function(e, t, n) {
-            var r = n(12);
+            var r = n(14);
             e.exports = function(e, t) {
                 if (!r(e)) return e;
                 var n, i;
@@ -628,20 +628,16 @@ var global = arguments[3];
             };
         },
         function(e, t, n) {
-            var r = n(29)("keys"), i = n(19);
+            var r = n(29)("keys"), i = n(17);
             e.exports = function(e) {
                 return r[e] || (r[e] = i(e));
             };
         },
         function(e, t, n) {
-            var r = n(15), i = n(4), o = i["__core-js_shared__"] || (i["__core-js_shared__"] = {});
-            (e.exports = function(e, t) {
-                return o[e] || (o[e] = void 0 !== t ? t : {});
-            })("versions", []).push({
-                version: r.version,
-                mode: n(14) ? "pure" : "global",
-                copyright: "\xa9 2019 Denis Pushkarev (zloirock.ru)"
-            });
+            var r = n(4), i = r["__core-js_shared__"] || (r["__core-js_shared__"] = {});
+            e.exports = function(e) {
+                return i[e] || (i[e] = {});
+            };
         },
         function(e, t) {
             e.exports = "constructor,hasOwnProperty,isPrototypeOf,propertyIsEnumerable,toLocaleString,toString,valueOf".split(",");
@@ -659,7 +655,7 @@ var global = arguments[3];
             t.f = n(11);
         },
         function(e, t, n) {
-            var r = n(4), i = n(15), o = n(14), a = n(32), s = n(8).f;
+            var r = n(4), i = n(24), o = n(23), a = n(32), s = n(8).f;
             e.exports = function(e) {
                 var t = i.Symbol || (i.Symbol = o ? {} : r.Symbol || {});
                 "_" == e.charAt(0) || e in t || s(t, e, {
@@ -910,7 +906,7 @@ var global = arguments[3];
             Object.defineProperty(t, "__esModule", {
                 value: !0
             });
-            var i = n(81), o = r(i), a = n(3), s = r(a), c = n(13), l = r(c);
+            var i = n(80), o = r(i), a = n(3), s = r(a), c = n(12), l = r(c);
             t.default = {
                 name: "Slider",
                 mixins: [
@@ -979,13 +975,13 @@ var global = arguments[3];
         },
         function(e, t, n) {
             "use strict";
-            var r = n(14), i = n(41), o = n(44), a = n(7), s = n(26), c = n(88), l = n(31), u = n(95), f = n(11)("iterator"), d = !([].keys && "next" in [].keys()), h = function() {
+            var r = n(23), i = n(41), o = n(44), a = n(7), s = n(6), c = n(26), l = n(87), u = n(31), f = n(94), d = n(11)("iterator"), h = !([].keys && "next" in [].keys()), p = function() {
                 return this;
             };
-            e.exports = function(e, t, n, p, v, g, b) {
-                c(n, t, p);
-                var x, m, _, w = function(e) {
-                    if (!d && e in F) return F[e];
+            e.exports = function(e, t, n, v, g, b, x) {
+                l(n, t, v);
+                var m, _, w, y = function(e) {
+                    if (!h && e in S) return S[e];
                     switch(e){
                         case "keys":
                         case "values":
@@ -996,25 +992,25 @@ var global = arguments[3];
                     return function() {
                         return new n(this, e);
                     };
-                }, y = t + " Iterator", C = "values" == v, k = !1, F = e.prototype, S = F[f] || F["@@iterator"] || v && F[v], A = S || w(v), O = v ? C ? w("entries") : A : void 0, E = "Array" == t ? F.entries || S : S;
-                if (E && (_ = u(E.call(new e))) !== Object.prototype && _.next && (l(_, y, !0), r || "function" == typeof _[f] || a(_, f, h)), C && S && "values" !== S.name && (k = !0, A = function() {
-                    return S.call(this);
-                }), r && !b || !d && !k && F[f] || a(F, f, A), s[t] = A, s[y] = h, v) {
-                    if (x = {
-                        values: C ? A : w("values"),
-                        keys: g ? A : w("keys"),
+                }, C = t + " Iterator", k = "values" == g, F = !1, S = e.prototype, A = S[d] || S["@@iterator"] || g && S[g], E = A || y(g), O = g ? k ? y("entries") : E : void 0, M = "Array" == t ? S.entries || A : A;
+                if (M && (w = f(M.call(new e))) !== Object.prototype && w.next && (u(w, C, !0), r || s(w, d) || a(w, d, p)), k && A && "values" !== A.name && (F = !0, E = function() {
+                    return A.call(this);
+                }), r && !x || !h && !F && S[d] || a(S, d, E), c[t] = E, c[C] = p, g) {
+                    if (m = {
+                        values: k ? E : y("values"),
+                        keys: b ? E : y("keys"),
                         entries: O
-                    }, b) for(m in x)m in F || o(F, m, x[m]);
-                    else i(i.P + i.F * (d || k), t, x);
+                    }, x) for(_ in m)_ in S || o(S, _, m[_]);
+                    else i(i.P + i.F * (h || F), t, m);
                 }
-                return x;
+                return m;
             };
         },
         function(e, t, n) {
-            var r = n(4), i = n(15), o = n(86), a = n(7), s = n(6), c = function(e, t, n) {
-                var l, u, f, d = e & c.F, h = e & c.G, p = e & c.S, v = e & c.P, g = e & c.B, b = e & c.W, x = h ? i : i[t] || (i[t] = {}), m = x.prototype, _ = h ? r : p ? r[t] : (r[t] || {}).prototype;
-                h && (n = t);
-                for(l in n)(u = !d && _ && void 0 !== _[l]) && s(x, l) || (f = u ? _[l] : n[l], x[l] = h && "function" != typeof _[l] ? n[l] : g && u ? o(f, r) : b && _[l] == f ? function(e) {
+            var r = n(4), i = n(24), o = n(85), a = n(7), s = function(e, t, n) {
+                var c, l, u, f = e & s.F, d = e & s.G, h = e & s.S, p = e & s.P, v = e & s.B, g = e & s.W, b = d ? i : i[t] || (i[t] = {}), x = b.prototype, m = d ? r : h ? r[t] : (r[t] || {}).prototype;
+                d && (n = t);
+                for(c in n)(l = !f && m && void 0 !== m[c]) && c in b || (u = l ? m[c] : n[c], b[c] = d && "function" != typeof m[c] ? n[c] : v && l ? o(u, r) : g && m[c] == u ? function(e) {
                     var t = function(t, n, r) {
                         if (this instanceof e) {
                             switch(arguments.length){
@@ -1030,12 +1026,12 @@ var global = arguments[3];
                         return e.apply(this, arguments);
                     };
                     return t.prototype = e.prototype, t;
-                }(f) : v && "function" == typeof f ? o(Function.call, f) : f, v && ((x.virtual || (x.virtual = {}))[l] = f, e & c.R && m && !m[l] && a(m, l, f)));
+                }(u) : p && "function" == typeof u ? o(Function.call, u) : u, p && ((b.virtual || (b.virtual = {}))[c] = u, e & s.R && x && !x[c] && a(x, c, u)));
             };
-            c.F = 1, c.G = 2, c.S = 4, c.P = 8, c.B = 16, c.W = 32, c.U = 64, c.R = 128, e.exports = c;
+            s.F = 1, s.G = 2, s.S = 4, s.P = 8, s.B = 16, s.W = 32, s.U = 64, s.R = 128, e.exports = s;
         },
         function(e, t, n) {
-            e.exports = !n(9) && !n(17)(function() {
+            e.exports = !n(9) && !n(15)(function() {
                 return 7 != Object.defineProperty(n(43)("div"), "a", {
                     get: function() {
                         return 7;
@@ -1044,7 +1040,7 @@ var global = arguments[3];
             });
         },
         function(e, t, n) {
-            var r = n(12), i = n(4).document, o = r(i) && r(i.createElement);
+            var r = n(14), i = n(4).document, o = r(i) && r(i.createElement);
             e.exports = function(e) {
                 return o ? i.createElement(e) : {};
             };
@@ -1053,9 +1049,9 @@ var global = arguments[3];
             e.exports = n(7);
         },
         function(e, t, n) {
-            var r = n(16), i = n(89), o = n(30), a = n(28)("IE_PROTO"), s = function() {}, c = function() {
+            var r = n(13), i = n(88), o = n(30), a = n(28)("IE_PROTO"), s = function() {}, c = function() {
                 var e, t = n(43)("iframe"), r = o.length;
-                for(t.style.display = "none", n(94).appendChild(t), t.src = "javascript:", e = t.contentWindow.document, e.open(), e.write("<script>document.F=Object<\/script>"), e.close(), c = e.F; r--;)delete c.prototype[o[r]];
+                for(t.style.display = "none", n(93).appendChild(t), t.src = "javascript:", e = t.contentWindow.document, e.open(), e.write("<script>document.F=Object<\/script>"), e.close(), c = e.F; r--;)delete c.prototype[o[r]];
                 return c();
             };
             e.exports = Object.create || function(e, t) {
@@ -1064,7 +1060,7 @@ var global = arguments[3];
             };
         },
         function(e, t, n) {
-            var r = n(6), i = n(10), o = n(91)(!1), a = n(28)("IE_PROTO");
+            var r = n(6), i = n(10), o = n(90)(!1), a = n(28)("IE_PROTO");
             e.exports = function(e, t) {
                 var n, s = i(e), c = 0, l = [];
                 for(n in s)n != a && r(s, n) && l.push(n);
@@ -1076,12 +1072,6 @@ var global = arguments[3];
             var n = {}.toString;
             e.exports = function(e) {
                 return n.call(e).slice(8, -1);
-            };
-        },
-        function(e, t, n) {
-            var r = n(24);
-            e.exports = function(e) {
-                return Object(r(e));
             };
         },
         function(e, t) {
@@ -1253,7 +1243,7 @@ var global = arguments[3];
             Object.defineProperty(t, "__esModule", {
                 value: !0
             });
-            var i = n(3), o = r(i), a = n(5), s = r(a), c = n(20), l = r(c), u = n(13), f = r(u), d = n(21), h = r(d);
+            var i = n(3), o = r(i), a = n(5), s = r(a), c = n(18), l = r(c), u = n(12), f = r(u), d = n(19), h = r(d);
             t.default = {
                 name: "Photoshop",
                 mixins: [
@@ -1390,6 +1380,9 @@ var global = arguments[3];
                         return 100 * this.colors.hsv.s + "%";
                     }
                 },
+                beforeDestroy: function() {
+                    this.unbindEventListeners();
+                },
                 methods: {
                     throttle: (0, s.default)(function(e, t) {
                         e(t);
@@ -1431,7 +1424,7 @@ var global = arguments[3];
             Object.defineProperty(t, "__esModule", {
                 value: !0
             });
-            var r = n(22), i = function(e) {
+            var r = n(20), i = function(e) {
                 return e && e.__esModule ? e : {
                     default: e
                 };
@@ -1542,7 +1535,7 @@ var global = arguments[3];
             Object.defineProperty(t, "__esModule", {
                 value: !0
             });
-            var i = n(3), o = r(i), a = n(5), s = r(a), c = n(20), l = r(c), u = n(13), f = r(u), d = n(21), h = r(d), p = n(22), v = r(p), g = [
+            var i = n(3), o = r(i), a = n(5), s = r(a), c = n(18), l = r(c), u = n(12), f = r(u), d = n(19), h = r(d), p = n(20), v = r(p), g = [
                 "#D0021B",
                 "#F5A623",
                 "#F8E71C",
@@ -1638,7 +1631,7 @@ var global = arguments[3];
             Object.defineProperty(t, "__esModule", {
                 value: !0
             });
-            var i = n(3), o = r(i), a = n(5), s = r(a), c = n(20), l = r(c), u = n(13), f = r(u), d = n(21), h = r(d), p = n(22), v = r(p);
+            var i = n(3), o = r(i), a = n(5), s = r(a), c = n(18), l = r(c), u = n(12), f = r(u), d = n(19), h = r(d), p = n(20), v = r(p);
             t.default = {
                 name: "Chrome",
                 mixins: [
@@ -1836,8 +1829,8 @@ var global = arguments[3];
                     default: e
                 };
             }
-            var i = n(61), o = r(i), a = n(70), s = r(a), c = n(74), l = r(c), u = n(78), f = r(u), d = n(115), h = r(d), p = n(120), v = r(p), g = n(135), b = r(g), x = n(139), m = r(x), _ = n(143), w = r(_), y = n(21), C = r(y), k = n(22), F = r(k), S = n(5), A = r(S), O = n(13), E = r(O), M = n(20), j = r(M), L = n(3), P = r(L), R = {
-                version: "2.8.1",
+            var i = n(60), o = r(i), a = n(69), s = r(a), c = n(73), l = r(c), u = n(77), f = r(u), d = n(115), h = r(d), p = n(120), v = r(p), g = n(135), b = r(g), x = n(139), m = r(x), _ = n(143), w = r(_), y = n(19), C = r(y), k = n(20), F = r(k), S = n(5), A = r(S), E = n(12), O = r(E), M = n(18), j = r(M), L = n(3), P = r(L), R = {
+                version: "2.8.2",
                 Compact: o.default,
                 Grayscale: s.default,
                 Twitter: w.default,
@@ -1850,7 +1843,7 @@ var global = arguments[3];
                 Alpha: C.default,
                 Checkboard: F.default,
                 EditableInput: A.default,
-                Hue: E.default,
+                Hue: O.default,
                 Saturation: j.default,
                 ColorMixin: P.default
             };
@@ -1859,7 +1852,7 @@ var global = arguments[3];
         function(e, t, n) {
             "use strict";
             function r(e) {
-                c || n(62);
+                c || n(61);
             }
             Object.defineProperty(t, "__esModule", {
                 value: !0
@@ -1870,11 +1863,11 @@ var global = arguments[3];
                     return i[e];
                 });
             }(a);
-            var s = n(69), c = !1, l = n(2), u = r, f = l(o.a, s.a, !1, u, null, null);
+            var s = n(68), c = !1, l = n(2), u = r, f = l(o.a, s.a, !1, u, null, null);
             f.options.__file = "src/components/Compact.vue", t.default = f.exports;
         },
         function(e, t, n) {
-            var r = n(63);
+            var r = n(62);
             "string" == typeof r && (r = [
                 [
                     e.i,
@@ -1925,7 +1918,7 @@ var global = arguments[3];
                         g: 0,
                         b: 0
                     }, n = 1, r = null, i = null, o = null, a = !1, c = !1;
-                    return "string" == typeof e && (e = N(e)), "object" == typeof e && (H(e.r) && H(e.g) && H(e.b) ? (t = s(e.r, e.g, e.b), a = !0, c = "%" === String(e.r).substr(-1) ? "prgb" : "rgb") : H(e.h) && H(e.s) && H(e.v) ? (r = D(e.s), i = D(e.v), t = f(e.h, r, i), a = !0, c = "hsv") : H(e.h) && H(e.s) && H(e.l) && (r = D(e.s), o = D(e.l), t = l(e.h, r, o), a = !0, c = "hsl"), e.hasOwnProperty("a") && (n = e.a)), n = O(n), {
+                    return "string" == typeof e && (e = N(e)), "object" == typeof e && (H(e.r) && H(e.g) && H(e.b) ? (t = s(e.r, e.g, e.b), a = !0, c = "%" === String(e.r).substr(-1) ? "prgb" : "rgb") : H(e.h) && H(e.s) && H(e.v) ? (r = D(e.s), i = D(e.v), t = f(e.h, r, i), a = !0, c = "hsv") : H(e.h) && H(e.s) && H(e.l) && (r = D(e.s), o = D(e.l), t = l(e.h, r, o), a = !0, c = "hsl"), e.hasOwnProperty("a") && (n = e.a)), n = E(n), {
                         ok: a,
                         format: e.format || c,
                         r: V(255, q(t.r, 0)),
@@ -1936,13 +1929,13 @@ var global = arguments[3];
                 }
                 function s(e, t, n) {
                     return {
-                        r: 255 * E(e, 255),
-                        g: 255 * E(t, 255),
-                        b: 255 * E(n, 255)
+                        r: 255 * O(e, 255),
+                        g: 255 * O(t, 255),
+                        b: 255 * O(n, 255)
                     };
                 }
                 function c(e, t, n) {
-                    e = E(e, 255), t = E(t, 255), n = E(n, 255);
+                    e = O(e, 255), t = O(t, 255), n = O(n, 255);
                     var r, i, o = q(e, t, n), a = V(e, t, n), s = (o + a) / 2;
                     if (o == a) r = i = 0;
                     else {
@@ -1970,7 +1963,7 @@ var global = arguments[3];
                         return n < 0 && (n += 1), n > 1 && (n -= 1), n < 1 / 6 ? e + 6 * (t - e) * n : n < .5 ? t : n < 2 / 3 ? e + (t - e) * (2 / 3 - n) * 6 : e;
                     }
                     var i, o, a;
-                    if (e = E(e, 360), t = E(t, 100), n = E(n, 100), 0 === t) i = o = a = n;
+                    if (e = O(e, 360), t = O(t, 100), n = O(n, 100), 0 === t) i = o = a = n;
                     else {
                         var s = n < .5 ? n * (1 + t) : n + t - n * t, c = 2 * n - s;
                         i = r(c, s, e + 1 / 3), o = r(c, s, e), a = r(c, s, e - 1 / 3);
@@ -1982,7 +1975,7 @@ var global = arguments[3];
                     };
                 }
                 function u(e, t, n) {
-                    e = E(e, 255), t = E(t, 255), n = E(n, 255);
+                    e = O(e, 255), t = O(t, 255), n = O(n, 255);
                     var r, i, o = q(e, t, n), a = V(e, t, n), s = o, c = o - a;
                     if (i = 0 === o ? 0 : c / o, o == a) r = 0;
                     else {
@@ -2005,7 +1998,7 @@ var global = arguments[3];
                     };
                 }
                 function f(e, t, n) {
-                    e = 6 * E(e, 360), t = E(t, 100), n = E(n, 100);
+                    e = 6 * O(e, 360), t = O(t, 100), n = O(n, 100);
                     var r = i.floor(e), o = e - r, a = n * (1 - t), s = n * (1 - o * t), c = n * (1 - (1 - o) * t), l = r % 6;
                     return {
                         r: 255 * [
@@ -2165,10 +2158,10 @@ var global = arguments[3];
                     })), a = (a + c) % 1;
                     return s;
                 }
-                function O(e) {
+                function E(e) {
                     return e = parseFloat(e), (isNaN(e) || e < 0 || e > 1) && (e = 1), e;
                 }
-                function E(e, t) {
+                function O(e, t) {
                     L(e) && (e = "100%");
                     var n = P(e);
                     return e = V(t, q(0, parseFloat(e))), n && (e = parseInt(e * t, 10) / 100), i.abs(e - t) < 1e-6 ? 1 : e % t / parseFloat(t);
@@ -2302,7 +2295,7 @@ var global = arguments[3];
                         return e = s.r / 255, t = s.g / 255, n = s.b / 255, r = e <= .03928 ? e / 12.92 : i.pow((e + .055) / 1.055, 2.4), o = t <= .03928 ? t / 12.92 : i.pow((t + .055) / 1.055, 2.4), a = n <= .03928 ? n / 12.92 : i.pow((n + .055) / 1.055, 2.4), .2126 * r + .7152 * o + .0722 * a;
                     },
                     setAlpha: function(e) {
-                        return this._a = O(e), this._roundA = G(100 * this._a) / 100, this;
+                        return this._a = E(e), this._roundA = G(100 * this._a) / 100, this;
                     },
                     toHsv: function() {
                         var e = u(this._r, this._g, this._b);
@@ -2355,14 +2348,14 @@ var global = arguments[3];
                     },
                     toPercentageRgb: function() {
                         return {
-                            r: G(100 * E(this._r, 255)) + "%",
-                            g: G(100 * E(this._g, 255)) + "%",
-                            b: G(100 * E(this._b, 255)) + "%",
+                            r: G(100 * O(this._r, 255)) + "%",
+                            g: G(100 * O(this._g, 255)) + "%",
+                            b: G(100 * O(this._b, 255)) + "%",
                             a: this._a
                         };
                     },
                     toPercentageRgbString: function() {
-                        return 1 == this._a ? "rgb(" + G(100 * E(this._r, 255)) + "%, " + G(100 * E(this._g, 255)) + "%, " + G(100 * E(this._b, 255)) + "%)" : "rgba(" + G(100 * E(this._r, 255)) + "%, " + G(100 * E(this._g, 255)) + "%, " + G(100 * E(this._b, 255)) + "%, " + this._roundA + ")";
+                        return 1 == this._a ? "rgb(" + G(100 * O(this._r, 255)) + "%, " + G(100 * O(this._g, 255)) + "%, " + G(100 * O(this._b, 255)) + "%)" : "rgba(" + G(100 * O(this._r, 255)) + "%, " + G(100 * O(this._g, 255)) + "%, " + G(100 * O(this._b, 255)) + "%, " + this._roundA + ")";
                     },
                     toName: function() {
                         return 0 === this._a ? "transparent" : !(this._a < 1) && (Y[d(this._r, this._g, this._b, !0)] || !1);
@@ -2663,7 +2656,7 @@ var global = arguments[3];
             }(Math);
         },
         function(e, t, n) {
-            var r = n(67);
+            var r = n(66);
             "string" == typeof r && (r = [
                 [
                     e.i,
@@ -2772,7 +2765,7 @@ var global = arguments[3];
                             },
                             on: {
                                 click: function(n) {
-                                    return e.handlerClick(t);
+                                    e.handlerClick(t);
                                 }
                             }
                         }, [
@@ -2788,7 +2781,7 @@ var global = arguments[3];
                                 staticClass: "vc-compact-dot"
                             })
                         ]);
-                    }), 0)
+                    }))
                 ]);
             }, i = [];
             r._withStripped = !0;
@@ -2801,7 +2794,7 @@ var global = arguments[3];
         function(e, t, n) {
             "use strict";
             function r(e) {
-                c || n(71);
+                c || n(70);
             }
             Object.defineProperty(t, "__esModule", {
                 value: !0
@@ -2812,11 +2805,11 @@ var global = arguments[3];
                     return i[e];
                 });
             }(a);
-            var s = n(73), c = !1, l = n(2), u = r, f = l(o.a, s.a, !1, u, null, null);
+            var s = n(72), c = !1, l = n(2), u = r, f = l(o.a, s.a, !1, u, null, null);
             f.options.__file = "src/components/Grayscale.vue", t.default = f.exports;
         },
         function(e, t, n) {
-            var r = n(72);
+            var r = n(71);
             "string" == typeof r && (r = [
                 [
                     e.i,
@@ -2866,7 +2859,7 @@ var global = arguments[3];
                             },
                             on: {
                                 click: function(n) {
-                                    return e.handlerClick(t);
+                                    e.handlerClick(t);
                                 }
                             }
                         }, [
@@ -2882,7 +2875,7 @@ var global = arguments[3];
                                 staticClass: "vc-grayscale-dot"
                             })
                         ]);
-                    }), 0)
+                    }))
                 ]);
             }, i = [];
             r._withStripped = !0;
@@ -2895,7 +2888,7 @@ var global = arguments[3];
         function(e, t, n) {
             "use strict";
             function r(e) {
-                c || n(75);
+                c || n(74);
             }
             Object.defineProperty(t, "__esModule", {
                 value: !0
@@ -2906,11 +2899,11 @@ var global = arguments[3];
                     return i[e];
                 });
             }(a);
-            var s = n(77), c = !1, l = n(2), u = r, f = l(o.a, s.a, !1, u, null, null);
+            var s = n(76), c = !1, l = n(2), u = r, f = l(o.a, s.a, !1, u, null, null);
             f.options.__file = "src/components/Material.vue", t.default = f.exports;
         },
         function(e, t, n) {
-            var r = n(76);
+            var r = n(75);
             "string" == typeof r && (r = [
                 [
                     e.i,
@@ -3033,7 +3026,7 @@ var global = arguments[3];
         function(e, t, n) {
             "use strict";
             function r(e) {
-                c || n(79);
+                c || n(78);
             }
             Object.defineProperty(t, "__esModule", {
                 value: !0
@@ -3048,7 +3041,7 @@ var global = arguments[3];
             f.options.__file = "src/components/Slider.vue", t.default = f.exports;
         },
         function(e, t, n) {
-            var r = n(80);
+            var r = n(79);
             "string" == typeof r && (r = [
                 [
                     e.i,
@@ -3073,7 +3066,7 @@ var global = arguments[3];
                 };
             }
             t.__esModule = !0;
-            var i = n(82), o = r(i), a = n(100), s = r(a), c = "function" == typeof s.default && "symbol" == typeof o.default ? function(e) {
+            var i = n(81), o = r(i), a = n(100), s = r(a), c = "function" == typeof s.default && "symbol" == typeof o.default ? function(e) {
                 return typeof e;
             } : function(e) {
                 return e && "function" == typeof s.default && e.constructor === s.default && e !== s.default.prototype ? "symbol" : typeof e;
@@ -3086,16 +3079,16 @@ var global = arguments[3];
         },
         function(e, t, n) {
             e.exports = {
-                default: n(83),
+                default: n(82),
                 __esModule: !0
             };
         },
         function(e, t, n) {
-            n(84), n(96), e.exports = n(32).f("iterator");
+            n(83), n(96), e.exports = n(32).f("iterator");
         },
         function(e, t, n) {
             "use strict";
-            var r = n(85)(!0);
+            var r = n(84)(!0);
             n(40)(String, "String", function(e) {
                 this._t = String(e), this._i = 0;
             }, function() {
@@ -3110,7 +3103,7 @@ var global = arguments[3];
             });
         },
         function(e, t, n) {
-            var r = n(23), i = n(24);
+            var r = n(21), i = n(22);
             e.exports = function(e) {
                 return function(t, n) {
                     var o, a, s = String(i(t)), c = r(n), l = s.length;
@@ -3119,7 +3112,7 @@ var global = arguments[3];
             };
         },
         function(e, t, n) {
-            var r = n(87);
+            var r = n(86);
             e.exports = function(e, t, n) {
                 if (r(e), void 0 === t) return e;
                 switch(n){
@@ -3149,7 +3142,7 @@ var global = arguments[3];
         },
         function(e, t, n) {
             "use strict";
-            var r = n(45), i = n(18), o = n(31), a = {};
+            var r = n(45), i = n(16), o = n(31), a = {};
             n(7)(a, n(11)("iterator"), function() {
                 return this;
             }), e.exports = function(e, t, n) {
@@ -3159,7 +3152,7 @@ var global = arguments[3];
             };
         },
         function(e, t, n) {
-            var r = n(8), i = n(16), o = n(27);
+            var r = n(8), i = n(13), o = n(27);
             e.exports = n(9) ? Object.defineProperties : function(e, t) {
                 i(e);
                 for(var n, a = o(t), s = a.length, c = 0; s > c;)r.f(e, n = a[c++], t[n]);
@@ -3173,7 +3166,7 @@ var global = arguments[3];
             };
         },
         function(e, t, n) {
-            var r = n(10), i = n(92), o = n(93);
+            var r = n(10), i = n(91), o = n(92);
             e.exports = function(e) {
                 return function(t, n, a) {
                     var s, c = r(t), l = i(c.length), u = o(a, l);
@@ -3185,13 +3178,13 @@ var global = arguments[3];
             };
         },
         function(e, t, n) {
-            var r = n(23), i = Math.min;
+            var r = n(21), i = Math.min;
             e.exports = function(e) {
                 return e > 0 ? i(r(e), 9007199254740991) : 0;
             };
         },
         function(e, t, n) {
-            var r = n(23), i = Math.max, o = Math.min;
+            var r = n(21), i = Math.max, o = Math.min;
             e.exports = function(e, t) {
                 return e = r(e), e < 0 ? i(e + t, 0) : o(e, t);
             };
@@ -3201,9 +3194,15 @@ var global = arguments[3];
             e.exports = r && r.documentElement;
         },
         function(e, t, n) {
-            var r = n(6), i = n(48), o = n(28)("IE_PROTO"), a = Object.prototype;
+            var r = n(6), i = n(95), o = n(28)("IE_PROTO"), a = Object.prototype;
             e.exports = Object.getPrototypeOf || function(e) {
                 return e = i(e), r(e, o) ? e[o] : "function" == typeof e.constructor && e instanceof e.constructor ? e.constructor.prototype : e instanceof Object ? a : null;
+            };
+        },
+        function(e, t, n) {
+            var r = n(22);
+            e.exports = function(e) {
+                return Object(r(e));
             };
         },
         function(e, t, n) {
@@ -3244,122 +3243,116 @@ var global = arguments[3];
             };
         },
         function(e, t, n) {
-            n(102), n(108), n(109), n(110), e.exports = n(15).Symbol;
+            n(102), n(108), n(109), n(110), e.exports = n(24).Symbol;
         },
         function(e, t, n) {
             "use strict";
-            var r = n(4), i = n(6), o = n(9), a = n(41), s = n(44), c = n(103).KEY, l = n(17), u = n(29), f = n(31), d = n(19), h = n(11), p = n(32), v = n(33), g = n(104), b = n(105), x = n(16), m = n(12), _ = n(48), w = n(10), y = n(25), C = n(18), k = n(45), F = n(106), S = n(107), A = n(49), O = n(8), E = n(27), M = S.f, j = O.f, L = F.f, P = r.Symbol, R = r.JSON, D = R && R.stringify, B = h("_hidden"), T = h("toPrimitive"), H = {}.propertyIsEnumerable, N = u("symbol-registry"), z = u("symbols"), I = u("op-symbols"), $ = Object.prototype, U = "function" == typeof P && !!A.f, G = r.QObject, V = !G || !G.prototype || !G.prototype.findChild, q = o && l(function() {
-                return 7 != k(j({}, "a", {
+            var r = n(4), i = n(6), o = n(9), a = n(41), s = n(44), c = n(103).KEY, l = n(15), u = n(29), f = n(31), d = n(17), h = n(11), p = n(32), v = n(33), g = n(104), b = n(105), x = n(13), m = n(10), _ = n(25), w = n(16), y = n(45), C = n(106), k = n(107), F = n(8), S = n(27), A = k.f, E = F.f, O = C.f, M = r.Symbol, j = r.JSON, L = j && j.stringify, P = h("_hidden"), R = h("toPrimitive"), D = {}.propertyIsEnumerable, B = u("symbol-registry"), T = u("symbols"), H = u("op-symbols"), N = Object.prototype, z = "function" == typeof M, I = r.QObject, $ = !I || !I.prototype || !I.prototype.findChild, U = o && l(function() {
+                return 7 != y(E({}, "a", {
                     get: function() {
-                        return j(this, "a", {
+                        return E(this, "a", {
                             value: 7
                         }).a;
                     }
                 })).a;
             }) ? function(e, t, n) {
-                var r = M($, t);
-                r && delete $[t], j(e, t, n), r && e !== $ && j($, t, r);
-            } : j, X = function(e) {
-                var t = z[e] = k(P.prototype);
+                var r = A(N, t);
+                r && delete N[t], E(e, t, n), r && e !== N && E(N, t, r);
+            } : E, G = function(e) {
+                var t = T[e] = y(M.prototype);
                 return t._k = e, t;
-            }, W = U && "symbol" == typeof P.iterator ? function(e) {
+            }, V = z && "symbol" == typeof M.iterator ? function(e) {
                 return "symbol" == typeof e;
             } : function(e) {
-                return e instanceof P;
-            }, Y = function(e, t, n) {
-                return e === $ && Y(I, t, n), x(e), t = y(t, !0), x(n), i(z, t) ? (n.enumerable ? (i(e, B) && e[B][t] && (e[B][t] = !1), n = k(n, {
-                    enumerable: C(0, !1)
-                })) : (i(e, B) || j(e, B, C(1, {})), e[B][t] = !0), q(e, t, n)) : j(e, t, n);
-            }, J = function(e, t) {
+                return e instanceof M;
+            }, q = function(e, t, n) {
+                return e === N && q(H, t, n), x(e), t = _(t, !0), x(n), i(T, t) ? (n.enumerable ? (i(e, P) && e[P][t] && (e[P][t] = !1), n = y(n, {
+                    enumerable: w(0, !1)
+                })) : (i(e, P) || E(e, P, w(1, {})), e[P][t] = !0), U(e, t, n)) : E(e, t, n);
+            }, X = function(e, t) {
                 x(e);
-                for(var n, r = g(t = w(t)), i = 0, o = r.length; o > i;)Y(e, n = r[i++], t[n]);
+                for(var n, r = g(t = m(t)), i = 0, o = r.length; o > i;)q(e, n = r[i++], t[n]);
                 return e;
-            }, K = function(e, t) {
-                return void 0 === t ? k(e) : J(k(e), t);
-            }, Z = function(e) {
-                var t = H.call(this, e = y(e, !0));
-                return !(this === $ && i(z, e) && !i(I, e)) && (!(t || !i(this, e) || !i(z, e) || i(this, B) && this[B][e]) || t);
-            }, Q = function(e, t) {
-                if (e = w(e), t = y(t, !0), e !== $ || !i(z, t) || i(I, t)) {
-                    var n = M(e, t);
-                    return !n || !i(z, t) || i(e, B) && e[B][t] || (n.enumerable = !0), n;
+            }, W = function(e, t) {
+                return void 0 === t ? y(e) : X(y(e), t);
+            }, Y = function(e) {
+                var t = D.call(this, e = _(e, !0));
+                return !(this === N && i(T, e) && !i(H, e)) && (!(t || !i(this, e) || !i(T, e) || i(this, P) && this[P][e]) || t);
+            }, J = function(e, t) {
+                if (e = m(e), t = _(t, !0), e !== N || !i(T, t) || i(H, t)) {
+                    var n = A(e, t);
+                    return !n || !i(T, t) || i(e, P) && e[P][t] || (n.enumerable = !0), n;
                 }
-            }, ee = function(e) {
-                for(var t, n = L(w(e)), r = [], o = 0; n.length > o;)i(z, t = n[o++]) || t == B || t == c || r.push(t);
+            }, K = function(e) {
+                for(var t, n = O(m(e)), r = [], o = 0; n.length > o;)i(T, t = n[o++]) || t == P || t == c || r.push(t);
                 return r;
-            }, te = function(e) {
-                for(var t, n = e === $, r = L(n ? I : w(e)), o = [], a = 0; r.length > a;)!i(z, t = r[a++]) || n && !i($, t) || o.push(z[t]);
+            }, Z = function(e) {
+                for(var t, n = e === N, r = O(n ? H : m(e)), o = [], a = 0; r.length > a;)!i(T, t = r[a++]) || n && !i(N, t) || o.push(T[t]);
                 return o;
             };
-            U || (P = function() {
-                if (this instanceof P) throw TypeError("Symbol is not a constructor!");
+            z || (M = function() {
+                if (this instanceof M) throw TypeError("Symbol is not a constructor!");
                 var e = d(arguments.length > 0 ? arguments[0] : void 0), t = function(n) {
-                    this === $ && t.call(I, n), i(this, B) && i(this[B], e) && (this[B][e] = !1), q(this, e, C(1, n));
+                    this === N && t.call(H, n), i(this, P) && i(this[P], e) && (this[P][e] = !1), U(this, e, w(1, n));
                 };
-                return o && V && q($, e, {
+                return o && $ && U(N, e, {
                     configurable: !0,
                     set: t
-                }), X(e);
-            }, s(P.prototype, "toString", function() {
+                }), G(e);
+            }, s(M.prototype, "toString", function() {
                 return this._k;
-            }), S.f = Q, O.f = Y, n(50).f = F.f = ee, n(34).f = Z, A.f = te, o && !n(14) && s($, "propertyIsEnumerable", Z, !0), p.f = function(e) {
-                return X(h(e));
-            }), a(a.G + a.W + a.F * !U, {
-                Symbol: P
+            }), k.f = J, F.f = q, n(49).f = C.f = K, n(34).f = Y, n(48).f = Z, o && !n(23) && s(N, "propertyIsEnumerable", Y, !0), p.f = function(e) {
+                return G(h(e));
+            }), a(a.G + a.W + a.F * !z, {
+                Symbol: M
             });
-            for(var ne = "hasInstance,isConcatSpreadable,iterator,match,replace,search,species,split,toPrimitive,toStringTag,unscopables".split(","), re = 0; ne.length > re;)h(ne[re++]);
-            for(var ie = E(h.store), oe = 0; ie.length > oe;)v(ie[oe++]);
-            a(a.S + a.F * !U, "Symbol", {
+            for(var Q = "hasInstance,isConcatSpreadable,iterator,match,replace,search,species,split,toPrimitive,toStringTag,unscopables".split(","), ee = 0; Q.length > ee;)h(Q[ee++]);
+            for(var te = S(h.store), ne = 0; te.length > ne;)v(te[ne++]);
+            a(a.S + a.F * !z, "Symbol", {
                 for: function(e) {
-                    return i(N, e += "") ? N[e] : N[e] = P(e);
+                    return i(B, e += "") ? B[e] : B[e] = M(e);
                 },
                 keyFor: function(e) {
-                    if (!W(e)) throw TypeError(e + " is not a symbol!");
-                    for(var t in N)if (N[t] === e) return t;
+                    if (!V(e)) throw TypeError(e + " is not a symbol!");
+                    for(var t in B)if (B[t] === e) return t;
                 },
                 useSetter: function() {
-                    V = !0;
+                    $ = !0;
                 },
                 useSimple: function() {
-                    V = !1;
+                    $ = !1;
                 }
-            }), a(a.S + a.F * !U, "Object", {
-                create: K,
-                defineProperty: Y,
-                defineProperties: J,
-                getOwnPropertyDescriptor: Q,
-                getOwnPropertyNames: ee,
-                getOwnPropertySymbols: te
-            });
-            var ae = l(function() {
-                A.f(1);
-            });
-            a(a.S + a.F * ae, "Object", {
-                getOwnPropertySymbols: function(e) {
-                    return A.f(_(e));
-                }
-            }), R && a(a.S + a.F * (!U || l(function() {
-                var e = P();
-                return "[null]" != D([
+            }), a(a.S + a.F * !z, "Object", {
+                create: W,
+                defineProperty: q,
+                defineProperties: X,
+                getOwnPropertyDescriptor: J,
+                getOwnPropertyNames: K,
+                getOwnPropertySymbols: Z
+            }), j && a(a.S + a.F * (!z || l(function() {
+                var e = M();
+                return "[null]" != L([
                     e
-                ]) || "{}" != D({
+                ]) || "{}" != L({
                     a: e
-                }) || "{}" != D(Object(e));
+                }) || "{}" != L(Object(e));
             })), "JSON", {
                 stringify: function(e) {
-                    for(var t, n, r = [
-                        e
-                    ], i = 1; arguments.length > i;)r.push(arguments[i++]);
-                    if (n = t = r[1], (m(t) || void 0 !== e) && !W(e)) return b(t) || (t = function(e, t) {
-                        if ("function" == typeof n && (t = n.call(this, e, t)), !W(t)) return t;
-                    }), r[1] = t, D.apply(R, r);
+                    if (void 0 !== e && !V(e)) {
+                        for(var t, n, r = [
+                            e
+                        ], i = 1; arguments.length > i;)r.push(arguments[i++]);
+                        return t = r[1], "function" == typeof t && (n = t), !n && b(t) || (t = function(e, t) {
+                            if (n && (t = n.call(this, e, t)), !V(t)) return t;
+                        }), r[1] = t, L.apply(j, r);
+                    }
                 }
-            }), P.prototype[T] || n(7)(P.prototype, T, P.prototype.valueOf), f(P, "Symbol"), f(Math, "Math", !0), f(r.JSON, "JSON", !0);
+            }), M.prototype[R] || n(7)(M.prototype, R, M.prototype.valueOf), f(M, "Symbol"), f(Math, "Math", !0), f(r.JSON, "JSON", !0);
         },
         function(e, t, n) {
-            var r = n(19)("meta"), i = n(12), o = n(6), a = n(8).f, s = 0, c = Object.isExtensible || function() {
+            var r = n(17)("meta"), i = n(14), o = n(6), a = n(8).f, s = 0, c = Object.isExtensible || function() {
                 return !0;
-            }, l = !n(17)(function() {
+            }, l = !n(15)(function() {
                 return c(Object.preventExtensions({}));
             }), u = function(e) {
                 a(e, r, {
@@ -3394,7 +3387,7 @@ var global = arguments[3];
             };
         },
         function(e, t, n) {
-            var r = n(27), i = n(49), o = n(34);
+            var r = n(27), i = n(48), o = n(34);
             e.exports = function(e) {
                 var t = r(e), n = i.f;
                 if (n) for(var a, s = n(e), c = o.f, l = 0; s.length > l;)c.call(e, a = s[l++]) && t.push(a);
@@ -3408,7 +3401,7 @@ var global = arguments[3];
             };
         },
         function(e, t, n) {
-            var r = n(10), i = n(50).f, o = {}.toString, a = "object" == typeof window && window && Object.getOwnPropertyNames ? Object.getOwnPropertyNames(window) : [], s = function(e) {
+            var r = n(10), i = n(49).f, o = {}.toString, a = "object" == typeof window && window && Object.getOwnPropertyNames ? Object.getOwnPropertyNames(window) : [], s = function(e) {
                 try {
                     return i(e);
                 } catch (e) {
@@ -3420,7 +3413,7 @@ var global = arguments[3];
             };
         },
         function(e, t, n) {
-            var r = n(34), i = n(18), o = n(10), a = n(25), s = n(6), c = n(42), l = Object.getOwnPropertyDescriptor;
+            var r = n(34), i = n(16), o = n(10), a = n(25), s = n(6), c = n(42), l = Object.getOwnPropertyDescriptor;
             t.f = n(9) ? l : function(e, t) {
                 if (e = o(e), t = a(t, !0), c) try {
                     return l(e, t);
@@ -3546,7 +3539,7 @@ var global = arguments[3];
                             },
                             on: {
                                 click: function(n) {
-                                    return e.handleSwClick(r, t);
+                                    e.handleSwClick(r, t);
                                 }
                             }
                         }, [
@@ -3561,7 +3554,7 @@ var global = arguments[3];
                                 }
                             })
                         ]);
-                    }), 0)
+                    }))
                 ]);
             }, i = [];
             r._withStripped = !0;
@@ -3579,7 +3572,7 @@ var global = arguments[3];
             Object.defineProperty(t, "__esModule", {
                 value: !0
             });
-            var i = n(52), o = n.n(i);
+            var i = n(51), o = n.n(i);
             for(var a in i)"default" !== a && function(e) {
                 n.d(t, e, function() {
                     return i[e];
@@ -4020,7 +4013,7 @@ var global = arguments[3];
                                 },
                                 on: {
                                     click: function(n) {
-                                        return e.handlerClick(t);
+                                        e.handlerClick(t);
                                     }
                                 }
                             }, [
@@ -4052,8 +4045,8 @@ var global = arguments[3];
                                     ])
                                 ])
                             ]);
-                        }), 0);
-                    }), 0)
+                        }));
+                    }))
                 ]);
             }, i = [];
             r._withStripped = !0;
@@ -4071,7 +4064,7 @@ var global = arguments[3];
             Object.defineProperty(t, "__esModule", {
                 value: !0
             });
-            var i = n(53), o = n.n(i);
+            var i = n(52), o = n.n(i);
             for(var a in i)"default" !== a && function(e) {
                 n.d(t, e, function() {
                     return i[e];
@@ -4112,7 +4105,7 @@ var global = arguments[3];
         function(e, t, n) {
             t = e.exports = n(0)(!1), t.push([
                 e.i,
-                "\n.vc-saturation,\n.vc-saturation--white,\n.vc-saturation--black {\n  cursor: pointer;\n  position: absolute;\n  top: 0;\n  left: 0;\n  right: 0;\n  bottom: 0;\n}\n.vc-saturation--white {\n  background: linear-gradient(to right, #fff, rgba(255,255,255,0));\n}\n.vc-saturation--black {\n  background: linear-gradient(to top, #000, rgba(0,0,0,0));\n}\n.vc-saturation-pointer {\n  cursor: pointer;\n  position: absolute;\n}\n.vc-saturation-circle {\n  cursor: head;\n  width: 4px;\n  height: 4px;\n  box-shadow: 0 0 0 1.5px #fff, inset 0 0 1px 1px rgba(0,0,0,.3), 0 0 1px 2px rgba(0,0,0,.4);\n  border-radius: 50%;\n  transform: translate(-2px, -2px);\n}\n",
+                "\n.vc-saturation,\n.vc-saturation--white,\n.vc-saturation--black {\n  cursor: pointer;\n  position: absolute;\n  top: 0;\n  left: 0;\n  right: 0;\n  bottom: 0;\n}\n.vc-saturation--white {\n  background: linear-gradient(to right, #fff, rgba(255,255,255,0));\n}\n.vc-saturation--black {\n  background: linear-gradient(to top, #000, rgba(0,0,0,0));\n}\n.vc-saturation-pointer {\n  cursor: pointer;\n  position: absolute;\n}\n.vc-saturation-circle {\n  cursor: pointer;\n  width: 4px;\n  height: 4px;\n  box-shadow: 0 0 0 1.6px #fff, inset 0 0 1px 1px rgba(0,0,0,.3), 0 0 1px 2px rgba(0,0,0,.4);\n  border-radius: 50%;\n  transform: translate(-2px, -2px);\n}\n",
                 ""
             ]);
         },
@@ -4617,7 +4610,7 @@ var global = arguments[3];
             Object.defineProperty(t, "__esModule", {
                 value: !0
             });
-            var i = n(57), o = n.n(i);
+            var i = n(56), o = n.n(i);
             for(var a in i)"default" !== a && function(e) {
                 n.d(t, e, function() {
                     return i[e];
@@ -4826,7 +4819,7 @@ var global = arguments[3];
                                     },
                                     on: {
                                         click: function(n) {
-                                            return e.handlePreset(t);
+                                            e.handlePreset(t);
                                         }
                                     }
                                 }, [
@@ -4842,7 +4835,7 @@ var global = arguments[3];
                                     },
                                     on: {
                                         click: function(n) {
-                                            return e.handlePreset(t);
+                                            e.handlePreset(t);
                                         }
                                     }
                                 })
@@ -4866,7 +4859,7 @@ var global = arguments[3];
             Object.defineProperty(t, "__esModule", {
                 value: !0
             });
-            var i = n(58), o = n.n(i);
+            var i = n(57), o = n.n(i);
             for(var a in i)"default" !== a && function(e) {
                 n.d(t, e, function() {
                     return i[e];
@@ -4889,7 +4882,7 @@ var global = arguments[3];
         function(e, t, n) {
             t = e.exports = n(0)(!1), t.push([
                 e.i,
-                "\n.vc-chrome {\n  background: #fff;\n  border-radius: 2px;\n  box-shadow: 0 0 2px rgba(0,0,0,.3), 0 4px 8px rgba(0,0,0,.3);\n  box-sizing: initial;\n  width: 225px;\n  font-family: Menlo;\n  background-color: #fff;\n}\n.vc-chrome-controls {\n  display: flex;\n}\n.vc-chrome-color-wrap {\n  position: relative;\n  width: 36px;\n}\n.vc-chrome-active-color {\n  position: relative;\n  width: 30px;\n  height: 30px;\n  border-radius: 15px;\n  overflow: hidden;\n  z-index: 1;\n}\n.vc-chrome-color-wrap .vc-checkerboard {\n  width: 30px;\n  height: 30px;\n  border-radius: 15px;\n  background-size: auto;\n}\n.vc-chrome-sliders {\n  flex: 1;\n}\n.vc-chrome-fields-wrap {\n  display: flex;\n  padding-top: 16px;\n}\n.vc-chrome-fields {\n  display: flex;\n  margin-left: -6px;\n  flex: 1;\n}\n.vc-chrome-field {\n  padding-left: 6px;\n  width: 100%;\n}\n.vc-chrome-toggle-btn {\n  width: 32px;\n  text-align: right;\n  position: relative;\n}\n.vc-chrome-toggle-icon {\n  margin-right: -4px;\n  margin-top: 12px;\n  cursor: pointer;\n  position: relative;\n  z-index: 2;\n}\n.vc-chrome-toggle-icon-highlight {\n  position: absolute;\n  width: 24px;\n  height: 28px;\n  background: #eee;\n  border-radius: 4px;\n  top: 10px;\n  left: 12px;\n}\n.vc-chrome-hue-wrap {\n  position: relative;\n  height: 10px;\n  margin-bottom: 8px;\n}\n.vc-chrome-alpha-wrap {\n  position: relative;\n  height: 10px;\n}\n.vc-chrome-hue-wrap .vc-hue {\n  border-radius: 2px;\n}\n.vc-chrome-alpha-wrap .vc-alpha-gradient {\n  border-radius: 2px;\n}\n.vc-chrome-hue-wrap .vc-hue-picker, .vc-chrome-alpha-wrap .vc-alpha-picker {\n  width: 12px;\n  height: 12px;\n  border-radius: 6px;\n  transform: translate(-6px, -2px);\n  background-color: rgb(248, 248, 248);\n  box-shadow: 0 1px 4px 0 rgba(0, 0, 0, 0.37);\n}\n.vc-chrome-body {\n  padding: 16px 16px 12px;\n  background-color: #fff;\n}\n.vc-chrome-saturation-wrap {\n  width: 100%;\n  padding-bottom: 55%;\n  position: relative;\n  border-radius: 2px 2px 0 0;\n  overflow: hidden;\n}\n.vc-chrome-saturation-wrap .vc-saturation-circle {\n  width: 12px;\n  height: 12px;\n}\n.vc-chrome-fields .vc-input__input {\n  font-size: 11px;\n  color: #333;\n  width: 100%;\n  border-radius: 2px;\n  border: none;\n  box-shadow: inset 0 0 0 1px #dadada;\n  height: 21px;\n  text-align: center;\n}\n.vc-chrome-fields .vc-input__label {\n  text-transform: uppercase;\n  font-size: 11px;\n  line-height: 11px;\n  color: #969696;\n  text-align: center;\n  display: block;\n  margin-top: 12px;\n}\n.vc-chrome__disable-alpha .vc-chrome-active-color {\n  width: 18px;\n  height: 18px;\n}\n.vc-chrome__disable-alpha .vc-chrome-color-wrap {\n  width: 30px;\n}\n.vc-chrome__disable-alpha .vc-chrome-hue-wrap {\n  margin-top: 4px;\n  margin-bottom: 4px;\n}\n",
+                "\n.vc-chrome {\n  background: #fff;\n  border-radius: 2px;\n  box-shadow: 0 0 2px rgba(0,0,0,.3), 0 4px 8px rgba(0,0,0,.3);\n  box-sizing: initial;\n  width: 225px;\n  font-family: Menlo, monospace;\n  background-color: #fff;\n}\n.vc-chrome-controls {\n  display: flex;\n}\n.vc-chrome-color-wrap {\n  position: relative;\n  width: 36px;\n}\n.vc-chrome-active-color {\n  position: relative;\n  width: 30px;\n  height: 30px;\n  border-radius: 15px;\n  overflow: hidden;\n  z-index: 1;\n}\n.vc-chrome-color-wrap .vc-checkerboard {\n  width: 30px;\n  height: 30px;\n  border-radius: 15px;\n  background-size: auto;\n}\n.vc-chrome-sliders {\n  flex: 1;\n}\n.vc-chrome-fields-wrap {\n  display: flex;\n  padding-top: 16px;\n}\n.vc-chrome-fields {\n  display: flex;\n  margin-left: -6px;\n  flex: 1;\n}\n.vc-chrome-field {\n  padding-left: 6px;\n  width: 100%;\n}\n.vc-chrome-toggle-btn {\n  width: 32px;\n  text-align: right;\n  position: relative;\n}\n.vc-chrome-toggle-icon {\n  margin-right: -4px;\n  margin-top: 12px;\n  cursor: pointer;\n  position: relative;\n  z-index: 2;\n}\n.vc-chrome-toggle-icon-highlight {\n  position: absolute;\n  width: 24px;\n  height: 28px;\n  background: #eee;\n  border-radius: 4px;\n  top: 10px;\n  left: 12px;\n}\n.vc-chrome-hue-wrap {\n  position: relative;\n  height: 10px;\n  margin-bottom: 8px;\n}\n.vc-chrome-alpha-wrap {\n  position: relative;\n  height: 10px;\n}\n.vc-chrome-hue-wrap .vc-hue {\n  border-radius: 2px;\n}\n.vc-chrome-alpha-wrap .vc-alpha-gradient {\n  border-radius: 2px;\n}\n.vc-chrome-hue-wrap .vc-hue-picker, .vc-chrome-alpha-wrap .vc-alpha-picker {\n  width: 12px;\n  height: 12px;\n  border-radius: 6px;\n  transform: translate(-6px, -2px);\n  background-color: rgb(248, 248, 248);\n  box-shadow: 0 1px 4px 0 rgba(0, 0, 0, 0.37);\n}\n.vc-chrome-body {\n  padding: 16px 16px 12px;\n  background-color: #fff;\n}\n.vc-chrome-saturation-wrap {\n  width: 100%;\n  padding-bottom: 55%;\n  position: relative;\n  border-radius: 2px 2px 0 0;\n  overflow: hidden;\n}\n.vc-chrome-saturation-wrap .vc-saturation-circle {\n  width: 12px;\n  height: 12px;\n}\n.vc-chrome-fields .vc-input__input {\n  font-size: 11px;\n  color: #333;\n  width: 100%;\n  border-radius: 2px;\n  border: none;\n  box-shadow: inset 0 0 0 1px #dadada;\n  height: 21px;\n  text-align: center;\n}\n.vc-chrome-fields .vc-input__label {\n  text-transform: uppercase;\n  font-size: 11px;\n  line-height: 11px;\n  color: #969696;\n  text-align: center;\n  display: block;\n  margin-top: 12px;\n}\n.vc-chrome__disable-alpha .vc-chrome-active-color {\n  width: 18px;\n  height: 18px;\n}\n.vc-chrome__disable-alpha .vc-chrome-color-wrap {\n  width: 30px;\n}\n.vc-chrome__disable-alpha .vc-chrome-hue-wrap {\n  margin-top: 4px;\n  margin-bottom: 4px;\n}\n",
                 ""
             ]);
         },
@@ -5231,7 +5224,7 @@ var global = arguments[3];
             Object.defineProperty(t, "__esModule", {
                 value: !0
             });
-            var i = n(59), o = n.n(i);
+            var i = n(58), o = n.n(i);
             for(var a in i)"default" !== a && function(e) {
                 n.d(t, e, function() {
                     return i[e];
@@ -5294,7 +5287,7 @@ var global = arguments[3];
                                 },
                                 on: {
                                     click: function(n) {
-                                        return e.handlerClick(t);
+                                        e.handlerClick(t);
                                     }
                                 }
                             });
