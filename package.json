@@ -26,6 +26,7 @@
     "@types/three": "^0.146.0",
     "assert": "^2.1.0",
     "axios": "^1.5.1",
+    "browserify-zlib": "^0.2.0",
     "buffer": "^6.0.3",
     "constants-browserify": "^1.0.0",
     "exceljs": "^4.2.1",
