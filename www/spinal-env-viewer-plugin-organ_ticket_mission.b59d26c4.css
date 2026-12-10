@@ -1,47 +1,47 @@
-.spinal-setup-organ-body[data-v-aabf1c] {
+.spinal-setup-organ-body[data-v-0ec57f] {
   height: 100%;
   position: relative;
   overflow: hidden;
 }
 
-.spinal-setup-organ-container[data-v-aabf1c] {
+.spinal-setup-organ-container[data-v-0ec57f] {
   height: calc(100% - 50px);
   position: relative;
   overflow: auto;
 }
 
-.spinal-setup-equip-body[data-v-9eae93] {
+.spinal-setup-equip-body[data-v-fe60d6] {
   height: 100%;
   position: relative;
   overflow: hidden;
 }
 
-.spinal-setup-equip-container[data-v-9eae93] {
+.spinal-setup-equip-container[data-v-fe60d6] {
   height: calc(100% - 50px);
   position: relative;
   overflow: auto;
 }
 
-.LinkAndManageContextTicketMission-body[data-v-8dd2d8] {
+.LinkAndManageContextTicketMission-body[data-v-7fba8a] {
   height: calc(100% - 17px);
   position: relative;
   overflow: auto;
 }
 
-.spinal-modal-progress-bar[data-v-8dd2d8] {
+.spinal-modal-progress-bar[data-v-7fba8a] {
   z-index: 1;
   margin: 0;
   position: absolute;
   bottom: 2px;
 }
 
-.LinkAndManageContextTicketMission-card[data-v-8dd2d8] {
+.LinkAndManageContextTicketMission-card[data-v-7fba8a] {
   height: 100%;
   position: relative;
   overflow: hidden;
 }
 
-.LinkAndManageContextTicketMission-card-container[data-v-8dd2d8] {
+.LinkAndManageContextTicketMission-card-container[data-v-7fba8a] {
   height: calc(100% - 50px);
   position: relative;
   overflow: auto;

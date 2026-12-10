@@ -215,7 +215,7 @@ var _panels = require("./vue/panels"); // import spinalNetworkTreeService from "
  //   spinalNetworkTreeService
  // }
  // export default spinalNetworkTreeService;
-console.log("spinal-env-viewer-plugin-network-tree loaded 2");
+console.log("spinal-env-viewer-plugin-network-tree loaded 3");
 
 },{"./buttons":"2mxMB","./vue/dialogs":"kfWGv","./vue/panels":"5wrwt"}],"2mxMB":[function(require,module,exports,__globalThis) {
 var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
@@ -231,6 +231,7 @@ parcelHelpers.export(exports, "editLinkButton", ()=>(0, _editLinkButtonDefault.d
 parcelHelpers.export(exports, "seeSubItems", ()=>(0, _seeSubItemsDefault.default));
 parcelHelpers.export(exports, "linkToGTBNetworkBtn", ()=>(0, _linkToGtbDefault.default));
 parcelHelpers.export(exports, "clearAutomateContent", ()=>(0, _clearAutomateContentDefault.default));
+parcelHelpers.export(exports, "moveItemsBtn", ()=>(0, _moveHardwareItemsDefault.default));
 var _createNetwork = require("./network_buttons/createNetwork");
 var _createNetworkDefault = parcelHelpers.interopDefault(_createNetwork);
 var _createNetworkContext = require("./network_buttons/createNetworkContext");
@@ -252,8 +253,10 @@ var _unlinkProfil = require("./link_to_virtual_profil/unlinkProfil");
 var _unlinkProfilDefault = parcelHelpers.interopDefault(_unlinkProfil);
 var _linkToGtb = require("./link_to_gtb_network/linkToGtb");
 var _linkToGtbDefault = parcelHelpers.interopDefault(_linkToGtb);
+var _moveHardwareItems = require("./network_buttons/moveHardwareItems");
+var _moveHardwareItemsDefault = parcelHelpers.interopDefault(_moveHardwareItems);
 
-},{"./network_buttons/createNetwork":"4feZK","./network_buttons/createNetworkContext":"enJlp","./network_buttons/addElement":"4igct","./network_buttons/generateAutomateContext":"lqIol","./network_buttons/seeSubItems":"6XjQ7","./network_buttons/clearAutomateContent":"6oZme","./link_to_virtual_profil/linkProfil":"jLUkw","./link_to_virtual_profil/editLinkButton":"79nAa","./link_to_virtual_profil/unlinkProfil":"gxFrA","./link_to_gtb_network/linkToGtb":"fDr10","@parcel/transformer-js/src/esmodule-helpers.js":"jnFvT"}],"4feZK":[function(require,module,exports,__globalThis) {
+},{"./network_buttons/createNetwork":"4feZK","./network_buttons/createNetworkContext":"enJlp","./network_buttons/addElement":"4igct","./network_buttons/generateAutomateContext":"lqIol","./network_buttons/seeSubItems":"6XjQ7","./network_buttons/clearAutomateContent":"6oZme","./link_to_virtual_profil/linkProfil":"jLUkw","./link_to_virtual_profil/editLinkButton":"79nAa","./link_to_virtual_profil/unlinkProfil":"gxFrA","./link_to_gtb_network/linkToGtb":"fDr10","./network_buttons/moveHardwareItems":"2ituK","@parcel/transformer-js/src/esmodule-helpers.js":"jnFvT"}],"4feZK":[function(require,module,exports,__globalThis) {
 var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 parcelHelpers.defineInteropFlag(exports);
 var _spinalEnvViewerContextMenuService = require("spinal-env-viewer-context-menu-service");
@@ -261,7 +264,6 @@ var _spinalEnvViewerContextMenuService = require("spinal-env-viewer-context-menu
 var _spinalEnvViewerPluginNetworkTreeService = require("spinal-env-viewer-plugin-network-tree-service");
 var _constants = require("../../js/constants");
 const { spinalPanelManagerService } = require("d1c2ff6c40729dea");
-const SIDEBAR = "GraphManagerSideBar";
 class CreateNetWork extends (0, _spinalEnvViewerContextMenuService.SpinalContextApp) {
     constructor(){
         super("Create Subnetwork", "Create Subnetwork", {
@@ -288,7 +290,7 @@ class CreateNetWork extends (0, _spinalEnvViewerContextMenuService.SpinalContext
     }
 }
 const createNetworkBtn = new CreateNetWork();
-(0, _spinalEnvViewerContextMenuService.spinalContextMenuService).registerApp(SIDEBAR, createNetworkBtn, [
+(0, _spinalEnvViewerContextMenuService.spinalContextMenuService).registerApp((0, _constants.SIDEBAR), createNetworkBtn, [
     3
 ]);
 exports.default = createNetworkBtn;
@@ -555,21 +557,25 @@ parcelHelpers.export(exports, "LINK_AUTOMATE_TO_PROFIL_DIALOG", ()=>LINK_AUTOMAT
 parcelHelpers.export(exports, "CONFIRM_UNLIK_PROFIL_DIALOG", ()=>CONFIRM_UNLIK_PROFIL_DIALOG);
 parcelHelpers.export(exports, "EDIT_AUTOMATE_LINK_DIALOG", ()=>EDIT_AUTOMATE_LINK_DIALOG);
 parcelHelpers.export(exports, "PERSONALIZED_ATTRIBUTE_DIALOG", ()=>PERSONALIZED_ATTRIBUTE_DIALOG);
+parcelHelpers.export(exports, "MOVE_ITEM_INTO_HARDWARE_DIALOG", ()=>MOVE_ITEM_INTO_HARDWARE_DIALOG);
+parcelHelpers.export(exports, "GENERATE_AUTOMATE_CONTEXT_PANEL", ()=>GENERATE_AUTOMATE_CONTEXT_PANEL);
+parcelHelpers.export(exports, "NETWORK_TREE_DETAIL_PANEL", ()=>NETWORK_TREE_DETAIL_PANEL);
 parcelHelpers.export(exports, "PERSONALIZE_NAMING_CONVENTION", ()=>PERSONALIZE_NAMING_CONVENTION);
 parcelHelpers.export(exports, "LINK_TO_GTB_DIALOG", ()=>LINK_TO_GTB_DIALOG);
 parcelHelpers.export(exports, "EDIT_LINK_TO_GTB_DEVICE", ()=>EDIT_LINK_TO_GTB_DEVICE);
-parcelHelpers.export(exports, "GENERATE_AUTOMATE_CONTEXT_PANEL", ()=>GENERATE_AUTOMATE_CONTEXT_PANEL);
-parcelHelpers.export(exports, "NETWORK_TREE_DETAIL_PANEL", ()=>NETWORK_TREE_DETAIL_PANEL);
+parcelHelpers.export(exports, "SIDEBAR", ()=>SIDEBAR);
 const CREATE_NETWORK_DIALOG = "networkTree_createNetworkDialog";
 const LINK_AUTOMATE_TO_PROFIL_DIALOG = "networkTree_linkAutomateToProfilDialog";
 const CONFIRM_UNLIK_PROFIL_DIALOG = "networkTree_confirmUnlikProfilDialog";
 const EDIT_AUTOMATE_LINK_DIALOG = "networkTree_editAutomateLinkDialog";
 const PERSONALIZED_ATTRIBUTE_DIALOG = "networkTree_personalizedAttributeDialog";
+const MOVE_ITEM_INTO_HARDWARE_DIALOG = "networkTree_moveItemIntoHardwarePanel";
+const GENERATE_AUTOMATE_CONTEXT_PANEL = "networkTree_generateAutomateContextPanel";
+const NETWORK_TREE_DETAIL_PANEL = "networkTree_networkTreeDetailPanel";
 const PERSONALIZE_NAMING_CONVENTION = "networkTree_personalizeNamingConvention";
 const LINK_TO_GTB_DIALOG = "networkTree_linkToGtbDialog";
 const EDIT_LINK_TO_GTB_DEVICE = "networkTree_editLinkToGTBDevice";
-const GENERATE_AUTOMATE_CONTEXT_PANEL = "networkTree_generateAutomateContextPanel";
-const NETWORK_TREE_DETAIL_PANEL = "networkTree_networkTreeDetailPanel";
+const SIDEBAR = "GraphManagerSideBar";
 
 },{"@parcel/transformer-js/src/esmodule-helpers.js":"jnFvT"}],"enJlp":[function(require,module,exports,__globalThis) {
 var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
@@ -612,7 +618,7 @@ var _spinalEnvViewerContextMenuService = require("spinal-env-viewer-context-menu
 // import ContextGeographicService from "spinal-env-viewer-context-geographic-service";
 // import networkTreeService from "../../services";
 var _spinalEnvViewerPluginNetworkTreeService = require("spinal-env-viewer-plugin-network-tree-service");
-const SIDEBAR = "GraphManagerSideBar";
+var _constants = require("../../js/constants");
 class AddBimObjects extends (0, _spinalEnvViewerContextMenuService.SpinalContextApp) {
     constructor(){
         super("add BimObject", "This button adds all elements selected", {
@@ -639,12 +645,12 @@ class AddBimObjects extends (0, _spinalEnvViewerContextMenuService.SpinalContext
     }
 }
 const addBimObjectBtn = new AddBimObjects();
-(0, _spinalEnvViewerContextMenuService.spinalContextMenuService).registerApp(SIDEBAR, addBimObjectBtn, [
+(0, _spinalEnvViewerContextMenuService.spinalContextMenuService).registerApp((0, _constants.SIDEBAR), addBimObjectBtn, [
     3
 ]);
 exports.default = addBimObjectBtn;
 
-},{"spinal-env-viewer-context-menu-service":"3h19D","spinal-env-viewer-plugin-network-tree-service":"aaFv2","@parcel/transformer-js/src/esmodule-helpers.js":"jnFvT"}],"lqIol":[function(require,module,exports,__globalThis) {
+},{"spinal-env-viewer-context-menu-service":"3h19D","spinal-env-viewer-plugin-network-tree-service":"aaFv2","../../js/constants":"dk4iP","@parcel/transformer-js/src/esmodule-helpers.js":"jnFvT"}],"lqIol":[function(require,module,exports,__globalThis) {
 var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 parcelHelpers.defineInteropFlag(exports);
 var _spinalEnvViewerContextMenuService = require("spinal-env-viewer-context-menu-service");
@@ -652,7 +658,6 @@ var _spinalEnvViewerPanelManagerService = require("spinal-env-viewer-panel-manag
 var _constants = require("../../js/constants");
 // import spinalNetworkTreeService from "../../services";
 var _spinalEnvViewerPluginNetworkTreeService = require("spinal-env-viewer-plugin-network-tree-service");
-const SIDEBAR = "GraphManagerSideBar";
 class GenerateAutomateContext extends (0, _spinalEnvViewerContextMenuService.SpinalContextApp) {
     constructor(){
         super("Generate automate tree structure", "Generate automate tree structure", {
@@ -676,7 +681,7 @@ class GenerateAutomateContext extends (0, _spinalEnvViewerContextMenuService.Spi
     }
 }
 const generateAutomateContext = new GenerateAutomateContext();
-(0, _spinalEnvViewerContextMenuService.spinalContextMenuService).registerApp(SIDEBAR, generateAutomateContext, [
+(0, _spinalEnvViewerContextMenuService.spinalContextMenuService).registerApp((0, _constants.SIDEBAR), generateAutomateContext, [
     3
 ]);
 exports.default = generateAutomateContext;
@@ -711,7 +716,7 @@ var _spinalEnvViewerGraphService = require("spinal-env-viewer-graph-service");
 // import spinalNetworkTreeService from "../../services";
 var _spinalEnvViewerPluginNetworkTreeService = require("spinal-env-viewer-plugin-network-tree-service");
 var _lodash = require("lodash");
-const SIDEBAR = "GraphManagerSideBar";
+var _constants = require("../../js/constants");
 const automateWatched = new Map();
 class SeeSubItems extends (0, _spinalEnvViewerContextMenuService.SpinalContextApp) {
     constructor(){
@@ -781,12 +786,12 @@ class SeeSubItems extends (0, _spinalEnvViewerContextMenuService.SpinalContextAp
 //       new THREE.Vector4(1, 0, 0, 0);
 // };
 const seeSubItems = new SeeSubItems();
-(0, _spinalEnvViewerContextMenuService.spinalContextMenuService).registerApp(SIDEBAR, seeSubItems, [
+(0, _spinalEnvViewerContextMenuService.spinalContextMenuService).registerApp((0, _constants.SIDEBAR), seeSubItems, [
     3
 ]);
 exports.default = seeSubItems;
 
-},{"spinal-env-viewer-context-menu-service":"3h19D","spinal-env-viewer-graph-service":"9LAk7","spinal-env-viewer-plugin-network-tree-service":"aaFv2","lodash":"LUhzz","@parcel/transformer-js/src/esmodule-helpers.js":"jnFvT"}],"6oZme":[function(require,module,exports,__globalThis) {
+},{"spinal-env-viewer-context-menu-service":"3h19D","spinal-env-viewer-graph-service":"9LAk7","spinal-env-viewer-plugin-network-tree-service":"aaFv2","lodash":"LUhzz","../../js/constants":"dk4iP","@parcel/transformer-js/src/esmodule-helpers.js":"jnFvT"}],"6oZme":[function(require,module,exports,__globalThis) {
 var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 parcelHelpers.defineInteropFlag(exports);
 var _spinalEnvViewerContextMenuService = require("spinal-env-viewer-context-menu-service");
@@ -794,7 +799,7 @@ var _spinalEnvViewerGraphService = require("spinal-env-viewer-graph-service");
 var _spinalEnvViewerPanelManagerService = require("spinal-env-viewer-panel-manager-service");
 // import spinalNetworkTreeService from "../../services";
 var _spinalEnvViewerPluginNetworkTreeService = require("spinal-env-viewer-plugin-network-tree-service");
-const SIDEBAR = "GraphManagerSideBar";
+var _constants = require("../../js/constants");
 class ClearAutomateContent extends (0, _spinalEnvViewerContextMenuService.SpinalContextApp) {
     constructor(){
         super("Remove Items linked", "Remove Items linked", {
@@ -857,12 +862,12 @@ function removeRelation(parent, children) {
 //    }
 // }
 const clearAutomateContent = new ClearAutomateContent();
-(0, _spinalEnvViewerContextMenuService.spinalContextMenuService).registerApp(SIDEBAR, clearAutomateContent, [
+(0, _spinalEnvViewerContextMenuService.spinalContextMenuService).registerApp((0, _constants.SIDEBAR), clearAutomateContent, [
     3
 ]);
 exports.default = clearAutomateContent;
 
-},{"spinal-env-viewer-context-menu-service":"3h19D","spinal-env-viewer-graph-service":"9LAk7","spinal-env-viewer-panel-manager-service":"egTXY","spinal-env-viewer-plugin-network-tree-service":"aaFv2","@parcel/transformer-js/src/esmodule-helpers.js":"jnFvT"}],"jLUkw":[function(require,module,exports,__globalThis) {
+},{"spinal-env-viewer-context-menu-service":"3h19D","spinal-env-viewer-graph-service":"9LAk7","spinal-env-viewer-panel-manager-service":"egTXY","spinal-env-viewer-plugin-network-tree-service":"aaFv2","../../js/constants":"dk4iP","@parcel/transformer-js/src/esmodule-helpers.js":"jnFvT"}],"jLUkw":[function(require,module,exports,__globalThis) {
 var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 parcelHelpers.defineInteropFlag(exports);
 var _spinalEnvViewerContextMenuService = require("spinal-env-viewer-context-menu-service");
@@ -870,7 +875,6 @@ var _spinalEnvViewerPanelManagerService = require("spinal-env-viewer-panel-manag
 var _constants = require("../../js/constants");
 var _spinalEnvViewerPluginNetworkTreeService = require("spinal-env-viewer-plugin-network-tree-service");
 var _spinalEnvViewerGraphService = require("spinal-env-viewer-graph-service");
-const SIDEBAR = "GraphManagerSideBar";
 // import spinalNetworkTreeService from "../../services";
 class LinkAutomateToProfil extends (0, _spinalEnvViewerContextMenuService.SpinalContextApp) {
     constructor(){
@@ -904,7 +908,7 @@ class LinkAutomateToProfil extends (0, _spinalEnvViewerContextMenuService.Spinal
     }
 }
 const linkAutomateToProfil = new LinkAutomateToProfil();
-(0, _spinalEnvViewerContextMenuService.spinalContextMenuService).registerApp(SIDEBAR, linkAutomateToProfil, [
+(0, _spinalEnvViewerContextMenuService.spinalContextMenuService).registerApp((0, _constants.SIDEBAR), linkAutomateToProfil, [
     3
 ]);
 exports.default = linkAutomateToProfil;
@@ -920,7 +924,6 @@ var _spinalEnvViewerPluginNetworkTreeService = require("spinal-env-viewer-plugin
 var _constants = require("../../js/constants");
 var _spinalEnvViewerPanelManagerService = require("spinal-env-viewer-panel-manager-service");
 var _constants1 = require("spinal-env-viewer-plugin-forge/dist/Constants");
-const SIDEBAR = "GraphManagerSideBar";
 const editLinkIcon = require("ba8cdd89170c2a8d");
 class EditAutomateLink extends (0, _spinalEnvViewerContextMenuService.SpinalContextApp) {
     constructor(){
@@ -952,7 +955,7 @@ class EditAutomateLink extends (0, _spinalEnvViewerContextMenuService.SpinalCont
     }
 }
 const editAutomateLink = new EditAutomateLink();
-(0, _spinalEnvViewerContextMenuService.spinalContextMenuService).registerApp(SIDEBAR, editAutomateLink, [
+(0, _spinalEnvViewerContextMenuService.spinalContextMenuService).registerApp((0, _constants.SIDEBAR), editAutomateLink, [
     3
 ]);
 exports.default = editAutomateLink;
@@ -968,7 +971,6 @@ var _constants1 = require("spinal-env-viewer-plugin-forge/dist/Constants");
 // import spinalNetworkTreeService from "../../services";
 // import utilities from "../../js/utilities";
 var _spinalEnvViewerPluginNetworkTreeService = require("spinal-env-viewer-plugin-network-tree-service");
-const SIDEBAR = "GraphManagerSideBar";
 class UnLinkAutomateToProfil extends (0, _spinalEnvViewerContextMenuService.SpinalContextApp) {
     constructor(){
         super("unlink automate(s) to profile", "unlink automate(s) to profile", {
@@ -1011,7 +1013,7 @@ class UnLinkAutomateToProfil extends (0, _spinalEnvViewerContextMenuService.Spin
     }
 }
 const unLinkAutomateToProfil = new UnLinkAutomateToProfil();
-(0, _spinalEnvViewerContextMenuService.spinalContextMenuService).registerApp(SIDEBAR, unLinkAutomateToProfil, [
+(0, _spinalEnvViewerContextMenuService.spinalContextMenuService).registerApp((0, _constants.SIDEBAR), unLinkAutomateToProfil, [
     3
 ]);
 exports.default = unLinkAutomateToProfil;
@@ -1025,7 +1027,6 @@ var _constants = require("../../js/constants");
 var _constants1 = require("spinal-env-viewer-plugin-forge/dist/Constants");
 // import spinalNetworkTreeService from "../../services";
 var _spinalEnvViewerPluginNetworkTreeService = require("spinal-env-viewer-plugin-network-tree-service");
-const SIDEBAR = "GraphManagerSideBar";
 class LinkToGTBNetworkBtn extends (0, _spinalEnvViewerContextMenuService.SpinalContextApp) {
     constructor(){
         super("link automate to BMS Devices", "link to BMS network Devices", {
@@ -1065,12 +1066,44 @@ const nodeIsAutomate = (selectedNode)=>{
     return false;
 };
 const linkToGTBNetworkBtn = new LinkToGTBNetworkBtn();
-(0, _spinalEnvViewerContextMenuService.spinalContextMenuService).registerApp(SIDEBAR, linkToGTBNetworkBtn, [
+(0, _spinalEnvViewerContextMenuService.spinalContextMenuService).registerApp((0, _constants.SIDEBAR), linkToGTBNetworkBtn, [
     3
 ]);
 exports.default = linkToGTBNetworkBtn;
 
-},{"spinal-env-viewer-context-menu-service":"3h19D","spinal-env-viewer-panel-manager-service":"egTXY","../../js/constants":"dk4iP","spinal-env-viewer-plugin-forge/dist/Constants":"2MD19","spinal-env-viewer-plugin-network-tree-service":"aaFv2","@parcel/transformer-js/src/esmodule-helpers.js":"jnFvT"}],"kfWGv":[function(require,module,exports,__globalThis) {
+},{"spinal-env-viewer-context-menu-service":"3h19D","spinal-env-viewer-panel-manager-service":"egTXY","../../js/constants":"dk4iP","spinal-env-viewer-plugin-forge/dist/Constants":"2MD19","spinal-env-viewer-plugin-network-tree-service":"aaFv2","@parcel/transformer-js/src/esmodule-helpers.js":"jnFvT"}],"2ituK":[function(require,module,exports,__globalThis) {
+var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
+parcelHelpers.defineInteropFlag(exports);
+var _spinalEnvViewerContextMenuService = require("spinal-env-viewer-context-menu-service");
+var _spinalEnvViewerPanelManagerService = require("spinal-env-viewer-panel-manager-service");
+var _constants = require("../../js/constants");
+var _spinalEnvViewerPluginNetworkTreeService = require("spinal-env-viewer-plugin-network-tree-service");
+class MoveItemIntoHardware extends (0, _spinalEnvViewerContextMenuService.SpinalContextApp) {
+    constructor(){
+        super("Reorganize Hardware Context", "Reorganize an item into hardware", {
+            icon: "move_to_inbox",
+            icon_type: "in"
+        });
+    }
+    isShown(option) {
+        const contextType = option.context.type.get();
+        if (contextType === (0, _spinalEnvViewerPluginNetworkTreeService.CONSTANTS).CONTEXT_TYPE) return Promise.resolve(true);
+        return Promise.resolve(-1);
+    }
+    action(option) {
+        (0, _spinalEnvViewerPanelManagerService.spinalPanelManagerService).openPanel((0, _constants.MOVE_ITEM_INTO_HARDWARE_DIALOG), {
+            context: option.context.get(),
+            selectedNode: option.selectedNode.get()
+        });
+    }
+}
+const moveItemIntoHardwareBtn = new MoveItemIntoHardware();
+(0, _spinalEnvViewerContextMenuService.spinalContextMenuService).registerApp((0, _constants.SIDEBAR), moveItemIntoHardwareBtn, [
+    3
+]);
+exports.default = moveItemIntoHardwareBtn;
+
+},{"spinal-env-viewer-context-menu-service":"3h19D","spinal-env-viewer-panel-manager-service":"egTXY","../../js/constants":"dk4iP","spinal-env-viewer-plugin-network-tree-service":"aaFv2","@parcel/transformer-js/src/esmodule-helpers.js":"jnFvT"}],"kfWGv":[function(require,module,exports,__globalThis) {
 var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 var _vue = require("vue");
 var _vueDefault = parcelHelpers.interopDefault(_vue);
@@ -1092,6 +1125,8 @@ var _linkToGtbDialogVue = require("./link_to_gtb/linkToGtbDialog.vue");
 var _linkToGtbDialogVueDefault = parcelHelpers.interopDefault(_linkToGtbDialogVue);
 var _confirmLinkToGTBVue = require("./link_to_gtb/confirmLinkToGTB.vue");
 var _confirmLinkToGTBVueDefault = parcelHelpers.interopDefault(_confirmLinkToGTBVue);
+var _moveItemsDialogVue = require("./network_dialogs/moveItemsDialog.vue");
+var _moveItemsDialogVueDefault = parcelHelpers.interopDefault(_moveItemsDialogVue);
 const { SpinalMountExtention } = require("638bed06d949a1b3");
 const dialogs = [
     {
@@ -1133,11 +1168,16 @@ const dialogs = [
         name: (0, _constants.EDIT_LINK_TO_GTB_DEVICE),
         vueMountComponent: (0, _vueDefault.default).extend((0, _confirmLinkToGTBVueDefault.default)),
         parentContainer: document.body
+    },
+    {
+        name: (0, _constants.MOVE_ITEM_INTO_HARDWARE_DIALOG),
+        vueMountComponent: (0, _vueDefault.default).extend((0, _moveItemsDialogVueDefault.default)),
+        parentContainer: document.body
     }
 ];
 for(let index = 0; index < dialogs.length; index++)SpinalMountExtention.mount(dialogs[index]);
 
-},{"vue":"hO3OD","638bed06d949a1b3":"egTXY","../../js/constants":"dk4iP","./network_dialogs/dialog.vue":"8xKyi","./link_to_virtual_profil/linkAutomateToProfil.vue":"3jRkj","./link_to_virtual_profil/confirmUnlikProfil.vue":"jJQwh","./link_to_virtual_profil/editLinksDialog.vue":"c1YCK","./network_dialogs/personalizedAttributeDialog.vue":"4c8DI","./network_dialogs/personalizeNamingConvention.vue":"aLfp9","./link_to_gtb/linkToGtbDialog.vue":"9rn9T","./link_to_gtb/confirmLinkToGTB.vue":"gRPcJ","@parcel/transformer-js/src/esmodule-helpers.js":"jnFvT"}],"8xKyi":[function(require,module,exports,__globalThis) {
+},{"vue":"hO3OD","638bed06d949a1b3":"egTXY","../../js/constants":"dk4iP","./network_dialogs/dialog.vue":"8xKyi","./link_to_virtual_profil/linkAutomateToProfil.vue":"3jRkj","./link_to_virtual_profil/confirmUnlikProfil.vue":"jJQwh","./link_to_virtual_profil/editLinksDialog.vue":"c1YCK","./network_dialogs/personalizedAttributeDialog.vue":"4c8DI","./network_dialogs/personalizeNamingConvention.vue":"aLfp9","./link_to_gtb/linkToGtbDialog.vue":"9rn9T","./link_to_gtb/confirmLinkToGTB.vue":"gRPcJ","./network_dialogs/moveItemsDialog.vue":"bkYnn","@parcel/transformer-js/src/esmodule-helpers.js":"jnFvT"}],"8xKyi":[function(require,module,exports,__globalThis) {
 var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 parcelHelpers.defineInteropFlag(exports);
 let script;
@@ -1146,9 +1186,9 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("730a130575b76379").render;
     script.staticRenderFns = require("730a130575b76379").staticRenderFns;
-    script._scopeId = "data-v-68018c";
+    script._scopeId = "data-v-d7b362";
     require("eab508ee32b20141").default(script);
-    script.__scopeId = 'data-v-68018c';
+    script.__scopeId = 'data-v-d7b362';
     script.__file = "dialog.vue";
 };
 initialize();
@@ -1298,10 +1338,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("8297c01292c7cd77").render;
     script.staticRenderFns = require("8297c01292c7cd77").staticRenderFns;
-    script._scopeId = "data-v-48488f";
+    script._scopeId = "data-v-3eca65";
     script.__cssModules = require("4183691c538b8910").default;
     require("394bd612ede59e08").default(script);
-    script.__scopeId = 'data-v-48488f';
+    script.__scopeId = 'data-v-3eca65';
     script.__file = "linkAutomateToProfil.vue";
 };
 initialize();
@@ -1844,10 +1884,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("e23aef5cfec5827d").render;
     script.staticRenderFns = require("e23aef5cfec5827d").staticRenderFns;
-    script._scopeId = "data-v-fb754f";
+    script._scopeId = "data-v-68786e";
     script.__cssModules = require("eb83d506f7a51bb1").default;
     require("d7700fef2c73b7d").default(script);
-    script.__scopeId = 'data-v-fb754f';
+    script.__scopeId = 'data-v-68786e';
     script.__file = "LinkComponent.vue";
 };
 initialize();
@@ -1902,10 +1942,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("d2b20b9299ffa2b6").render;
     script.staticRenderFns = require("d2b20b9299ffa2b6").staticRenderFns;
-    script._scopeId = "data-v-9581a3";
+    script._scopeId = "data-v-5ad4c0";
     script.__cssModules = require("19ba773085da12d1").default;
     require("85e321a035b77700").default(script);
-    script.__scopeId = 'data-v-9581a3';
+    script.__scopeId = 'data-v-5ad4c0';
     script.__file = "linkToGroupTemplate.vue";
 };
 initialize();
@@ -2067,10 +2107,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("2f46b156e55c5b92").render;
     script.staticRenderFns = require("2f46b156e55c5b92").staticRenderFns;
-    script._scopeId = "data-v-9e5c05";
+    script._scopeId = "data-v-b3c14a";
     script.__cssModules = require("fc49dcf1962cf8d8").default;
     require("5081cad7ebe99d6c").default(script);
-    script.__scopeId = 'data-v-9e5c05';
+    script.__scopeId = 'data-v-b3c14a';
     script.__file = "resultComponent.vue";
 };
 initialize();
@@ -2382,10 +2422,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("8fccbbab8a37de33").render;
     script.staticRenderFns = require("8fccbbab8a37de33").staticRenderFns;
-    script._scopeId = "data-v-583298";
+    script._scopeId = "data-v-b90b5a";
     script.__cssModules = require("6b29dfe7366b61ba").default;
     require("2ede9cda74297d80").default(script);
-    script.__scopeId = 'data-v-583298';
+    script.__scopeId = 'data-v-b90b5a';
     script.__file = "confirmUnlikProfil.vue";
 };
 initialize();
@@ -2668,10 +2708,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("6a76f32260b50b06").render;
     script.staticRenderFns = require("6a76f32260b50b06").staticRenderFns;
-    script._scopeId = "data-v-14b1e9";
+    script._scopeId = "data-v-8e0faa";
     script.__cssModules = require("63a5c1aa2c3acc54").default;
     require("396da377d6c5f9cd").default(script);
-    script.__scopeId = 'data-v-14b1e9';
+    script.__scopeId = 'data-v-8e0faa';
     script.__file = "editLinksDialog.vue";
 };
 initialize();
@@ -2743,10 +2783,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("2a61a6547201adc3").render;
     script.staticRenderFns = require("2a61a6547201adc3").staticRenderFns;
-    script._scopeId = "data-v-6c422f";
+    script._scopeId = "data-v-bcb4ae";
     script.__cssModules = require("68955a3498ac5c38").default;
     require("ec37eaeda824b53e").default(script);
-    script.__scopeId = 'data-v-6c422f';
+    script.__scopeId = 'data-v-bcb4ae';
     script.__file = "editLinks.vue";
 };
 initialize();
@@ -3165,10 +3205,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("728ba785e63f9703").render;
     script.staticRenderFns = require("728ba785e63f9703").staticRenderFns;
-    script._scopeId = "data-v-fe1475";
+    script._scopeId = "data-v-71e9fc";
     script.__cssModules = require("732a8e6188d94707").default;
     require("f0677dc836896c62").default(script);
-    script.__scopeId = 'data-v-fe1475';
+    script.__scopeId = 'data-v-71e9fc';
     script.__file = "personalizedAttributeDialog.vue";
 };
 initialize();
@@ -3279,10 +3319,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("6cf183a77759acb8").render;
     script.staticRenderFns = require("6cf183a77759acb8").staticRenderFns;
-    script._scopeId = "data-v-0c321c";
+    script._scopeId = "data-v-524ee9";
     script.__cssModules = require("9fe5f60dbadd6d9f").default;
     require("ba29e279f3f9e303").default(script);
-    script.__scopeId = 'data-v-0c321c';
+    script.__scopeId = 'data-v-524ee9';
     script.__file = "SpinalCodeMirror.vue";
 };
 initialize();
@@ -19104,10 +19144,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("d8c4f1237e014116").render;
     script.staticRenderFns = require("d8c4f1237e014116").staticRenderFns;
-    script._scopeId = "data-v-f3e914";
+    script._scopeId = "data-v-19e43d";
     script.__cssModules = require("54b9128f4b62bdbe").default;
     require("9d41ccc06d40f597").default(script);
-    script.__scopeId = 'data-v-f3e914';
+    script.__scopeId = 'data-v-19e43d';
     script.__file = "personalizeNamingConvention.vue";
 };
 initialize();
@@ -19270,10 +19310,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("5d1d6b1e34c98bbc").render;
     script.staticRenderFns = require("5d1d6b1e34c98bbc").staticRenderFns;
-    script._scopeId = "data-v-56e6d5";
+    script._scopeId = "data-v-08e725";
     script.__cssModules = require("563e79239cd0905").default;
     require("5d4605d094161727").default(script);
-    script.__scopeId = 'data-v-56e6d5';
+    script.__scopeId = 'data-v-08e725';
     script.__file = "linkToGtbDialog.vue";
 };
 initialize();
@@ -19875,10 +19915,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("dd29c38949f2f735").render;
     script.staticRenderFns = require("dd29c38949f2f735").staticRenderFns;
-    script._scopeId = "data-v-11d7ad";
+    script._scopeId = "data-v-c31ee2";
     script.__cssModules = require("3966c533931dbc3f").default;
     require("5532f6928b5262dc").default(script);
-    script.__scopeId = 'data-v-11d7ad';
+    script.__scopeId = 'data-v-c31ee2';
     script.__file = "confirmLinkToGTB.vue";
 };
 initialize();
@@ -19946,10 +19986,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("298ed84a989a440a").render;
     script.staticRenderFns = require("298ed84a989a440a").staticRenderFns;
-    script._scopeId = "data-v-cfcb4f";
+    script._scopeId = "data-v-9020d3";
     script.__cssModules = require("4fc3099cf12646ad").default;
     require("e60a990dc63c6143").default(script);
-    script.__scopeId = 'data-v-cfcb4f';
+    script.__scopeId = 'data-v-9020d3';
     script.__file = "configuration.vue";
 };
 initialize();
@@ -20382,6 +20422,745 @@ parcelHelpers.defineInteropFlag(exports);
 let NOOP = ()=>{};
 exports.default = (script)=>{};
 
+},{"@parcel/transformer-js/src/esmodule-helpers.js":"jnFvT"}],"bkYnn":[function(require,module,exports,__globalThis) {
+var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
+parcelHelpers.defineInteropFlag(exports);
+let script;
+let initialize = ()=>{
+    script = require("5f5404cda5246f45");
+    if (script.__esModule) script = script.default;
+    script.render = require("a8b39f69b3c9b73b").render;
+    script.staticRenderFns = require("a8b39f69b3c9b73b").staticRenderFns;
+    script._scopeId = "data-v-d89571";
+    script.__cssModules = require("a7811a94b0c1937d").default;
+    require("68ef63d6abc790fd").default(script);
+    script.__scopeId = 'data-v-d89571';
+    script.__file = "moveItemsDialog.vue";
+};
+initialize();
+exports.default = script;
+
+},{"5f5404cda5246f45":"2siJo","a8b39f69b3c9b73b":"eKxV8","a7811a94b0c1937d":"2wFHf","68ef63d6abc790fd":"3N86S","@parcel/transformer-js/src/esmodule-helpers.js":"jnFvT"}],"2siJo":[function(require,module,exports,__globalThis) {
+var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
+parcelHelpers.defineInteropFlag(exports);
+var _spinalEnvViewerGraphService = require("spinal-env-viewer-graph-service");
+var _spinalEnvViewerPluginNetworkTreeService = require("spinal-env-viewer-plugin-network-tree-service");
+var scriptExports = {
+    name: "moveItemsDialog",
+    props: [
+        "onFinised"
+    ],
+    data () {
+        return {
+            showDialog: true,
+            context: null,
+            destinationTree: [],
+            openNodes: [],
+            pendingMoves: [],
+            nextChangeId: 0,
+            isReviewing: false,
+            selectedEquipment: [],
+            draggedItems: [],
+            dropTargetId: null,
+            isLoading: false,
+            loadingChildren: 0,
+            isUpdating: false,
+            isSaving: false,
+            saveBlocked: false,
+            errorMessage: ""
+        };
+    },
+    computed: {
+        unsavedMoves () {
+            return this.pendingMoves.filter((move)=>move.status !== "success");
+        },
+        isBusy () {
+            return this.isLoading || this.loadingChildren > 0 || this.isUpdating || this.isSaving;
+        },
+        hasFloors () {
+            const root = this.destinationTree[0];
+            return !!root && (root.children || []).some((item)=>this.getNodeKind(item) === "floor");
+        }
+    },
+    methods: {
+        async opened (option) {
+            this.context = option.context;
+            this.pendingMoves = [];
+            this.selectedEquipment = [];
+            this.onDragEnd();
+            this.nextChangeId = 0;
+            this.isReviewing = false;
+            this.errorMessage = "";
+            this.saveBlocked = false;
+            this.isLoading = true;
+            const root = {
+                ...this.context,
+                children: [],
+                childrenLoaded: false
+            };
+            this.destinationTree = [
+                root
+            ];
+            this.openNodes = [
+                root.id
+            ];
+            try {
+                await this.loadDestinationChildren(root);
+            } catch (error) {
+            // The loader reports the error to the dialog.
+            } finally{
+                this.isLoading = false;
+            }
+        },
+        removed () {
+            this.showDialog = false;
+        },
+        reportError (error) {
+            console.error("Unable to reorganize hardware context:", error);
+            this.errorMessage = error instanceof Error ? error.message : String(error);
+        },
+        async loadDestinationChildren (item) {
+            if (item.childrenLoaded) return item.children;
+            this.loadingChildren++;
+            try {
+                const children = await (0, _spinalEnvViewerGraphService.SpinalGraphService).getChildrenInContext(item.id, this.context.id);
+                if (!item.childrenLoaded) {
+                    this.$set(item, "children", children.map((child)=>{
+                        const info = child.get();
+                        return {
+                            ...info,
+                            parentId: item.id,
+                            childrenLoaded: false,
+                            ...this.canHaveChildren(info) && {
+                                children: []
+                            }
+                        };
+                    }));
+                    item.childrenLoaded = true;
+                }
+                return item.children;
+            } catch (error) {
+                this.reportError(error);
+                throw error;
+            } finally{
+                this.loadingChildren--;
+            }
+        },
+        canHaveChildren (item) {
+            return [
+                "context",
+                "floor",
+                "automate"
+            ].includes(this.getNodeKind(item));
+        },
+        getNodeKind (item) {
+            if (item.id === this.context.id) return "context";
+            if (item.type !== (0, _spinalEnvViewerPluginNetworkTreeService.CONSTANTS).NETWORK_TYPE && item.type !== "BIMObject") return null;
+            if (item.isAutomate === true) return "automate";
+            return item.type === (0, _spinalEnvViewerPluginNetworkTreeService.CONSTANTS).NETWORK_TYPE ? "floor" : "equipment";
+        },
+        getMoveError (source, destination, hasFloors) {
+            const sourceKind = this.getNodeKind(source);
+            const destinationKind = this.getNodeKind(destination);
+            if (sourceKind === "context") return "The context cannot be moved.";
+            if (sourceKind === "equipment") return destinationKind === "automate" ? "" : "Equipment can only be moved onto an automate.";
+            if (sourceKind === "automate") {
+                if (hasFloors) return destinationKind === "floor" ? "" : "Automates can only be moved onto a floor when floors exist.";
+                return destinationKind === "context" ? "" : "Automates can only be moved onto the context when no floors exist.";
+            }
+            if (sourceKind === "floor") return destinationKind === "context" ? "" : "Floors can only be moved onto the context.";
+            return "Only floors, automates and equipment can be moved.";
+        },
+        findItem (id, items = this.destinationTree) {
+            for (const item of items){
+                if (item.id === id) return item;
+                const found = this.findItem(id, item.children || []);
+                if (found) return found;
+            }
+        },
+        getDropError (source, destination) {
+            if (!source) return "Drag an item from this tree.";
+            if (this.isReviewing) return "Return to the tree before moving items.";
+            if (this.saveBlocked) return "Close and reopen the dialog to reload the graph before moving more items.";
+            const moveError = this.getMoveError(source, destination, this.hasFloors);
+            if (moveError) return moveError;
+            if (this.findItem(destination.id, [
+                source
+            ])) return "An item cannot be moved into itself or one of its descendants.";
+            if (source.parentId === destination.id) return "This item already belongs to that parent.";
+            if (this.isBusy) return "Wait for the current operation to finish.";
+            return "";
+        },
+        onNodeClick (event, item) {
+            if (this.getNodeKind(item) !== "equipment") return;
+            event.stopPropagation();
+            this.toggleEquipment(item, !this.selectedEquipment.includes(item));
+        },
+        toggleEquipment (item, checked) {
+            if (this.isBusy || this.isReviewing || this.saveBlocked) return;
+            if (this.getNodeKind(item) !== "equipment") {
+                this.errorMessage = "Only equipment can be selected for a multiple-item move.";
+                return;
+            }
+            if (checked) {
+                if (!this.selectedEquipment.includes(item)) this.selectedEquipment.push(item);
+            } else this.selectedEquipment = this.selectedEquipment.filter((selected)=>selected !== item);
+        },
+        getDragDropError (sources, destination) {
+            if (!sources.length) return "Drag an item from this tree.";
+            if (sources.length > 1 && sources.some((source)=>this.getNodeKind(source) !== "equipment")) return "Only equipment can be moved together.";
+            for (const source of sources){
+                const error = this.getDropError(source, destination);
+                if (error) return `${source.name}: ${error}`;
+            }
+            return "";
+        },
+        onDragStart (event, item) {
+            if (this.isBusy || this.isReviewing || this.saveBlocked || item.id === this.context.id) {
+                event.preventDefault();
+                return;
+            }
+            this.errorMessage = "";
+            if (this.getNodeKind(item) === "equipment" && this.selectedEquipment.includes(item)) this.draggedItems = this.selectedEquipment.slice();
+            else {
+                this.selectedEquipment = [];
+                this.draggedItems = [
+                    item
+                ];
+            }
+            event.dataTransfer.effectAllowed = "move";
+            event.dataTransfer.setData("text/plain", JSON.stringify(this.draggedItems.map((source)=>source.id)));
+        },
+        onDragEnd () {
+            this.draggedItems = [];
+            this.dropTargetId = null;
+        },
+        onDragOver (event, item) {
+            this.dropTargetId = null;
+            if (this.getDragDropError(this.draggedItems, item)) return;
+            event.preventDefault();
+            event.dataTransfer.dropEffect = "move";
+            this.dropTargetId = item.id;
+        },
+        onDragLeave (event) {
+            if (!event.currentTarget.contains(event.relatedTarget)) this.dropTargetId = null;
+        },
+        async onDrop (event, destination) {
+            const sources = this.draggedItems.slice();
+            const errorMessage = this.getDragDropError(sources, destination);
+            this.onDragEnd();
+            if (errorMessage) {
+                this.errorMessage = errorMessage;
+                return;
+            }
+            this.isUpdating = true;
+            this.errorMessage = "";
+            try {
+                await this.loadDestinationChildren(destination);
+                // Check every item before mutating the preview.
+                for (const source of sources){
+                    if (destination.children.some((child)=>child.id === source.id)) throw new Error(`${source.name}: This item already belongs to that parent.`);
+                    const parent = this.findItem(source.parentId);
+                    if (!parent || !parent.children.includes(source)) throw new Error("The original parent could not be found. Close and reopen the dialog.");
+                }
+                for (const source of sources)this.stageMove(source, destination);
+                this.selectedEquipment = [];
+            } catch (error) {
+                this.reportError(error);
+            } finally{
+                this.isUpdating = false;
+            }
+        },
+        stageMove (source, destination) {
+            const parent = this.findItem(source.parentId);
+            const index = parent.children.indexOf(source);
+            const moveIndex = this.pendingMoves.findIndex((move)=>move.id === source.id && move.status !== "success");
+            if (moveIndex >= 0) {
+                const move = this.pendingMoves[moveIndex];
+                if (move.fromId === destination.id) this.pendingMoves.splice(moveIndex, 1);
+                else {
+                    move.toId = destination.id;
+                    move.toName = destination.name;
+                    move.status = "pending";
+                    move.errorMessage = "";
+                }
+            } else this.pendingMoves.push({
+                changeId: this.nextChangeId++,
+                status: "pending",
+                errorMessage: "",
+                id: source.id,
+                name: source.name,
+                fromId: source.parentId,
+                fromName: parent.name,
+                fromIndex: index,
+                toId: destination.id,
+                toName: destination.name,
+                relationName: source.type === "BIMObject" ? (0, _spinalEnvViewerPluginNetworkTreeService.CONSTANTS).NETWORK_BIMOJECT_RELATION : (0, _spinalEnvViewerPluginNetworkTreeService.CONSTANTS).NETWORK_RELATION
+            });
+            parent.children.splice(index, 1);
+            source.parentId = destination.id;
+            destination.children.push(source);
+        },
+        reviewChanges () {
+            if (this.isBusy || this.saveBlocked || !this.pendingMoves.length) return;
+            this.onDragEnd();
+            this.isReviewing = true;
+        },
+        cancelMove (move) {
+            if (this.isBusy || this.saveBlocked || move.status === "success") return;
+            const moveIndex = this.pendingMoves.indexOf(move);
+            const source = this.findItem(move.id);
+            const currentParent = source && this.findItem(source.parentId);
+            const originalParent = this.findItem(move.fromId);
+            const sourceIndex = currentParent ? currentParent.children.indexOf(source) : -1;
+            if (moveIndex < 0 || sourceIndex < 0 || !originalParent || !originalParent.childrenLoaded || originalParent.children.some((child)=>child.id === move.id)) {
+                this.reportError(new Error("The original position could not be restored. Close and reopen the dialog."));
+                return;
+            }
+            currentParent.children.splice(sourceIndex, 1);
+            originalParent.children.splice(move.fromIndex, 0, source);
+            source.parentId = move.fromId;
+            this.pendingMoves.splice(moveIndex, 1);
+            this.errorMessage = "";
+        },
+        async validateMove (move) {
+            const [source, destination, rootChildren] = await Promise.all([
+                (0, _spinalEnvViewerGraphService.SpinalGraphService).getNodeAsync(move.id),
+                (0, _spinalEnvViewerGraphService.SpinalGraphService).getNodeAsync(move.toId),
+                (0, _spinalEnvViewerGraphService.SpinalGraphService).getChildrenInContext(this.context.id, this.context.id)
+            ]);
+            if (!source || !destination) throw new Error("The moved item or destination no longer exists. Close and reopen the dialog.");
+            const hasFloors = rootChildren.some((child)=>this.getNodeKind(child.get()) === "floor");
+            const moveError = this.getMoveError(source.get(), destination.get(), hasFloors);
+            if (moveError) throw new Error(moveError);
+            const children = await (0, _spinalEnvViewerGraphService.SpinalGraphService).getChildren(move.fromId, [
+                move.relationName
+            ]);
+            if (!children.some((child)=>child.id.get() === move.id)) throw new Error("The original relation has changed. Close and reopen the dialog.");
+            const destinationChildren = await (0, _spinalEnvViewerGraphService.SpinalGraphService).getChildren(move.toId, [
+                move.relationName
+            ]);
+            if (destinationChildren.some((child)=>child.id.get() === move.id)) throw new Error("The destination already contains this item. Close and reopen the dialog.");
+            const visited = new Set();
+            const ancestors = [
+                move.toId
+            ];
+            while(ancestors.length){
+                const id = ancestors.pop();
+                if (id === move.id) throw new Error("This move would create a cycle in the graph.");
+                if (visited.has(id)) continue;
+                visited.add(id);
+                const parents = await (0, _spinalEnvViewerGraphService.SpinalGraphService).getParents(id, [
+                    (0, _spinalEnvViewerPluginNetworkTreeService.CONSTANTS).NETWORK_RELATION,
+                    (0, _spinalEnvViewerPluginNetworkTreeService.CONSTANTS).NETWORK_BIMOJECT_RELATION
+                ]);
+                ancestors.push(...parents.map((parent)=>parent.id.get()));
+            }
+        },
+        async saveMoves () {
+            if (!this.isReviewing || this.isBusy || this.saveBlocked || !this.unsavedMoves.length) return;
+            this.isSaving = true;
+            this.errorMessage = "";
+            try {
+                for (const move of this.unsavedMoves){
+                    if (this.saveBlocked) {
+                        move.status = "error";
+                        move.errorMessage = "Not attempted because a previous rollback failed. Close and reopen the dialog to check the graph.";
+                        continue;
+                    }
+                    move.status = "saving";
+                    move.errorMessage = "";
+                    try {
+                        await this.validateMove(move);
+                        // Add first so a failed destination write cannot detach the item.
+                        await (0, _spinalEnvViewerGraphService.SpinalGraphService).addChildInContext(move.toId, move.id, this.context.id, move.relationName, (0, _spinalEnvViewerGraphService.SPINAL_RELATION_PTR_LST_TYPE));
+                        try {
+                            const removed = await (0, _spinalEnvViewerGraphService.SpinalGraphService).removeChild(move.fromId, move.id, move.relationName, (0, _spinalEnvViewerGraphService.SPINAL_RELATION_PTR_LST_TYPE));
+                            if (!removed) throw new Error("The original relation could not be removed.");
+                        } catch (error) {
+                            try {
+                                const rolledBack = await (0, _spinalEnvViewerGraphService.SpinalGraphService).removeChild(move.toId, move.id, move.relationName, (0, _spinalEnvViewerGraphService.SPINAL_RELATION_PTR_LST_TYPE));
+                                if (!rolledBack) throw new Error("The new relation could not be rolled back.");
+                            } catch (rollbackError) {
+                                this.saveBlocked = true;
+                                console.error("Unable to roll back hardware move:", rollbackError);
+                                throw new Error(`${String(error)} Rollback failed: ${String(rollbackError)}. Close and reopen the dialog to check the graph.`);
+                            }
+                            throw error;
+                        }
+                        move.status = "success";
+                    } catch (error) {
+                        move.status = "error";
+                        move.errorMessage = error instanceof Error ? error.message : String(error);
+                        this.reportError(error);
+                    }
+                }
+            } finally{
+                this.isSaving = false;
+            }
+        },
+        closeDialog (closeResult) {
+            if (this.isBusy) return;
+            if (typeof this.onFinised === "function") this.onFinised({
+                closeResult
+            });
+        }
+    }
+};
+var options = typeof scriptExports === 'function' ? scriptExports.options : scriptExports;
+exports.default = options; // parcel transformer vue2 compiler hack
+
+},{"spinal-env-viewer-graph-service":"9LAk7","spinal-env-viewer-plugin-network-tree-service":"aaFv2","@parcel/transformer-js/src/esmodule-helpers.js":"jnFvT"}],"eKxV8":[function(require,module,exports,__globalThis) {
+var render = function() {
+    var _vm = this;
+    var _h = _vm.$createElement;
+    var _c = _vm._self._c || _h;
+    return _c('md-dialog', {
+        staticClass: "moveItemsDialog",
+        attrs: {
+            "md-active": _vm.showDialog,
+            "md-close-on-esc": !_vm.isBusy,
+            "md-click-outside-to-close": !_vm.isBusy
+        },
+        on: {
+            "update:mdActive": function($event) {
+                _vm.showDialog = $event;
+            },
+            "update:md-active": function($event) {
+                _vm.showDialog = $event;
+            },
+            "md-closed": function($event) {
+                return _vm.closeDialog(false);
+            }
+        }
+    }, [
+        _c('md-dialog-title', {
+            staticClass: "moveItemsDialogTitle"
+        }, [
+            _vm._v("Reorganize Hardware Context")
+        ]),
+        _vm._v(" "),
+        _c('md-dialog-content', {
+            staticClass: "moveItemsDialogContent"
+        }, [
+            !_vm.isReviewing ? _c('p', [
+                _vm._v("Drag an item onto its new parent, then click Review changes.")
+            ]) : _c('p', [
+                _vm._v("Review all changes before saving. Cancel a change to restore its original parent.")
+            ]),
+            _vm._v(" "),
+            !_vm.isReviewing ? _c('p', [
+                _vm._v("Click equipment names or check their boxes, then drag a selected item onto an\n            automate.")
+            ]) : _vm._e(),
+            _vm._v(" "),
+            !_vm.isReviewing && _vm.selectedEquipment.length ? _c('p', [
+                _vm._v(_vm._s(_vm.selectedEquipment.length) + " equipment item(s) selected\n        ")
+            ]) : _vm._e(),
+            _vm._v(" "),
+            _vm.errorMessage ? _c('p', {
+                staticClass: "errorMessage",
+                attrs: {
+                    "role": "alert"
+                }
+            }, [
+                _vm._v(_vm._s(_vm.errorMessage))
+            ]) : _vm._e(),
+            _vm._v(" "),
+            _vm.isLoading ? _c('p', [
+                _vm._v("Loading...")
+            ]) : _vm._e(),
+            _vm._v(" "),
+            _vm.isSaving ? _c('p', [
+                _vm._v("Saving...")
+            ]) : _vm._e(),
+            _vm._v(" "),
+            _vm.pendingMoves.length ? _c('p', [
+                _vm._v(_vm._s(_vm.unsavedMoves.length) + " pending move(s),\n            " + _vm._s(_vm.pendingMoves.length - _vm.unsavedMoves.length) + " saved move(s)")
+            ]) : _vm._e(),
+            _vm._v(" "),
+            _c('div', {
+                directives: [
+                    {
+                        name: "show",
+                        rawName: "v-show",
+                        value: !_vm.isReviewing,
+                        expression: "!isReviewing"
+                    }
+                ],
+                staticClass: "content"
+            }, [
+                _c('div', {
+                    staticClass: "list"
+                }, [
+                    _c('v-treeview', {
+                        attrs: {
+                            "dark": "",
+                            "activatable": "",
+                            "hoverable": "",
+                            "transition": "",
+                            "item-text": "name",
+                            "item-key": "id",
+                            "rounded": "",
+                            "selected-color": "primary",
+                            "items": _vm.destinationTree,
+                            "open": _vm.openNodes,
+                            "load-children": _vm.loadDestinationChildren
+                        },
+                        on: {
+                            "update:open": function($event) {
+                                _vm.openNodes = $event;
+                            }
+                        },
+                        scopedSlots: _vm._u([
+                            {
+                                key: "label",
+                                fn: function(ref) {
+                                    var item = ref.item;
+                                    return [
+                                        _c('div', {
+                                            staticClass: "nodeLabel",
+                                            class: {
+                                                dropTarget: _vm.dropTargetId === item.id,
+                                                selectedEquipment: _vm.selectedEquipment.includes(item)
+                                            },
+                                            attrs: {
+                                                "draggable": !_vm.isBusy && item.id !== _vm.context.id
+                                            },
+                                            on: {
+                                                "click": function($event) {
+                                                    return _vm.onNodeClick($event, item);
+                                                },
+                                                "dragstart": function($event) {
+                                                    $event.stopPropagation();
+                                                    return _vm.onDragStart($event, item);
+                                                },
+                                                "dragend": _vm.onDragEnd,
+                                                "dragover": function($event) {
+                                                    $event.stopPropagation();
+                                                    return _vm.onDragOver($event, item);
+                                                },
+                                                "dragleave": function($event) {
+                                                    return _vm.onDragLeave($event);
+                                                },
+                                                "drop": function($event) {
+                                                    $event.stopPropagation();
+                                                    $event.preventDefault();
+                                                    return _vm.onDrop($event, item);
+                                                }
+                                            }
+                                        }, [
+                                            _vm.getNodeKind(item) === 'equipment' ? _c('input', {
+                                                attrs: {
+                                                    "type": "checkbox",
+                                                    "aria-label": 'Select ' + item.name,
+                                                    "disabled": _vm.isBusy || _vm.saveBlocked
+                                                },
+                                                domProps: {
+                                                    "checked": _vm.selectedEquipment.includes(item)
+                                                },
+                                                on: {
+                                                    "click": function($event) {
+                                                        $event.stopPropagation();
+                                                    },
+                                                    "change": function($event) {
+                                                        return _vm.toggleEquipment(item, $event.target.checked);
+                                                    },
+                                                    "dragstart": function($event) {
+                                                        $event.stopPropagation();
+                                                        $event.preventDefault();
+                                                    }
+                                                }
+                                            }) : _vm._e(),
+                                            _vm._v("\n                            " + _vm._s(item.name) + "\n                        ")
+                                        ])
+                                    ];
+                                }
+                            }
+                        ])
+                    })
+                ], 1)
+            ]),
+            _vm._v(" "),
+            _vm.isReviewing ? _c('div', {
+                staticClass: "reviewChanges"
+            }, [
+                _vm.pendingMoves.length ? _c('table', [
+                    _c('thead', [
+                        _c('tr', [
+                            _c('th', {
+                                attrs: {
+                                    "scope": "col"
+                                }
+                            }, [
+                                _vm._v("Item")
+                            ]),
+                            _vm._v(" "),
+                            _c('th', {
+                                attrs: {
+                                    "scope": "col"
+                                }
+                            }, [
+                                _vm._v("Original parent")
+                            ]),
+                            _vm._v(" "),
+                            _c('th', {
+                                attrs: {
+                                    "scope": "col"
+                                }
+                            }, [
+                                _vm._v("New parent")
+                            ]),
+                            _vm._v(" "),
+                            _c('th', {
+                                attrs: {
+                                    "scope": "col"
+                                }
+                            }, [
+                                _vm._v("Status")
+                            ]),
+                            _vm._v(" "),
+                            _c('th', {
+                                attrs: {
+                                    "scope": "col"
+                                }
+                            }, [
+                                _vm._v("Action")
+                            ])
+                        ])
+                    ]),
+                    _vm._v(" "),
+                    _c('tbody', _vm._l(_vm.pendingMoves, function(move) {
+                        return _c('tr', {
+                            key: move.changeId
+                        }, [
+                            _c('td', [
+                                _vm._v(_vm._s(move.name) + " "),
+                                _c('small', [
+                                    _vm._v(_vm._s(move.id))
+                                ])
+                            ]),
+                            _vm._v(" "),
+                            _c('td', [
+                                _vm._v(_vm._s(move.fromName) + " "),
+                                _c('small', [
+                                    _vm._v(_vm._s(move.fromId))
+                                ])
+                            ]),
+                            _vm._v(" "),
+                            _c('td', [
+                                _vm._v(_vm._s(move.toName) + " "),
+                                _c('small', [
+                                    _vm._v(_vm._s(move.toId))
+                                ])
+                            ]),
+                            _vm._v(" "),
+                            _c('td', {
+                                attrs: {
+                                    "aria-live": "polite"
+                                }
+                            }, [
+                                _c('span', {
+                                    class: {
+                                        successMessage: move.status === 'success',
+                                        errorMessage: move.status === 'error'
+                                    }
+                                }, [
+                                    _vm._v("\n                                " + _vm._s(move.status) + "\n                            ")
+                                ]),
+                                _vm._v(" "),
+                                move.errorMessage ? _c('small', {
+                                    staticClass: "errorMessage"
+                                }, [
+                                    _vm._v(_vm._s(move.errorMessage))
+                                ]) : _vm._e()
+                            ]),
+                            _vm._v(" "),
+                            _c('td', [
+                                move.status !== 'success' ? _c('md-button', {
+                                    staticClass: "md-primary",
+                                    attrs: {
+                                        "disabled": _vm.isBusy || _vm.saveBlocked
+                                    },
+                                    on: {
+                                        "click": function($event) {
+                                            return _vm.cancelMove(move);
+                                        }
+                                    }
+                                }, [
+                                    _vm._v("Cancel\n                                change")
+                                ]) : _vm._e()
+                            ], 1)
+                        ]);
+                    }), 0)
+                ]) : _c('p', [
+                    _vm._v("No pending changes.")
+                ])
+            ]) : _vm._e()
+        ]),
+        _vm._v(" "),
+        _c('md-dialog-actions', [
+            _c('md-button', {
+                staticClass: "md-primary",
+                attrs: {
+                    "disabled": _vm.isBusy
+                },
+                on: {
+                    "click": function($event) {
+                        return _vm.closeDialog(false);
+                    }
+                }
+            }, [
+                _vm._v("Close")
+            ]),
+            _vm._v(" "),
+            _vm.isReviewing ? _c('md-button', {
+                staticClass: "md-primary",
+                attrs: {
+                    "disabled": _vm.isBusy
+                },
+                on: {
+                    "click": function($event) {
+                        _vm.isReviewing = false;
+                    }
+                }
+            }, [
+                _vm._v("Back")
+            ]) : _vm._e(),
+            _vm._v(" "),
+            !_vm.isReviewing ? _c('md-button', {
+                staticClass: "md-primary",
+                attrs: {
+                    "disabled": _vm.isBusy || _vm.saveBlocked || !_vm.pendingMoves.length
+                },
+                on: {
+                    "click": _vm.reviewChanges
+                }
+            }, [
+                _vm._v("Review changes")
+            ]) : _c('md-button', {
+                staticClass: "md-primary",
+                attrs: {
+                    "disabled": _vm.isBusy || _vm.saveBlocked || !_vm.unsavedMoves.length
+                },
+                on: {
+                    "click": _vm.saveMoves
+                }
+            }, [
+                _vm._v("Confirm and save")
+            ])
+        ], 1)
+    ], 1);
+};
+var staticRenderFns = [];
+exports.render = render;
+exports.staticRenderFns = staticRenderFns;
+
+},{}],"2wFHf":[function() {},{}],"3N86S":[function(require,module,exports,__globalThis) {
+var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
+parcelHelpers.defineInteropFlag(exports);
+let NOOP = ()=>{};
+exports.default = (script)=>{};
+
 },{"@parcel/transformer-js/src/esmodule-helpers.js":"jnFvT"}],"5wrwt":[function(require,module,exports,__globalThis) {
 var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 var _vue = require("vue");
@@ -20696,10 +21475,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("84571788a217ffac").render;
     script.staticRenderFns = require("84571788a217ffac").staticRenderFns;
-    script._scopeId = "data-v-34db89";
+    script._scopeId = "data-v-71e471";
     script.__cssModules = require("8c19a545434bfbe3").default;
     require("ac78cafaf4bc9de5").default(script);
-    script.__scopeId = 'data-v-34db89';
+    script.__scopeId = 'data-v-71e471';
     script.__file = "generateAutomateContext.vue";
 };
 initialize();
@@ -20824,10 +21603,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("298ffae9827df5fb").render;
     script.staticRenderFns = require("298ffae9827df5fb").staticRenderFns;
-    script._scopeId = "data-v-e7c390";
+    script._scopeId = "data-v-5294dc";
     script.__cssModules = require("63e6991408ee2d15").default;
     require("3626fe00e4bce521").default(script);
-    script.__scopeId = 'data-v-e7c390';
+    script.__scopeId = 'data-v-5294dc';
     script.__file = "configurationStep.vue";
 };
 initialize();
@@ -20838,7 +21617,7 @@ var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 parcelHelpers.defineInteropFlag(exports);
 var _spinalEnvViewerPanelManagerService = require("spinal-env-viewer-panel-manager-service");
 var _constants = require("../../../js/constants");
-// import { spinalPanelManagerService } from "spinal-env-viewer-panel-manager-service";
+var _attributeConfig = require("../../../js/attributeConfig");
 var scriptExports = {
     name: "configuration",
     props: {
@@ -20848,7 +21627,7 @@ var scriptExports = {
         attribute: {}
     },
     data () {
-        this.radios = DEFAULT_VALUES;
+        this.radios = (0, _attributeConfig.DEFAULT_VALUES);
         return {
             attributeConfigSelected: "",
             isLoaded: true
@@ -20902,7 +21681,57 @@ var scriptExports = {
 var options = typeof scriptExports === 'function' ? scriptExports.options : scriptExports;
 exports.default = options; // parcel transformer vue2 compiler hack
 
-},{"spinal-env-viewer-panel-manager-service":"egTXY","../../../js/constants":"dk4iP","@parcel/transformer-js/src/esmodule-helpers.js":"jnFvT"}],"agq8v":[function(require,module,exports,__globalThis) {
+},{"spinal-env-viewer-panel-manager-service":"egTXY","../../../js/constants":"dk4iP","../../../js/attributeConfig":"8AOYd","@parcel/transformer-js/src/esmodule-helpers.js":"jnFvT"}],"8AOYd":[function(require,module,exports,__globalThis) {
+// export const PLC_ATTR = 'PLC';
+// export const OBJECT_ATTR = 'OBJ';
+var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
+parcelHelpers.defineInteropFlag(exports);
+parcelHelpers.export(exports, "DEFAULT_VALUES", ()=>DEFAULT_VALUES);
+var _spinalEnvViewerPluginNetworkTreeService = require("spinal-env-viewer-plugin-network-tree-service");
+const DEFAULT_VALUES = Object.freeze([
+    {
+        id: 0,
+        name: "Object controlled attribute value must contains PLC attribute value",
+        isRegex: true,
+        select: (0, _spinalEnvViewerPluginNetworkTreeService.CONSTANTS).OBJECT_ATTR,
+        value: (0, _spinalEnvViewerPluginNetworkTreeService.CONSTANTS).PLC_ATTR,
+        flags: [
+            'i'
+        ]
+    },
+    {
+        id: 1,
+        name: "Object controlled attribute value must starts with the PLC attribute value",
+        isRegex: true,
+        select: (0, _spinalEnvViewerPluginNetworkTreeService.CONSTANTS).OBJECT_ATTR,
+        value: `^${(0, _spinalEnvViewerPluginNetworkTreeService.CONSTANTS).PLC_ATTR}`,
+        flags: [
+            'i'
+        ]
+    },
+    {
+        id: 2,
+        name: "Object controlled attribute value must equal to the PLC attribute value",
+        isRegex: true,
+        select: (0, _spinalEnvViewerPluginNetworkTreeService.CONSTANTS).OBJECT_ATTR,
+        value: `^${(0, _spinalEnvViewerPluginNetworkTreeService.CONSTANTS).PLC_ATTR}$`,
+        flags: [
+            'i'
+        ]
+    },
+    {
+        id: 3,
+        name: "Object controlled attribute value must ends with the PLC attribute value",
+        isRegex: true,
+        select: (0, _spinalEnvViewerPluginNetworkTreeService.CONSTANTS).OBJECT_ATTR,
+        value: `${(0, _spinalEnvViewerPluginNetworkTreeService.CONSTANTS).PLC_ATTR}$`,
+        flags: [
+            'i'
+        ]
+    }
+]);
+
+},{"spinal-env-viewer-plugin-network-tree-service":"aaFv2","@parcel/transformer-js/src/esmodule-helpers.js":"jnFvT"}],"agq8v":[function(require,module,exports,__globalThis) {
 var render = function() {
     var _vm = this;
     var _h = _vm.$createElement;
@@ -20997,10 +21826,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("509024ffde84d942").render;
     script.staticRenderFns = require("509024ffde84d942").staticRenderFns;
-    script._scopeId = "data-v-af4967";
+    script._scopeId = "data-v-4dab28";
     script.__cssModules = require("e1f1ebbd48ff2d2a").default;
     require("3bb7ddc847b19957").default(script);
-    script.__scopeId = 'data-v-af4967';
+    script.__scopeId = 'data-v-4dab28';
     script.__file = "launchStep.vue";
 };
 initialize();
@@ -21372,10 +22201,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("d5265ceeb04784b6").render;
     script.staticRenderFns = require("d5265ceeb04784b6").staticRenderFns;
-    script._scopeId = "data-v-e3ea80";
+    script._scopeId = "data-v-13ebc0";
     script.__cssModules = require("128777ec4a20de93").default;
     require("c3f3ab1734951b35").default(script);
-    script.__scopeId = 'data-v-e3ea80';
+    script.__scopeId = 'data-v-13ebc0';
     script.__file = "selectionStep.vue";
 };
 initialize();
@@ -21826,10 +22655,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("9ada1ab7bb26b167").render;
     script.staticRenderFns = require("9ada1ab7bb26b167").staticRenderFns;
-    script._scopeId = "data-v-1d00cd";
+    script._scopeId = "data-v-bca41a";
     script.__cssModules = require("f01c2045c9b63151").default;
     require("73039832046f2ac6").default(script);
-    script.__scopeId = 'data-v-1d00cd';
+    script.__scopeId = 'data-v-bca41a';
     script.__file = "namingConventionStep.vue";
 };
 initialize();
@@ -22098,10 +22927,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("cb8cca1d6aee716d").render;
     script.staticRenderFns = require("cb8cca1d6aee716d").staticRenderFns;
-    script._scopeId = "data-v-9ab44a";
+    script._scopeId = "data-v-e16476";
     script.__cssModules = require("21e70be1bfe1ac20").default;
     require("b2d7151347fe9d59").default(script);
-    script.__scopeId = 'data-v-9ab44a';
+    script.__scopeId = 'data-v-e16476';
     script.__file = "detailPanel.vue";
 };
 initialize();

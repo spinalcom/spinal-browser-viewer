@@ -751,9 +751,6 @@ class BimObjectManagerService {
 }
 exports.default = new BimObjectManagerService();
 
-},{}],"eoH60":[function(require,module,exports,__globalThis) {
-"use strict";
-
 },{}],"hebpI":[function(require,module,exports,__globalThis) {
 // Copyright Joyent, Inc. and other Node contributors.
 //

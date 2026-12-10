@@ -38072,9 +38072,6 @@ class ConvertExcel {
 }
 exports.default = ConvertExcel;
 
-},{"eefcb4386db2199b":"3Qeql"}],"eoH60":[function(require,module,exports,__globalThis) {
-"use strict";
-
-},{}]},[], null, "parcelRequire02e5", {})
+},{"eefcb4386db2199b":"3Qeql"}]},[], null, "parcelRequire02e5", {})
 
 //# sourceMappingURL=dist.997c53c5.js.map

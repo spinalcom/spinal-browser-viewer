@@ -965,10 +965,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("422f7e851f629d84").render;
     script.staticRenderFns = require("422f7e851f629d84").staticRenderFns;
-    script._scopeId = "data-v-0ce7b8";
+    script._scopeId = "data-v-395140";
     script.__cssModules = require("306edb5981471168").default;
     require("e129aefdf69454a9").default(script);
-    script.__scopeId = 'data-v-0ce7b8';
+    script.__scopeId = 'data-v-395140';
     script.__file = "moveDevicesPanel.vue";
 };
 initialize();
@@ -1289,10 +1289,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("923b8ffbaab67c43").render;
     script.staticRenderFns = require("923b8ffbaab67c43").staticRenderFns;
-    script._scopeId = "data-v-726779";
+    script._scopeId = "data-v-4bd1c1";
     script.__cssModules = require("ef9a8a0ee82f1698").default;
     require("529e4232a4780961").default(script);
-    script.__scopeId = 'data-v-726779';
+    script.__scopeId = 'data-v-4bd1c1';
     script.__file = "createNetworkDialog.vue";
 };
 initialize();
@@ -1437,10 +1437,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("50e49baa5679ff38").render;
     script.staticRenderFns = require("50e49baa5679ff38").staticRenderFns;
-    script._scopeId = "data-v-814a76";
+    script._scopeId = "data-v-dcb681";
     script.__cssModules = require("338ab47e2c050424").default;
     require("ccef9eebdfeed405").default(script);
-    script.__scopeId = 'data-v-814a76';
+    script.__scopeId = 'data-v-dcb681';
     script.__file = "createEndpointDialog.vue";
 };
 initialize();
@@ -1749,10 +1749,7 @@ parcelHelpers.defineInteropFlag(exports);
 let NOOP = ()=>{};
 exports.default = (script)=>{};
 
-},{"@parcel/transformer-js/src/esmodule-helpers.js":"jnFvT"}],"eoH60":[function(require,module,exports,__globalThis) {
-"use strict";
-
-},{}],"hebpI":[function(require,module,exports,__globalThis) {
+},{"@parcel/transformer-js/src/esmodule-helpers.js":"jnFvT"}],"hebpI":[function(require,module,exports,__globalThis) {
 // Copyright Joyent, Inc. and other Node contributors.
 //
 // Permission is hereby granted, free of charge, to any person obtaining a

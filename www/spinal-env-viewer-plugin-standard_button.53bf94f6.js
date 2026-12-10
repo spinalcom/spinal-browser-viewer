@@ -314,10 +314,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("334e410359e39538").render;
     script.staticRenderFns = require("334e410359e39538").staticRenderFns;
-    script._scopeId = "data-v-cad18a";
+    script._scopeId = "data-v-5990d9";
     script.__cssModules = require("fe6cdee010c4175d").default;
     require("5fc14a2872370e0c").default(script);
-    script.__scopeId = 'data-v-cad18a';
+    script.__scopeId = 'data-v-5990d9';
     script.__file = "deletePanel.vue";
 };
 initialize();
@@ -899,9 +899,9 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("f3110c23e293571").render;
     script.staticRenderFns = require("f3110c23e293571").staticRenderFns;
-    script._scopeId = "data-v-05961a";
+    script._scopeId = "data-v-61723b";
     require("34246a61773a2dd").default(script);
-    script.__scopeId = 'data-v-05961a';
+    script.__scopeId = 'data-v-61723b';
     script.__file = "renamePanel.vue";
 };
 initialize();
@@ -1035,9 +1035,9 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("c2e0446d1649305f").render;
     script.staticRenderFns = require("c2e0446d1649305f").staticRenderFns;
-    script._scopeId = "data-v-c5d837";
+    script._scopeId = "data-v-bf1ad5";
     require("430b9d4c9288cc6f").default(script);
-    script.__scopeId = 'data-v-c5d837';
+    script.__scopeId = 'data-v-bf1ad5';
     script.__file = "researchPanel.vue";
 };
 initialize();
@@ -1183,10 +1183,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("842bb3afc6cfcb4e").render;
     script.staticRenderFns = require("842bb3afc6cfcb4e").staticRenderFns;
-    script._scopeId = "data-v-764f2f";
+    script._scopeId = "data-v-1fbef7";
     script.__cssModules = require("b5e6ccc8de18c740").default;
     require("8313894fa4a0eef6").default(script);
-    script.__scopeId = 'data-v-764f2f';
+    script.__scopeId = 'data-v-1fbef7';
     script.__file = "colorDialog.vue";
 };
 initialize();
@@ -2255,9 +2255,6 @@ class BimObjectManagerService {
     }
 }
 exports.default = new BimObjectManagerService();
-
-},{}],"eoH60":[function(require,module,exports,__globalThis) {
-"use strict";
 
 },{}],"hebpI":[function(require,module,exports,__globalThis) {
 // Copyright Joyent, Inc. and other Node contributors.

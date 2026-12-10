@@ -211,7 +211,7 @@
 var _buttons = require("./buttons");
 var _panels = require("./vue/panels");
 var _dialogs = require("./vue/dialogs");
-console.log("hello world");
+console.log("Bacnet manager plugin loaded");
 
 },{"./buttons":"7erVV","./vue/panels":"Uvsmz","./vue/dialogs":"aC6cU"}],"7erVV":[function(require,module,exports,__globalThis) {
 var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
@@ -286,11 +286,17 @@ class DiscoverNetworkBtn extends (0, _spinalEnvViewerContextMenuService.SpinalCo
         const organ = await (0, _utilitiesDefault.default).getOrgan(node, context);
         return organ && organ.getType().get() == (0, _spinalModelBacnet.BACNET_ORGAN_TYPE) ? true : -1;
     }
-    action(option) {
+    async action(option) {
+        const selectedNode = (0, _spinalEnvViewerGraphService.SpinalGraphService).getRealNode(option.selectedNode.id.get());
+        const context = (0, _spinalEnvViewerGraphService.SpinalGraphService).getRealNode(option.context.id.get());
+        const organ = await (0, _utilitiesDefault.default).getOrgan(selectedNode, context);
+        let networkInfo = null;
+        if (selectedNode.getType().get() === (0, _spinalModelBmsnetwork.SpinalBmsNetwork).nodeTypeName) networkInfo = selectedNode.info.get();
         const params = {
             graph: (0, _spinalEnvViewerGraphService.SpinalGraphService).getGraph(),
-            context: (0, _spinalEnvViewerGraphService.SpinalGraphService).getRealNode(option.context.id.get()),
-            organ: (0, _spinalEnvViewerGraphService.SpinalGraphService).getRealNode(option.selectedNode.id.get())
+            context,
+            organ,
+            networkInfo
         };
         spinalPanelManagerService.openPanel("discoverNetworkPanel", params);
     }
@@ -620,10 +626,15 @@ class Utils {
         try {
             if (!this.hasProfilLinked(deviceId)) return -1;
             const model = argModel && argModel !== -1 ? argModel : await this.getModel(deviceId);
-            if (model != -1) model.listen.set(false);
+            if (model != -1) model.monitored.set(false);
         } catch (error) {
             console.error(error);
         }
+    }
+    static async getModel(deviceId) {
+        const device = (0, _spinalEnvViewerGraphService.SpinalGraphService).getRealNode(deviceId);
+        if (!device) return -1;
+        return this.getListenerModel(device);
     }
     static async getProfilIntervals(profilId) {
         const intervalsNodes = await (0, _spinalEnvViewerPluginNetworkTreeService.DeviceProfileUtilities).getIntervalNodes(profilId);
@@ -749,10 +760,17 @@ class Utils {
         return spinalListener;
     }
     static waitModelReady(model) {
+        const globalThis = window;
         return new Promise((resolve, reject)=>{
             const timeId = setInterval(()=>{
-                if (FileSystem._objects[model._server_id] === model) {
-                    console.log("model ready", FileSystem._objects[model._server_id]);
+                const isInvalid = !globalThis || !globalThis.FileSystem || !globalThis.FileSystem._objects || !model || !model._server_id;
+                if (isInvalid) {
+                    clearInterval(timeId);
+                    resolve(model);
+                    return;
+                }
+                if (globalThis.FileSystem._objects[model._server_id] === model) {
+                    console.log("model ready", globalThis.FileSystem._objects[model._server_id]);
                     clearInterval(timeId);
                     resolve(model);
                 }
@@ -1764,10 +1782,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("e2263ce344eab292").render;
     script.staticRenderFns = require("e2263ce344eab292").staticRenderFns;
-    script._scopeId = "data-v-44d203";
+    script._scopeId = "data-v-cb8aeb";
     script.__cssModules = require("372f8adcd6d836c0").default;
     require("f23cc47c9b65abad").default(script);
-    script.__scopeId = 'data-v-44d203';
+    script.__scopeId = 'data-v-cb8aeb';
     script.__file = "discoverNetworkPanel.vue";
 };
 initialize();
@@ -1794,7 +1812,7 @@ var scriptExports = {
         "unicast-template": (0, _unicastTemplateVueDefault.default)
     },
     data () {
-        this.STATES = (0, _spinalConnectorService.STATES);
+        this.DEVICE_STATES = (0, _spinalConnectorService.STATES);
         this.spinalDiscover;
         this.context;
         this.graph;
@@ -1806,6 +1824,9 @@ var scriptExports = {
             selected: [],
             network: {
                 useBroadcast: true,
+                discoveryMode: "broadcast",
+                interface: "",
+                apduTimeout: "3000",
                 address: "255.255.255.255",
                 port: "47808",
                 name: "",
@@ -1813,6 +1834,7 @@ var scriptExports = {
                 ips: [
                     {
                         id: 0,
+                        process: "unicast",
                         address: "",
                         deviceId: ""
                     }
@@ -1821,10 +1843,11 @@ var scriptExports = {
         };
     },
     methods: {
-        async opened ({ graph, context, organ }) {
+        async opened ({ graph, context, organ, networkInfo }) {
             this.graph = graph;
             this.context = context;
             this.organ = organ;
+            if (networkInfo) this.network.name = networkInfo.name;
             if (typeof this.spinalDiscover !== "undefined") this.reInitDevice();
         },
         closed () {},
@@ -1834,26 +1857,68 @@ var scriptExports = {
         },
         // Discover the network and get the devices found
         async discover () {
+            const network = this.getDiscoveryNetworkConfig();
             if (!this.spinalDiscover) {
-                this.spinalDiscover = new (0, _spinalModelBacnet.SpinalDiscoverModel)(this.graph, this.context, this.organ, this.network);
+                this.spinalDiscover = new (0, _spinalModelBacnet.SpinalDiscoverModel)(this.graph, this.context, this.organ, network);
                 await this.spinalDiscover.addToGraph();
                 this._bindDevice();
-            }
+            } else if (this.spinalDiscover.network) this.spinalDiscover.network.mod_attr(network);
             this.spinalDiscover.setDiscoveringState();
+        },
+        getDiscoveryNetworkConfig () {
+            const mode = this.network.discoveryMode === "broadcast" ? "broadcast" : "unicast";
+            const useBroadcast = mode === "broadcast";
+            const ips = (this.network.ips || []).reduce((list, target, index)=>{
+                if (!target || typeof target.address !== "string") return list;
+                const address = target.address.trim();
+                if (!address) return list;
+                if (mode === "broadcast") return list;
+                list.push({
+                    id: index,
+                    process: (target.process || "unicast").toLowerCase() === "bbmd" ? "bbmd" : "unicast",
+                    address,
+                    deviceId: target.deviceId === undefined || target.deviceId === null ? "" : String(target.deviceId).trim()
+                });
+                return list;
+            }, []);
+            return {
+                ...this.network,
+                discoveryMode: mode,
+                useBroadcast,
+                interface: typeof this.network.interface === "string" ? this.network.interface.trim() : "",
+                apduTimeout: String(this.network.apduTimeout || "").trim().length > 0 ? String(this.network.apduTimeout).trim() : "3000",
+                address: typeof this.network.address === "string" && this.network.address.trim().length > 0 ? this.network.address.trim() : "255.255.255.255",
+                port: String(this.network.port || "").trim().length > 0 ? String(this.network.port).trim() : "47808",
+                ips
+            };
         },
         async createNodes () {
             console.log("creating...");
             await this.spinalDiscover.setTreeToCreate(this.selected);
             this.spinalDiscover.setCreatingState();
         },
+        async resetProcess () {
+            if (this.spinalDiscover) try {
+                await this.spinalDiscover.removeFromGraph();
+            } catch (error) {
+                console.error("Failed to remove discovery model from graph", error);
+            }
+            this.spinalDiscover = undefined;
+            this.devices = [];
+            this.selected = [];
+            this.state = (0, _spinalConnectorService.STATES).initial;
+        },
         _bindDevice () {
             this.devicesBindProcess = this.spinalDiscover.state.bind(async ()=>{
-                console.log(this.spinalDiscover.state.get());
+                if (!this.spinalDiscover.state) return;
                 this.state = this.spinalDiscover.state.get();
-                if (this.state === (0, _spinalConnectorService.STATES).discovered) // getDevices found in server
-                this.devices = await this.spinalDiscover.getTreeDiscovered();
-                else if (this.state === (0, _spinalConnectorService.STATES).created) // reset all data
-                this.spinalDiscover = undefined;
+            // if (this.state === DEVICE_DISCOVER_STATES.discovered) {
+            //   // getDevices found in server
+            //   this.devices = await this.spinalDiscover.getTreeDiscovered();
+            // } else if (this.state === DEVICE_DISCOVER_STATES.created) {
+            //   // reset all data
+            //   this.spinalDiscover = undefined;
+            // }
             });
         },
         // getOrganModel(nodeId) {
@@ -1888,12 +1953,20 @@ var scriptExports = {
                 return;
             }
             this.spinalDiscover.changeState((0, _spinalConnectorService.STATES).cancelled);
-            await this.spinalDiscover.removeFromGraph();
-            this.reInitDevice();
+        // await this.spinalDiscover.removeFromGraph();
         }
     },
     watch: {
-        "network.useBroadcast": function() {
+        "network.discoveryMode": function() {
+            this.stopDiscovering();
+        },
+        "network.name": function() {
+            this.stopDiscovering();
+        },
+        "network.interface": function() {
+            this.stopDiscovering();
+        },
+        "network.apduTimeout": function() {
             this.stopDiscovering();
         },
         "network.address": function() {
@@ -1904,6 +1977,21 @@ var scriptExports = {
         },
         "network.ips": function() {
             this.stopDiscovering();
+        },
+        state: async function(value) {
+            switch(value){
+                case (0, _spinalConnectorService.STATES).discovered:
+                    if (!this.spinalDiscover) break;
+                    this.devices = await this.spinalDiscover.getTreeDiscovered();
+                    break;
+                case (0, _spinalConnectorService.STATES).created:
+                    this.spinalDiscover = undefined;
+                    break;
+                case (0, _spinalConnectorService.STATES).cancelled:
+                    this.reInitDevice();
+                    break;
+            }
+        // Removed old if-else block as it is replaced by the switch statement above.
         }
     },
     beforeDestroy () {
@@ -1922,10 +2010,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("a75c31bffdc133ff").render;
     script.staticRenderFns = require("a75c31bffdc133ff").staticRenderFns;
-    script._scopeId = "data-v-eec57d";
+    script._scopeId = "data-v-8b5d41";
     script.__cssModules = require("811dadbef7f09b1f").default;
     require("3ee63649eb8d7e2a").default(script);
-    script.__scopeId = 'data-v-eec57d';
+    script.__scopeId = 'data-v-8b5d41';
     script.__file = "discoverTable.vue";
 };
 initialize();
@@ -1953,11 +2041,19 @@ var scriptExports = {
     methods: {
         disabledBtn () {
             // if the name is empty
-            if (this.network.name.trim().length === 0) return true;
-            // if the broadcast is used and the address or the port is empty
-            if (this.network.useBroadcast && this.network.address.trim().length === 0 || this.network.port.trim().length === 0) return true;
-            // if the broadcast is not used and the ips list is empty
-            if (this.network.ips.length === 0) return true;
+            if (String(this.network.name || "").trim().length === 0) return true;
+            if (String(this.network.port || "").trim().length === 0) return true;
+            if (String(this.network.apduTimeout || "").trim().length === 0) return true;
+            const mode = this.network.discoveryMode || (this.network.useBroadcast ? "broadcast" : "unicast");
+            const validTargets = (this.network.ips || []).filter((el)=>{
+                if (!el || typeof el.address !== "string") return false;
+                return el.address.trim().length > 0;
+            });
+            if (![
+                "broadcast",
+                "unicast"
+            ].includes(mode)) return true;
+            if (mode === "unicast" && validTargets.length === 0) return true;
             // else
             return false;
         },
@@ -1975,9 +2071,6 @@ var scriptExports = {
         state () {
             this.show = this.state;
             switch(this.state){
-                case (0, _stateEnum.STATES).reseted:
-                    this.label = (0, _stateEnum.DISCOVER_MESSAGES)[(0, _stateEnum.STATES).reseted];
-                    break;
                 case (0, _stateEnum.STATES).discovering:
                     this.label = (0, _stateEnum.DISCOVER_MESSAGES)[(0, _stateEnum.STATES).discovering];
                     break;
@@ -2172,10 +2265,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("413bfea7c12fbf64").render;
     script.staticRenderFns = require("413bfea7c12fbf64").staticRenderFns;
-    script._scopeId = "data-v-3557ad";
+    script._scopeId = "data-v-bc5c9f";
     script.__cssModules = require("db6a92b4d2fd51fe").default;
     require("72a7abf8a785774c").default(script);
-    script.__scopeId = 'data-v-3557ad';
+    script.__scopeId = 'data-v-bc5c9f';
     script.__file = "broadcastTemplate.vue";
 };
 initialize();
@@ -2209,26 +2302,6 @@ var render = function() {
                 staticClass: "contextInput"
             }, [
                 _c('label', [
-                    _vm._v("Network Name")
-                ]),
-                _vm._v(" "),
-                _c('md-input', {
-                    model: {
-                        value: _vm.network.name,
-                        callback: function($$v) {
-                            _vm.$set(_vm.network, "name", $$v);
-                        },
-                        expression: "network.name"
-                    }
-                })
-            ], 1)
-        ], 1),
-        _vm._v(" "),
-        _c('div', [
-            _c('md-field', {
-                staticClass: "contextInput"
-            }, [
-                _c('label', [
                     _vm._v("broadcast network IP address")
                 ]),
                 _vm._v(" "),
@@ -2246,32 +2319,6 @@ var render = function() {
                     staticClass: "md-helper-text"
                 }, [
                     _vm._v("\n            To use the default(255.255.255.255) leave this field empty\n         ")
-                ])
-            ], 1)
-        ], 1),
-        _vm._v(" "),
-        _c('div', [
-            _c('md-field', {
-                staticClass: "contextInput"
-            }, [
-                _c('label', [
-                    _vm._v("broadcast network port")
-                ]),
-                _vm._v(" "),
-                _c('md-input', {
-                    model: {
-                        value: _vm.network.port,
-                        callback: function($$v) {
-                            _vm.$set(_vm.network, "port", $$v);
-                        },
-                        expression: "network.port"
-                    }
-                }),
-                _vm._v(" "),
-                _c('span', {
-                    staticClass: "md-helper-text"
-                }, [
-                    _vm._v("\n            To use the default port (47808) leave this field empty\n         ")
                 ])
             ], 1)
         ], 1)
@@ -2296,10 +2343,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("48aaebf7f305c6cc").render;
     script.staticRenderFns = require("48aaebf7f305c6cc").staticRenderFns;
-    script._scopeId = "data-v-89ad7a";
+    script._scopeId = "data-v-ac4c30";
     script.__cssModules = require("d49f9fd48ec05e0a").default;
     require("49f8ff11f7301386").default(script);
-    script.__scopeId = 'data-v-89ad7a';
+    script.__scopeId = 'data-v-ac4c30';
     script.__file = "unicastTemplate.vue";
 };
 initialize();
@@ -2332,6 +2379,7 @@ var scriptExports = {
                 ...this.network.ips,
                 {
                     id: id,
+                    process: "unicast",
                     address: "",
                     deviceId: ""
                 }
@@ -2341,6 +2389,7 @@ var scriptExports = {
             this.network.ips = [
                 {
                     id: 0,
+                    process: "unicast",
                     address: "",
                     deviceId: ""
                 }
@@ -2363,6 +2412,7 @@ var scriptExports = {
                     for(const key in dataJson)if (Object.hasOwnProperty.call(dataJson, key)) {
                         const data = dataJson[key].map((element)=>{
                             return {
+                                process: "unicast",
                                 address: this.getElementAddress(element),
                                 deviceId: this.getElementDeviceId(element)
                             };
@@ -2421,10 +2471,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("38362424ce08389d").render;
     script.staticRenderFns = require("38362424ce08389d").staticRenderFns;
-    script._scopeId = "data-v-5df309";
+    script._scopeId = "data-v-5fcd0a";
     script.__cssModules = require("735bf0f4d25649bc").default;
     require("459d2290f0fd3879").default(script);
-    script.__scopeId = 'data-v-5df309';
+    script.__scopeId = 'data-v-5fcd0a';
     script.__file = "inputData.vue";
 };
 initialize();
@@ -2458,6 +2508,44 @@ var render = function() {
     return _c('div', {
         staticClass: "input_container"
     }, [
+        _c('div', {
+            staticClass: "input"
+        }, [
+            _c('md-field', {
+                staticClass: "contextInput"
+            }, [
+                _c('label', [
+                    _vm._v("Process")
+                ]),
+                _vm._v(" "),
+                _c('md-select', {
+                    model: {
+                        value: _vm.item.process,
+                        callback: function($$v) {
+                            _vm.$set(_vm.item, "process", $$v);
+                        },
+                        expression: "item.process"
+                    }
+                }, [
+                    _c('md-option', {
+                        attrs: {
+                            "value": "unicast"
+                        }
+                    }, [
+                        _vm._v("Unicast")
+                    ]),
+                    _vm._v(" "),
+                    _c('md-option', {
+                        attrs: {
+                            "value": "bbmd"
+                        }
+                    }, [
+                        _vm._v("BBMD")
+                    ])
+                ], 1)
+            ], 1)
+        ], 1),
+        _vm._v(" "),
         _c('div', {
             staticClass: "input"
         }, [
@@ -2544,24 +2632,6 @@ var render = function() {
     return !_vm.isLoading ? _c('div', {
         staticClass: "unicast_container"
     }, [
-        _c('md-field', {
-            staticClass: "contextInput"
-        }, [
-            _c('label', [
-                _vm._v("Network Name")
-            ]),
-            _vm._v(" "),
-            _c('md-input', {
-                model: {
-                    value: _vm.network.name,
-                    callback: function($$v) {
-                        _vm.$set(_vm.network, "name", $$v);
-                    },
-                    expression: "network.name"
-                }
-            })
-        ], 1),
-        _vm._v(" "),
         _c('div', {
             staticClass: "header"
         }, [
@@ -2642,8 +2712,120 @@ var render = function() {
             _c('md-step', {
                 attrs: {
                     "id": "first",
-                    "md-label": "Network name",
-                    "md-description": "Network name"
+                    "md-label": "BACnet client options",
+                    "md-description": "BACnet client options"
+                }
+            }, [
+                _c('div', {
+                    staticClass: "stepContainer"
+                }, [
+                    _c('div', {
+                        staticClass: "network-settings"
+                    }, [
+                        _c('md-field', {
+                            staticClass: "contextInput"
+                        }, [
+                            _c('label', [
+                                _vm._v("Network Name")
+                            ]),
+                            _vm._v(" "),
+                            _c('md-input', {
+                                model: {
+                                    value: _vm.network.name,
+                                    callback: function($$v) {
+                                        _vm.$set(_vm.network, "name", $$v);
+                                    },
+                                    expression: "network.name"
+                                }
+                            })
+                        ], 1),
+                        _vm._v(" "),
+                        _c('md-field', {
+                            staticClass: "contextInput"
+                        }, [
+                            _c('label', [
+                                _vm._v("Interface")
+                            ]),
+                            _vm._v(" "),
+                            _c('md-input', {
+                                model: {
+                                    value: _vm.network.interface,
+                                    callback: function($$v) {
+                                        _vm.$set(_vm.network, "interface", $$v);
+                                    },
+                                    expression: "network.interface"
+                                }
+                            }),
+                            _vm._v(" "),
+                            _c('span', {
+                                staticClass: "md-helper-text"
+                            }, [
+                                _vm._v("interface used for network communication")
+                            ])
+                        ], 1),
+                        _vm._v(" "),
+                        _c('md-field', {
+                            staticClass: "contextInput"
+                        }, [
+                            _c('label', [
+                                _vm._v("Port")
+                            ]),
+                            _vm._v(" "),
+                            _c('md-input', {
+                                attrs: {
+                                    "type": "number"
+                                },
+                                model: {
+                                    value: _vm.network.port,
+                                    callback: function($$v) {
+                                        _vm.$set(_vm.network, "port", $$v);
+                                    },
+                                    expression: "network.port"
+                                }
+                            }),
+                            _vm._v(" "),
+                            _c('span', {
+                                staticClass: "md-helper-text"
+                            }, [
+                                _vm._v("Port used to communicate on the network. Default: 47808")
+                            ])
+                        ], 1),
+                        _vm._v(" "),
+                        _c('md-field', {
+                            staticClass: "contextInput"
+                        }, [
+                            _c('label', [
+                                _vm._v("APDU Timeout (ms)")
+                            ]),
+                            _vm._v(" "),
+                            _c('md-input', {
+                                attrs: {
+                                    "type": "number"
+                                },
+                                model: {
+                                    value: _vm.network.apduTimeout,
+                                    callback: function($$v) {
+                                        _vm.$set(_vm.network, "apduTimeout", $$v);
+                                    },
+                                    expression: "network.apduTimeout"
+                                }
+                            }),
+                            _vm._v(" "),
+                            _c('span', {
+                                staticClass: "md-helper-text"
+                            }, [
+                                _vm._v("Default: 3000, time to wait for APDU response")
+                            ])
+                        ], 1)
+                    ], 1)
+                ])
+            ]),
+            _vm._v(" "),
+            _c('md-step', {
+                attrs: {
+                    "id": "second",
+                    "md-label": "Discovery process",
+                    "md-description": "Discovery process"
                 }
             }, [
                 _c('div', {
@@ -2655,20 +2837,20 @@ var render = function() {
                         _c('div', {
                             staticClass: "radio",
                             class: {
-                                isActive: _vm.network.useBroadcast
+                                isActive: _vm.network.discoveryMode === 'broadcast'
                             }
                         }, [
                             _c('md-radio', {
                                 staticClass: "md-primary",
                                 attrs: {
-                                    "value": true
+                                    "value": "broadcast"
                                 },
                                 model: {
-                                    value: _vm.network.useBroadcast,
+                                    value: _vm.network.discoveryMode,
                                     callback: function($$v) {
-                                        _vm.$set(_vm.network, "useBroadcast", $$v);
+                                        _vm.$set(_vm.network, "discoveryMode", $$v);
                                     },
-                                    expression: "network.useBroadcast"
+                                    expression: "network.discoveryMode"
                                 }
                             }, [
                                 _vm._v("Broadcast")
@@ -2678,20 +2860,20 @@ var render = function() {
                         _c('div', {
                             staticClass: "radio",
                             class: {
-                                isActive: !_vm.network.useBroadcast
+                                isActive: _vm.network.discoveryMode === 'unicast'
                             }
                         }, [
                             _c('md-radio', {
                                 staticClass: "md-primary",
                                 attrs: {
-                                    "value": false
+                                    "value": "unicast"
                                 },
                                 model: {
-                                    value: _vm.network.useBroadcast,
+                                    value: _vm.network.discoveryMode,
                                     callback: function($$v) {
-                                        _vm.$set(_vm.network, "useBroadcast", $$v);
+                                        _vm.$set(_vm.network, "discoveryMode", $$v);
                                     },
-                                    expression: "network.useBroadcast"
+                                    expression: "network.discoveryMode"
                                 }
                             }, [
                                 _vm._v("Unicast")
@@ -2702,22 +2884,24 @@ var render = function() {
                     _c('div', {
                         staticClass: "content"
                     }, [
-                        _vm.network.useBroadcast ? _c('broadcast-template', {
+                        _vm.network.discoveryMode === 'broadcast' ? _c('broadcast-template', {
                             attrs: {
                                 "network": _vm.network
                             }
-                        }) : _c('unicast-template', {
+                        }) : _vm._e(),
+                        _vm._v(" "),
+                        _vm.network.discoveryMode === 'unicast' ? _c('unicast-template', {
                             attrs: {
                                 "network": _vm.network
                             }
-                        })
+                        }) : _vm._e()
                     ], 1)
                 ])
             ]),
             _vm._v(" "),
             _c('md-step', {
                 attrs: {
-                    "id": "second",
+                    "id": "third",
                     "md-label": "Discover network",
                     "md-description": "Discover"
                 }
@@ -2737,13 +2921,26 @@ var render = function() {
                             "select": _vm.selectDevice,
                             "stop": _vm.stopDiscovering
                         }
-                    })
+                    }),
+                    _vm._v(" "),
+                    _vm.state === _vm.DEVICE_STATES.discovered ? _c('div', {
+                        staticClass: "actions"
+                    }, [
+                        _c('md-button', {
+                            staticClass: "md-dense md-primary",
+                            on: {
+                                "click": _vm.resetProcess
+                            }
+                        }, [
+                            _vm._v("Reset process")
+                        ])
+                    ], 1) : _vm._e()
                 ], 1)
             ]),
             _vm._v(" "),
             _c('md-step', {
                 attrs: {
-                    "id": "third",
+                    "id": "fourth",
                     "md-label": "Create network",
                     "md-description": "Create"
                 }
@@ -2754,15 +2951,28 @@ var render = function() {
                     _c('div', {
                         staticClass: "loading"
                     }, [
-                        _vm.state === _vm.STATES.creating ? _c('md-progress-spinner', {
+                        _vm.state === _vm.DEVICE_STATES.creating ? _c('md-progress-spinner', {
                             attrs: {
                                 "md-mode": "indeterminate"
                             }
-                        }) : _vm.state === _vm.STATES.created ? _c('md-icon', {
-                            staticClass: "md-size-5x"
+                        }) : _vm.state === _vm.DEVICE_STATES.created ? _c('div', {
+                            staticClass: "creation-success"
                         }, [
-                            _vm._v("check")
-                        ]) : _vm.state === _vm.STATES.error ? _c('div', [
+                            _c('md-icon', {
+                                staticClass: "md-size-5x"
+                            }, [
+                                _vm._v("check")
+                            ]),
+                            _vm._v(" "),
+                            _c('md-button', {
+                                staticClass: "md-dense md-primary",
+                                on: {
+                                    "click": _vm.resetProcess
+                                }
+                            }, [
+                                _vm._v("Reset process")
+                            ])
+                        ], 1) : _vm.state === _vm.DEVICE_STATES.error ? _c('div', [
                             _vm._v("\n            Something went wrong during the creation of the network, please\n            "),
                             _c('md-button', {
                                 staticClass: "md-dense md-primary",
@@ -2807,10 +3017,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("bcae731aec7df64").render;
     script.staticRenderFns = require("bcae731aec7df64").staticRenderFns;
-    script._scopeId = "data-v-a1440b";
+    script._scopeId = "data-v-b90878";
     script.__cssModules = require("955b23c6bb66b669").default;
     require("d22ce6fd9ba531").default(script);
-    script.__scopeId = 'data-v-a1440b';
+    script.__scopeId = 'data-v-b90878';
     script.__file = "manageDevicesPanel.vue";
 };
 initialize();
@@ -2824,7 +3034,6 @@ var _devicemonitorVueDefault = parcelHelpers.interopDefault(_devicemonitorVue);
 var _spinalEnvViewerPluginEventEmitter = require("spinal-env-viewer-plugin-event-emitter");
 var _utilities = require("../../js/utilities");
 var _utilitiesDefault = parcelHelpers.interopDefault(_utilities);
-var _monitorState = require("../../js/monitorState");
 const { spinalPanelManagerService } = require("523bb7fb2f4660c3");
 var scriptExports = {
     name: "manageDevicesPanel",
@@ -2856,7 +3065,6 @@ var scriptExports = {
         async opened ({ context, graph, selectedNode }) {
             this.pageSelected = this.PAGES.loading;
             this.setPanelTitle(selectedNode.getName().get()); // change panel title
-            (0, _monitorState.monitorState).clear();
             try {
                 this.context = context;
                 this.graph = graph;
@@ -2864,8 +3072,6 @@ var scriptExports = {
                 this.network = await (0, _utilitiesDefault.default).getNetwork(this.selectedNode, this.context);
                 this.organ = await (0, _utilitiesDefault.default).getOrgan(this.network, this.context);
                 this.devices = await this.getBmsDevices(context, selectedNode);
-                // await this.saveProfilIds(profilIds);
-                // console.log(monitorState);
                 this.pageSelected = this.PAGES.selection;
             } catch (error) {
                 console.error(error);
@@ -2884,10 +3090,6 @@ var scriptExports = {
             });
             return Promise.all(promises);
         },
-        // saveProfilIds(profilIds) {
-        //   const promises = profilIds.map((id) => monitorState.addProfile(id));
-        //   return Promise.resolve(promises);
-        // },
         getReferences () {
             return this.devices.reduce((acc, { device })=>{
                 const deviceId = device.getId().get();
@@ -2954,7 +3156,7 @@ var scriptExports = {
 var options = typeof scriptExports === 'function' ? scriptExports.options : scriptExports;
 exports.default = options; // parcel transformer vue2 compiler hack
 
-},{"../components/monitoring/devicemonitor.vue":"2J7fT","spinal-env-viewer-plugin-event-emitter":"8ZmYI","../../js/utilities":"3CjaB","../../js/monitorState":"4Rn4Z","523bb7fb2f4660c3":"egTXY","@parcel/transformer-js/src/esmodule-helpers.js":"jnFvT"}],"2J7fT":[function(require,module,exports,__globalThis) {
+},{"../components/monitoring/devicemonitor.vue":"2J7fT","spinal-env-viewer-plugin-event-emitter":"8ZmYI","../../js/utilities":"3CjaB","523bb7fb2f4660c3":"egTXY","@parcel/transformer-js/src/esmodule-helpers.js":"jnFvT"}],"2J7fT":[function(require,module,exports,__globalThis) {
 var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 parcelHelpers.defineInteropFlag(exports);
 let script;
@@ -2963,10 +3165,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("bbbc21ee7c85d8cb").render;
     script.staticRenderFns = require("bbbc21ee7c85d8cb").staticRenderFns;
-    script._scopeId = "data-v-b5b757";
+    script._scopeId = "data-v-809fc2";
     script.__cssModules = require("6c32ba0c29ff1e91").default;
     require("76225a832cfcf91a").default(script);
-    script.__scopeId = 'data-v-b5b757';
+    script.__scopeId = 'data-v-809fc2';
     script.__file = "devicemonitor.vue";
 };
 initialize();
@@ -2977,7 +3179,6 @@ var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 parcelHelpers.defineInteropFlag(exports);
 var _utilities = require("../../../js/utilities");
 var _utilitiesDefault = parcelHelpers.interopDefault(_utilities);
-var _monitorState = require("../../../js/monitorState");
 var scriptExports = {
     name: "deviceMonitoring",
     props: {
@@ -3072,84 +3273,7 @@ var scriptExports = {
 var options = typeof scriptExports === 'function' ? scriptExports.options : scriptExports;
 exports.default = options; // parcel transformer vue2 compiler hack
 
-},{"../../../js/utilities":"3CjaB","../../../js/monitorState":"4Rn4Z","@parcel/transformer-js/src/esmodule-helpers.js":"jnFvT"}],"4Rn4Z":[function(require,module,exports,__globalThis) {
-var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
-parcelHelpers.defineInteropFlag(exports);
-parcelHelpers.export(exports, "monitorState", ()=>monitorState);
-var _utilities = require("./utilities");
-var _utilitiesDefault = parcelHelpers.interopDefault(_utilities);
-var _spinalEnvViewerPluginNetworkTreeService = require("spinal-env-viewer-plugin-network-tree-service");
-var _spinalEnvViewerGraphService = require("spinal-env-viewer-graph-service");
-var _spinalModelBacnet = require("spinal-model-bacnet");
-class MonitorSate {
-    constructor(){
-        this.profils = new Map();
-        this.network;
-        this.organ;
-        this.graph;
-        this.context;
-    }
-    async init(graph, context, node) {
-        this.graph = graph;
-        this.context = context;
-        this.network = await (0, _utilitiesDefault.default).getNetwork(node, context);
-        this.organ = await (0, _utilitiesDefault.default).getOrgan(this.network, context);
-    }
-    async startMonitoring(deviceId, profilId, listenerModel) {
-        if (!profilId) return -1;
-        // const infoMonit = this.profils.get(profilId);
-        // if (!infoMonit) return -1;
-        const model = await this.getListenerModel(deviceId, listenerModel);
-        const deviceNode = (0, _spinalEnvViewerGraphService.SpinalGraphService).getRealNode(deviceId);
-        return (0, _utilitiesDefault.default).createOrModifyListenerModel(this.graph, this.context, this.network, model, infoMonit, this.organ, deviceNode);
-    }
-    async stopMonitoring(deviceId, profilId, argModel) {
-        try {
-            if (!profilId) return -1;
-            const model = await this.getListenerModel(deviceId, argModel);
-            if (model != -1 && model.listen) model.listen.set(false);
-        } catch (error) {}
-    }
-    async addProfile(profilId) {
-        if (this.profils.get(profilId)) return;
-        const intervals = await this.getIntervalsModel(profilId);
-        this.profils.set(profilId, intervals);
-    }
-    getProfilIntervals(profilId) {
-        return this.profils.get(profilId);
-    }
-    async updateProfile(profilId) {
-        const intervals = await this.getIntervalsModel(profilId);
-        this.profils.set(profilId, intervals);
-    }
-    async getIntervalsModel(profilId) {
-        return (0, _utilitiesDefault.default).getProfilIntervals(profilId).then((result)=>{
-            const data = result.map(({ monitoring, children })=>{
-                return {
-                    monitoring: monitoring.Monitoring,
-                    interval: monitoring.IntervalTime,
-                    children
-                };
-            });
-            const profilNode = (0, _spinalEnvViewerGraphService.SpinalGraphService).getRealNode(profilId);
-            return new (0, _spinalModelBacnet.SpinalMonitorInfoModel)(profilNode, data);
-        }).catch((err)=>{
-            console.error(err);
-            return;
-        });
-    }
-    async getListenerModel(deviceId, listenerModel) {
-        return listenerModel && listenerModel !== -1 ? listenerModel : await (0, _utilitiesDefault.default).getModel(deviceId);
-    }
-    clear() {
-        this.network = null;
-        this.organ = null;
-        this.profils.clear();
-    }
-}
-const monitorState = new MonitorSate();
-
-},{"./utilities":"3CjaB","spinal-env-viewer-plugin-network-tree-service":"aaFv2","spinal-env-viewer-graph-service":"9LAk7","spinal-model-bacnet":"aS2yR","@parcel/transformer-js/src/esmodule-helpers.js":"jnFvT"}],"gsyOv":[function(require,module,exports,__globalThis) {
+},{"../../../js/utilities":"3CjaB","@parcel/transformer-js/src/esmodule-helpers.js":"jnFvT"}],"gsyOv":[function(require,module,exports,__globalThis) {
 var render = function() {
     var _vm = this;
     var _h = _vm.$createElement;
@@ -3437,10 +3561,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("90372c007399affc").render;
     script.staticRenderFns = require("90372c007399affc").staticRenderFns;
-    script._scopeId = "data-v-7fd1d0";
+    script._scopeId = "data-v-8581ba";
     script.__cssModules = require("995961c387093d46").default;
     require("d3ce8c39d9b0a1af").default(script);
-    script.__scopeId = 'data-v-7fd1d0';
+    script.__scopeId = 'data-v-8581ba';
     script.__file = "monitorConnectorPanel.vue";
 };
 initialize();
@@ -3605,9 +3729,9 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("7d256a1c33e857ba").render;
     script.staticRenderFns = require("7d256a1c33e857ba").staticRenderFns;
-    script._scopeId = "data-v-fceb1d";
+    script._scopeId = "data-v-f775c8";
     require("7c2776adf2f3798").default(script);
-    script.__scopeId = 'data-v-fceb1d';
+    script.__scopeId = 'data-v-f775c8';
     script.__file = "createContext.vue";
 };
 initialize();
@@ -3743,9 +3867,9 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("5a48dc79ff8855ce").render;
     script.staticRenderFns = require("5a48dc79ff8855ce").staticRenderFns;
-    script._scopeId = "data-v-46e418";
+    script._scopeId = "data-v-be449a";
     require("e7a9e02b7beb91e0").default(script);
-    script.__scopeId = 'data-v-46e418';
+    script.__scopeId = 'data-v-be449a';
     script.__file = "modifyTimeInterval.vue";
 };
 initialize();
@@ -3882,10 +4006,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("3290696c40eba60a").render;
     script.staticRenderFns = require("3290696c40eba60a").staticRenderFns;
-    script._scopeId = "data-v-08d048";
+    script._scopeId = "data-v-c13263";
     script.__cssModules = require("aaef6c94ebf77e79").default;
     require("cc861b6fd94e552e").default(script);
-    script.__scopeId = 'data-v-08d048';
+    script.__scopeId = 'data-v-c13263';
     script.__file = "addOrgan.vue";
 };
 initialize();
@@ -4095,10 +4219,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("803429d367b8aa4e").render;
     script.staticRenderFns = require("803429d367b8aa4e").staticRenderFns;
-    script._scopeId = "data-v-36b806";
+    script._scopeId = "data-v-68413e";
     script.__cssModules = require("40daf4825fb4d2a0").default;
     require("e11be307a172863e").default(script);
-    script.__scopeId = 'data-v-36b806';
+    script.__scopeId = 'data-v-68413e';
     script.__file = "addOrganBtn.vue";
 };
 initialize();
@@ -4331,10 +4455,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("54e520255fb227c").render;
     script.staticRenderFns = require("54e520255fb227c").staticRenderFns;
-    script._scopeId = "data-v-3c2dd1";
+    script._scopeId = "data-v-8f661d";
     script.__cssModules = require("591634ea586ff87f").default;
     require("ab78e55ba16dab66").default(script);
-    script.__scopeId = 'data-v-3c2dd1';
+    script.__scopeId = 'data-v-8f661d';
     script.__file = "linkToProfilDialog.vue";
 };
 initialize();
@@ -4508,10 +4632,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("a8bf472a76c5d484").render;
     script.staticRenderFns = require("a8bf472a76c5d484").staticRenderFns;
-    script._scopeId = "data-v-81aa3c";
+    script._scopeId = "data-v-a6cb95";
     script.__cssModules = require("f7c2c507f74a08eb").default;
     require("565dcd725b7286f8").default(script);
-    script.__scopeId = 'data-v-81aa3c';
+    script.__scopeId = 'data-v-a6cb95';
     script.__file = "LinkComponent.vue";
 };
 initialize();
@@ -4562,10 +4686,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("9571f73afe1c7de4").render;
     script.staticRenderFns = require("9571f73afe1c7de4").staticRenderFns;
-    script._scopeId = "data-v-cec0ff";
+    script._scopeId = "data-v-f48898";
     script.__cssModules = require("31a715c74a902764").default;
     require("d28a797b5215928e").default(script);
-    script.__scopeId = 'data-v-cec0ff';
+    script.__scopeId = 'data-v-f48898';
     script.__file = "linkToGroupTemplate.vue";
 };
 initialize();
@@ -4854,10 +4978,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("d3d4493ae206228a").render;
     script.staticRenderFns = require("d3d4493ae206228a").staticRenderFns;
-    script._scopeId = "data-v-264643";
+    script._scopeId = "data-v-a9d3f4";
     script.__cssModules = require("a23d99b305902eba").default;
     require("3de9178dc2a3475d").default(script);
-    script.__scopeId = 'data-v-264643';
+    script.__scopeId = 'data-v-a9d3f4';
     script.__file = "unLinkToProfilDialog.vue";
 };
 initialize();
@@ -5122,10 +5246,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("6b84499cac638edd").render;
     script.staticRenderFns = require("6b84499cac638edd").staticRenderFns;
-    script._scopeId = "data-v-2968e3";
+    script._scopeId = "data-v-25215e";
     script.__cssModules = require("a77c1ac2732ecf98").default;
     require("e2a7740d25284eb3").default(script);
-    script.__scopeId = 'data-v-2968e3';
+    script.__scopeId = 'data-v-25215e';
     script.__file = "linkToBimAutomate.vue";
 };
 initialize();
@@ -5245,10 +5369,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("b8433ab0cef0c538").render;
     script.staticRenderFns = require("b8433ab0cef0c538").staticRenderFns;
-    script._scopeId = "data-v-020021";
+    script._scopeId = "data-v-a776e8";
     script.__cssModules = require("a0eba56f6f51b97").default;
     require("ed4ef9afd91df934").default(script);
-    script.__scopeId = 'data-v-020021';
+    script.__scopeId = 'data-v-a776e8';
     script.__file = "getBacnetValue.vue";
 };
 initialize();
@@ -5581,10 +5705,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("f2f2cda092b0cf31").render;
     script.staticRenderFns = require("f2f2cda092b0cf31").staticRenderFns;
-    script._scopeId = "data-v-668f24";
+    script._scopeId = "data-v-5788a1";
     script.__cssModules = require("a66b6d722a0fcece").default;
     require("585bbb68201dd434").default(script);
-    script.__scopeId = 'data-v-668f24';
+    script.__scopeId = 'data-v-5788a1';
     script.__file = "createSubNetwork.vue";
 };
 initialize();
