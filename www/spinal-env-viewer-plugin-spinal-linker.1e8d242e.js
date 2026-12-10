@@ -799,6 +799,25 @@ var _spinalEnvViewerGraphService = require("spinal-env-viewer-graph-service");
 var _spinalCoreConnectorjs = require("spinal-core-connectorjs");
 var _spinalLinkerDialogShowItemsVue = require("./SpinalLinkerDialogShowItems.vue");
 var _spinalLinkerDialogShowItemsVueDefault = parcelHelpers.interopDefault(_spinalLinkerDialogShowItemsVue);
+const RELATION_TYPE_LIST = [
+    (0, _spinalEnvViewerGraphService.SPINAL_RELATION_PTR_LST_TYPE),
+    (0, _spinalEnvViewerGraphService.SPINAL_RELATION_LST_PTR_TYPE),
+    (0, _spinalEnvViewerGraphService.SPINAL_RELATION_TYPE)
+];
+// The panel uses closeBehaviour "delete": the component is rebuilt on every
+// open. Keep the tree state here so reopening does not collapse everything.
+const treeCache = {
+    items: [],
+    open: [],
+    search: '',
+    searchOpen: false
+};
+// last relation applied with the check button, reused on the next open
+const relationCache = {
+    name: null,
+    type: null,
+    inContext: false
+};
 var scriptExports = {
     name: 'SpinalLinker',
     components: {
@@ -810,16 +829,31 @@ var scriptExports = {
             contextId: 0,
             relationName: '',
             proxyRelationName: '',
-            relationType: '',
-            searchOpen: false,
+            relationSearch: null,
+            relationType: (0, _spinalEnvViewerGraphService.SPINAL_RELATION_PTR_LST_TYPE),
+            proxyRelationType: (0, _spinalEnvViewerGraphService.SPINAL_RELATION_PTR_LST_TYPE),
+            defaultRelationType: (0, _spinalEnvViewerGraphService.SPINAL_RELATION_PTR_LST_TYPE),
+            nodeRelations: {},
+            searchOpen: treeCache.searchOpen,
             inContextProxy: false,
             inContext: false,
-            search: '',
-            items: [],
-            open: [],
+            search: treeCache.search,
+            items: treeCache.items,
+            open: treeCache.open,
             linkedIds: [],
             linkedInContextIds: [],
-            loadingUpdateRelations: false
+            loadingUpdateRelations: false,
+            highlightIds: [],
+            pathSearchMessage: '',
+            pathSearchLoading: false,
+            pathSearchToken: 0,
+            pathSearchTimer: null,
+            menuProps: {
+                dark: true,
+                offsetY: true,
+                maxHeight: 300,
+                contentClass: 'plugin-spinal-linker-menu'
+            }
         };
     },
     computed: {
@@ -830,6 +864,51 @@ var scriptExports = {
         contextName: function() {
             if (this.contextId) return (0, _spinalCoreConnectorjs.FileSystem)._objects[this.contextId]?.info?.name?.get() || 'undefined';
             return 'undefined';
+        },
+        isPathSearch () {
+            return this.search ? this.search.includes('/') : false;
+        },
+        // a path search ("a/b/c") is resolved by searchPath, not by the treeview
+        treeSearch () {
+            return this.isPathSearch ? '' : this.search;
+        },
+        relationNameItems () {
+            return Object.keys(this.nodeRelations).sort((a, b)=>a.localeCompare(b));
+        },
+        // name typed in the combobox (not yet committed) or the selected one
+        proxyRelationNameStr () {
+            const val = typeof this.relationSearch === 'string' ? this.relationSearch : this.proxyRelationName;
+            return typeof val === 'string' ? val.trim() : '';
+        },
+        // an existing relation keeps its type, a new one can use any type
+        relationTypeItems () {
+            const types = this.nodeRelations[this.proxyRelationNameStr];
+            return types && types.length > 0 ? types : RELATION_TYPE_LIST;
+        }
+    },
+    watch: {
+        relationTypeItems (types) {
+            if (!types.includes(this.proxyRelationType)) this.proxyRelationType = types.includes(this.defaultRelationType) ? this.defaultRelationType : types[0];
+        },
+        items (val) {
+            treeCache.items = val;
+        },
+        open (val) {
+            treeCache.open = val;
+        },
+        search (val) {
+            treeCache.search = val;
+            clearTimeout(this.pathSearchTimer);
+            if (val && val.includes('/')) this.pathSearchTimer = setTimeout(()=>this.searchPath(val), 400);
+            else {
+                this.pathSearchToken++;
+                this.pathSearchLoading = false;
+                this.highlightIds = [];
+                this.pathSearchMessage = '';
+            }
+        },
+        searchOpen (val) {
+            treeCache.searchOpen = val;
         }
     },
     methods: {
@@ -837,24 +916,154 @@ var scriptExports = {
             if (this.linkedInContextIds.find((id)=>id === item.id)) return 'red';
             return 'orange';
         },
+        // case and accent insensitive: "piece" matches "Pièce"
+        normalizeName (str) {
+            return String(str || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+        },
+        // exact matches first, otherwise the names containing the segment
+        findItemsByName (list, segment) {
+            const seg = this.normalizeName(segment);
+            const exact = list.filter((it)=>this.normalizeName(it.name) === seg);
+            if (exact.length > 0) return exact;
+            return list.filter((it)=>this.normalizeName(it.name).includes(seg));
+        },
+        async getItemChildren (item) {
+            if (!item.children) return [];
+            if (item.children.length === 0) await this.loadChildren(item);
+            return item.children || [];
+        },
+        // "spatial/DEI/Etage 1/199-Pièce": walk the tree from the contexts,
+        // loading and opening each level, then highlight the last segment
+        async searchPath (path) {
+            const token = ++this.pathSearchToken;
+            const isStale = ()=>token !== this.pathSearchToken;
+            const segments = path.split('/').map((seg)=>seg.trim());
+            while(segments.length > 0 && segments[0] === '')segments.shift();
+            this.highlightIds = [];
+            this.pathSearchMessage = '';
+            if (segments.length === 0) return;
+            this.pathSearchLoading = true;
+            const toOpen = [];
+            let parent = null;
+            let found = [];
+            try {
+                let list = this.items;
+                for(let i = 0; i < segments.length; i++){
+                    const seg = segments[i];
+                    const isLast = i === segments.length - 1;
+                    if (seg === '') continue; // "a//b" or trailing "/"
+                    const matches = this.findItemsByName(list, seg);
+                    if (matches.length === 0) {
+                        this.pathSearchMessage = parent ? `"${seg}" not found in "${parent.name}"` : `"${seg}" not found`;
+                        break;
+                    }
+                    if (isLast) {
+                        found = matches;
+                        break;
+                    }
+                    parent = matches[0];
+                    toOpen.push(parent.id);
+                    list = await this.getItemChildren(parent);
+                    if (isStale()) return;
+                }
+            } catch (e) {
+                console.error(e);
+            }
+            if (isStale()) return;
+            // trailing "/" (or not found): show the deepest node reached
+            if (found.length === 0 && parent) found = [
+                parent
+            ];
+            this.highlightIds = found.map((it)=>it.id);
+            // let the treeview register the loaded children before opening them
+            await this.$nextTick();
+            this.open = Array.from(new Set([
+                ...this.open,
+                ...toOpen
+            ]));
+            this.pathSearchLoading = false;
+            if (found.length > 0) this.scrollToItem(found[0].id);
+        },
+        // scroll only the panel list (scrollIntoView would also scroll the page)
+        scrollToItem (id, tries = 10) {
+            setTimeout(()=>{
+                const container = this.$el.querySelector('.plugin-spinal-linker-layout');
+                const el = this.$el.querySelector(`[data-linker-id="${id}"]`);
+                if (!container || !el || el.offsetParent === null) {
+                    if (tries > 0) this.scrollToItem(id, tries - 1);
+                    return;
+                }
+                const top = el.getBoundingClientRect().top - container.getBoundingClientRect().top;
+                container.scrollTop += top - container.clientHeight / 2;
+            }, 150);
+        },
+        getInspectorUrl (serverId) {
+            return `/html/graph-inspector/?id=${serverId}`;
+        },
         onToggleSearch () {
             this.searchOpen = !this.searchOpen;
             if (!this.searchOpen) this.search = '';
         },
-        async reloadWithProxyVal () {
+        refreshNodeRelations () {
+            const node = (0, _spinalCoreConnectorjs.FileSystem)._objects[this.selectId];
+            const res = {};
+            if (node && node.children) {
+                for (const [type, relationMap] of node.children)for (const name of relationMap.keys()){
+                    if (!res[name]) res[name] = [];
+                    res[name].push(type);
+                }
+            }
+            this.nodeRelations = res;
+        },
+        // the type used to add a child: the existing relation's type if any
+        getRelationTypeToUse () {
+            const types = this.nodeRelations[this.relationName];
+            if (!types || types.length === 0) return this.relationType;
+            return types.includes(this.relationType) ? this.relationType : types[0];
+        },
+        async onRelationNameChange (val) {
+            const name = typeof val === 'string' ? val.trim() : '';
+            if (!name || name === this.relationName) return;
+            // let the relationTypeItems watcher pick the existing relation's type
+            await this.$nextTick();
+            this.reloadWithProxyVal(name);
+        },
+        onRelationTypeChange () {
+            this.reloadWithProxyVal(this.relationName);
+        },
+        onToggleInContext () {
+            this.inContextProxy = !this.inContextProxy;
+            this.reloadWithProxyVal(this.relationName);
+        },
+        async reloadWithProxyVal (relationName) {
+            const name = typeof relationName === 'string' && relationName.trim() ? relationName.trim() : this.proxyRelationNameStr;
+            if (!name) return;
             this.loadingUpdateRelations = true;
-            this.relationName = this.proxyRelationName;
-            this.inContext = this.inContextProxy;
-            const sourceNode = (0, _spinalCoreConnectorjs.FileSystem)._objects[this.selectId];
-            const childrenfromRel = await sourceNode.getChildren(this.relationName, this.relationType);
-            this.linkedIds = [];
-            this.linkedInContextIds = [];
-            for (const child of childrenfromRel)this.linkedIds.push(child._server_id);
-            const contextNode = (0, _spinalCoreConnectorjs.FileSystem)._objects[this.contextId];
-            const childrenInContext = await sourceNode.getChildrenInContext(contextNode, this.relationName);
-            for (const child of childrenInContext)if (this.linkedIds.find((id)=>id === child._server_id)) this.linkedInContextIds.push(child._server_id);
-            this.updateLinkedStates();
-            this.loadingUpdateRelations = false;
+            try {
+                this.relationName = name;
+                this.proxyRelationName = name;
+                this.relationType = this.proxyRelationType;
+                this.inContext = this.inContextProxy;
+                relationCache.name = this.relationName;
+                relationCache.type = this.relationType;
+                relationCache.inContext = this.inContext;
+                this.refreshNodeRelations();
+                const sourceNode = (0, _spinalCoreConnectorjs.FileSystem)._objects[this.selectId];
+                // getChildren returns the children of every relation type with that name
+                const childrenfromRel = await sourceNode.getChildren(name);
+                const linkedIds = childrenfromRel.map((child)=>child._server_id);
+                const linkedInContextIds = [];
+                const contextNode = (0, _spinalCoreConnectorjs.FileSystem)._objects[this.contextId];
+                const childrenInContext = await sourceNode.getChildrenInContext(contextNode, name);
+                for (const child of childrenInContext)if (linkedIds.includes(child._server_id)) linkedInContextIds.push(child._server_id);
+                this.linkedIds = linkedIds;
+                this.linkedInContextIds = linkedInContextIds;
+                this.updateLinkedStates();
+            } catch (e) {
+                console.error(e);
+            } finally{
+                this.loadingUpdateRelations = false;
+            }
         },
         updateLinkedStates () {
             const updateState = (item)=>{
@@ -867,28 +1076,48 @@ var scriptExports = {
         async linkNode (target) {
             const targetNode = (0, _spinalCoreConnectorjs.FileSystem)._objects[target.id];
             const sourceNode = (0, _spinalCoreConnectorjs.FileSystem)._objects[this.selectId];
-            if (this.inContext) {
-                const contextNode = (0, _spinalCoreConnectorjs.FileSystem)._objects[this.contextId];
-                await sourceNode.addChildInContext(targetNode, this.relationName, this.relationType, contextNode);
-                this.linkedInContextIds.push(targetNode._server_id);
-            } else await sourceNode.addChild(targetNode, this.relationName, this.relationType);
-            target.linkedState = 1;
-            this.linkedIds.push(target.id);
+            const relationType = this.getRelationTypeToUse();
+            try {
+                if (this.inContext) {
+                    const contextNode = (0, _spinalCoreConnectorjs.FileSystem)._objects[this.contextId];
+                    await sourceNode.addChildInContext(targetNode, this.relationName, relationType, contextNode);
+                    this.linkedInContextIds.push(targetNode._server_id);
+                } else await sourceNode.addChild(targetNode, this.relationName, relationType);
+                target.linkedState = 1;
+                this.linkedIds.push(target.id);
+            } catch (e) {
+                console.error(e);
+            }
+            // the relation may have just been created
+            this.refreshNodeRelations();
         },
-        unlinkNode (target) {
+        // remove the target from every relation type holding it under relationName
+        async removeLink (sourceNode, targetNode) {
+            const targetId = targetNode.getId().get();
+            const promises = [];
+            for (const [type, relationMap] of sourceNode.children){
+                if (!relationMap.has(this.relationName)) continue;
+                const relation = relationMap.getElement(this.relationName);
+                if (relation.getChildrenIds().includes(targetId)) promises.push(sourceNode.removeChild(targetNode, this.relationName, type));
+            }
+            await Promise.all(promises);
+        },
+        async unlinkNode (target) {
             const targetNode = (0, _spinalCoreConnectorjs.FileSystem)._objects[target.id];
             const sourceNode = (0, _spinalCoreConnectorjs.FileSystem)._objects[this.selectId];
-            sourceNode.removeChild(targetNode, this.relationName, this.relationType);
-            target.linkedState = 2;
-            this.linkedIds = this.linkedIds.filter((id)=>id !== target.id);
+            try {
+                await this.removeLink(sourceNode, targetNode);
+                target.linkedState = 2;
+                this.linkedIds = this.linkedIds.filter((id)=>id !== target.id);
+                this.linkedInContextIds = this.linkedInContextIds.filter((id)=>id !== target.id);
+            } catch (e) {
+                console.error(e);
+            }
         },
-        unlinkNodes (idsToUnlink) {
+        async unlinkNodes (idsToUnlink) {
             const sourceNode = (0, _spinalCoreConnectorjs.FileSystem)._objects[this.selectId];
-            idsToUnlink.forEach((id)=>{
-                const targetNode = (0, _spinalCoreConnectorjs.FileSystem)._objects[id];
-                sourceNode.removeChild(targetNode, this.relationName, this.relationType);
-            });
-            this.reloadWithProxyVal();
+            await Promise.all(idsToUnlink.map((id)=>this.removeLink(sourceNode, (0, _spinalCoreConnectorjs.FileSystem)._objects[id]).catch((e)=>console.error(e))));
+            await this.reloadWithProxyVal();
         },
         createItem (node, context) {
             const item = {
@@ -902,26 +1131,58 @@ var scriptExports = {
             else item.linkedState = 2;
             return item;
         },
+        // keep the cached tree (loaded children, open nodes) and only sync the
+        // list of contexts with the graph
+        async refreshContextItems () {
+            const graph = (0, _spinalEnvViewerGraphService.SpinalGraphService).getGraph();
+            const contexts = await graph.getChildren();
+            const previous = new Map(this.items.map((item)=>[
+                    item.id,
+                    item
+                ]));
+            this.items = contexts.map((context)=>{
+                const item = previous.get(context._server_id);
+                if (item) {
+                    item.name = context.info.name.get();
+                    return item;
+                }
+                return this.createItem(context, context);
+            });
+            const existingIds = new Set();
+            const collect = (item)=>{
+                existingIds.add(item.id);
+                if (item.children) item.children.forEach(collect);
+            };
+            this.items.forEach(collect);
+            this.open = this.open.filter((id)=>existingIds.has(id));
+        },
         opened: async function(option) {
-            this.relationName = option.relationName;
-            this.proxyRelationName = option.relationName;
-            this.relationType = option.relationType;
+            const relationName = relationCache.name || option.relationName;
+            this.relationName = relationName;
+            this.proxyRelationName = relationName;
+            this.relationSearch = null;
+            this.defaultRelationType = relationCache.type || option.relationType || (0, _spinalEnvViewerGraphService.SPINAL_RELATION_PTR_LST_TYPE);
+            this.inContext = relationCache.inContext;
             const node = (0, _spinalEnvViewerGraphService.SpinalGraphService).getRealNode(option.selectedNode.id.get());
             const contextNode = (0, _spinalEnvViewerGraphService.SpinalGraphService).getRealNode(option.selectedContext.id.get());
             this.selectId = node._server_id;
             this.contextId = contextNode._server_id;
-            this.items = [];
-            const graph = (0, _spinalEnvViewerGraphService.SpinalGraphService).getGraph();
-            const contexts = await graph.getChildren();
-            for (const context of contexts)this.items.push(this.createItem(context, context));
+            this.refreshNodeRelations();
+            // use the existing relation's type when the node already has it
+            const types = this.nodeRelations[relationName] || [];
+            this.relationType = types.includes(this.defaultRelationType) ? this.defaultRelationType : types[0] || this.defaultRelationType;
+            this.proxyRelationType = this.relationType;
+            this.inContextProxy = this.inContext;
+            await this.refreshContextItems();
             await this.reloadWithProxyVal();
+            if (this.isPathSearch) this.searchPath(this.search);
         },
         closed: function() {},
         removed: function() {},
         async loadChildren (item) {
             const node = (0, _spinalCoreConnectorjs.FileSystem)._objects[item.id];
             const context = (0, _spinalCoreConnectorjs.FileSystem)._objects[item.contextId];
-            const children = await node?.getChildrenInContext(context);
+            const children = await node?.getChildrenInContext(context) || [];
             const items = children.map((child)=>this.createItem(child, context));
             if (items.length === 0) {
                 delete item.children;
@@ -1174,6 +1435,33 @@ var render = function() {
                                     _c('v-list-tile-sub-title', [
                                         _vm._v("ID: " + _vm._s(item.id))
                                     ])
+                                ], 1),
+                                _vm._v(" "),
+                                _c('v-list-tile-action', [
+                                    _c('v-btn', {
+                                        directives: [
+                                            {
+                                                name: "tooltip",
+                                                rawName: "v-tooltip",
+                                                value: 'Open in Graph Inspector',
+                                                expression: "'Open in Graph Inspector'"
+                                            }
+                                        ],
+                                        attrs: {
+                                            "icon": "",
+                                            "small": "",
+                                            "href": "/html/graph-inspector/?id=" + item.id,
+                                            "target": "_blank"
+                                        }
+                                    }, [
+                                        _c('v-icon', {
+                                            attrs: {
+                                                "color": "white"
+                                            }
+                                        }, [
+                                            _vm._v("workspaces_outline")
+                                        ])
+                                    ], 1)
                                 ], 1)
                             ], 1);
                         }),
@@ -1206,6 +1494,33 @@ var render = function() {
                                     _c('v-list-tile-sub-title', [
                                         _vm._v("ID: " + _vm._s(item.id))
                                     ])
+                                ], 1),
+                                _vm._v(" "),
+                                _c('v-list-tile-action', [
+                                    _c('v-btn', {
+                                        directives: [
+                                            {
+                                                name: "tooltip",
+                                                rawName: "v-tooltip",
+                                                value: 'Open in Graph Inspector',
+                                                expression: "'Open in Graph Inspector'"
+                                            }
+                                        ],
+                                        attrs: {
+                                            "icon": "",
+                                            "small": "",
+                                            "href": "/html/graph-inspector/?id=" + item.id,
+                                            "target": "_blank"
+                                        }
+                                    }, [
+                                        _c('v-icon', {
+                                            attrs: {
+                                                "color": "white"
+                                            }
+                                        }, [
+                                            _vm._v("workspaces_outline")
+                                        ])
+                                    ], 1)
                                 ], 1)
                             ], 1);
                         })
@@ -1292,27 +1607,37 @@ var render = function() {
         _c('v-toolbar', {
             staticClass: "plugin-spinal-linker-toolbar",
             attrs: {
-                "dark": ""
+                "dark": "",
+                "dense": ""
             }
         }, [
-            _vm.searchOpen === false ? _c('v-toolbar-title', [
-                _vm.selectId !== _vm.contextId ? _c('h6', [
+            _vm.searchOpen === false ? _c('v-toolbar-title', {
+                staticClass: "plugin-spinal-linker-title"
+            }, [
+                _vm.selectId !== _vm.contextId ? _c('div', {
+                    staticClass: "plugin-spinal-linker-title-context"
+                }, [
                     _vm._v("\n        " + _vm._s(_vm.contextName) + "\n      ")
                 ]) : _vm._e(),
                 _vm._v(" "),
-                _c('h4', [
+                _c('div', {
+                    staticClass: "plugin-spinal-linker-title-node"
+                }, [
                     _vm._v("\n        " + _vm._s(_vm.nodeName) + "\n      ")
                 ])
-            ]) : _c('v-toolbar-title', [
+            ]) : _c('v-toolbar-title', {
+                staticClass: "plugin-spinal-linker-search"
+            }, [
                 _c('v-text-field', {
-                    staticStyle: {
-                        "flex-grow": "1"
-                    },
                     attrs: {
-                        "label": "Search",
+                        "placeholder": "Search or path: context/node/...",
+                        "loading": _vm.pathSearchLoading,
+                        "autofocus": "",
                         "dark": "",
                         "flat": "",
-                        "solo-inverted": "",
+                        "solo": "",
+                        "background-color": "#2b2b2b",
+                        "prepend-inner-icon": "search",
                         "hide-details": ""
                     },
                     model: {
@@ -1326,8 +1651,10 @@ var render = function() {
             ], 1),
             _vm._v(" "),
             _c('v-btn', {
+                staticClass: "plugin-spinal-linker-search-btn",
                 attrs: {
-                    "icon": ""
+                    "icon": "",
+                    "small": ""
                 },
                 on: {
                     "click": _vm.onToggleSearch
@@ -1342,82 +1669,128 @@ var render = function() {
         _c('v-layout', {
             staticClass: "plugin-spinal-linker-layout spinal-scrollbar",
             attrs: {
-                "pa-3": ""
+                "px-2": "",
+                "py-1": ""
             }
         }, [
-            _c('v-text-field', {
-                attrs: {
-                    "label": "Relation Name",
-                    "dark": "",
-                    "outline": "",
-                    "hide-details": ""
-                },
-                scopedSlots: _vm._u([
-                    {
-                        key: "append-outer",
-                        fn: function() {
-                            return [
-                                _c('v-checkbox', {
-                                    directives: [
-                                        {
-                                            name: "tooltip",
-                                            rawName: "v-tooltip",
-                                            value: 'Add item in context',
-                                            expression: "'Add item in context'"
-                                        }
-                                    ],
-                                    staticClass: "plugin-spinal-linker-in-context-checkbox",
-                                    attrs: {
-                                        "hint": "relation in Context",
-                                        "label": "In Context",
-                                        "dark": ""
-                                    },
-                                    model: {
-                                        value: _vm.inContextProxy,
-                                        callback: function($$v) {
-                                            _vm.inContextProxy = $$v;
-                                        },
-                                        expression: "inContextProxy"
-                                    }
-                                })
-                            ];
-                        },
-                        proxy: true
+            _c('div', {
+                staticClass: "plugin-spinal-linker-relation-bar"
+            }, [
+                _c('v-combobox', {
+                    staticClass: "plugin-spinal-linker-relation-name",
+                    attrs: {
+                        "items": _vm.relationNameItems,
+                        "menu-props": _vm.menuProps,
+                        "search-input": _vm.relationSearch,
+                        "loading": _vm.loadingUpdateRelations,
+                        "attach": "",
+                        "placeholder": "Relation name",
+                        "single-line": "",
+                        "hide-details": "",
+                        "dark": ""
                     },
-                    {
-                        key: "append",
-                        fn: function() {
-                            return [
-                                _vm.relationName !== _vm.proxyRelationName || _vm.inContext !== _vm.inContextProxy ? _c('v-btn', {
-                                    staticClass: "plugin-spinal-linker-validate-relation-btn",
-                                    attrs: {
-                                        "loading": _vm.loadingUpdateRelations,
-                                        "small": "",
-                                        "dark": "",
-                                        "icon": "",
-                                        "disabled": _vm.proxyRelationName.length === 0
-                                    },
-                                    on: {
-                                        "click": _vm.reloadWithProxyVal
-                                    }
-                                }, [
-                                    _c('v-icon', [
-                                        _vm._v("check")
-                                    ])
-                                ], 1) : _vm._e()
-                            ];
+                    on: {
+                        "update:searchInput": function($event) {
+                            _vm.relationSearch = $event;
                         },
-                        proxy: true
+                        "update:search-input": function($event) {
+                            _vm.relationSearch = $event;
+                        },
+                        "change": _vm.onRelationNameChange
+                    },
+                    scopedSlots: _vm._u([
+                        {
+                            key: "item",
+                            fn: function(ref) {
+                                var item = ref.item;
+                                return [
+                                    _c('v-list-tile-content', [
+                                        _c('v-list-tile-title', [
+                                            _vm._v(_vm._s(item))
+                                        ]),
+                                        _vm._v(" "),
+                                        _c('v-list-tile-sub-title', [
+                                            _vm._v("\n              " + _vm._s((_vm.nodeRelations[item] || []).join(', ')) + "\n            ")
+                                        ])
+                                    ], 1)
+                                ];
+                            }
+                        }
+                    ]),
+                    model: {
+                        value: _vm.proxyRelationName,
+                        callback: function($$v) {
+                            _vm.proxyRelationName = $$v;
+                        },
+                        expression: "proxyRelationName"
                     }
-                ]),
-                model: {
-                    value: _vm.proxyRelationName,
-                    callback: function($$v) {
-                        _vm.proxyRelationName = $$v;
+                }),
+                _vm._v(" "),
+                _c('v-select', {
+                    directives: [
+                        {
+                            name: "tooltip",
+                            rawName: "v-tooltip",
+                            value: 'Relation type',
+                            expression: "'Relation type'"
+                        }
+                    ],
+                    staticClass: "plugin-spinal-linker-relation-type",
+                    attrs: {
+                        "items": _vm.relationTypeItems,
+                        "menu-props": _vm.menuProps,
+                        "disabled": _vm.relationTypeItems.length <= 1,
+                        "attach": "",
+                        "single-line": "",
+                        "hide-details": "",
+                        "dark": ""
                     },
-                    expression: "proxyRelationName"
-                }
-            }),
+                    on: {
+                        "change": _vm.onRelationTypeChange
+                    },
+                    model: {
+                        value: _vm.proxyRelationType,
+                        callback: function($$v) {
+                            _vm.proxyRelationType = $$v;
+                        },
+                        expression: "proxyRelationType"
+                    }
+                }),
+                _vm._v(" "),
+                _c('v-btn', {
+                    directives: [
+                        {
+                            name: "tooltip",
+                            rawName: "v-tooltip",
+                            value: _vm.inContextProxy ? 'Links are added in the context (click to turn off)' : 'Links are added outside the context (click to turn on)',
+                            expression: "\n          inContextProxy\n            ? 'Links are added in the context (click to turn off)'\n            : 'Links are added outside the context (click to turn on)'\n        "
+                        }
+                    ],
+                    staticClass: "plugin-spinal-linker-row-btn plugin-spinal-linker-context-btn",
+                    attrs: {
+                        "icon": "",
+                        "small": ""
+                    },
+                    on: {
+                        "click": _vm.onToggleInContext
+                    }
+                }, [
+                    _c('v-icon', {
+                        attrs: {
+                            "small": "",
+                            "color": _vm.inContextProxy ? 'amber' : 'grey'
+                        }
+                    }, [
+                        _vm._v("\n          " + _vm._s(_vm.inContextProxy ? 'layers' : 'layers_clear') + "\n        ")
+                    ])
+                ], 1)
+            ], 1),
+            _vm._v(" "),
+            _vm.pathSearchMessage ? _c('div', {
+                staticClass: "plugin-spinal-linker-path-msg"
+            }, [
+                _vm._v("\n      " + _vm._s(_vm.pathSearchMessage) + "\n    ")
+            ]) : _vm._e(),
             _vm._v(" "),
             _c('v-treeview', {
                 staticClass: "plugin-spinal-linker-treeview",
@@ -1425,7 +1798,7 @@ var render = function() {
                     "items": _vm.items,
                     "load-children": _vm.loadChildren,
                     "open": _vm.open,
-                    "search": _vm.search,
+                    "search": _vm.treeSearch,
                     "item-key": "id",
                     "item-text": "name",
                     "item-children": "children",
@@ -1453,7 +1826,13 @@ var render = function() {
                                             expression: "item.name"
                                         }
                                     ],
-                                    staticClass: "spinal-linker-label-name"
+                                    staticClass: "spinal-linker-label-name",
+                                    class: {
+                                        'plugin-spinal-linker-path-match': _vm.highlightIds.includes(item.id)
+                                    },
+                                    attrs: {
+                                        "data-linker-id": item.id
+                                    }
                                 }, [
                                     _vm._v(_vm._s(item.name))
                                 ])
@@ -1465,57 +1844,100 @@ var render = function() {
                         fn: function(ref) {
                             var item = ref.item;
                             return [
-                                item.linkedState === 1 ? _c('v-btn', {
-                                    directives: [
-                                        {
-                                            name: "tooltip",
-                                            rawName: "v-tooltip",
-                                            value: 'Unlink node',
-                                            expression: "'Unlink node'"
-                                        }
-                                    ],
-                                    attrs: {
-                                        "icon": "",
-                                        "small": ""
-                                    },
-                                    on: {
-                                        "click": function($event) {
-                                            $event.stopPropagation();
-                                            return _vm.unlinkNode(item);
-                                        }
-                                    }
+                                _c('div', {
+                                    staticClass: "plugin-spinal-linker-row-actions"
                                 }, [
-                                    _c('v-icon', {
+                                    _c('v-btn', {
+                                        directives: [
+                                            {
+                                                name: "tooltip",
+                                                rawName: "v-tooltip",
+                                                value: 'Open in Graph Inspector',
+                                                expression: "'Open in Graph Inspector'"
+                                            }
+                                        ],
+                                        staticClass: "plugin-spinal-linker-row-btn",
                                         attrs: {
-                                            "color": _vm.getColor(item)
+                                            "icon": "",
+                                            "small": "",
+                                            "href": _vm.getInspectorUrl(item.id),
+                                            "target": "_blank"
+                                        },
+                                        on: {
+                                            "click": function($event) {
+                                                $event.stopPropagation();
+                                            }
                                         }
                                     }, [
-                                        _vm._v("link_off")
-                                    ])
-                                ], 1) : item.id !== _vm.selectId ? _c('v-btn', {
-                                    directives: [
-                                        {
-                                            name: "tooltip",
-                                            rawName: "v-tooltip",
-                                            value: 'Link node',
-                                            expression: "'Link node'"
+                                        _c('v-icon', {
+                                            attrs: {
+                                                "small": "",
+                                                "color": "white"
+                                            }
+                                        }, [
+                                            _vm._v("workspaces_outline")
+                                        ])
+                                    ], 1),
+                                    _vm._v(" "),
+                                    item.linkedState === 1 ? _c('v-btn', {
+                                        directives: [
+                                            {
+                                                name: "tooltip",
+                                                rawName: "v-tooltip",
+                                                value: 'Unlink node',
+                                                expression: "'Unlink node'"
+                                            }
+                                        ],
+                                        staticClass: "plugin-spinal-linker-row-btn",
+                                        attrs: {
+                                            "icon": "",
+                                            "small": ""
+                                        },
+                                        on: {
+                                            "click": function($event) {
+                                                $event.stopPropagation();
+                                                return _vm.unlinkNode(item);
+                                            }
                                         }
-                                    ],
-                                    attrs: {
-                                        "icon": "",
-                                        "small": ""
-                                    },
-                                    on: {
-                                        "click": function($event) {
-                                            $event.stopPropagation();
-                                            return _vm.linkNode(item);
+                                    }, [
+                                        _c('v-icon', {
+                                            attrs: {
+                                                "small": "",
+                                                "color": _vm.getColor(item)
+                                            }
+                                        }, [
+                                            _vm._v("link_off")
+                                        ])
+                                    ], 1) : item.id !== _vm.selectId ? _c('v-btn', {
+                                        directives: [
+                                            {
+                                                name: "tooltip",
+                                                rawName: "v-tooltip",
+                                                value: 'Link node',
+                                                expression: "'Link node'"
+                                            }
+                                        ],
+                                        staticClass: "plugin-spinal-linker-row-btn",
+                                        attrs: {
+                                            "icon": "",
+                                            "small": ""
+                                        },
+                                        on: {
+                                            "click": function($event) {
+                                                $event.stopPropagation();
+                                                return _vm.linkNode(item);
+                                            }
                                         }
-                                    }
-                                }, [
-                                    _c('v-icon', [
-                                        _vm._v("link")
-                                    ])
-                                ], 1) : _vm._e()
+                                    }, [
+                                        _c('v-icon', {
+                                            attrs: {
+                                                "small": ""
+                                            }
+                                        }, [
+                                            _vm._v("link")
+                                        ])
+                                    ], 1) : _vm._e()
+                                ], 1)
                             ];
                         }
                     }
@@ -1590,7 +2012,7 @@ class SpinalLinkerButton extends (0, _spinalEnvViewerContextMenuService.SpinalCo
         let selectedNode = option.selectedNode;
         let selectedContext = option.context;
         const param = {
-            relationName: 'hasEndPoint',
+            relationName: 'hasBmsEndpoint',
             relationType: (0, _spinalEnvViewerGraphService.SPINAL_RELATION_PTR_LST_TYPE),
             selectedNode: selectedNode,
             selectedContext: selectedContext
@@ -1600,9 +2022,13 @@ class SpinalLinkerButton extends (0, _spinalEnvViewerContextMenuService.SpinalCo
 }
 exports.default = SpinalLinkerButton;
 const barName = 'GraphManagerSideBar';
+// const circularMenuName = 'circularMenu';
 (0, _spinalEnvViewerContextMenuService.spinalContextMenuService).registerApp(barName, new SpinalLinkerButton(), [
     3
-]);
+]); // spinalContextMenuService.registerApp(
+ //   circularMenuName,
+ //   new SpinalLinkerButton(), [3]
+ // );
 
 },{"spinal-env-viewer-context-menu-service":"3h19D","spinal-env-viewer-panel-manager-service":"egTXY","spinal-env-viewer-graph-service":"9LAk7","@parcel/transformer-js/src/esmodule-helpers.js":"jnFvT"}],"7B52i":[function(require,module,exports,__globalThis) {
 var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");

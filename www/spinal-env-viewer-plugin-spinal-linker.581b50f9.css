@@ -14,7 +14,53 @@
 
 .plugin-spinal-linker .plugin-spinal-linker-toolbar .v-toolbar__content {
   justify-content: space-between;
+  padding: 0 8px 0 12px;
   display: flex;
+}
+
+.plugin-spinal-linker .plugin-spinal-linker-toolbar .v-btn.plugin-spinal-linker-search-btn {
+  flex: none;
+  margin: 0 0 0 8px;
+}
+
+.plugin-spinal-linker .plugin-spinal-linker-search .v-input--is-focused .v-input__slot {
+  box-shadow: inset 0 0 0 1px #ffffff4d !important;
+}
+
+.plugin-spinal-linker .plugin-spinal-linker-title {
+  flex: auto;
+  min-width: 0;
+  margin: 0;
+  line-height: 1.2;
+}
+
+.plugin-spinal-linker .plugin-spinal-linker-title-context {
+  opacity: .7;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 11px;
+  overflow: hidden;
+}
+
+.plugin-spinal-linker .plugin-spinal-linker-title-node {
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 15px;
+  font-weight: 500;
+  overflow: hidden;
+}
+
+.plugin-spinal-linker .plugin-spinal-linker-search {
+  flex: auto;
+  margin: 0;
+}
+
+.plugin-spinal-linker .plugin-spinal-linker-search .v-text-field.v-text-field--solo .v-input__control {
+  min-height: 34px;
+}
+
+.plugin-spinal-linker .plugin-spinal-linker-search input {
+  font-size: 13px;
 }
 
 .plugin-spinal-linker .plugin-spinal-linker-layout .plugin-spinal-linker-treeview .v-treeview-node__label {
@@ -23,6 +69,19 @@
   width: 50px;
   display: block;
   overflow: hidden;
+}
+
+.plugin-spinal-linker .plugin-spinal-linker-menu .v-list {
+  background-color: #424242;
+}
+
+.plugin-spinal-linker .plugin-spinal-linker-menu a.v-list__tile, .plugin-spinal-linker .plugin-spinal-linker-menu a.v-list__tile:hover {
+  color: inherit;
+  text-decoration: none;
+}
+
+.plugin-spinal-linker .plugin-spinal-linker-menu .v-list__tile__sub-title {
+  color: #fff9;
 }
 
 .plugin-spinal-linker[data-v-6cc901] {
@@ -38,12 +97,54 @@
 }
 
 .plugin-spinal-linker-layout[data-v-6cc901] {
-  height: calc(100% - 99px);
+  height: calc(100% - 83px);
   display: block;
   overflow: auto;
 }
 
-.plugin-spinal-linker-in-context-checkbox[data-v-6cc901], .plugin-spinal-linker-validate-relation-btn[data-v-6cc901] {
+.plugin-spinal-linker-relation-bar[data-v-6cc901] {
+  align-items: center;
+  margin-bottom: 4px;
+  display: flex;
+}
+
+.plugin-spinal-linker-relation-name[data-v-6cc901] {
+  flex: auto;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.plugin-spinal-linker-relation-type[data-v-6cc901] {
+  flex: 0 0 78px;
+  margin: 0 0 0 8px;
+  padding: 0;
+  font-size: 13px;
+}
+
+.plugin-spinal-linker-context-btn[data-v-6cc901] {
+  margin-left: 4px !important;
+}
+
+.plugin-spinal-linker-path-match[data-v-6cc901] {
+  color: #ffb300;
+  font-weight: 500;
+}
+
+.plugin-spinal-linker-path-msg[data-v-6cc901] {
+  color: #ff8a80;
+  padding: 4px 0;
+  font-size: 12px;
+}
+
+.plugin-spinal-linker-row-actions[data-v-6cc901] {
+  align-items: center;
+  display: flex;
+}
+
+.v-btn.plugin-spinal-linker-row-btn[data-v-6cc901] {
+  width: 24px;
+  height: 24px;
   margin: 0;
 }
 
