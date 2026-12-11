@@ -1,0 +1,23 @@
+.DeleteMainBody[data-v-2476c6]::-webkit-scrollbar {
+  width: 8px;
+}
+
+.DeleteMainBody[data-v-2476c6]::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+.DeleteMainBody[data-v-2476c6]::-webkit-scrollbar-thumb {
+  background-color: #a9a9a9;
+  border: 2px solid #fff;
+  border-radius: 10px;
+}
+
+.DeleteMainBody[data-v-2476c6] {
+  margin: 20px;
+  overflow-y: auto;
+}
+
+.md-radio[data-v-2476c6] {
+  display: flex;
+}
+/*# sourceMappingURL=spinal-env-viewer-plugin-standard_button.f29941fe.css.map */

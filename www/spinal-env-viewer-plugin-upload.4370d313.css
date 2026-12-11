@@ -1,0 +1,78 @@
+.subContent[data-v-b992a7] {
+  width: 100%;
+  height: 100%;
+}
+
+.subContent .title[data-v-b992a7] {
+  border-bottom: 1px dashed gray;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  height: 10%;
+  padding: 0 15px;
+  display: flex;
+}
+
+.subContent .container[data-v-b992a7] {
+  width: 100%;
+  height: 90%;
+  overflow: hidden auto;
+  padding: 0 !important;
+}
+
+.subContent .container .list-item[data-v-b992a7] {
+  border-bottom: 1px solid gray;
+}
+
+.subContent .container .list-item .md-list-item-text[data-v-b992a7] {
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  width: 100%;
+  display: block;
+  overflow: hidden;
+}
+
+.subContent .container .list-item.selected[data-v-b992a7] {
+  background-color: #448aff;
+}
+
+.dialogApp[data-v-f5fabe] {
+  width: 50%;
+  height: 100%;
+}
+
+.dialogApp .content[data-v-f5fabe] {
+  justify-content: space-between;
+  align-items: stretch;
+  width: 100%;
+  height: 100%;
+  display: flex;
+}
+
+.dialogApp .content .section[data-v-f5fabe] {
+  border: 1px solid gray;
+  border-radius: 4% 4% 0 0;
+  width: 50%;
+  padding: 15px;
+}
+
+.dialogApp[data-v-22065f] {
+  width: 50%;
+  height: 100%;
+}
+
+.dialogApp .content[data-v-22065f] {
+  justify-content: space-between;
+  align-items: stretch;
+  width: 100%;
+  height: 100%;
+  display: flex;
+}
+
+.dialogApp .content .section[data-v-22065f] {
+  border: 1px solid gray;
+  border-radius: 4% 4% 0 0;
+  width: 50%;
+  padding: 15px;
+}
+/*# sourceMappingURL=spinal-env-viewer-plugin-upload.4370d313.css.map */

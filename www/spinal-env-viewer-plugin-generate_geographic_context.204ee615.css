@@ -1,0 +1,32 @@
+#div-level[data-v-c2de1f] {
+  display: flex;
+}
+
+#level-field[data-v-c2de1f], #param-field[data-v-c2de1f] {
+  margin-right: 20px;
+}
+
+.button-add-level[data-v-f4902e] {
+  width: 45%;
+}
+
+#launch-step[data-v-82a261] {
+  text-align: center;
+}
+
+#progress-bar[data-v-82a261] {
+  height: 20px;
+}
+
+div#steppers {
+  background-color: unset;
+}
+
+#steppers * {
+  box-sizing: border-box;
+}
+
+#context-name[data-v-6fb42d] {
+  text-align: center;
+}
+/*# sourceMappingURL=spinal-env-viewer-plugin-generate_geographic_context.204ee615.css.map */
