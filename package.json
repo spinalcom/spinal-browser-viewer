@@ -102,7 +102,10 @@
     "spinal-env-viewer-plugin-network-tree": "spinal-env-viewer-plugin-network-tree",
     "spinal-env-viewer-plugin-control-endpoint": "spinal-env-viewer-plugin-control-endpoint",
     "spinal-env-viewer-plugin-upload": "spinal-env-viewer-plugin-upload",
+    "spinal-env-viewer-plugin-snmp-manager": "spinal-env-viewer-plugin-snmp-manager",
+    "spinal-model-snmp": "spinal-model-snmp",
     "spinal-env-viewer-plugin-bacnet-manager": "spinal-env-viewer-plugin-bacnet-manager",
+    "spinal-model-bacnet": "spinal-model-bacnet",
     "spinal-env-viewer-plugin-device_profile": "spinal-env-viewer-plugin-device_profile",
     "spinal-env-viewer-task-service": "spinal-env-viewer-task-service",
     "spinal-env-viewer-plugin-event-emitter": "spinal-env-viewer-plugin-event-emitter",
@@ -118,8 +121,11 @@
     "spinal-env-viewer-graph-service": "Spinal-Graph-Service",
     "spinal-env-viewer-context-geographic-service": "spinal-env-viewer-context-geographic-service",
     "spinal-env-viewer-plugin-analysis": "spinal-env-viewer-plugin-analysis",
-    "spinal-model-analysis": "spinal-model-analysis",
+    "spinal-model-analysis": "spinal-model-analysis@stable-v3",
     "spinal-env-viewer-plugin-offset-calcul": "spinal-env-viewer-plugin-offset-calcul",
-    "spinal-env-viewer-plugin-opcua-manager": "spinal-env-viewer-plugin-opcua-manager"
+    "spinal-env-viewer-plugin-opcua-manager": "spinal-env-viewer-plugin-opcua-manager",
+    "spinal-env-viewer-plugin-link_endpoint_timeseries_to_control_point": "spinal-env-viewer-plugin-link_endpoint_timeseries_to_control_point",
+    "spinal-connector-service": "spinal-connector-service",
+    "spinal-env-viewer-plugin-device-organizer": "spinal-env-viewer-plugin-device-organizer"
   }
 }

@@ -109,11 +109,19 @@ export function loadPlugins() {
     safeImport(
       import('spinal-env-viewer-plugin-note-standard-buttons-service')
     ),
+    safeImport(import('spinal-env-viewer-plugin-snmp-manager')),
     safeImport(import('spinal-env-viewer-plugin-nomenclature-service')),
     safeImport(import('spinal-env-viewer-context-geographic-service')),
     safeImport(import('spinal-env-viewer-plugin-analysis')),
     safeImport(import('spinal-env-viewer-plugin-offset-calcul')),
     safeImport(import('spinal-env-viewer-plugin-opcua-manager')),
+    safeImport(
+      import(
+        'spinal-env-viewer-plugin-link_endpoint_timeseries_to_control_point'
+      )
+    ),
+    safeImport(import('spinal-env-viewer-plugin-device-organizer')),
+
     // add plugins ex:
     // safeImport(import('spinal-env-viewer-plugin-attribute-manager')),
     // or
