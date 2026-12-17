@@ -5,7 +5,7 @@
   "author": "laurent <htd.laurent@gmail.com>",
   "private": true,
   "scripts": {
-    "build": "node scripts/fix-parcel-transformer-vue2.js && rm -rf www && PARCEL_WORKERS=0 parcel build src/index.html --no-autoinstall --no-optimize --public-url '/html/viewer/' --dist-dir www/ --no-scope-hoist --no-content-hash",
+    "build": "node scripts/fix-parcel-transformer-vue2.js && rm -rf www && PARCEL_WORKERS=0 parcel build src/index.html --no-autoinstall --no-optimize --public-url '/html/viewer/' --dist-dir www/ --no-scope-hoist",
     "dev": "parcel watch src/index.html --no-autoinstall --public-url '/html/viewer/' --dist-dir www/",
     "spinal-register": "spinal-register --browser",
     "cut-postinstall": "node scripts/fix-parcel-transformer-vue2.js",
