@@ -122,8 +122,5 @@
     "spinal-env-viewer-plugin-link_endpoint_timeseries_to_control_point": "spinal-env-viewer-plugin-link_endpoint_timeseries_to_control_point",
     "spinal-connector-service": "spinal-connector-service",
     "spinal-env-viewer-plugin-device-organizer": "spinal-env-viewer-plugin-device-organizer"
-  },
-  "engines": {
-    "node": ">=24"
   }
 }
