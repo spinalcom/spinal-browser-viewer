@@ -11,7 +11,9 @@
     "cut-postinstall": "node scripts/fix-parcel-transformer-vue2.js",
     "spinalinstall": "spinalcom-utils install"
   },
-  "dependencies": {},
+  "dependencies": {
+    "events": "^3.3.0"
+  },
   "devDependencies": {
     "@parcel/compressor-gzip": "~2.13.3",
     "@parcel/packager-raw-url": "~2.13.3",
