@@ -38007,9 +38007,6 @@ class ConvertExcel {
 }
 exports.default = ConvertExcel;
 
-},{"eefcb4386db2199b":"fvpWi"}],"jhUEF":[function(require,module,exports,__globalThis) {
-"use strict";
-
-},{}]},[], null, "parcelRequire94c2")
+},{"eefcb4386db2199b":"fvpWi"}]},[], null, "parcelRequire94c2")
 
 //# sourceMappingURL=dist.088dc50a.js.map

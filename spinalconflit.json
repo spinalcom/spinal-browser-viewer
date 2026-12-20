@@ -1,0 +1,25 @@
+{
+  "spinal-model-bacnet": {
+    "forceCommit": "",
+    "found": {
+      "without_load_type": [
+        "spinal-browser-viewer"
+      ],
+      "": [
+        "spinal-env-viewer-plugin-dashboard-panel",
+        "spinal-env-viewer-plugin-park-management"
+      ]
+    }
+  },
+  "spinal-model-analysis": {
+    "forceCommit": "stable-v3",
+    "found": {
+      "": [
+        "spinal-browser-viewer"
+      ],
+      "stable-v3": [
+        "spinal-env-viewer-plugin-analysis"
+      ]
+    }
+  }
+}

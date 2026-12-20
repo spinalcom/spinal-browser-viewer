@@ -686,9 +686,6 @@ class BimObjectManagerService {
 }
 exports.default = new BimObjectManagerService();
 
-},{}],"jhUEF":[function(require,module,exports,__globalThis) {
-"use strict";
-
 },{}],"3vmkr":[function(require,module,exports,__globalThis) {
 // Copyright Joyent, Inc. and other Node contributors.
 //

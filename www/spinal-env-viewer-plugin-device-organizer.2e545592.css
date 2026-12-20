@@ -1,0 +1,48 @@
+.title[data-v-066314] {
+  text-align: center;
+}
+
+.dialogContainer[data-v-066314] {
+  justify-content: space-around;
+  margin: auto;
+  display: flex;
+  width: calc(100% - 30px) !important;
+  height: calc(100% - 30px) !important;
+}
+
+.dialogContainer .content[data-v-066314] {
+  border: 1px solid gray;
+  border-radius: 5px;
+  width: calc(50% - 10px);
+  height: calc(100% - 2px);
+}
+
+.dialogContainer .content .title[data-v-066314] {
+  text-transform: capitalize;
+  border-bottom: 1px solid gray;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 40px;
+  display: flex;
+}
+
+.dialogContainer .content .list[data-v-066314] {
+  width: 100%;
+  height: calc(100% - 40px);
+  overflow: auto;
+}
+
+.selectDevice[data-v-066314] {
+  height: 100%;
+  overflow: auto;
+}
+
+.selected[data-v-066314] {
+  background-color: #00f;
+}
+
+.dialogContent[data-v-38ce22] {
+  min-width: 400px;
+}
+/*# sourceMappingURL=spinal-env-viewer-plugin-device-organizer.2e545592.css.map */

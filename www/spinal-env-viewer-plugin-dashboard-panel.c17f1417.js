@@ -1198,10 +1198,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("8342ac9fe6817fab").render;
     script.staticRenderFns = require("8342ac9fe6817fab").staticRenderFns;
-    script._scopeId = "data-v-311d92";
+    script._scopeId = "data-v-22b4a1";
     script.__cssModules = require("ba00d089cce7ce18").default;
     require("b369ded47c2d75ca").default(script);
-    script.__scopeId = 'data-v-311d92';
+    script.__scopeId = 'data-v-22b4a1';
     script.__file = "dashboardPanel.vue";
 };
 initialize();
@@ -1395,10 +1395,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("db2919c59d661c2a").render;
     script.staticRenderFns = require("db2919c59d661c2a").staticRenderFns;
-    script._scopeId = "data-v-a19ce4";
+    script._scopeId = "data-v-d584b4";
     script.__cssModules = require("91ee5acf6f7647ed").default;
     require("f9ac4f49cb6aff10").default(script);
-    script.__scopeId = 'data-v-a19ce4';
+    script.__scopeId = 'data-v-d584b4';
     script.__file = "header.vue";
 };
 initialize();
@@ -1499,10 +1499,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("a3d54f798cbe62a1").render;
     script.staticRenderFns = require("a3d54f798cbe62a1").staticRenderFns;
-    script._scopeId = "data-v-5187d3";
+    script._scopeId = "data-v-b13540";
     script.__cssModules = require("4f8c49180ce3de16").default;
     require("1af07f834d5d1387").default(script);
-    script.__scopeId = 'data-v-5187d3';
+    script.__scopeId = 'data-v-b13540';
     script.__file = "content.vue";
 };
 initialize();
@@ -1585,10 +1585,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("ce2889f887aa73fa").render;
     script.staticRenderFns = require("ce2889f887aa73fa").staticRenderFns;
-    script._scopeId = "data-v-5e795b";
+    script._scopeId = "data-v-2d32cf";
     script.__cssModules = require("cc2ca880c38d9a12").default;
     require("d138e1ab6b75660b").default(script);
-    script.__scopeId = 'data-v-5e795b';
+    script.__scopeId = 'data-v-2d32cf';
     script.__file = "tab-template.vue";
 };
 initialize();
@@ -1683,10 +1683,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("3ad56f9388ee7e94").render;
     script.staticRenderFns = require("3ad56f9388ee7e94").staticRenderFns;
-    script._scopeId = "data-v-e65a0e";
+    script._scopeId = "data-v-1a7d62";
     script.__cssModules = require("8049ded07650e544").default;
     require("beec4daa45a20276").default(script);
-    script.__scopeId = 'data-v-e65a0e';
+    script.__scopeId = 'data-v-1a7d62';
     script.__file = "endpoint.vue";
 };
 initialize();
@@ -2092,10 +2092,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("bc10d94d6011ecc1").render;
     script.staticRenderFns = require("bc10d94d6011ecc1").staticRenderFns;
-    script._scopeId = "data-v-20f36a";
+    script._scopeId = "data-v-5aba5a";
     script.__cssModules = require("a5a76c02b1139875").default;
     require("926a1105409fd131").default(script);
-    script.__scopeId = 'data-v-20f36a';
+    script.__scopeId = 'data-v-5aba5a';
     script.__file = "popover.vue";
 };
 initialize();
@@ -2191,10 +2191,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("85b6a011e5a3ea82").render;
     script.staticRenderFns = require("85b6a011e5a3ea82").staticRenderFns;
-    script._scopeId = "data-v-ada967";
+    script._scopeId = "data-v-64763b";
     script.__cssModules = require("b14a61dac6c555f0").default;
     require("eea605f974e7bc40").default(script);
-    script.__scopeId = 'data-v-ada967';
+    script.__scopeId = 'data-v-64763b';
     script.__file = "boolean.vue";
 };
 initialize();
@@ -2315,10 +2315,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("540615f667526a64").render;
     script.staticRenderFns = require("540615f667526a64").staticRenderFns;
-    script._scopeId = "data-v-623fb5";
+    script._scopeId = "data-v-439c6c";
     script.__cssModules = require("6eb22d1b1cc22b3b").default;
     require("ea0a21cc95033fe").default(script);
-    script.__scopeId = 'data-v-623fb5';
+    script.__scopeId = 'data-v-439c6c';
     script.__file = "text.vue";
 };
 initialize();
@@ -36364,10 +36364,7 @@ var __stream = {
 };
 const version = XLSX.version;
 
-},{"f481c164bc92069e":"jhUEF","1e1b0fdaf6fdd859":"jhUEF","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"jhUEF":[function(require,module,exports,__globalThis) {
-"use strict";
-
-},{}],"dPNs3":[function(require,module,exports,__globalThis) {
+},{"f481c164bc92069e":"jhUEF","1e1b0fdaf6fdd859":"jhUEF","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"dPNs3":[function(require,module,exports,__globalThis) {
 var render = function() {
     var _vm = this;
     var _h = _vm.$createElement;
@@ -37086,10 +37083,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("e991fee296b70642").render;
     script.staticRenderFns = require("e991fee296b70642").staticRenderFns;
-    script._scopeId = "data-v-2611e8";
+    script._scopeId = "data-v-cfb76a";
     script.__cssModules = require("a7657671d02a9bc9").default;
     require("2a7abb4e56d36289").default(script);
-    script.__scopeId = 'data-v-2611e8';
+    script.__scopeId = 'data-v-cfb76a';
     script.__file = "unlinkBmsNodePanel.vue";
 };
 initialize();
@@ -37520,9 +37517,9 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("87dd900c24f17cf8").render;
     script.staticRenderFns = require("87dd900c24f17cf8").staticRenderFns;
-    script._scopeId = "data-v-92b0c8";
+    script._scopeId = "data-v-355bc3";
     require("6c346950b5a6d10c").default(script);
-    script.__scopeId = 'data-v-92b0c8';
+    script.__scopeId = 'data-v-355bc3';
     script.__file = "confirmDialog.vue";
 };
 initialize();

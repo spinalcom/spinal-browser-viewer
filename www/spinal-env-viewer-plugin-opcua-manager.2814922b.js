@@ -1150,10 +1150,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("3c6e9617d0856cb7").render;
     script.staticRenderFns = require("3c6e9617d0856cb7").staticRenderFns;
-    script._scopeId = "data-v-ef8328";
+    script._scopeId = "data-v-1e0bd8";
     script.__cssModules = require("4675aad10368dd21").default;
     require("3eae7c394cbdc25f").default(script);
-    script.__scopeId = 'data-v-ef8328';
+    script.__scopeId = 'data-v-1e0bd8';
     script.__file = "configProfileDialog.vue";
 };
 initialize();
@@ -1516,10 +1516,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("af42d418a90756a4").render;
     script.staticRenderFns = require("af42d418a90756a4").staticRenderFns;
-    script._scopeId = "data-v-4b8a3a";
+    script._scopeId = "data-v-27e34c";
     script.__cssModules = require("6f43f164eb143127").default;
     require("8a20888b732a3c0f").default(script);
-    script.__scopeId = 'data-v-4b8a3a';
+    script.__scopeId = 'data-v-27e34c';
     script.__file = "addIntervalDialog.vue";
 };
 initialize();
@@ -1996,10 +1996,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("9e3f0bb323f514f8").render;
     script.staticRenderFns = require("9e3f0bb323f514f8").staticRenderFns;
-    script._scopeId = "data-v-dceb6b";
+    script._scopeId = "data-v-9f3092";
     script.__cssModules = require("44aad752a85bb641").default;
     require("d004ecba6dc36cf3").default(script);
-    script.__scopeId = 'data-v-dceb6b';
+    script.__scopeId = 'data-v-9f3092';
     script.__file = "generateProfileDialog.vue";
 };
 initialize();
@@ -2182,10 +2182,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("5f81d60bbef82506").render;
     script.staticRenderFns = require("5f81d60bbef82506").staticRenderFns;
-    script._scopeId = "data-v-90299b";
+    script._scopeId = "data-v-5b302f";
     script.__cssModules = require("d3b708c6f284ba38").default;
     require("3fae280dbf8ce6b5").default(script);
-    script.__scopeId = 'data-v-90299b';
+    script.__scopeId = 'data-v-5b302f';
     script.__file = "linkProfileToDevice.vue";
 };
 initialize();
@@ -2386,10 +2386,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("de17f37516cede6").render;
     script.staticRenderFns = require("de17f37516cede6").staticRenderFns;
-    script._scopeId = "data-v-e013fd";
+    script._scopeId = "data-v-526ad4";
     script.__cssModules = require("b15d9b7931bf2f8d").default;
     require("9ec5493c05c46d68").default(script);
-    script.__scopeId = 'data-v-e013fd';
+    script.__scopeId = 'data-v-526ad4';
     script.__file = "createSubNetwork.vue";
 };
 initialize();
@@ -2847,10 +2847,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("e29db6379f4cac99").render;
     script.staticRenderFns = require("e29db6379f4cac99").staticRenderFns;
-    script._scopeId = "data-v-b5658c";
+    script._scopeId = "data-v-b2b314";
     script.__cssModules = require("794d49231631dfd9").default;
     require("5b15e73ec4c202d0").default(script);
-    script.__scopeId = 'data-v-b5658c';
+    script.__scopeId = 'data-v-b2b314';
     script.__file = "discoverOPCUAPanel.vue";
 };
 initialize();
@@ -3353,10 +3353,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("b10ea1762a54179d").render;
     script.staticRenderFns = require("b10ea1762a54179d").staticRenderFns;
-    script._scopeId = "data-v-d2d424";
+    script._scopeId = "data-v-0dc134";
     script.__cssModules = require("131f3c4c639d40e8").default;
     require("196d509c90a31d91").default(script);
-    script.__scopeId = 'data-v-d2d424';
+    script.__scopeId = 'data-v-0dc134';
     script.__file = "server_info.vue";
 };
 initialize();
@@ -3664,10 +3664,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("fa02a0d97f6e46e3").render;
     script.staticRenderFns = require("fa02a0d97f6e46e3").staticRenderFns;
-    script._scopeId = "data-v-138004";
+    script._scopeId = "data-v-62af29";
     script.__cssModules = require("1cbc197419e91a07").default;
     require("6db0bc8fd1cbb77a").default(script);
-    script.__scopeId = 'data-v-138004';
+    script.__scopeId = 'data-v-62af29';
     script.__file = "selectEntryPoint.vue";
 };
 initialize();
@@ -3798,10 +3798,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("ad6fca520a5f9e9f").render;
     script.staticRenderFns = require("ad6fca520a5f9e9f").staticRenderFns;
-    script._scopeId = "data-v-4076af";
+    script._scopeId = "data-v-f008a3";
     script.__cssModules = require("e0fd744effd812f5").default;
     require("6f84041052ac13fb").default(script);
-    script.__scopeId = 'data-v-4076af';
+    script.__scopeId = 'data-v-f008a3';
     script.__file = "discoverDevice.vue";
 };
 initialize();
@@ -3878,7 +3878,7 @@ var scriptExports = {
 var options = typeof scriptExports === 'function' ? scriptExports.options : scriptExports;
 exports.default = options; // parcel transformer vue2 compiler hack
 
-},{"spinal-model-opcua":"i5yd2","@syncfusion/ej2-vue-navigations":"e7a0I","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"e7a0I":[function(require,module,exports,__globalThis) {
+},{"spinal-model-opcua":"i5yd2","@syncfusion/ej2-vue-navigations":"1ek5H","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"1ek5H":[function(require,module,exports,__globalThis) {
 /**
  * index
  */ var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
@@ -3886,7 +3886,7 @@ parcelHelpers.defineInteropFlag(exports);
 var _index = require("./src/index");
 parcelHelpers.exportAll(_index, exports);
 
-},{"./src/index":"fCxXA","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"fCxXA":[function(require,module,exports,__globalThis) {
+},{"./src/index":"iAWHC","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"iAWHC":[function(require,module,exports,__globalThis) {
 var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 parcelHelpers.defineInteropFlag(exports);
 parcelHelpers.export(exports, "AccordionItemsDirective", ()=>(0, _itemsDirective.AccordionItemsDirective));
@@ -3960,7 +3960,7 @@ var _appbarComponent = require("./appbar/appbar.component");
 var _stepsDirective = require("./stepper/steps.directive");
 var _stepperComponent = require("./stepper/stepper.component");
 
-},{"@syncfusion/ej2-navigations":false,"./accordion/items.directive":false,"./accordion/accordion.component":false,"./toolbar/items.directive":false,"./toolbar/toolbar.component":false,"./context-menu/contextmenu.component":false,"./breadcrumb/items.directive":false,"./breadcrumb/breadcrumb.component":false,"./carousel/items.directive":false,"./carousel/carousel.component":false,"./tab/items.directive":false,"./tab/tab.component":false,"./treeview/treeview.component":"6y3Jt","./sidebar/sidebar.component":false,"./menu/items.directive":false,"./menu/menu.component":false,"./appbar/appbar.component":false,"./stepper/steps.directive":false,"./stepper/stepper.component":false,"@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"g3sWF":[function(require,module,exports,__globalThis) {
+},{"@syncfusion/ej2-navigations":false,"./accordion/items.directive":false,"./accordion/accordion.component":false,"./toolbar/items.directive":false,"./toolbar/toolbar.component":false,"./context-menu/contextmenu.component":false,"./breadcrumb/items.directive":false,"./breadcrumb/breadcrumb.component":false,"./carousel/items.directive":false,"./carousel/carousel.component":false,"./tab/items.directive":false,"./tab/tab.component":false,"./treeview/treeview.component":"jOFja","./sidebar/sidebar.component":false,"./menu/items.directive":false,"./menu/menu.component":false,"./appbar/appbar.component":false,"./stepper/steps.directive":false,"./stepper/stepper.component":false,"@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"1WHgD":[function(require,module,exports,__globalThis) {
 /**
  * index
  */ var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
@@ -3968,7 +3968,7 @@ parcelHelpers.defineInteropFlag(exports);
 var _index = require("./src/index");
 parcelHelpers.exportAll(_index, exports);
 
-},{"./src/index":"dMJdu","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"dMJdu":[function(require,module,exports,__globalThis) {
+},{"./src/index":"3iIZ0","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"3iIZ0":[function(require,module,exports,__globalThis) {
 /**
  * Navigation all modules
  */ var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
@@ -4000,7 +4000,7 @@ parcelHelpers.exportAll(_index11, exports);
 var _index12 = require("./stepper/index");
 parcelHelpers.exportAll(_index12, exports);
 
-},{"./common/index":false,"./toolbar/index":false,"./accordion/index":false,"./context-menu/index":false,"./menu/index":false,"./tab/index":false,"./treeview/index":"FD8EL","./sidebar/index":false,"./breadcrumb/index":false,"./carousel/index":false,"./appbar/index":false,"./stepper-base/index":false,"./stepper/index":false,"@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"FD8EL":[function(require,module,exports,__globalThis) {
+},{"./common/index":false,"./toolbar/index":false,"./accordion/index":false,"./context-menu/index":false,"./menu/index":false,"./tab/index":false,"./treeview/index":"c0Fee","./sidebar/index":false,"./breadcrumb/index":false,"./carousel/index":false,"./appbar/index":false,"./stepper-base/index":false,"./stepper/index":false,"@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"c0Fee":[function(require,module,exports,__globalThis) {
 /**
  * TreeView modules
  */ var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
@@ -4008,7 +4008,7 @@ parcelHelpers.defineInteropFlag(exports);
 var _treeview = require("./treeview");
 parcelHelpers.exportAll(_treeview, exports);
 
-},{"./treeview":"4nTrv","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"4nTrv":[function(require,module,exports,__globalThis) {
+},{"./treeview":"hmQdO","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"hmQdO":[function(require,module,exports,__globalThis) {
 var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 parcelHelpers.defineInteropFlag(exports);
 parcelHelpers.export(exports, "FieldsSettings", ()=>FieldsSettings);
@@ -8323,7 +8323,7 @@ var treeAriaAttr = {
     return TreeView;
 }((0, _ej2Base.Component));
 
-},{"@syncfusion/ej2-base":"2gEUq","@syncfusion/ej2-data":"hBGSN","@syncfusion/ej2-lists":"dZHSw","@syncfusion/ej2-buttons":"bqXvd","@syncfusion/ej2-inputs":"aEy3t","@syncfusion/ej2-popups":"1uOo2","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"2gEUq":[function(require,module,exports,__globalThis) {
+},{"@syncfusion/ej2-base":"hudsl","@syncfusion/ej2-data":"3jdIE","@syncfusion/ej2-lists":"gAc29","@syncfusion/ej2-buttons":"kF74U","@syncfusion/ej2-inputs":"9xnI1","@syncfusion/ej2-popups":"fBfyt","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"hudsl":[function(require,module,exports,__globalThis) {
 /**
  * index
  */ var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
@@ -8331,7 +8331,7 @@ parcelHelpers.defineInteropFlag(exports);
 var _index = require("./src/index");
 parcelHelpers.exportAll(_index, exports);
 
-},{"./src/index":"k2RVw","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"k2RVw":[function(require,module,exports,__globalThis) {
+},{"./src/index":"gCwtL","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"gCwtL":[function(require,module,exports,__globalThis) {
 /**
  * Base modules
  */ var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
@@ -8385,7 +8385,7 @@ parcelHelpers.exportAll(_sanitizeHelper, exports);
 var _validateLic = require("./validate-lic");
 parcelHelpers.exportAll(_validateLic, exports);
 
-},{"./intl/intl-base":"8xo0O","./ajax":"8VSU1","./fetch":"2dT0R","./animation":"fwBvZ","./base":"evFeY","./browser":"dgV67","./component":"9bZGs","./child-property":"68skN","./draggable":"6Ez7g","./droppable":"56LQx","./event-handler":"kdVeM","./internationalization":"keYld","./keyboard":"kzcbv","./l10n":"hTZLG","./module-loader":"drmW5","./notify-property-change":"8YF5T","./touch":"dTk7B","./hijri-parser":"qzwDd","./template-engine":"eEJ49","./util":"2NVlE","./dom":"3YW72","./observer":"a5LKH","./sanitize-helper":"i36Zh","./validate-lic":"aHk2Z","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"8xo0O":[function(require,module,exports,__globalThis) {
+},{"./intl/intl-base":"40lvp","./ajax":"fvgJN","./fetch":"lfGLw","./animation":"4wVrn","./base":"kRA45","./browser":"4V4er","./component":"eLIp5","./child-property":"2q5y3","./draggable":"jWeQa","./droppable":"8HLcX","./event-handler":"9VIVM","./internationalization":"1qDJK","./keyboard":"7bNpV","./l10n":"bZAfv","./module-loader":"dEPMw","./notify-property-change":"grvQz","./touch":"lsUTK","./hijri-parser":"emOmd","./template-engine":"1wmaT","./util":"lIMY3","./dom":"iUdAe","./observer":"aIzwg","./sanitize-helper":"ewvQR","./validate-lic":"65BjL","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"40lvp":[function(require,module,exports,__globalThis) {
 var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 parcelHelpers.defineInteropFlag(exports);
 parcelHelpers.export(exports, "blazorCultureFormats", ()=>blazorCultureFormats);
@@ -9553,7 +9553,7 @@ var IntlBase;
     IntlBase.getWeekOfYear = getWeekOfYear;
 })(IntlBase || (IntlBase = {}));
 
-},{"../internationalization":"keYld","../util":"2NVlE","./parser-base":"fzowc","./date-formatter":"lUb0P","./number-formatter":"cpHp8","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"keYld":[function(require,module,exports,__globalThis) {
+},{"../internationalization":"1qDJK","../util":"lIMY3","./parser-base":"a9pKp","./date-formatter":"kof6G","./number-formatter":"lTza5","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"1qDJK":[function(require,module,exports,__globalThis) {
 var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 parcelHelpers.defineInteropFlag(exports);
 parcelHelpers.export(exports, "onIntlChange", ()=>onIntlChange);
@@ -9831,7 +9831,7 @@ function getDefaultDateObject(mode) {
     return (0, _intlBase.IntlBase).getDependables(cldrData, '', mode, false)[mapper[1]];
 }
 
-},{"./intl/date-formatter":"lUb0P","./intl/number-formatter":"cpHp8","./intl/date-parser":"3u7aF","./intl/number-parser":"7Lb52","./intl/intl-base":"8xo0O","./util":"2NVlE","./observer":"a5LKH","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"lUb0P":[function(require,module,exports,__globalThis) {
+},{"./intl/date-formatter":"kof6G","./intl/number-formatter":"lTza5","./intl/date-parser":"ldEzV","./intl/number-parser":"3gwb9","./intl/intl-base":"40lvp","./util":"lIMY3","./observer":"aIzwg","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"kof6G":[function(require,module,exports,__globalThis) {
 var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 parcelHelpers.defineInteropFlag(exports);
 parcelHelpers.export(exports, "basicPatterns", ()=>basicPatterns);
@@ -10110,7 +10110,7 @@ var timeSeparator = 'timeSeparator';
     return DateFormat;
 }();
 
-},{"./parser-base":"fzowc","./intl-base":"8xo0O","../util":"2NVlE","../hijri-parser":"qzwDd","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"fzowc":[function(require,module,exports,__globalThis) {
+},{"./parser-base":"a9pKp","./intl-base":"40lvp","../util":"lIMY3","../hijri-parser":"emOmd","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"a9pKp":[function(require,module,exports,__globalThis) {
 /**
  * Parser
  */ var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
@@ -10474,7 +10474,7 @@ function getBlazorCurrencySymbol(currencyCode) {
     return (0, _util.getValue)(currencyCode || '', blazorCurrencyData);
 }
 
-},{"../util":"2NVlE","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"2NVlE":[function(require,module,exports,__globalThis) {
+},{"../util":"lIMY3","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"lIMY3":[function(require,module,exports,__globalThis) {
 var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 parcelHelpers.defineInteropFlag(exports);
 /**
@@ -10921,7 +10921,7 @@ function uniqueID() {
     return ret;
 }
 
-},{"@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"qzwDd":[function(require,module,exports,__globalThis) {
+},{"@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"emOmd":[function(require,module,exports,__globalThis) {
 /***
  * Hijri parser
  */ // eslint-disable-next-line
@@ -12769,7 +12769,7 @@ var HijriParser;
     HijriParser.toGregorian = toGregorian;
 })(HijriParser || (HijriParser = {}));
 
-},{"@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"cpHp8":[function(require,module,exports,__globalThis) {
+},{"@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"lTza5":[function(require,module,exports,__globalThis) {
 var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 parcelHelpers.defineInteropFlag(exports);
 parcelHelpers.export(exports, "NumberFormat", ()=>NumberFormat);
@@ -13081,7 +13081,7 @@ var nan = 'nan';
     return NumberFormat;
 }();
 
-},{"../util":"2NVlE","../internationalization":"keYld","./intl-base":"8xo0O","./parser-base":"fzowc","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"3u7aF":[function(require,module,exports,__globalThis) {
+},{"../util":"lIMY3","../internationalization":"1qDJK","./intl-base":"40lvp","./parser-base":"a9pKp","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"ldEzV":[function(require,module,exports,__globalThis) {
 var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 parcelHelpers.defineInteropFlag(exports);
 parcelHelpers.export(exports, "DateParser", ()=>DateParser);
@@ -13447,7 +13447,7 @@ var month = 'months';
     return DateParser;
 }();
 
-},{"./intl-base":"8xo0O","./parser-base":"fzowc","../util":"2NVlE","./date-formatter":"lUb0P","../hijri-parser":"qzwDd","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"7Lb52":[function(require,module,exports,__globalThis) {
+},{"./intl-base":"40lvp","./parser-base":"a9pKp","../util":"lIMY3","./date-formatter":"kof6G","../hijri-parser":"emOmd","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"3gwb9":[function(require,module,exports,__globalThis) {
 var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 parcelHelpers.defineInteropFlag(exports);
 parcelHelpers.export(exports, "NumberParser", ()=>NumberParser);
@@ -13561,7 +13561,7 @@ var keys = [
     return NumberParser;
 }();
 
-},{"../util":"2NVlE","./parser-base":"fzowc","./intl-base":"8xo0O","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"a5LKH":[function(require,module,exports,__globalThis) {
+},{"../util":"lIMY3","./parser-base":"a9pKp","./intl-base":"40lvp","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"aIzwg":[function(require,module,exports,__globalThis) {
 var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 parcelHelpers.defineInteropFlag(exports);
 parcelHelpers.export(exports, "Observer", ()=>Observer);
@@ -13741,7 +13741,7 @@ var Observer = /** @class */ function() {
     return Observer;
 }();
 
-},{"./util":"2NVlE","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"8VSU1":[function(require,module,exports,__globalThis) {
+},{"./util":"lIMY3","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"fvgJN":[function(require,module,exports,__globalThis) {
 var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 parcelHelpers.defineInteropFlag(exports);
 parcelHelpers.export(exports, "Ajax", ()=>Ajax);
@@ -13875,7 +13875,7 @@ var defaultType = 'GET';
     return Ajax;
 }();
 
-},{"./util":"2NVlE","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"2dT0R":[function(require,module,exports,__globalThis) {
+},{"./util":"lIMY3","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"lfGLw":[function(require,module,exports,__globalThis) {
 var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 parcelHelpers.defineInteropFlag(exports);
 parcelHelpers.export(exports, "Fetch", ()=>Fetch);
@@ -13983,7 +13983,7 @@ var _util = require("./util");
     return Fetch;
 }();
 
-},{"./util":"2NVlE","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"fwBvZ":[function(require,module,exports,__globalThis) {
+},{"./util":"lIMY3","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"4wVrn":[function(require,module,exports,__globalThis) {
 var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 parcelHelpers.defineInteropFlag(exports);
 parcelHelpers.export(exports, "Animation", ()=>Animation);
@@ -14400,7 +14400,7 @@ var GlobalAnimationMode;
     */ GlobalAnimationMode["Disable"] = "Disable";
 })(GlobalAnimationMode || (GlobalAnimationMode = {}));
 
-},{"./dom":"3YW72","./base":"evFeY","./browser":"dgV67","./event-handler":"kdVeM","./notify-property-change":"8YF5T","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"3YW72":[function(require,module,exports,__globalThis) {
+},{"./dom":"iUdAe","./base":"kRA45","./browser":"4V4er","./event-handler":"9VIVM","./notify-property-change":"grvQz","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"iUdAe":[function(require,module,exports,__globalThis) {
 /**
  * Functions related to dom operations.
  */ var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
@@ -14804,7 +14804,7 @@ function cloneNode(element, deep) {
     } else return element.cloneNode(deep);
 }
 
-},{"./event-handler":"kdVeM","./util":"2NVlE","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"kdVeM":[function(require,module,exports,__globalThis) {
+},{"./event-handler":"9VIVM","./util":"lIMY3","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"9VIVM":[function(require,module,exports,__globalThis) {
 var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 parcelHelpers.defineInteropFlag(exports);
 parcelHelpers.export(exports, "EventHandler", ()=>EventHandler);
@@ -14923,7 +14923,7 @@ var _browser = require("./browser");
     return EventHandler;
 }();
 
-},{"./util":"2NVlE","./browser":"dgV67","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"dgV67":[function(require,module,exports,__globalThis) {
+},{"./util":"lIMY3","./browser":"4V4er","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"4V4er":[function(require,module,exports,__globalThis) {
 var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 parcelHelpers.defineInteropFlag(exports);
 parcelHelpers.export(exports, "Browser", ()=>Browser);
@@ -15261,7 +15261,7 @@ var REGX_BROWSER = {
     return Browser;
 }();
 
-},{"./util":"2NVlE","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"evFeY":[function(require,module,exports,__globalThis) {
+},{"./util":"lIMY3","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"kRA45":[function(require,module,exports,__globalThis) {
 var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 parcelHelpers.defineInteropFlag(exports);
 parcelHelpers.export(exports, "Base", ()=>Base);
@@ -15547,7 +15547,7 @@ var proxyToRaw, setProxyToRaw = function(toRaw) {
     proxyToRaw = toRaw;
 };
 
-},{"./util":"2NVlE","./dom":"3YW72","./observer":"a5LKH","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"8YF5T":[function(require,module,exports,__globalThis) {
+},{"./util":"lIMY3","./dom":"iUdAe","./observer":"aIzwg","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"grvQz":[function(require,module,exports,__globalThis) {
 var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 parcelHelpers.defineInteropFlag(exports);
 // eslint-disable-next-line
@@ -16119,7 +16119,7 @@ function CreateBuilder(component) {
     }
 }
 
-},{"./util":"2NVlE","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"9bZGs":[function(require,module,exports,__globalThis) {
+},{"./util":"lIMY3","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"eLIp5":[function(require,module,exports,__globalThis) {
 var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 parcelHelpers.defineInteropFlag(exports);
 parcelHelpers.export(exports, "versionBasedStatePersistence", ()=>versionBasedStatePersistence);
@@ -16554,7 +16554,7 @@ function enableVersionBasedPersistence(status) {
     });
 })();
 
-},{"./util":"2NVlE","./module-loader":"drmW5","./base":"evFeY","./observer":"a5LKH","./child-property":"68skN","./notify-property-change":"8YF5T","./internationalization":"keYld","./dom":"3YW72","./validate-lic":"aHk2Z","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"drmW5":[function(require,module,exports,__globalThis) {
+},{"./util":"lIMY3","./module-loader":"dEPMw","./base":"kRA45","./observer":"aIzwg","./child-property":"2q5y3","./notify-property-change":"grvQz","./internationalization":"1qDJK","./dom":"iUdAe","./validate-lic":"65BjL","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"dEPMw":[function(require,module,exports,__globalThis) {
 /**
  * Module loading operations
  */ var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
@@ -16651,7 +16651,7 @@ var ModuleLoader = /** @class */ function() {
     return ModuleLoader;
 }();
 
-},{"./util":"2NVlE","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"68skN":[function(require,module,exports,__globalThis) {
+},{"./util":"lIMY3","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"2q5y3":[function(require,module,exports,__globalThis) {
 var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 parcelHelpers.defineInteropFlag(exports);
 parcelHelpers.export(exports, "ChildProperty", ()=>ChildProperty);
@@ -16804,7 +16804,7 @@ var _base = require("./base");
     return ChildProperty;
 }();
 
-},{"./util":"2NVlE","./base":"evFeY","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"aHk2Z":[function(require,module,exports,__globalThis) {
+},{"./util":"lIMY3","./base":"kRA45","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"65BjL":[function(require,module,exports,__globalThis) {
 var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 parcelHelpers.defineInteropFlag(exports);
 parcelHelpers.export(exports, "componentList", ()=>componentList);
@@ -17164,7 +17164,7 @@ var createLicenseOverlay = function() {
     }
 };
 
-},{"./dom":"3YW72","./util":"2NVlE","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"6Ez7g":[function(require,module,exports,__globalThis) {
+},{"./dom":"iUdAe","./util":"lIMY3","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"jWeQa":[function(require,module,exports,__globalThis) {
 var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 parcelHelpers.defineInteropFlag(exports);
 parcelHelpers.export(exports, "Position", ()=>Position);
@@ -17971,7 +17971,7 @@ var isDraggedObject = {
     return Draggable;
 }((0, _base.Base));
 
-},{"./base":"evFeY","./browser":"dgV67","./dom":"3YW72","./notify-property-change":"8YF5T","./event-handler":"kdVeM","./child-property":"68skN","./util":"2NVlE","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"56LQx":[function(require,module,exports,__globalThis) {
+},{"./base":"kRA45","./browser":"4V4er","./dom":"iUdAe","./notify-property-change":"grvQz","./event-handler":"9VIVM","./child-property":"2q5y3","./util":"lIMY3","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"8HLcX":[function(require,module,exports,__globalThis) {
 var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 parcelHelpers.defineInteropFlag(exports);
 parcelHelpers.export(exports, "Droppable", ()=>Droppable);
@@ -18125,7 +18125,7 @@ var __decorate = undefined && undefined.__decorate || function(decorators, targe
     return Droppable;
 }((0, _base.Base));
 
-},{"./base":"evFeY","./browser":"dgV67","./dom":"3YW72","./notify-property-change":"8YF5T","./event-handler":"kdVeM","./util":"2NVlE","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"kzcbv":[function(require,module,exports,__globalThis) {
+},{"./base":"kRA45","./browser":"4V4er","./dom":"iUdAe","./notify-property-change":"grvQz","./event-handler":"9VIVM","./util":"lIMY3","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"7bNpV":[function(require,module,exports,__globalThis) {
 var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 parcelHelpers.defineInteropFlag(exports);
 parcelHelpers.export(exports, "KeyboardEvents", ()=>KeyboardEvents);
@@ -18339,7 +18339,7 @@ var keyCode = {
     return KeyboardEvents;
 }((0, _base.Base));
 
-},{"./notify-property-change":"8YF5T","./base":"evFeY","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"hTZLG":[function(require,module,exports,__globalThis) {
+},{"./notify-property-change":"grvQz","./base":"kRA45","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"bZAfv":[function(require,module,exports,__globalThis) {
 var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 parcelHelpers.defineInteropFlag(exports);
 parcelHelpers.export(exports, "L10n", ()=>L10n);
@@ -18420,7 +18420,7 @@ var _internationalization = require("./internationalization");
     return L10n;
 }();
 
-},{"./util":"2NVlE","./internationalization":"keYld","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"dTk7B":[function(require,module,exports,__globalThis) {
+},{"./util":"lIMY3","./internationalization":"1qDJK","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"lsUTK":[function(require,module,exports,__globalThis) {
 var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 parcelHelpers.defineInteropFlag(exports);
 parcelHelpers.export(exports, "SwipeSettings", ()=>SwipeSettings);
@@ -18783,7 +18783,7 @@ var swipeRegex = /(Up|Down)/;
     return Touch;
 }((0, _base.Base));
 
-},{"./util":"2NVlE","./notify-property-change":"8YF5T","./browser":"dgV67","./base":"evFeY","./child-property":"68skN","./event-handler":"kdVeM","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"eEJ49":[function(require,module,exports,__globalThis) {
+},{"./util":"lIMY3","./notify-property-change":"grvQz","./browser":"4V4er","./base":"kRA45","./child-property":"2q5y3","./event-handler":"9VIVM","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"1wmaT":[function(require,module,exports,__globalThis) {
 /**
  * Template Engine Bridge
  */ var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
@@ -18955,7 +18955,7 @@ var engineObj = {
     compile: new Engine().compile
 };
 
-},{"./template":"7bWse","./dom":"3YW72","./util":"2NVlE","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"7bWse":[function(require,module,exports,__globalThis) {
+},{"./template":"5HuCZ","./dom":"iUdAe","./util":"lIMY3","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"5HuCZ":[function(require,module,exports,__globalThis) {
 /**
  * Template Engine
  */ var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
@@ -19181,7 +19181,7 @@ function SlashReplace(tempStr) {
     } else return str;
 }
 
-},{"@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"i36Zh":[function(require,module,exports,__globalThis) {
+},{"@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"ewvQR":[function(require,module,exports,__globalThis) {
 /**
  * SanitizeHtmlHelper for sanitize the value.
  */ var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
@@ -19374,7 +19374,7 @@ var SanitizeHtmlHelper = /** @class */ function() {
     return SanitizeHtmlHelper;
 }();
 
-},{"./dom":"3YW72","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"hBGSN":[function(require,module,exports,__globalThis) {
+},{"./dom":"iUdAe","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"3jdIE":[function(require,module,exports,__globalThis) {
 /**
  * index
  */ var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
@@ -19382,7 +19382,7 @@ parcelHelpers.defineInteropFlag(exports);
 var _index = require("./src/index");
 parcelHelpers.exportAll(_index, exports);
 
-},{"./src/index":"dunn9","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"dunn9":[function(require,module,exports,__globalThis) {
+},{"./src/index":"b620M","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"b620M":[function(require,module,exports,__globalThis) {
 /**
  * Data modules
  */ var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
@@ -19396,7 +19396,7 @@ parcelHelpers.exportAll(_adaptors, exports);
 var _util = require("./util");
 parcelHelpers.exportAll(_util, exports);
 
-},{"./manager":"juPxq","./query":"4AGsi","./adaptors":false,"./util":false,"@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"juPxq":[function(require,module,exports,__globalThis) {
+},{"./manager":"jN5wo","./query":"be227","./adaptors":false,"./util":false,"@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"jN5wo":[function(require,module,exports,__globalThis) {
 /* eslint-disable valid-jsdoc */ /* eslint-disable security/detect-object-injection */ var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 parcelHelpers.defineInteropFlag(exports);
 parcelHelpers.export(exports, "DataManager", ()=>DataManager);
@@ -19969,7 +19969,7 @@ var _adaptors = require("./adaptors");
     return Deferred;
 }();
 
-},{"@syncfusion/ej2-base":"2gEUq","./util":"hSiuA","./query":"4AGsi","./adaptors":"3tAjN","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"hSiuA":[function(require,module,exports,__globalThis) {
+},{"@syncfusion/ej2-base":"hudsl","./util":"9XTHW","./query":"be227","./adaptors":"2S7yp","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"9XTHW":[function(require,module,exports,__globalThis) {
 /* eslint-disable valid-jsdoc */ /* eslint-disable security/detect-object-injection */ var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 parcelHelpers.defineInteropFlag(exports);
 parcelHelpers.export(exports, "DataUtil", ()=>DataUtil);
@@ -22039,7 +22039,7 @@ var consts = {
     return DataUtil;
 }();
 
-},{"@syncfusion/ej2-base":"2gEUq","./manager":"juPxq","./query":"4AGsi","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"4AGsi":[function(require,module,exports,__globalThis) {
+},{"@syncfusion/ej2-base":"hudsl","./manager":"jN5wo","./query":"be227","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"be227":[function(require,module,exports,__globalThis) {
 /* eslint-disable valid-jsdoc */ /* eslint-disable security/detect-object-injection */ var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 parcelHelpers.defineInteropFlag(exports);
 parcelHelpers.export(exports, "Query", ()=>Query);
@@ -22665,7 +22665,7 @@ var _ej2Base = require("@syncfusion/ej2-base");
     return Predicate;
 }();
 
-},{"./util":"hSiuA","@syncfusion/ej2-base":"2gEUq","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"3tAjN":[function(require,module,exports,__globalThis) {
+},{"./util":"9XTHW","@syncfusion/ej2-base":"hudsl","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"2S7yp":[function(require,module,exports,__globalThis) {
 var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 parcelHelpers.defineInteropFlag(exports);
 parcelHelpers.export(exports, "Adaptor", ()=>Adaptor);
@@ -25069,7 +25069,7 @@ var consts = {
     return CacheAdaptor;
 }(UrlAdaptor);
 
-},{"@syncfusion/ej2-base":"2gEUq","./util":"hSiuA","./query":"4AGsi","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"dZHSw":[function(require,module,exports,__globalThis) {
+},{"@syncfusion/ej2-base":"hudsl","./util":"9XTHW","./query":"be227","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"gAc29":[function(require,module,exports,__globalThis) {
 /**
  * index
  */ var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
@@ -25077,7 +25077,7 @@ parcelHelpers.defineInteropFlag(exports);
 var _index = require("./src/index");
 parcelHelpers.exportAll(_index, exports);
 
-},{"./src/index":"e9Amt","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"e9Amt":[function(require,module,exports,__globalThis) {
+},{"./src/index":"8gOe6","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"8gOe6":[function(require,module,exports,__globalThis) {
 /**
  * List Components
  */ var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
@@ -25089,7 +25089,7 @@ parcelHelpers.exportAll(_index1, exports);
 var _sortable = require("./sortable");
 parcelHelpers.exportAll(_sortable, exports);
 
-},{"./list-view/index":false,"./common/index":"QItuL","./sortable":false,"@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"QItuL":[function(require,module,exports,__globalThis) {
+},{"./list-view/index":false,"./common/index":"hXak3","./sortable":false,"@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"hXak3":[function(require,module,exports,__globalThis) {
 /**
  * Listview Component
  */ var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
@@ -25097,7 +25097,7 @@ parcelHelpers.defineInteropFlag(exports);
 var _listBase = require("./list-base");
 parcelHelpers.exportAll(_listBase, exports);
 
-},{"./list-base":"giAO7","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"giAO7":[function(require,module,exports,__globalThis) {
+},{"./list-base":"g6c3F","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"g6c3F":[function(require,module,exports,__globalThis) {
 /* eslint-disable no-inner-declarations */ var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 parcelHelpers.defineInteropFlag(exports);
 parcelHelpers.export(exports, "cssClass", ()=>cssClass);
@@ -25982,7 +25982,7 @@ function compileTemplate(template) {
     return undefined;
 }
 
-},{"@syncfusion/ej2-base":"2gEUq","@syncfusion/ej2-data":"hBGSN","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"bqXvd":[function(require,module,exports,__globalThis) {
+},{"@syncfusion/ej2-base":"hudsl","@syncfusion/ej2-data":"3jdIE","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"kF74U":[function(require,module,exports,__globalThis) {
 /**
  * index
  */ var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
@@ -25990,7 +25990,7 @@ parcelHelpers.defineInteropFlag(exports);
 var _index = require("./src/index");
 parcelHelpers.exportAll(_index, exports);
 
-},{"./src/index":"icDGx","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"icDGx":[function(require,module,exports,__globalThis) {
+},{"./src/index":"grGEG","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"grGEG":[function(require,module,exports,__globalThis) {
 /**
  * Button all modules
  */ var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
@@ -26012,7 +26012,7 @@ parcelHelpers.exportAll(_index6, exports);
 var _index7 = require("./speed-dial/index");
 parcelHelpers.exportAll(_index7, exports);
 
-},{"./common/index":"6IuZP","./button/index":false,"./check-box/index":false,"./radio-button/index":false,"./switch/index":false,"./chips/index":false,"./floating-action-button/index":false,"./speed-dial/index":false,"@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"6IuZP":[function(require,module,exports,__globalThis) {
+},{"./common/index":"7HO8F","./button/index":false,"./check-box/index":false,"./radio-button/index":false,"./switch/index":false,"./chips/index":false,"./floating-action-button/index":false,"./speed-dial/index":false,"@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"7HO8F":[function(require,module,exports,__globalThis) {
 /**
  * Common modules
  */ var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
@@ -26020,7 +26020,7 @@ parcelHelpers.defineInteropFlag(exports);
 var _common = require("./common");
 parcelHelpers.exportAll(_common, exports);
 
-},{"./common":"kE6Xq","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"kE6Xq":[function(require,module,exports,__globalThis) {
+},{"./common":"1cccs","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"1cccs":[function(require,module,exports,__globalThis) {
 var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 parcelHelpers.defineInteropFlag(exports);
 /**
@@ -26206,7 +26206,7 @@ function setHiddenInput(proxy, wrap) {
     }));
 }
 
-},{"@syncfusion/ej2-base":"2gEUq","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"aEy3t":[function(require,module,exports,__globalThis) {
+},{"@syncfusion/ej2-base":"hudsl","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"9xnI1":[function(require,module,exports,__globalThis) {
 /**
  * index
  */ var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
@@ -26214,7 +26214,7 @@ parcelHelpers.defineInteropFlag(exports);
 var _index = require("./src/index");
 parcelHelpers.exportAll(_index, exports);
 
-},{"./src/index":"kHYa0","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"kHYa0":[function(require,module,exports,__globalThis) {
+},{"./src/index":"8TCkc","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"8TCkc":[function(require,module,exports,__globalThis) {
 /**
  * NumericTextBox all modules
  */ var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
@@ -26242,7 +26242,7 @@ parcelHelpers.exportAll(_index9, exports);
 var _index10 = require("./common/index");
 parcelHelpers.exportAll(_index10, exports);
 
-},{"./numerictextbox/index":false,"./maskedtextbox/index":false,"./input/index":"iHnZ0","./slider/index":false,"./form-validator/index":false,"./uploader/index":false,"./color-picker/index":false,"./textbox/index":false,"./signature/index":false,"./rating/index":false,"./common/index":false,"@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"iHnZ0":[function(require,module,exports,__globalThis) {
+},{"./numerictextbox/index":false,"./maskedtextbox/index":false,"./input/index":"dxeQc","./slider/index":false,"./form-validator/index":false,"./uploader/index":false,"./color-picker/index":false,"./textbox/index":false,"./signature/index":false,"./rating/index":false,"./common/index":false,"@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"dxeQc":[function(require,module,exports,__globalThis) {
 /**
  * Input box Component
  */ var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
@@ -26250,7 +26250,7 @@ parcelHelpers.defineInteropFlag(exports);
 var _input = require("./input");
 parcelHelpers.exportAll(_input, exports);
 
-},{"./input":"4JkWN","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"4JkWN":[function(require,module,exports,__globalThis) {
+},{"./input":"dRnWa","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"dRnWa":[function(require,module,exports,__globalThis) {
 /* eslint-disable valid-jsdoc, jsdoc/require-jsdoc, jsdoc/require-returns, jsdoc/require-param */ var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 parcelHelpers.defineInteropFlag(exports);
 parcelHelpers.export(exports, "Input", ()=>Input);
@@ -27047,7 +27047,7 @@ var Input;
     Input.validateInputType = validateInputType;
 })(Input || (Input = {})); /* eslint-enable valid-jsdoc, jsdoc/require-jsdoc, jsdoc/require-returns, jsdoc/require-param */ 
 
-},{"@syncfusion/ej2-base":"2gEUq","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"1uOo2":[function(require,module,exports,__globalThis) {
+},{"@syncfusion/ej2-base":"hudsl","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"fBfyt":[function(require,module,exports,__globalThis) {
 /**
  * index
  */ var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
@@ -27055,7 +27055,7 @@ parcelHelpers.defineInteropFlag(exports);
 var _index = require("./src/index");
 parcelHelpers.exportAll(_index, exports);
 
-},{"./src/index":"PE5Ed","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"PE5Ed":[function(require,module,exports,__globalThis) {
+},{"./src/index":"dixHn","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"dixHn":[function(require,module,exports,__globalThis) {
 /**
  * Popup Components
  */ var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
@@ -27071,7 +27071,7 @@ parcelHelpers.exportAll(_index3, exports);
 var _index4 = require("./spinner/index");
 parcelHelpers.exportAll(_index4, exports);
 
-},{"./popup/index":"htY5K","./common/index":false,"./dialog/index":false,"./tooltip/index":false,"./spinner/index":"6IOFZ","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"htY5K":[function(require,module,exports,__globalThis) {
+},{"./popup/index":"lyjn1","./common/index":false,"./dialog/index":false,"./tooltip/index":false,"./spinner/index":"7UxWm","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"lyjn1":[function(require,module,exports,__globalThis) {
 /**
  * Popup Components
  */ var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
@@ -27079,7 +27079,7 @@ parcelHelpers.defineInteropFlag(exports);
 var _popup = require("./popup");
 parcelHelpers.exportAll(_popup, exports);
 
-},{"./popup":"a6aPS","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"a6aPS":[function(require,module,exports,__globalThis) {
+},{"./popup":"zRHdV","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"zRHdV":[function(require,module,exports,__globalThis) {
 var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 parcelHelpers.defineInteropFlag(exports);
 parcelHelpers.export(exports, "PositionData", ()=>PositionData);
@@ -27801,7 +27801,7 @@ function getMaxZindex(tagName) {
     return currentZindexValue > 2147483647 ? 2147483647 : currentZindexValue;
 }
 
-},{"@syncfusion/ej2-base":"2gEUq","../common/position":"9a8NI","../common/collision":"jW6pM","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"9a8NI":[function(require,module,exports,__globalThis) {
+},{"@syncfusion/ej2-base":"hudsl","../common/position":"dIcLR","../common/collision":"kNe0i","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"dIcLR":[function(require,module,exports,__globalThis) {
 /**
  * Position library
  */ var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
@@ -27975,7 +27975,7 @@ function calculatePosition(currentElement, positionX, positionY, parentElement, 
     return getElementLeft() + elementRect.width / 2;
 }
 
-},{"@syncfusion/ej2-base":"2gEUq","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"jW6pM":[function(require,module,exports,__globalThis) {
+},{"@syncfusion/ej2-base":"hudsl","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"kNe0i":[function(require,module,exports,__globalThis) {
 /**
  * Collision module.
  */ var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
@@ -28333,7 +28333,7 @@ function ContainerBottom() {
     return windowWidth - (windowWidth - offsetWidth);
 }
 
-},{"./position":"9a8NI","@syncfusion/ej2-base":"2gEUq","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"6IOFZ":[function(require,module,exports,__globalThis) {
+},{"./position":"dIcLR","@syncfusion/ej2-base":"hudsl","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"7UxWm":[function(require,module,exports,__globalThis) {
 /**
  * spinner modules
  */ var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
@@ -28341,7 +28341,7 @@ parcelHelpers.defineInteropFlag(exports);
 var _spinner = require("./spinner");
 parcelHelpers.exportAll(_spinner, exports);
 
-},{"./spinner":"luTLo","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"luTLo":[function(require,module,exports,__globalThis) {
+},{"./spinner":"HKiWU","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"HKiWU":[function(require,module,exports,__globalThis) {
 var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 parcelHelpers.defineInteropFlag(exports);
 // eslint-disable-next-line
@@ -29291,7 +29291,7 @@ function setSpinner(args, internalCreateElement) {
     }
 }
 
-},{"@syncfusion/ej2-base":"2gEUq","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"6y3Jt":[function(require,module,exports,__globalThis) {
+},{"@syncfusion/ej2-base":"hudsl","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"jOFja":[function(require,module,exports,__globalThis) {
 var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 parcelHelpers.defineInteropFlag(exports);
 parcelHelpers.export(exports, "properties", ()=>properties);
@@ -29500,7 +29500,7 @@ var TreeViewPlugin = {
     }
 };
 
-},{"@syncfusion/ej2-vue-base":"fsxCM","@syncfusion/ej2-base":"2gEUq","@syncfusion/ej2-navigations":"g3sWF","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"fsxCM":[function(require,module,exports,__globalThis) {
+},{"@syncfusion/ej2-vue-base":"awm1U","@syncfusion/ej2-base":"hudsl","@syncfusion/ej2-navigations":"1WHgD","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"awm1U":[function(require,module,exports,__globalThis) {
 /**
  * index
  */ var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
@@ -29508,7 +29508,7 @@ parcelHelpers.defineInteropFlag(exports);
 var _index = require("./src/index");
 parcelHelpers.exportAll(_index, exports);
 
-},{"./src/index":"j9UHO","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"j9UHO":[function(require,module,exports,__globalThis) {
+},{"./src/index":"jyhJ2","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"jyhJ2":[function(require,module,exports,__globalThis) {
 /**
  * index for component base
  */ var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
@@ -29518,7 +29518,7 @@ parcelHelpers.exportAll(_componentBase, exports);
 var _template = require("./template");
 parcelHelpers.exportAll(_template, exports);
 
-},{"./component-base":"5jUiK","./template":"ar1uD","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"5jUiK":[function(require,module,exports,__globalThis) {
+},{"./component-base":"3gcik","./template":"9KTza","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"3gcik":[function(require,module,exports,__globalThis) {
 /**
  * Vue Component Base
  */ var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
@@ -29964,7 +29964,7 @@ function getProps(options) {
 }
 if (!isExecute) (0, _ej2Base.setProxyToRaw)(aVue.toRaw);
 
-},{"vue":"gt5MM","@syncfusion/ej2-base":"2gEUq","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"ar1uD":[function(require,module,exports,__globalThis) {
+},{"vue":"gt5MM","@syncfusion/ej2-base":"hudsl","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"9KTza":[function(require,module,exports,__globalThis) {
 var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 parcelHelpers.defineInteropFlag(exports);
 parcelHelpers.export(exports, "compile", ()=>compile);
@@ -30221,7 +30221,7 @@ function getChildVueSlot(slots, templateElement) {
     return undefined;
 }
 
-},{"@syncfusion/ej2-base":"2gEUq","./component-base":"5jUiK","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"1gbIg":[function(require,module,exports,__globalThis) {
+},{"@syncfusion/ej2-base":"hudsl","./component-base":"3gcik","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"1gbIg":[function(require,module,exports,__globalThis) {
 var render = function() {
     var _vm = this;
     var _h = _vm.$createElement;
@@ -30372,10 +30372,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("c4174478216bd64c").render;
     script.staticRenderFns = require("c4174478216bd64c").staticRenderFns;
-    script._scopeId = "data-v-d7cc4f";
+    script._scopeId = "data-v-15ed53";
     script.__cssModules = require("9da22d738407dfe5").default;
     require("3eaae343ee6e429d").default(script);
-    script.__scopeId = 'data-v-d7cc4f';
+    script.__scopeId = 'data-v-15ed53';
     script.__file = "createNodes.vue";
 };
 initialize();
@@ -30469,10 +30469,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("9a02d259752e7ddd").render;
     script.staticRenderFns = require("9a02d259752e7ddd").staticRenderFns;
-    script._scopeId = "data-v-3cd558";
+    script._scopeId = "data-v-217480";
     script.__cssModules = require("31a6de5edfd5cc04").default;
     require("aa9ecf94681e50b0").default(script);
-    script.__scopeId = 'data-v-3cd558';
+    script.__scopeId = 'data-v-217480';
     script.__file = "selectToCreate.vue";
 };
 initialize();
@@ -30572,7 +30572,7 @@ var scriptExports = {
 var options = typeof scriptExports === 'function' ? scriptExports.options : scriptExports;
 exports.default = options; // parcel transformer vue2 compiler hack
 
-},{"spinal-model-opcua":"i5yd2","@syncfusion/ej2-vue-navigations":"e7a0I","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"4HU7F":[function(require,module,exports,__globalThis) {
+},{"spinal-model-opcua":"i5yd2","@syncfusion/ej2-vue-navigations":"1ek5H","@parcel/transformer-js/src/esmodule-helpers.js":"gkKU3"}],"4HU7F":[function(require,module,exports,__globalThis) {
 var render = function() {
     var _vm = this;
     var _h = _vm.$createElement;
@@ -30864,10 +30864,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("d740321d07f6b462").render;
     script.staticRenderFns = require("d740321d07f6b462").staticRenderFns;
-    script._scopeId = "data-v-9926a6";
+    script._scopeId = "data-v-0136cb";
     script.__cssModules = require("45cbe7f765d1f8f1").default;
     require("a3b02a9acba722d").default(script);
-    script.__scopeId = 'data-v-9926a6';
+    script.__scopeId = 'data-v-0136cb';
     script.__file = "monitoringPanel.vue";
 };
 initialize();

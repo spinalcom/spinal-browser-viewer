@@ -718,10 +718,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("efe57650cd460dcd").render;
     script.staticRenderFns = require("efe57650cd460dcd").staticRenderFns;
-    script._scopeId = "data-v-ab14d8";
+    script._scopeId = "data-v-22e1e8";
     script.__cssModules = require("b54c4fec0b887e3c").default;
     require("a7a307444dab9b2d").default(script);
-    script.__scopeId = 'data-v-ab14d8';
+    script.__scopeId = 'data-v-22e1e8';
     script.__file = "SpinalLinker.vue";
 };
 initialize();
@@ -1140,10 +1140,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("c218bce1773c22a1").render;
     script.staticRenderFns = require("c218bce1773c22a1").staticRenderFns;
-    script._scopeId = "data-v-46c71f";
+    script._scopeId = "data-v-7b20be";
     script.__cssModules = require("18bf47d577fbecb9").default;
     require("6c7d1f0eb0930841").default(script);
-    script.__scopeId = 'data-v-46c71f';
+    script.__scopeId = 'data-v-7b20be';
     script.__file = "SpinalLinkerDialogShowItems.vue";
 };
 initialize();

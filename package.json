@@ -5,10 +5,10 @@
   "author": "laurent <htd.laurent@gmail.com>",
   "private": true,
   "scripts": {
-    "build": "rm -rf www && parcel build src/index.html --no-autoinstall --no-optimize --public-url '/html/viewer/' --dist-dir www/ --no-scope-hoist --no-content-hash",
+    "build": "rm -rf www && PARCEL_WORKERS=0 parcel build src/index.html --no-autoinstall --no-optimize --public-url '/html/viewer/' --dist-dir www/ --no-scope-hoist --no-content-hash",
     "dev": "parcel watch src/index.html --no-autoinstall --public-url '/html/viewer/' --dist-dir www/",
     "spinal-register": "spinal-register --browser",
-    "cut-postinstall": "npm run spinal-register",
+    "cut-postinstall": "node scripts/fix-parcel-transformer-vue2.js",
     "spinalinstall": "spinalcom-utils install"
   },
   "dependencies": {},
@@ -95,7 +95,10 @@
     "spinal-env-viewer-plugin-network-tree": "spinal-env-viewer-plugin-network-tree",
     "spinal-env-viewer-plugin-control-endpoint": "spinal-env-viewer-plugin-control-endpoint",
     "spinal-env-viewer-plugin-upload": "spinal-env-viewer-plugin-upload",
+    "spinal-env-viewer-plugin-snmp-manager": "spinal-env-viewer-plugin-snmp-manager",
+    "spinal-model-snmp": "spinal-model-snmp",
     "spinal-env-viewer-plugin-bacnet-manager": "spinal-env-viewer-plugin-bacnet-manager",
+    "spinal-model-bacnet": "spinal-model-bacnet",
     "spinal-env-viewer-plugin-device_profile": "spinal-env-viewer-plugin-device_profile",
     "spinal-env-viewer-task-service": "spinal-env-viewer-task-service",
     "spinal-env-viewer-plugin-event-emitter": "spinal-env-viewer-plugin-event-emitter",
@@ -111,8 +114,11 @@
     "spinal-env-viewer-graph-service": "Spinal-Graph-Service",
     "spinal-env-viewer-context-geographic-service": "spinal-env-viewer-context-geographic-service",
     "spinal-env-viewer-plugin-analysis": "spinal-env-viewer-plugin-analysis",
-    "spinal-model-analysis": "spinal-model-analysis",
+    "spinal-model-analysis": "spinal-model-analysis@stable-v3",
     "spinal-env-viewer-plugin-offset-calcul": "spinal-env-viewer-plugin-offset-calcul",
-    "spinal-env-viewer-plugin-opcua-manager": "spinal-env-viewer-plugin-opcua-manager"
+    "spinal-env-viewer-plugin-opcua-manager": "spinal-env-viewer-plugin-opcua-manager",
+    "spinal-env-viewer-plugin-link_endpoint_timeseries_to_control_point": "spinal-env-viewer-plugin-link_endpoint_timeseries_to_control_point",
+    "spinal-connector-service": "spinal-connector-service",
+    "spinal-env-viewer-plugin-device-organizer": "spinal-env-viewer-plugin-device-organizer"
   }
 }

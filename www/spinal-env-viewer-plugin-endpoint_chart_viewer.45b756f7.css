@@ -32,12 +32,12 @@
   left: 0;
 }
 
-.chart-data-endpoint-graph-container[data-v-ed721c] {
+.chart-data-endpoint-graph-container[data-v-6aaf9a] {
   width: 100%;
   height: 100%;
 }
 
-.chart-data-endpoint-graph-container-empty[data-v-ed721c] {
+.chart-data-endpoint-graph-container-empty[data-v-6aaf9a] {
   width: 100%;
   height: 100%;
   max-width: unset;
@@ -45,13 +45,13 @@
   top: 0;
 }
 
-.chart-data-endpoint-graph-container-option-button[data-v-ed721c] {
+.chart-data-endpoint-graph-container-option-button[data-v-6aaf9a] {
   position: absolute;
   bottom: 5px;
   left: 0;
 }
 
-.chart-data-endpoint-graph-container-option-button.autodeskv6[data-v-ed721c] {
+.chart-data-endpoint-graph-container-option-button.autodeskv6[data-v-6aaf9a] {
   bottom: 24px;
 }
 

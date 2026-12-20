@@ -1522,10 +1522,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("7d22db4c4fcb5ffd").render;
     script.staticRenderFns = require("7d22db4c4fcb5ffd").staticRenderFns;
-    script._scopeId = "data-v-32cb9c";
+    script._scopeId = "data-v-402282";
     script.__cssModules = require("92af2a3272474041").default;
     require("bd573c5b91ef6548").default(script);
-    script.__scopeId = 'data-v-32cb9c';
+    script.__scopeId = 'data-v-402282';
     script.__file = "notesComponent.vue";
 };
 initialize();
@@ -1721,9 +1721,9 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("eff8d8f7d42daf8c").render;
     script.staticRenderFns = require("eff8d8f7d42daf8c").staticRenderFns;
-    script._scopeId = "data-v-c74ee0";
+    script._scopeId = "data-v-e430e0";
     require("8f140d579b6a263c").default(script);
-    script.__scopeId = 'data-v-c74ee0';
+    script.__scopeId = 'data-v-e430e0';
     script.__file = "messageDetailDialog.vue";
 };
 initialize();
@@ -2092,10 +2092,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("a2e91578ac897b37").render;
     script.staticRenderFns = require("a2e91578ac897b37").staticRenderFns;
-    script._scopeId = "data-v-4ae29e";
+    script._scopeId = "data-v-031a72";
     script.__cssModules = require("7ce88174b5134f7").default;
     require("51cf3e4d8fe9bf4d").default(script);
-    script.__scopeId = 'data-v-4ae29e';
+    script.__scopeId = 'data-v-031a72';
     script.__file = "documentationComponent.vue";
 };
 initialize();
@@ -2184,10 +2184,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("423b46146b18e6d3").render;
     script.staticRenderFns = require("423b46146b18e6d3").staticRenderFns;
-    script._scopeId = "data-v-5a9a93";
+    script._scopeId = "data-v-2c2613";
     script.__cssModules = require("b85aaa988e0b9e56").default;
     require("469f96b46380ad7b").default(script);
-    script.__scopeId = 'data-v-5a9a93';
+    script.__scopeId = 'data-v-2c2613';
     script.__file = "URLPanel.vue";
 };
 initialize();
@@ -2321,10 +2321,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("2aa69f678934ec1f").render;
     script.staticRenderFns = require("2aa69f678934ec1f").staticRenderFns;
-    script._scopeId = "data-v-2c2dab";
+    script._scopeId = "data-v-2b40a8";
     script.__cssModules = require("6a9df5f988a34a62").default;
     require("fe224bfcc971bdf0").default(script);
-    script.__scopeId = 'data-v-2c2dab';
+    script.__scopeId = 'data-v-2b40a8';
     script.__file = "menuURL.vue";
 };
 initialize();
@@ -3186,10 +3186,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("1809fc8e6f44fe2a").render;
     script.staticRenderFns = require("1809fc8e6f44fe2a").staticRenderFns;
-    script._scopeId = "data-v-edc4e5";
+    script._scopeId = "data-v-581d68";
     script.__cssModules = require("24ebbdf875886b7b").default;
     require("c6ac8098ef839022").default(script);
-    script.__scopeId = 'data-v-edc4e5';
+    script.__scopeId = 'data-v-581d68';
     script.__file = "FilePanel.vue";
 };
 initialize();
@@ -3636,10 +3636,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("99ddf3075a91abde").render;
     script.staticRenderFns = require("99ddf3075a91abde").staticRenderFns;
-    script._scopeId = "data-v-3cdab1";
+    script._scopeId = "data-v-697ecb";
     script.__cssModules = require("852f2be99d1b5bdf").default;
     require("438ef9817b5d7e02").default(script);
-    script.__scopeId = 'data-v-3cdab1';
+    script.__scopeId = 'data-v-697ecb';
     script.__file = "drive.vue";
 };
 initialize();
@@ -3948,10 +3948,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("31bb3753619f6af5").render;
     script.staticRenderFns = require("31bb3753619f6af5").staticRenderFns;
-    script._scopeId = "data-v-f14330";
+    script._scopeId = "data-v-91d413";
     script.__cssModules = require("1df0eb6b1e888354").default;
     require("24c4e604f25fd292").default(script);
-    script.__scopeId = 'data-v-f14330';
+    script.__scopeId = 'data-v-91d413';
     script.__file = "menuFile.vue";
 };
 initialize();
@@ -4042,10 +4042,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("fb683867eb4ead0b").render;
     script.staticRenderFns = require("fb683867eb4ead0b").staticRenderFns;
-    script._scopeId = "data-v-c7b81f";
+    script._scopeId = "data-v-a18973";
     script.__cssModules = require("62eba4f56da2a64b").default;
     require("31aa3be0f424c076").default(script);
-    script.__scopeId = 'data-v-c7b81f';
+    script.__scopeId = 'data-v-a18973';
     script.__file = "selectFromContext.vue";
 };
 initialize();
@@ -7809,10 +7809,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("c44633fbc28487d0").render;
     script.staticRenderFns = require("c44633fbc28487d0").staticRenderFns;
-    script._scopeId = "data-v-55a791";
+    script._scopeId = "data-v-caa336";
     script.__cssModules = require("9e76ff70e04276d").default;
     require("588edb7b2e629556").default(script);
-    script.__scopeId = 'data-v-55a791';
+    script.__scopeId = 'data-v-caa336';
     script.__file = "AttributesPanel.vue";
 };
 initialize();
@@ -8061,10 +8061,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("2d056e37131aa9b0").render;
     script.staticRenderFns = require("2d056e37131aa9b0").staticRenderFns;
-    script._scopeId = "data-v-128448";
+    script._scopeId = "data-v-01ef6c";
     script.__cssModules = require("e18dfeb72c197351").default;
     require("3f69a66644ba376f").default(script);
-    script.__scopeId = 'data-v-128448';
+    script.__scopeId = 'data-v-01ef6c';
     script.__file = "menuAttributes.vue";
 };
 initialize();
@@ -8273,10 +8273,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("d5dd34f5d136e608").render;
     script.staticRenderFns = require("d5dd34f5d136e608").staticRenderFns;
-    script._scopeId = "data-v-8a24d4";
+    script._scopeId = "data-v-be821f";
     script.__cssModules = require("f79be5066499e615").default;
     require("66da6889ba18ce42").default(script);
-    script.__scopeId = 'data-v-8a24d4';
+    script.__scopeId = 'data-v-be821f';
     script.__file = "menuCategoryAttributes.vue";
 };
 initialize();
@@ -8445,9 +8445,9 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("3ee21312686b29dd").render;
     script.staticRenderFns = require("3ee21312686b29dd").staticRenderFns;
-    script._scopeId = "data-v-3334b8";
+    script._scopeId = "data-v-6dd123";
     require("33e377b78afec183").default(script);
-    script.__scopeId = 'data-v-3334b8';
+    script.__scopeId = 'data-v-6dd123';
     script.__file = "attributesImport.vue";
 };
 initialize();
@@ -9144,10 +9144,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("f4bea1f5ab292e0d").render;
     script.staticRenderFns = require("f4bea1f5ab292e0d").staticRenderFns;
-    script._scopeId = "data-v-7454f4";
+    script._scopeId = "data-v-a0d3e1";
     script.__cssModules = require("5bdc32c9703fb274").default;
     require("4d12c400f372a566").default(script);
-    script.__scopeId = 'data-v-7454f4';
+    script.__scopeId = 'data-v-a0d3e1';
     script.__file = "attributesRightClick.vue";
 };
 initialize();
@@ -9554,10 +9554,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("1045a97a6aaa5ec2").render;
     script.staticRenderFns = require("1045a97a6aaa5ec2").staticRenderFns;
-    script._scopeId = "data-v-492e62";
+    script._scopeId = "data-v-18ace1";
     script.__cssModules = require("8c96895a826e33cd").default;
     require("2ab6c443c5f18049").default(script);
-    script.__scopeId = 'data-v-492e62';
+    script.__scopeId = 'data-v-18ace1';
     script.__file = "deleteUrlRightClick.vue";
 };
 initialize();
@@ -9723,10 +9723,10 @@ let initialize = ()=>{
     if (script.__esModule) script = script.default;
     script.render = require("728767cea8b96fd8").render;
     script.staticRenderFns = require("728767cea8b96fd8").staticRenderFns;
-    script._scopeId = "data-v-2dc4d6";
+    script._scopeId = "data-v-658a09";
     script.__cssModules = require("544ed10279a9db05").default;
     require("443bb050b55fd38f").default(script);
-    script.__scopeId = 'data-v-2dc4d6';
+    script.__scopeId = 'data-v-658a09';
     script.__file = "urlRightClick.vue";
 };
 initialize();
@@ -10121,9 +10121,6 @@ class BimObjectManagerService {
     }
 }
 exports.default = new BimObjectManagerService();
-
-},{}],"jhUEF":[function(require,module,exports,__globalThis) {
-"use strict";
 
 },{}],"3vmkr":[function(require,module,exports,__globalThis) {
 // Copyright Joyent, Inc. and other Node contributors.
