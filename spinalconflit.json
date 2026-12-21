@@ -21,5 +21,13 @@
         "spinal-env-viewer-plugin-analysis"
       ]
     }
+  },
+  "spinal-core-connectorjs": {
+    "forceCommit": "a3ff78bd306f2786cacb10383009367ac5543bb8",
+    "found": {}
+  },
+  "spinal-model-timeseries": {
+    "forceCommit": "faa5211a15177cf1ec3068badb51fe3333a3c3f9",
+    "found": {}
   }
 }

@@ -37,7 +37,6 @@
     "process": "^0.11.10",
     "q": "^1.5.1",
     "sass": "^1.109.0",
-    "spinalcom-utils": "git+https://github.com/spinalcom/spinalcom-utils.git",
     "stream-browserify": "^3.0.0",
     "string_decoder": "^1.4.0",
     "timers-browserify": "^2.0.12",
@@ -65,7 +64,7 @@
     "staticPath": "vendor"
   },
   "spinalDependencies": {
-    "spinal-core-connectorjs": "spinal-core-connectorjs",
+    "spinal-core-connectorjs": "spinal-core-connectorjs@a3ff78bd306f2786cacb10383009367ac5543bb8",
     "spinal-core-connectorjs_type": "spinal-core-connectorjs_type",
     "spinal-forge-viewer-vue": "spinal-forge-viewer-vue",
     "spinal-lib-forgefile": "spinal-lib-forgefile",
@@ -121,6 +120,8 @@
     "spinal-env-viewer-plugin-opcua-manager": "spinal-env-viewer-plugin-opcua-manager",
     "spinal-env-viewer-plugin-link_endpoint_timeseries_to_control_point": "spinal-env-viewer-plugin-link_endpoint_timeseries_to_control_point",
     "spinal-connector-service": "spinal-connector-service",
-    "spinal-env-viewer-plugin-device-organizer": "spinal-env-viewer-plugin-device-organizer"
+    "spinal-env-viewer-plugin-device-organizer": "spinal-env-viewer-plugin-device-organizer",
+    "spinal-model-timeseries": "spinal-model-timeseries@faa5211a15177cf1ec3068badb51fe3333a3c3f9",
+    "spinalcom-utils": "spinalcom-utils"
   }
 }
