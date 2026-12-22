@@ -121,7 +121,7 @@
     "spinal-env-viewer-plugin-link_endpoint_timeseries_to_control_point": "spinal-env-viewer-plugin-link_endpoint_timeseries_to_control_point",
     "spinal-connector-service": "spinal-connector-service",
     "spinal-env-viewer-plugin-device-organizer": "spinal-env-viewer-plugin-device-organizer",
-    "spinal-model-timeseries": "spinal-model-timeseries@faa5211a15177cf1ec3068badb51fe3333a3c3f9",
+    "spinal-model-timeseries": "spinal-model-timeseries@c2ad9301a653bedfd792996ddf21b37b2678453a",
     "spinalcom-utils": "spinalcom-utils"
   }
 }
