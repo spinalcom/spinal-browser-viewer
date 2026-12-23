@@ -23,11 +23,19 @@
     }
   },
   "spinal-core-connectorjs": {
-    "forceCommit": "a3ff78bd306f2786cacb10383009367ac5543bb8",
+    "forceCommit": "alpha",
     "found": {}
   },
   "spinal-model-timeseries": {
     "forceCommit": "c2ad9301a653bedfd792996ddf21b37b2678453a",
+    "found": {}
+  },
+  "spinal-model-graph": {
+    "forceCommit": "alpha",
+    "found": {}
+  },
+  "spinal-env-viewer-graph-service": {
+    "forceCommit": "alpha",
     "found": {}
   }
 }
