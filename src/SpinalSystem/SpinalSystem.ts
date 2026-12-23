@@ -41,6 +41,22 @@ import { getParameterByName } from '../utils/getParameterByName';
 export const USE_REMOTE_CONNECT = getParameterByName('path') ? false : true;
 import { loadPlugins } from '../loadPlugins';
 
+const REMOTE_MODE_MESSAGE =
+  'This viewer link has no model path. Open the viewer from a link that ends with ?path=…';
+
+// shown on the page: the viewer opened without ?path= cannot load a model
+function remoteModeUnavailable(detail: string): Error {
+  if (typeof document !== 'undefined' && document.body) {
+    const banner = document.createElement('div');
+    banner.setAttribute('role', 'alert');
+    banner.textContent = REMOTE_MODE_MESSAGE;
+    banner.style.cssText =
+      'position:fixed;top:0;left:0;right:0;z-index:100000;padding:12px 16px;background:#b00020;color:#fff;font:14px sans-serif;text-align:center';
+    document.body.appendChild(banner);
+  }
+  return new Error(`${REMOTE_MODE_MESSAGE} (${detail})`);
+}
+
 // // for debug / dev
 // function loadPlugins() {
 //   return import('../loadPlugins');
@@ -87,10 +103,19 @@ export default class SpinalSystem {
   private async _connect_remote_connect() {
     await loadPlugins();
     const token = localStorage.getItem('tokenKey')!;
-    this.session = await spinalCore.createSession(
-      this.serverHost,
-      `Bearer ${token}`
-    );
+    try {
+      this.session = await spinalCore.createSession(
+        this.serverHost,
+        `Bearer ${token}`
+      );
+    } catch (e) {
+      // the SpinalWall API no longer gives hub sessions (createSession removed)
+      throw remoteModeUnavailable(`createSession: ${e?.message || e}`);
+    }
+    if (!Number.isFinite(this.session?.sessionNumber)) {
+      // hubs since Oct 2024: the old route answered sessionNumber null
+      throw remoteModeUnavailable('createSession: no session number');
+    }
     this.conn = spinalCore.connectWithSessionId(
       this.serverHost,
       this.session.sessionNumber,
