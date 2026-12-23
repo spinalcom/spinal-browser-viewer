@@ -53,5 +53,17 @@
   "spinal-spatial-referential": {
     "forceCommit": "graph/alpha",
     "found": {}
+  },
+  "spinal-env-viewer-room-manager": {
+    "forceCommit": "graph/alpha",
+    "found": {}
+  },
+  "spinal-env-viewer-plugin-spinal-linker": {
+    "forceCommit": "graph/alpha",
+    "found": {}
+  },
+  "spinal-env-viewer-plugin-network-tree-service": {
+    "forceCommit": "graph/alpha",
+    "found": {}
   }
 }
