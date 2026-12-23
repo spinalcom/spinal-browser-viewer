@@ -37,5 +37,21 @@
   "spinal-env-viewer-graph-service": {
     "forceCommit": "alpha",
     "found": {}
+  },
+  "spinal-env-viewer-plugin-node-inspector": {
+    "forceCommit": "graph/alpha",
+    "found": {}
+  },
+  "spinal-env-viewer-plugin-device_profile": {
+    "forceCommit": "graph/alpha",
+    "found": {}
+  },
+  "spinal-env-viewer-plugin-group-manager-service": {
+    "forceCommit": "graph/alpha",
+    "found": {}
+  },
+  "spinal-spatial-referential": {
+    "forceCommit": "graph/alpha",
+    "found": {}
   }
 }
