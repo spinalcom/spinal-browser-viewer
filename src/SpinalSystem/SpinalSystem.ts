@@ -22,7 +22,7 @@
  * <http://resources.spinalcom.com/licenses.pdf>.
  */
 
-import axios from 'axios';
+import { askUserId } from './askUserId';
 import { decriAes, decriB64 } from '../utils/crypt';
 import {
   SpinalGraphService,
@@ -101,12 +101,7 @@ export default class SpinalSystem {
     await loadPlugins();
     const user = this.getauth();
     if (this.user.username) {
-      const response = await axios.get(`${this.serverHost}/get_user_id`, {
-        params: {
-          u: user.username,
-          p: user.password,
-        },
-      });
+      const response = await askUserId(this.serverHost, user.username, user.password);
       let id = parseInt(response.data);
       if (id > 0) {
         const host = this.serverHost.replace(/https?:\/\//, '');
